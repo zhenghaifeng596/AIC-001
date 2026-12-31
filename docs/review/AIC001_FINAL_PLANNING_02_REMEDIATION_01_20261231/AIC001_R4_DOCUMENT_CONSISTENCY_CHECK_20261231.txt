@@ -1,0 +1,41 @@
+AIC-001 FINAL-PLANNING-02 REMEDIATION-01 — R4 DOCUMENT CONSISTENCY CHECK
+date=2026-12-31 (Asia/Shanghai)
+scope=R4 scenario/base-vs-risk-adjusted correction and cross-document consistency
+status=R4_TARGETED_REVISION_COMPLETED — PENDING CHATGPT INDEPENDENT REVIEW AND FOUNDER ACCEPTANCE
+
+=== checks ===
+PASS | WBS JSON parses
+PASS | Node counts are 32/9/23 | 32/9/23
+PASS | Remaining work-package count remains 22 | 22
+PASS | Dependency references/self/parent invalid = 0 | bad=0 cycles=0
+PASS | Base work range unchanged at 158.5-309h | 158.5-309h
+PASS | Historical base range unchanged at 174.5-341h
+PASS | Forward capacity 80h and released capacity 0h
+PASS | Current base scenarios = 159/234/309h without buffer
+PASS | Current base gaps vs 80h = 79/154/229h
+PASS | 371h is outside base range and separately labelled risk-adjusted
+PASS | Risk buffer arithmetic: 309 x 1.20 = 370.8; 370.8 - 309 = 61.8
+PASS | Display rounding difference explained (371-309=62 vs unrounded buffer 61.8)
+PASS | Historical base scenarios = 175/258/341h
+PASS | Historical risk-adjusted = 410h from 341 x 1.20 with 68.2h buffer
+PASS | 20% buffer marked planning assumption with UNVERIFIED empirical basis
+PASS | Scope/status fields unchanged: S0 conflict, S1 mapping, S3 partial/S3-W2 not implemented, S4 partial, S5 partial, S6 not, S7 in progress, DOC0 not, D5-5 not authorized, selected track none
+PASS | Markdown table columns/code fences | []
+PASS | Historical/source files unmodified
+PASS | Review export still matches in-repo originals | 9/9
+PASS | R1/R2/R3/R5 result strings retained
+PASS | Delivery list includes R4 files
+SUMMARY | deliverables_expected=23 content_files_expected=21 markdown_files_checked=17
+RESULT=PASS
+ERROR_COUNT=0
+
+=== interpretation ===
+Base scenarios: optimistic 159h, base 234h, conservative base 309h (all no risk buffer).
+Risk-adjusted scenario: 309h x 1.20 = 370.8h, displayed 371h; risk buffer 61.8h; displayed gap 291h (unrounded 290.8h); included in base range: false.
+Historical baseline: base 174.5-341h; base scenarios 175/258/341h; risk-adjusted 410h (341h x 1.20 = 409.2h, buffer 68.2h).
+20% buffer: PLANNING_ASSUMPTION; empirical basis UNVERIFIED (no measured rework data found).
+Capacity: forward nominal 80h; released now 0h. Scope: 9 top-level, 23 work packages, 22 remaining; hours 158.5-309h.
+R1/R2/R3/R5 text unchanged; S0 conflict, S3/S3-W2, S4/S4-W3, D5-5 and other statuses unchanged.
+
+NOTE: the final SHA256 manifest covers 21 content files; the manifest and validation record are separate deliverables. This check file is included in the manifest.
+RESULT=PASS

@@ -1,0 +1,1010 @@
+{
+  "evidence_schema": "AIC001-FINAL-PLANNING-02-REMEDIATION-EVIDENCE-1.0",
+  "report_id": "AIC001-FINAL-PLANNING-02-REMEDIATION-01-EVIDENCE",
+  "date": "2026-12-31",
+  "generated_at_utc": "2026-12-31T09:36:02+00:00",
+  "review_target": {
+    "export_path": "/Users/zhenghaifeng/Desktop/ai自动化/AIC001_FINAL_PLANNING_02_REVIEW_EXPORT_20261231",
+    "in_repo_equivalent": "docs/review/AIC001_FINAL_PLANNING_02_20261231/",
+    "export_file_count": 9,
+    "export_files_matching_in_repo_by_sha256": 9,
+    "result": "MATCH"
+  },
+  "remediation_base": "FINAL-PLANNING-02 REVISION-02 (preserved)",
+  "review_outcome": "REMEDIATION_REQUIRED — TARGETED DOCUMENTATION AND GOVERNANCE CORRECTION",
+  "status": "REMEDIATION_COMPLETED — PENDING CHATGPT INDEPENDENT REVIEW AND FOUNDER ACCEPTANCE",
+  "authorization": {
+    "allowed": [
+      "document inspection/read-only evidence checks",
+      "status mapping revision",
+      "plan/evidence/hash correction",
+      "document consistency tests"
+    ],
+    "not_authorized_or_executed": [
+      "database migration/SQL writes",
+      "production service restart/deployment",
+      "permission/auth/security policy changes",
+      "new paid resources",
+      "D5-5 implementation",
+      "changing historical formal acceptance",
+      "bypassing independent review/founder acceptance",
+      "resuming paused development task"
+    ],
+    "unauthorized_boundary_touched": false,
+    "development_task_status": "PAUSED_NOT_RESUMED"
+  },
+  "r1": {
+    "summary": "S3 latest status synchronized; local WF10 V2.2 implemented/tested; S3-W2 remains NOT_IMPLEMENTED; S3-6/independent review/founder acceptance/persistent deployment/backup/rate-limit complete workflow incomplete.",
+    "s3_current_status": "PARTIALLY_IMPLEMENTED_NOT_ACCEPTED",
+    "s3_w2_current_status": "NOT_IMPLEMENTED",
+    "n8n_stopped": true,
+    "ports_5678_5679_listening": false,
+    "temporary_token_and_credential_import_files": "DELETED_AS_RECORDED",
+    "residual_encryption_key_file": {
+      "path": "/tmp/aic001-n8n-run/encryption.key",
+      "exists": true,
+      "mode": "0600",
+      "bytes": 64,
+      "content_read": false
+    },
+    "full_temporary_credential_cleanup_verified": false,
+    "evidence_files": [
+      {
+        "path": "docs/review/AIC001_S3_N8N_WF10_AUTH_V2_AUDITABLE_01_20261231/AIC001_S3_N8N_WF10_AUTH_V2_AUDITABLE_REPORT_20261231.md",
+        "sha256": "b78fc35c7c71dd021827e6c328e0514a8cac309dc95f4b2df2af517c57453ff2"
+      },
+      {
+        "path": "docs/review/AIC001_S3_N8N_WF10_AUTH_V2_AUDITABLE_01_20261231/AIC001_S3_N8N_WF10_AUTH_V2_AUDITABLE_EVIDENCE_20261231.json",
+        "sha256": "1e0de7604865cadebc90c7261704c2c36f68724255de732acd40ad21d53eb9fc"
+      },
+      {
+        "path": "docs/review/AIC001_S3_FINAL_ACCEPTANCE_REVIEW_01_20261231/AIC001_S3_FINAL_ACCEPTANCE_REVIEW_REPORT_20261231.md",
+        "sha256": "397969a4034743a7966ba3e10c5f401bea94cc5c48179516846a531435c8f806"
+      },
+      {
+        "path": "docs/review/AIC001_S3_FINAL_ACCEPTANCE_REVIEW_01_20261231/AIC001_S3_FINAL_ACCEPTANCE_EVIDENCE_INDEX_20261231.json",
+        "sha256": "469caf815cef9b2ee99e25f9d8de4d84f9b6d6a19b5d7e7d13a9abcda744f86d"
+      }
+    ]
+  },
+  "r2": {
+    "summary": "S4 local API/permission/search/audit and four-surface knowledge integration implemented/tested; model citation enforcement/frontend/file extraction/persistent audit/formal test set/review/founder acceptance/live deployment incomplete.",
+    "s4_current_status": "PARTIALLY_IMPLEMENTED_NOT_ACCEPTED",
+    "s4_w3_current_status": "PARTIALLY_IMPLEMENTED_NOT_ACCEPTED",
+    "related_tests": {
+      "passed": 29,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "full_suite": {
+      "passed": 210,
+      "failed": 4,
+      "subtests_passed": 30,
+      "failures": [
+        "test_a5_ready_worker_not_required_db_only",
+        "test_a5_ready_200_db_ok_worker_fresh",
+        "test_a5_ready_503_worker_missing",
+        "test_a5_ready_worker_unconfigured"
+      ],
+      "failure_note": "pre-existing /health/ready async mock failures; not fixed by this remediation"
+    },
+    "deployed_to_live_api": false,
+    "not_completed": [
+      "model-emitted knowledge citation validation",
+      "minimum knowledge frontend",
+      "file/binary upload and extraction",
+      "persistent audit",
+      "formal S4 test set",
+      "independent review",
+      "founder acceptance"
+    ],
+    "tests_reexecuted_by_this_remediation": false,
+    "evidence_files": [
+      {
+        "path": "docs/review/AIC001_S4_KNOWLEDGE_BACKEND_INCREMENT_01_20261231/AIC001_S4_KNOWLEDGE_BACKEND_INCREMENT_REPORT_20261231.md",
+        "sha256": "88985923672f9420ee6ac6ec85aab05c48b17fb45def5df6de31da805a9681a6"
+      },
+      {
+        "path": "docs/review/AIC001_S4_KNOWLEDGE_BACKEND_INCREMENT_01_20261231/AIC001_S4_KNOWLEDGE_BACKEND_INCREMENT_EVIDENCE_20261231.json",
+        "sha256": "0e54970e733cc564b602ce05a58859546243ab1d9d220d21bdeb0db86d2f01af"
+      },
+      {
+        "path": "docs/review/AIC001_S4_KNOWLEDGE_AGENT_INTEGRATION_01_20261231/AIC001_S4_KNOWLEDGE_AGENT_INTEGRATION_REPORT_20261231.md",
+        "sha256": "d6b38b7f3d6a1598d6dac83adeb3550aec06385d8cb0770d7828a8976a66816c"
+      },
+      {
+        "path": "docs/review/AIC001_S4_KNOWLEDGE_AGENT_INTEGRATION_01_20261231/AIC001_S4_KNOWLEDGE_AGENT_INTEGRATION_EVIDENCE_20261231.json",
+        "sha256": "3c796d95558d5f68023f6c9a68bb00486f69a37d962c7bf721a673b5667af007"
+      },
+      {
+        "path": "docs/review/AIC001_S4_KNOWLEDGE_FULL_FLOW_INTEGRATION_01_20261231/AIC001_S4_KNOWLEDGE_FULL_FLOW_INTEGRATION_REPORT_20261231.md",
+        "sha256": "575a94c2ff01de95858280ab4176801e89bbe62ffe8e730bea85b78de93ffc67"
+      },
+      {
+        "path": "docs/review/AIC001_S4_KNOWLEDGE_FULL_FLOW_INTEGRATION_01_20261231/AIC001_S4_KNOWLEDGE_FULL_FLOW_INTEGRATION_EVIDENCE_20261231.json",
+        "sha256": "8f021ad07b45110075e84e99ca3830f8d872538f800ffa2daee708f6b7df6b7b"
+      },
+      {
+        "path": "docs/review/AIC001_S4_KNOWLEDGE_FULL_FLOW_INTEGRATION_01_20261231/AIC001_S4_KNOWLEDGE_FULL_FLOW_INTEGRATION_TARGETED_TEST_SUMMARY_20261231.json",
+        "sha256": "38150238e9b506cb9b0eff2909d0083d16e431c78eddf7294268b40438bc8df3"
+      },
+      {
+        "path": "docs/review/AIC001_S4_KNOWLEDGE_FULL_FLOW_INTEGRATION_01_20261231/AIC001_S4_KNOWLEDGE_FULL_FLOW_INTEGRATION_FULL_SUITE_SUMMARY_20261231.json",
+        "sha256": "f89746fddc477d21c80158ff12f83352e36cd7a00db948e1449ea7bf04d423bb"
+      }
+    ]
+  },
+  "r3": {
+    "s0_current_status": "CONFLICTED / UNVERIFIED",
+    "s0_formally_accepted": null,
+    "s0_management_counted": false,
+    "declared_invalid": false,
+    "founder_decision_required": true,
+    "evidence_for_confirmation": [
+      {
+        "path": "docs/STAGE0_ENVIRONMENT_REPORT.md",
+        "sha256": "77bec22fb92dd64d01e30e7f48fc3b8b33ba9b3d1eba811a0fac99617f566d07",
+        "observed": "Lines 7/144 state user confirmed on 2026-12-23; later self-authored report, not an independent original confirmation."
+      },
+      {
+        "path": "docs/DEVELOPMENT_PROGRESS.md",
+        "sha256": "d611c429ff7cfa78aa28613709b788c44c140159b53fd4ae09f45256a097ae5c",
+        "observed": "Umbrella progress summary states stages 0–4 confirmed."
+      }
+    ],
+    "evidence_against_confirmation": [
+      {
+        "path": "logs/stage0/environment_evidence.json",
+        "sha256": "1bb1fa0b79806577782d776e903a026bf82d7fb5ad38fc5f6cb15e768f80bfea",
+        "observed": "Line 9 awaiting_user_confirmation; line 10 formal_acceptance=not_yet_confirmed."
+      },
+      {
+        "path": "docs/governance/review_evidence/07_HISTORICAL_ACCEPTANCE_EVIDENCE.md",
+        "sha256": "437dd9d7f0a3b9755e3605a3d630080601a29bf2cb779a89de146c59908d045e",
+        "observed": "FOUND_WITH_CAVEAT; independent user confirmation original not found."
+      }
+    ],
+    "independent_original_record_found": false,
+    "historical_files_modified": false
+  },
+  "r4": {
+    "revision_id": "AIC001-FINAL-PLANNING-02-REMEDIATION-01-R4-REVISION-01",
+    "status": "R4_TARGETED_REVISION_COMPLETED — PENDING CHATGPT INDEPENDENT REVIEW AND FOUNDER ACCEPTANCE",
+    "finding": "Old conservative scenario 371h exceeded base range 158.5–309h and historical base high 341h without an explicit base/risk-adjusted separation.",
+    "resolution": "371h is separated as risk-adjusted: 309h × 1.20 = 370.8h, displayed as 371h; risk buffer 61.8h. Base three scenarios are 159/234/309h, all without buffer. Historical base scenarios are 175/258/341h; historical risk-adjusted is 410h (341h × 1.20 = 409.2h, buffer 68.2h). 20% factor is a planning assumption; empirical basis UNVERIFIED.",
+    "base_workload_range_hours": [
+      158.5,
+      309
+    ],
+    "base_scenarios_no_buffer": {
+      "optimistic": 159,
+      "base": 234,
+      "conservative_base": 309
+    },
+    "risk_adjusted_scenario": {
+      "conservative_with_20pct_buffer": {
+        "remaining_hours": 371,
+        "unrounded_hours": 370.8,
+        "buffer_percent": 20,
+        "buffer_hours": 61.8,
+        "gap_hours": 291,
+        "unrounded_gap_hours": 290.8,
+        "included_in_base_range": false,
+        "empirical_basis": "UNVERIFIED"
+      }
+    },
+    "historical_baseline": {
+      "base_workload_range_hours": [
+        174.5,
+        341
+      ],
+      "base_scenarios_no_buffer": {
+        "optimistic": 175,
+        "base": 258,
+        "conservative_base": 341
+      },
+      "risk_adjusted_scenario": {
+        "remaining_hours": 410,
+        "unrounded_hours": 409.2,
+        "buffer_hours": 68.2,
+        "included_in_base_range": false,
+        "empirical_basis": "UNVERIFIED"
+      }
+    },
+    "rounding_note": "Displayed 371h is rounded from 370.8h; 371-309=62 displayed vs 61.8h unrounded buffer includes 0.2h rounding. Displayed gap 291h is rounded from 290.8h.",
+    "capacity": {
+      "forward_nominal_hours": 80,
+      "released_now_hours": 0
+    },
+    "scope_unchanged": {
+      "top_level_items": 9,
+      "work_packages": 23,
+      "remaining_work_packages": 22,
+      "base_hours": [
+        158.5,
+        309
+      ]
+    },
+    "references": [
+      {
+        "path": "docs/review/AIC001_FINAL_PLANNING_02_REMEDIATION_01_20261231/AIC001_R4_REVISION_REPORT_20261231.md",
+        "sha256": "8376a7ac6b68acc0d82deb8b0b3fbfc7d89438755cd3fb6f6889f3cdcf3280b8"
+      },
+      {
+        "path": "docs/review/AIC001_FINAL_PLANNING_02_REMEDIATION_01_20261231/AIC001_R4_SCENARIO_CALCULATION_BASIS_20261231.md",
+        "sha256": "1ec0c61d4acb8d564d0b7453a15863d6fb5bed520e169feffa25abed5dc1a23e"
+      },
+      {
+        "path": "docs/review/AIC001_FINAL_PLANNING_02_REMEDIATION_01_20261231/AIC001_R4_BEFORE_AFTER_DIFF_20261231.md",
+        "sha256": "a094930e3a0a46ee1ecf7f096c2f60eca9fda4ac805d551ba5fc46645cf82d5e"
+      },
+      {
+        "path": "docs/review/AIC001_FINAL_PLANNING_02_REMEDIATION_01_20261231/AIC001_R4_DOCUMENT_CONSISTENCY_CHECK_20261231.txt",
+        "sha256": "93f4e98745f8bb771e6347dd0dda09822206b4ddc84a995ca0da9d5889db724b"
+      }
+    ]
+  },
+  "r5": {
+    "d5_5_current_status": "NOT_AUTHORIZED_STATUS_CLOSURE",
+    "status_change": false,
+    "status_check": "2027-01-02 execution only if separately authorized",
+    "verification_review": "2027-01-03",
+    "founder_approval_node": "2027-01-05",
+    "no_activity_dates": [
+      "2027-01-01",
+      "2027-01-04"
+    ],
+    "stop_conditions": [
+      "Not authorized before the 1/2 window start -> do not start; status remains NOT_AUTHORIZED_STATUS_CLOSURE.",
+      "Unexpected migration/table/schema discrepancy -> stop, preserve read-only evidence, no remediation/closure, return to founder.",
+      "Any request to modify DB, migration, permissions, service or budget -> stop; separate approval required.",
+      "No automatic rescheduling or automatic approval if the window is missed."
+    ],
+    "d2_decision_record": {
+      "path": "docs/review/AIC001_A5_BASIC_LOGGING_HEALTH_PLAN_02_20261229/AIC001_A5_FINAL_PLAN_AND_FOUNDER_DECISION_RECORD_20261229.md",
+      "sha256": "505706dd5fa9b0cc9a378a4634393f1056cd3b305311f6e90423d63460357dc7"
+    }
+  },
+  "status_summary": {
+    "top_level_items": 9,
+    "work_packages": 23,
+    "remaining_work_packages": 22,
+    "founder_accepted": 0,
+    "founder_acceptance_percent_management_reference": 0.0,
+    "conflicted_or_unverified": [
+      "S0"
+    ],
+    "pending_mapping": [
+      "S1"
+    ],
+    "official_weighted_completion": null,
+    "weights_status": "PENDING_FOUNDER_APPROVAL",
+    "states": {
+      "S0": "CONFLICTED / UNVERIFIED",
+      "S1": "MAPPING_PENDING_FOUNDER_CONFIRMATION",
+      "S2": "IMPLEMENTED_PENDING_FINAL_ACCEPTANCE",
+      "S3": "PARTIALLY_IMPLEMENTED_NOT_ACCEPTED",
+      "S4": "PARTIALLY_IMPLEMENTED_NOT_ACCEPTED",
+      "S5": "PARTIALLY_IMPLEMENTED_NOT_ACCEPTED",
+      "S6": "NOT_IMPLEMENTED",
+      "S7": "IN_PROGRESS_NOT_ACCEPTED",
+      "DOC0": "NOT_IMPLEMENTED"
+    },
+    "wbs_work_package_states": {
+      "S3-W2": "NOT_IMPLEMENTED",
+      "S4-W3": "PARTIALLY_IMPLEMENTED_NOT_ACCEPTED",
+      "S7-A5-D5-5": "NOT_AUTHORIZED_STATUS_CLOSURE"
+    }
+  },
+  "capacity": {
+    "wbs_capacity_review": {
+      "review_date": "2026-12-31",
+      "review_baseline": {
+        "source": "docs/review/AIC001_FINAL_PLANNING_02_20261231/AIC001_REMAINING_EFFORT_AND_RESOURCE_PLAN.md",
+        "source_sha256": "12210739c0efb76b0bdb67ef844a0fa5742b74ee36fcb8a9c8575b742081d4eb",
+        "remaining_hours": [
+          174.5,
+          341
+        ],
+        "capacity_hours": [
+          80,
+          87
+        ],
+        "result": "INSUFFICIENT — far below remaining work",
+        "base_workload_range_hours": [
+          174.5,
+          341
+        ],
+        "base_scenarios_no_buffer": {
+          "optimistic": {
+            "remaining_hours": 175,
+            "formula": "rounded from low 174.5h",
+            "gap_vs_80_87h": [
+              88,
+              95
+            ]
+          },
+          "base": {
+            "remaining_hours": 258,
+            "formula": "(174.5+341)/2 = 257.75h ≈ 258h",
+            "gap_vs_80_87h": [
+              171,
+              178
+            ]
+          },
+          "conservative_base": {
+            "remaining_hours": 341,
+            "formula": "base high endpoint 341h; no buffer",
+            "gap_vs_80_87h": [
+              254,
+              261
+            ]
+          }
+        },
+        "risk_adjusted_scenario": {
+          "remaining_hours": 410,
+          "base_high_hours": 341,
+          "buffer_percent": 20,
+          "buffer_hours": 68.2,
+          "unrounded_hours": 409.2,
+          "formula": "341h × 1.20 = 409.2h ≈ 410h",
+          "gap_vs_80_87h": [
+            323,
+            330
+          ],
+          "included_in_base_range": false,
+          "empirical_basis": "UNVERIFIED"
+        }
+      },
+      "latest_local_baseline": {
+        "source": "docs/review/AIC001_FINAL_PLANNING_02_REVISION_02_20261231/AIC001_REMAINING_EFFORT_AND_RESOURCE_PLAN.md",
+        "source_sha256": "0d9b20001fedf001993037e73570f8497655657015205451746aa275a6d37ad0",
+        "remaining_hours": [
+          158.5,
+          309
+        ],
+        "prior_capacity_hours": [
+          80,
+          87
+        ],
+        "difference_from_review_baseline": "16–32h lower due solely to S5 conditional estimate 24–48h -> 8–16h; no S3/S4 earned-value credit taken",
+        "base_scenarios_no_buffer": {
+          "optimistic": {
+            "remaining_hours": 159,
+            "formula": "rounded from low 158.5h"
+          },
+          "base": {
+            "remaining_hours": 234,
+            "formula": "(158.5+309)/2 = 233.75h ≈ 234h"
+          },
+          "conservative_base": {
+            "remaining_hours": 309,
+            "formula": "base high endpoint 309h; no buffer"
+          }
+        },
+        "risk_adjusted_scenario": {
+          "remaining_hours": 371,
+          "base_high_hours": 309,
+          "buffer_percent": 20,
+          "buffer_hours": 61.8,
+          "unrounded_hours": 370.8,
+          "formula": "309h × 1.20 = 370.8h ≈ 371h",
+          "included_in_base_range": false,
+          "empirical_basis": "UNVERIFIED"
+        }
+      },
+      "workload_recheck": {
+        "retained_remaining_hours": [
+          158.5,
+          309
+        ],
+        "basis": "No time/earned-value ledger for S3/S4 local increments; remaining gaps remain material; retain prior ranges rather than claim unverified reduction. S5 remains conditional; new owner/role creation not included.",
+        "confidence": "LOW_TO_MEDIUM; to be re-estimated after founder decisions and before any implementation.",
+        "risk_buffer_note": "Base estimate unchanged at 158.5–309h. 371h is risk-adjusted, not base; 20% buffer basis is a planning assumption with UNVERIFIED empirical evidence."
+      },
+      "capacity_recheck": {
+        "prior_capacity_hours": [
+          80,
+          87
+        ],
+        "forward_nominal_capacity_hours": [
+          80,
+          80
+        ],
+        "released_implementation_capacity_now": 0,
+        "basis": "2026-12-31 remainder is used for this remediation, not implementation; forward window 2027-01-01 to 2027-01-10 has 10 days × 8h nominal ceiling. Founder approval waiting, rework and external waiting are excluded. Harness is single-threaded; no new resource is assumed; not a guarantee.",
+        "mode": "B_SERIAL_CURRENT"
+      },
+      "scenarios_with_80h_capacity": {
+        "basis": "Forward nominal 80h capacity (10 days × 8h). Base scenarios use base workload only, no buffer; 371h risk-adjusted case is separate and not part of the base range.",
+        "capacity_hours": 80,
+        "base_scenarios_no_buffer": {
+          "optimistic": {
+            "remaining_hours": 159,
+            "buffer_hours": 0,
+            "gap_hours": 79,
+            "formula": "rounded from low 158.5h"
+          },
+          "base": {
+            "remaining_hours": 234,
+            "buffer_hours": 0,
+            "gap_hours": 154,
+            "formula": "(158.5+309)/2 = 233.75h ≈ 234h"
+          },
+          "conservative_base": {
+            "remaining_hours": 309,
+            "buffer_hours": 0,
+            "gap_hours": 229,
+            "formula": "base high 309h; no buffer"
+          }
+        },
+        "risk_adjusted_scenario": {
+          "conservative_with_20pct_buffer": {
+            "remaining_hours": 371,
+            "buffer_hours": 61.8,
+            "gap_hours": 291,
+            "formula": "309h × 1.20 = 370.8h ≈ 371h",
+            "included_in_base_range": false,
+            "empirical_basis": "UNVERIFIED",
+            "unrounded_gap_hours": 290.8,
+            "rounding_note": "370.8h is displayed as 371h; unrounded gap = 370.8-80 = 290.8h, displayed 291h.",
+            "unrounded_hours": 370.8
+          }
+        }
+      },
+      "current_range_gap_with_80h": {
+        "low": 78.5,
+        "high": 229,
+        "rounded": "约79–229h",
+        "note": "Base-range raw min/max only (158.5–309h vs 80h); excludes the separate 371h risk-adjusted case. Prefer the scenario rows."
+      },
+      "resources_not_assumed_available": [
+        "new Worker/sub-agent creation or authorization",
+        "independent worktree/workspace",
+        "independent product test environment",
+        "budget/model quota",
+        "Git baseline/branch/commit authorization",
+        "service restart/deployment window",
+        "DB/HBA/role/password authorization"
+      ],
+      "candidate_tracks": [
+        {
+          "id": "S4_FIRST",
+          "work_package": "S4-W3",
+          "remaining_hours": [
+            20,
+            40
+          ],
+          "conditions": [
+            "founder explicitly resumes paused development task",
+            "founder confirms S1 mapping",
+            "founder selects S4-first",
+            "no DB migration/service deployment unless separately authorized",
+            "tests/independent review remain mandatory"
+          ],
+          "note": "Only local residual scope; formal S4 acceptance is not promised by 2027-01-10. This is a capacity candidate, not authorization."
+        },
+        {
+          "id": "S3_FIRST",
+          "work_package": "S3-W2",
+          "remaining_hours": [
+            32,
+            64
+          ],
+          "conditions": [
+            "founder explicitly resumes paused development task",
+            "founder confirms S1 mapping and S2 final acceptance",
+            "founder selects S3-first",
+            "persistent deployment/backup/rate-limiting/complete workflow scope separately authorized as needed",
+            "tests/independent review remain mandatory"
+          ],
+          "note": "Only candidate track; S3-W2 remains NOT_IMPLEMENTED; formal S3 acceptance is not promised. This is a capacity candidate, not authorization."
+        }
+      ],
+      "single_track_only": true,
+      "both_candidates_not_scheduled_reason": "S3+S4 combined 52–104h exceeds the 80h forward ceiling at the high end and requires different gates; no compression of tests/review is allowed.",
+      "selected_track": "NONE_AT_REMEDIATION_TIME_PENDING_FOUNDER_DECISION",
+      "default_if_no_decision": "NO_IMPLEMENTATION",
+      "explanation": "No implementation is authorized now. If the founder resumes the paused task and selects exactly one candidate track with all gates satisfied, that track is the only named capacity candidate. All other implementation work is deferred; any unused capacity is contingency, not permission.",
+      "deferred_work_packages": [
+        "S5-W4",
+        "S6-W5",
+        "S7-A5-D5-2",
+        "S7-A5-D5-3",
+        "S7-A5-D5-4",
+        "S7-A5-D5-6",
+        "P2D-S2",
+        "P2D-S3",
+        "P2D-S4a",
+        "P2D-S4b",
+        "P2D-S5",
+        "P2D-S6",
+        "P2D-S7",
+        "P2D-S8",
+        "P2D-E1",
+        "S7-A5-FINAL",
+        "S7-DEP",
+        "DOC0-W"
+      ],
+      "d5_5_special": "D5-5 0.5–1h read-only window is separately planned (1/2 execute, 1/3 verify, 1/5 founder decision) only if separately authorized; it is not included in the single candidate track and does not change NOT_AUTHORIZED_STATUS_CLOSURE.",
+      "base_workload_range_hours": [
+        158.5,
+        309
+      ],
+      "historical_review_base_workload_range_hours": [
+        174.5,
+        341
+      ],
+      "scenario_methodology": {
+        "rule": "Base scenarios use only the base workload range (no risk buffer). A risk-adjusted scenario is disclosed separately and is not part of the base range.",
+        "base_scenarios_no_buffer": {
+          "optimistic": "rounded from base low 158.5h -> 159h",
+          "base": "(158.5+309)/2 = 233.75h ≈ 234h",
+          "conservative_base": "base high endpoint 309h"
+        },
+        "risk_adjusted": "conservative base high 309h × 1.20 = 370.8h ≈ 371h; buffer = 61.8h",
+        "historical_equivalent": "historical base high 341h × 1.20 = 409.2h ≈ 410h; buffer = 68.2h",
+        "buffer_factor_status": "PLANNING_ASSUMPTION; empirical basis UNVERIFIED",
+        "comparability_note": "371h is derived from the current 309h high and is not directly comparable with the historical 341h base high. The comparable historical risk-adjusted figure is 410h.",
+        "rounding_note": "Displayed values are rounded to whole hours. Current risk-adjusted: 370.8h displayed 371h; buffer 61.8h; gap 290.8h displayed 291h. Historical risk-adjusted: 409.2h displayed 410h; buffer 68.2h; gap range 322.2-329.2h displayed 323-330h."
+      },
+      "risk_buffer": {
+        "percent": 20,
+        "status": "PLANNING_ASSUMPTION",
+        "empirical_basis": "UNVERIFIED",
+        "source": "Inherited from prior FINAL-PLANNING-02 and REVISION-02 resource plans, which defined the conservative case as base high +20% general rework buffer.",
+        "current_base_high_hours": 309,
+        "current_buffer_hours": 61.8,
+        "current_risk_adjusted_hours": 370.8,
+        "current_display_hours": 371,
+        "historical_base_high_hours": 341,
+        "historical_buffer_hours": 68.2,
+        "historical_risk_adjusted_hours": 409.2,
+        "historical_display_hours": 410,
+        "scope_note": "This is a risk-adjusted sensitivity, not base workload, not an approved budget/contingency, and not a measured rework rate. No new empirical estimate is invented.",
+        "rounding_note": "Displayed 371h/410h are rounded from 370.8h/409.2h. Buffers remain 61.8h/68.2h unrounded; displayed differences 62h/69h include 0.2h rounding."
+      }
+    },
+    "review_baseline": {
+      "source": "docs/review/AIC001_FINAL_PLANNING_02_20261231/AIC001_REMAINING_EFFORT_AND_RESOURCE_PLAN.md",
+      "source_sha256": "12210739c0efb76b0bdb67ef844a0fa5742b74ee36fcb8a9c8575b742081d4eb",
+      "remaining_hours": [
+        174.5,
+        341
+      ],
+      "capacity_hours": [
+        80,
+        87
+      ],
+      "result": "INSUFFICIENT — far below remaining work",
+      "base_workload_range_hours": [
+        174.5,
+        341
+      ],
+      "base_scenarios_no_buffer": {
+        "optimistic": {
+          "remaining_hours": 175,
+          "formula": "rounded from low 174.5h",
+          "gap_vs_80_87h": [
+            88,
+            95
+          ]
+        },
+        "base": {
+          "remaining_hours": 258,
+          "formula": "(174.5+341)/2 = 257.75h ≈ 258h",
+          "gap_vs_80_87h": [
+            171,
+            178
+          ]
+        },
+        "conservative_base": {
+          "remaining_hours": 341,
+          "formula": "base high endpoint 341h; no buffer",
+          "gap_vs_80_87h": [
+            254,
+            261
+          ]
+        }
+      },
+      "risk_adjusted_scenario": {
+        "remaining_hours": 410,
+        "base_high_hours": 341,
+        "buffer_percent": 20,
+        "buffer_hours": 68.2,
+        "unrounded_hours": 409.2,
+        "formula": "341h × 1.20 = 409.2h ≈ 410h",
+        "gap_vs_80_87h": [
+          323,
+          330
+        ],
+        "included_in_base_range": false,
+        "empirical_basis": "UNVERIFIED"
+      }
+    },
+    "latest_local_baseline": {
+      "source": "docs/review/AIC001_FINAL_PLANNING_02_REVISION_02_20261231/AIC001_REMAINING_EFFORT_AND_RESOURCE_PLAN.md",
+      "source_sha256": "0d9b20001fedf001993037e73570f8497655657015205451746aa275a6d37ad0",
+      "remaining_hours": [
+        158.5,
+        309
+      ],
+      "prior_capacity_hours": [
+        80,
+        87
+      ],
+      "difference_from_review_baseline": "16–32h lower due solely to S5 conditional estimate 24–48h -> 8–16h; no S3/S4 earned-value credit taken",
+      "base_scenarios_no_buffer": {
+        "optimistic": {
+          "remaining_hours": 159,
+          "formula": "rounded from low 158.5h"
+        },
+        "base": {
+          "remaining_hours": 234,
+          "formula": "(158.5+309)/2 = 233.75h ≈ 234h"
+        },
+        "conservative_base": {
+          "remaining_hours": 309,
+          "formula": "base high endpoint 309h; no buffer"
+        }
+      },
+      "risk_adjusted_scenario": {
+        "remaining_hours": 371,
+        "base_high_hours": 309,
+        "buffer_percent": 20,
+        "buffer_hours": 61.8,
+        "unrounded_hours": 370.8,
+        "formula": "309h × 1.20 = 370.8h ≈ 371h",
+        "included_in_base_range": false,
+        "empirical_basis": "UNVERIFIED"
+      }
+    }
+  },
+  "deferral_evidence": {
+    "work_package_scheduling_status": {
+      "S2-W1": "AWAITING_INDEPENDENT_REVIEW_AND_FOUNDER_DECISION",
+      "S3-W2": "CANDIDATE_TRACK_ONLY_IF_FOUNDER_RESUMES_AND_SELECTS_S3_FIRST",
+      "S4-W3": "CANDIDATE_TRACK_ONLY_IF_FOUNDER_RESUMES_AND_SELECTS_S4_FIRST",
+      "S5-W4": "DEFERRED_FOUNDER_ROLE_MAPPING_AND_CAPACITY",
+      "S6-W5": "DEFERRED_CAPACITY_AND_S3_S4_GATE",
+      "S7-A5-D5-2": "DEFERRED_NOT_AUTHORIZED",
+      "S7-A5-D5-3": "DEFERRED_NOT_AUTHORIZED",
+      "S7-A5-D5-4": "DEFERRED_NOT_AUTHORIZED",
+      "S7-A5-D5-5": "PLANNED_ONLY_IF_D5_5_SEPARATELY_AUTHORIZED",
+      "S7-A5-D5-6": "DEFERRED_NOT_AUTHORIZED",
+      "P2D-S1": "HISTORICAL_RECORD_PRESERVED_NOT_IN_REMAINING",
+      "P2D-S2": "DEFERRED_NOT_AUTHORIZED",
+      "P2D-S3": "DEFERRED_NOT_AUTHORIZED",
+      "P2D-S4a": "DEFERRED_NOT_AUTHORIZED",
+      "P2D-S4b": "DEFERRED_NOT_AUTHORIZED",
+      "P2D-S5": "DEFERRED_NOT_AUTHORIZED",
+      "P2D-S6": "DEFERRED_NOT_AUTHORIZED",
+      "P2D-S7": "DEFERRED_NOT_AUTHORIZED",
+      "P2D-S8": "DEFERRED_NOT_AUTHORIZED",
+      "P2D-E1": "DEFERRED_NOT_AUTHORIZED",
+      "S7-A5-FINAL": "DEFERRED_BLOCKED_BY_UPSTREAM",
+      "S7-DEP": "DEFERRED_PENDING_AUTHORIZATION_AND_CAPACITY",
+      "DOC0-W": "DEFERRED_CAPACITY_AND_IMPLEMENTATION_STABILITY"
+    },
+    "plan_reference": "AIC001_14_DAY_EXECUTION_PLAN.md sections 2–5"
+  },
+  "validation": {
+    "wbs_json_parse": "PASS",
+    "node_count": 32,
+    "top_level_count": 9,
+    "work_package_count": 23,
+    "remaining_work_package_count": 22,
+    "dependency_errors": 0,
+    "parent_as_dependency": 0,
+    "cycles": 0,
+    "work_package_hours_sum": [
+      158.5,
+      309
+    ],
+    "s0_status": "PASS (CONFLICTED / UNVERIFIED; formally_accepted=null; management_counted=false)",
+    "formal_acceptance_count": 0,
+    "markdown_files_checked": 17,
+    "markdown_table_fence_errors": 0,
+    "review_export_matches": "9/9",
+    "protected_baseline": {
+      "file_entries": 186,
+      "result": "PASS"
+    },
+    "governance_baseline": {
+      "file_entries": 70,
+      "result": "PASS"
+    },
+    "source_code_hashes_unchanged": true,
+    "git_staged_changes": false,
+    "git_commits_created": false,
+    "database_or_service_operations": false,
+    "n8n_stopped": true,
+    "residual_encryption_key_present": true,
+    "r4_scenario_check": "PASS — base 159/234/309h; risk-adjusted 371h (unrounded 370.8h; buffer 61.8h) separate; historical base 175/258/341h; historical risk-adjusted 410h (buffer 68.2h); 20% empirical basis UNVERIFIED",
+    "r4_formula_check": "PASS — 309×1.20=370.8; 370.8−309=61.8; 371−309=62 includes 0.2h display rounding; 371−80=291 displays from 290.8",
+    "deliverables_total_expected": 23,
+    "content_files_expected_in_manifest": 21,
+    "r4_consistency_file": "AIC001_R4_DOCUMENT_CONSISTENCY_CHECK_20261231.txt (RESULT=PASS)",
+    "no_development_or_historical_acceptance_change": true
+  },
+  "unresolved_issues_count": 18,
+  "founder_decisions_count": 19,
+  "evidence_files": {
+    "review_export_repo_equivalent_wbs": {
+      "path": "docs/review/AIC001_FINAL_PLANNING_02_20261231/AIC001_FINAL_UNIFIED_WBS.json",
+      "sha256": "e9372fae37e76ccd0a3412497fa379559ac8e935c1565d6df96d4ceb823ed8cf"
+    },
+    "review_export_repo_equivalent_resource_plan": {
+      "path": "docs/review/AIC001_FINAL_PLANNING_02_20261231/AIC001_REMAINING_EFFORT_AND_RESOURCE_PLAN.md",
+      "sha256": "12210739c0efb76b0bdb67ef844a0fa5742b74ee36fcb8a9c8575b742081d4eb"
+    },
+    "review_export_repo_equivalent_14day": {
+      "path": "docs/review/AIC001_FINAL_PLANNING_02_20261231/AIC001_14_DAY_EXECUTION_PLAN.md",
+      "sha256": "659e7fc4d79f33fb0f6eb75ada0baf3bad396fea84dcf6a9e3816ec0385a559f"
+    },
+    "prior_base_wbs": {
+      "path": "docs/review/AIC001_FINAL_PLANNING_02_REVISION_02_20261231/AIC001_FINAL_UNIFIED_WBS.json",
+      "sha256": "ed33382596ce109cb665eacf7ac6d58803869894181b12987f90f35a7de6d5fe"
+    },
+    "prior_base_resource_plan": {
+      "path": "docs/review/AIC001_FINAL_PLANNING_02_REVISION_02_20261231/AIC001_REMAINING_EFFORT_AND_RESOURCE_PLAN.md",
+      "sha256": "0d9b20001fedf001993037e73570f8497655657015205451746aa275a6d37ad0"
+    },
+    "prior_base_14day": {
+      "path": "docs/review/AIC001_FINAL_PLANNING_02_REVISION_02_20261231/AIC001_14_DAY_EXECUTION_PLAN.md",
+      "sha256": "051a1dd6d3ade82ed897bcf7eb893c610dcff4af8c5f88df891d7ad6d3721e88"
+    },
+    "s3_v22_report": {
+      "path": "docs/review/AIC001_S3_N8N_WF10_AUTH_V2_AUDITABLE_01_20261231/AIC001_S3_N8N_WF10_AUTH_V2_AUDITABLE_REPORT_20261231.md",
+      "sha256": "b78fc35c7c71dd021827e6c328e0514a8cac309dc95f4b2df2af517c57453ff2"
+    },
+    "s3_v22_evidence": {
+      "path": "docs/review/AIC001_S3_N8N_WF10_AUTH_V2_AUDITABLE_01_20261231/AIC001_S3_N8N_WF10_AUTH_V2_AUDITABLE_EVIDENCE_20261231.json",
+      "sha256": "1e0de7604865cadebc90c7261704c2c36f68724255de732acd40ad21d53eb9fc"
+    },
+    "s3_final_review": {
+      "path": "docs/review/AIC001_S3_FINAL_ACCEPTANCE_REVIEW_01_20261231/AIC001_S3_FINAL_ACCEPTANCE_REVIEW_REPORT_20261231.md",
+      "sha256": "397969a4034743a7966ba3e10c5f401bea94cc5c48179516846a531435c8f806"
+    },
+    "s3_final_evidence_index": {
+      "path": "docs/review/AIC001_S3_FINAL_ACCEPTANCE_REVIEW_01_20261231/AIC001_S3_FINAL_ACCEPTANCE_EVIDENCE_INDEX_20261231.json",
+      "sha256": "469caf815cef9b2ee99e25f9d8de4d84f9b6d6a19b5d7e7d13a9abcda744f86d"
+    },
+    "s4_backend_report": {
+      "path": "docs/review/AIC001_S4_KNOWLEDGE_BACKEND_INCREMENT_01_20261231/AIC001_S4_KNOWLEDGE_BACKEND_INCREMENT_REPORT_20261231.md",
+      "sha256": "88985923672f9420ee6ac6ec85aab05c48b17fb45def5df6de31da805a9681a6"
+    },
+    "s4_backend_evidence": {
+      "path": "docs/review/AIC001_S4_KNOWLEDGE_BACKEND_INCREMENT_01_20261231/AIC001_S4_KNOWLEDGE_BACKEND_INCREMENT_EVIDENCE_20261231.json",
+      "sha256": "0e54970e733cc564b602ce05a58859546243ab1d9d220d21bdeb0db86d2f01af"
+    },
+    "s4_agent_report": {
+      "path": "docs/review/AIC001_S4_KNOWLEDGE_AGENT_INTEGRATION_01_20261231/AIC001_S4_KNOWLEDGE_AGENT_INTEGRATION_REPORT_20261231.md",
+      "sha256": "d6b38b7f3d6a1598d6dac83adeb3550aec06385d8cb0770d7828a8976a66816c"
+    },
+    "s4_agent_evidence": {
+      "path": "docs/review/AIC001_S4_KNOWLEDGE_AGENT_INTEGRATION_01_20261231/AIC001_S4_KNOWLEDGE_AGENT_INTEGRATION_EVIDENCE_20261231.json",
+      "sha256": "3c796d95558d5f68023f6c9a68bb00486f69a37d962c7bf721a673b5667af007"
+    },
+    "s4_full_report": {
+      "path": "docs/review/AIC001_S4_KNOWLEDGE_FULL_FLOW_INTEGRATION_01_20261231/AIC001_S4_KNOWLEDGE_FULL_FLOW_INTEGRATION_REPORT_20261231.md",
+      "sha256": "575a94c2ff01de95858280ab4176801e89bbe62ffe8e730bea85b78de93ffc67"
+    },
+    "s4_full_evidence": {
+      "path": "docs/review/AIC001_S4_KNOWLEDGE_FULL_FLOW_INTEGRATION_01_20261231/AIC001_S4_KNOWLEDGE_FULL_FLOW_INTEGRATION_EVIDENCE_20261231.json",
+      "sha256": "8f021ad07b45110075e84e99ca3830f8d872538f800ffa2daee708f6b7df6b7b"
+    },
+    "s4_targeted_test_summary": {
+      "path": "docs/review/AIC001_S4_KNOWLEDGE_FULL_FLOW_INTEGRATION_01_20261231/AIC001_S4_KNOWLEDGE_FULL_FLOW_INTEGRATION_TARGETED_TEST_SUMMARY_20261231.json",
+      "sha256": "38150238e9b506cb9b0eff2909d0083d16e431c78eddf7294268b40438bc8df3"
+    },
+    "s4_full_suite_summary": {
+      "path": "docs/review/AIC001_S4_KNOWLEDGE_FULL_FLOW_INTEGRATION_01_20261231/AIC001_S4_KNOWLEDGE_FULL_FLOW_INTEGRATION_FULL_SUITE_SUMMARY_20261231.json",
+      "sha256": "f89746fddc477d21c80158ff12f83352e36cd7a00db948e1449ea7bf04d423bb"
+    },
+    "s0_stage0_report": {
+      "path": "docs/STAGE0_ENVIRONMENT_REPORT.md",
+      "sha256": "77bec22fb92dd64d01e30e7f48fc3b8b33ba9b3d1eba811a0fac99617f566d07"
+    },
+    "s0_raw_environment_evidence": {
+      "path": "logs/stage0/environment_evidence.json",
+      "sha256": "1bb1fa0b79806577782d776e903a026bf82d7fb5ad38fc5f6cb15e768f80bfea"
+    },
+    "s0_governance_review": {
+      "path": "docs/governance/review_evidence/07_HISTORICAL_ACCEPTANCE_EVIDENCE.md",
+      "sha256": "437dd9d7f0a3b9755e3605a3d630080601a29bf2cb779a89de146c59908d045e"
+    },
+    "s4_manager_source": {
+      "path": "backend/src/ai_company/services/manager.py",
+      "sha256": "3c62eb6a4d7bf26d37e8b77aedcad308d19a2d48094d85d496537fd170bd7e42"
+    },
+    "s4_professional_source": {
+      "path": "backend/src/ai_company/services/professional.py",
+      "sha256": "18e66ae51c731eddfecdfde848f4645b466479f64348620cdd920236c2f88500"
+    },
+    "s4_knowledge_context_source": {
+      "path": "backend/src/ai_company/services/knowledge_task_context.py",
+      "sha256": "a12016558081af79d58946d7bb01b74f44c203956c64eee593030994161c7147"
+    },
+    "s4_knowledge_service_source": {
+      "path": "backend/src/ai_company/services/knowledge.py",
+      "sha256": "86c7ba896d8195368379d288bbb3bba9d44944178eb6bf42d52487c55efd5944"
+    },
+    "s4_knowledge_agent_test": {
+      "path": "backend/tests/test_knowledge_agent_api.py",
+      "sha256": "f94a9046d888a535c2cc60bae6e003bd9fbb5c4ccb6eb6d804b9c4a74b752545"
+    },
+    "d2_decision_record": {
+      "path": "docs/review/AIC001_A5_BASIC_LOGGING_HEALTH_PLAN_02_20261229/AIC001_A5_FINAL_PLAN_AND_FOUNDER_DECISION_RECORD_20261229.md",
+      "sha256": "505706dd5fa9b0cc9a378a4634393f1056cd3b305311f6e90423d63460357dc7"
+    }
+  },
+  "deliverables": [
+    {
+      "path": "docs/review/AIC001_FINAL_PLANNING_02_REMEDIATION_01_20261231/AIC001_14_DAY_EXECUTION_PLAN.md",
+      "sha256": "08fe8417882ac2aee020e8deff6c666f8ae463272f46be5c329229a09f705513",
+      "purpose": "Revised 14-day reference plan, capacity gate, deferral register, D5-5 windows"
+    },
+    {
+      "path": "docs/review/AIC001_FINAL_PLANNING_02_REMEDIATION_01_20261231/AIC001_ACCEPTANCE_CRITERIA.md",
+      "sha256": "2029d34780488f5f315eff7a7270234ec575ff39891a22a3e951d8b0f45e6a0e",
+      "purpose": "Minimum acceptance criteria with delivery axes, S0 conflict, S3/S4 gap notes"
+    },
+    {
+      "path": "docs/review/AIC001_FINAL_PLANNING_02_REMEDIATION_01_20261231/AIC001_AUTHORIZATION_BOUNDARY_STATEMENT_20261231.md",
+      "sha256": "a10f9f7609990480c6dd1d62f2fe82acab35040cb2fc1b1e41192737f539cb01",
+      "purpose": "Authorization boundary and actual-touch statement"
+    },
+    {
+      "path": "docs/review/AIC001_FINAL_PLANNING_02_REMEDIATION_01_20261231/AIC001_DEPENDENCY_AND_PARALLELISM.md",
+      "sha256": "88d475e4abe9432272631c1a002e71a14f4e68a6f6b9ee31d5138145d8870545",
+      "purpose": "Dependency graph, S1/S2 gates, D2/D5/P2-D constraints, Mode A/B"
+    },
+    {
+      "path": "docs/review/AIC001_FINAL_PLANNING_02_REMEDIATION_01_20261231/AIC001_FINAL_PLANNING_02_REPORT.md",
+      "sha256": "acf1506b7db5364b2391f28676c97be795fc33620ca300b0c4c150614a77734f",
+      "purpose": "Complete FINAL-PLANNING-02 remediation planning report"
+    },
+    {
+      "path": "docs/review/AIC001_FINAL_PLANNING_02_REMEDIATION_01_20261231/AIC001_FINAL_UNIFIED_WBS.json",
+      "sha256": "a90717cd8c9f266c645518fa306aeb1500b197e4379e31e78df4478430e7a4ab",
+      "purpose": "WBS 2.1 / REMEDIATION-01 machine-readable planning baseline"
+    },
+    {
+      "path": "docs/review/AIC001_FINAL_PLANNING_02_REMEDIATION_01_20261231/AIC001_FORMAL_ACCEPTANCE_PROGRESS_BAR_20261231.md",
+      "sha256": "6c200ba0b2c615c44b5f39cdd004e880ddcd9aec31f11c8653bb2ac804389e70",
+      "purpose": "Formal acceptance progress bar (Markdown)"
+    },
+    {
+      "path": "docs/review/AIC001_FINAL_PLANNING_02_REMEDIATION_01_20261231/AIC001_FORMAL_ACCEPTANCE_PROGRESS_BAR_20261231.svg",
+      "sha256": "27e9f20b019f7d7b23f3802a1901907ba1e2347acb4c2e99f1262d6c68c04e31",
+      "purpose": "Formal acceptance progress bar (visual SVG)"
+    },
+    {
+      "path": "docs/review/AIC001_FINAL_PLANNING_02_REMEDIATION_01_20261231/AIC001_FOUNDER_APPROVAL_CHECKLIST.md",
+      "sha256": "5517e80a8ee82dad46a8bcb053400433cec0896d0ee25efc53b6b016962fc5b2",
+      "purpose": "Item-by-item founder authorization checklist; all items pending"
+    },
+    {
+      "path": "docs/review/AIC001_FINAL_PLANNING_02_REMEDIATION_01_20261231/AIC001_FOUNDER_DECISIONS_20261231.md",
+      "sha256": "0c3b466052f61643933bb9460739b2106d754531630481ae905395300a7881e3",
+      "purpose": "Founder decisions FD-01–FD-19"
+    },
+    {
+      "path": "docs/review/AIC001_FINAL_PLANNING_02_REMEDIATION_01_20261231/AIC001_NINE_TOP_LEVEL_STATUS_TABLE_20261231.md",
+      "sha256": "e978f035297f432e8fad4664ae3eae319dd449a1e378c03904b3facd05664feb",
+      "purpose": "Nine top-level items status and five axes"
+    },
+    {
+      "path": "docs/review/AIC001_FINAL_PLANNING_02_REMEDIATION_01_20261231/AIC001_R4_BEFORE_AFTER_DIFF_20261231.md",
+      "sha256": "a094930e3a0a46ee1ecf7f096c2f60eca9fda4ac805d551ba5fc46645cf82d5e",
+      "purpose": "R4 before/after differences and hashes"
+    },
+    {
+      "path": "docs/review/AIC001_FINAL_PLANNING_02_REMEDIATION_01_20261231/AIC001_R4_DOCUMENT_CONSISTENCY_CHECK_20261231.txt",
+      "sha256": "93f4e98745f8bb771e6347dd0dda09822206b4ddc84a995ca0da9d5889db724b",
+      "purpose": "R4 document consistency check results"
+    },
+    {
+      "path": "docs/review/AIC001_FINAL_PLANNING_02_REMEDIATION_01_20261231/AIC001_R4_REVISION_REPORT_20261231.md",
+      "sha256": "8376a7ac6b68acc0d82deb8b0b3fbfc7d89438755cd3fb6f6889f3cdcf3280b8",
+      "purpose": "R4 targeted revision report"
+    },
+    {
+      "path": "docs/review/AIC001_FINAL_PLANNING_02_REMEDIATION_01_20261231/AIC001_R4_SCENARIO_CALCULATION_BASIS_20261231.md",
+      "sha256": "1ec0c61d4acb8d564d0b7453a15863d6fb5bed520e169feffa25abed5dc1a23e",
+      "purpose": "R4 scenario formulas, buffer source and empirical-basis status"
+    },
+    {
+      "path": "docs/review/AIC001_FINAL_PLANNING_02_REMEDIATION_01_20261231/AIC001_REMAINING_EFFORT_AND_RESOURCE_PLAN.md",
+      "sha256": "6284e9ba98707474cb13d93c9de6a1ba5df238fd8c1437692770bd1b7634a234",
+      "purpose": "Workload reconciliation, 80h forward capacity, resource gaps, S5 roles"
+    },
+    {
+      "path": "docs/review/AIC001_FINAL_PLANNING_02_REMEDIATION_01_20261231/AIC001_REMEDIATION_BEFORE_AFTER_DIFF_20261231.md",
+      "sha256": "718f7a6cda5a5021595165b00178776826a8b08b001867ffd3cefea6fbe9ccc9",
+      "purpose": "Before/after correction table"
+    },
+    {
+      "path": "docs/review/AIC001_FINAL_PLANNING_02_REMEDIATION_01_20261231/AIC001_REMEDIATION_IMPLEMENTATION_REPORT_20261231.md",
+      "sha256": "eecefbda711a158182e0dc534782d3a9921c03665a14a28e4635f6d8050e9b76",
+      "purpose": "Remediation implementation report and validation summary"
+    },
+    {
+      "path": "docs/review/AIC001_FINAL_PLANNING_02_REMEDIATION_01_20261231/AIC001_REVISION_NOTES_AND_HISTORY_DIFF.md",
+      "sha256": "5a8927e6fdee9706d14cf6dd70aa84888bb5099de72b3ee1c0282b6732fa94c8",
+      "purpose": "R1–R5 revision narrative and history preservation"
+    },
+    {
+      "path": "docs/review/AIC001_FINAL_PLANNING_02_REMEDIATION_01_20261231/AIC001_UNRESOLVED_ISSUES_20261231.md",
+      "sha256": "1ddc219974f5a236bd94936e3a244e16280c7cedd7e85a4e1e1535a980aef239",
+      "purpose": "Unresolved issues U01–U18"
+    }
+  ],
+  "notes": [
+    "This evidence file is a delivery; the separate SHA256 manifest lists it and all other delivered content files.",
+    "S3/S4 tests were not re-run by this remediation; prior archived results are cited and not represented as new runs.",
+    "No secret content was read; encryption.key existence/mode/size only.",
+    "No ChatGPT review acceptance or founder acceptance is claimed.",
+    "R4 targeted revision: base scenarios and risk-adjusted scenario are now separated. 371h is 309h × 1.20 risk-adjusted, not part of 158.5–309h base range; the 20% factor is a planning assumption with UNVERIFIED empirical basis. R1/R2/R3/R5 text unchanged. The final manifest covers 21 content files; this evidence file is included in that manifest."
+  ],
+  "r4_revision": {
+    "revision_id": "AIC001-FINAL-PLANNING-02-REMEDIATION-01-R4-REVISION-01",
+    "date": "2026-12-31",
+    "scope": "R4 only; R1/R2/R3/R5 accepted text unchanged",
+    "finding": "The prior conservative scenario (371h) was not identified as a risk-adjusted sensitivity outside the base workload range (158.5–309h); it was therefore read as if it belonged to the base estimate and as comparable with the historical 341h base high.",
+    "resolution": "Separate base three scenarios (optimistic 159h, base 234h, conservative base 309h; all without buffer) from the risk-adjusted scenario (309h × 1.20 = 370.8h ≈ 371h; buffer 61.8h). Historical base scenarios 175h/258h/341h and historical risk-adjusted 410h are handled the same way.",
+    "base_workload_range_hours": [
+      158.5,
+      309
+    ],
+    "base_scenarios_hours": {
+      "optimistic": 159,
+      "base": 234,
+      "conservative_base": 309
+    },
+    "risk_adjusted_scenario_hours": 371,
+    "risk_buffer_percent": 20,
+    "risk_buffer_hours": 61.8,
+    "risk_adjusted_in_base_range": false,
+    "risk_buffer_basis": {
+      "source": "FINAL-PLANNING-02 and REVISION-02 resource plans already defined the conservative case as base high + 20% general rework buffer.",
+      "formula": "309h × 1.20 = 370.8h ≈ 371h; buffer = 61.8h.",
+      "historical_formula": "341h × 1.20 = 409.2h ≈ 410h; buffer = 68.2h.",
+      "factor_status": "PLANNING_ASSUMPTION",
+      "empirical_basis": "UNVERIFIED — no measured rework/timesheet data establishing exactly 20% was found in available records.",
+      "accounting": "The buffer is excluded from the 158.5–309h base range and is not an approved budget/contingency or implementation effort. Empirical basis is marked UNVERIFIED; it is retained only as a separately labelled sensitivity.",
+      "rounding_note": "309h x 1.20 = 370.8h, displayed as 371h. Buffer is 61.8h unrounded. Historical 341h x 1.20 = 409.2h, displayed as 410h; buffer 68.2h."
+    },
+    "capacity_unchanged": {
+      "forward_nominal_capacity_hours": 80,
+      "released_implementation_capacity_now": 0
+    },
+    "historical_baseline_unchanged": [
+      174.5,
+      341
+    ],
+    "scope_unchanged": {
+      "top_level_items": 9,
+      "work_packages": 23,
+      "remaining_work_packages": 22
+    },
+    "status": "R4_TARGETED_REVISION_COMPLETED — PENDING CHATGPT INDEPENDENT REVIEW AND FOUNDER ACCEPTANCE",
+    "references": [
+      "AIC001_R4_REVISION_REPORT_20261231.md",
+      "AIC001_R4_SCENARIO_CALCULATION_BASIS_20261231.md",
+      "AIC001_R4_BEFORE_AFTER_DIFF_20261231.md",
+      "AIC001_R4_DOCUMENT_CONSISTENCY_CHECK_20261231.txt"
+    ],
+    "rounding_note": "Displayed 371h is rounded from 370.8h; the unrounded difference above 309h is 61.8h. The displayed difference 371-309=62h reflects 0.2h display rounding. Displayed gap 291h is rounded from 290.8h."
+  },
+  "r4_pre_revision_hashes": {
+    "AIC001_FINAL_UNIFIED_WBS.json": "bc6612b7fe2a3db1f01d8cafd54686973a17575d8b4f5c1e60c8b69df81af1e6",
+    "AIC001_REMAINING_EFFORT_AND_RESOURCE_PLAN.md": "740936dc4b5d11eb67130806c4bf27f9632972b59b742adadbae357cde6a8e1c",
+    "AIC001_FINAL_PLANNING_02_REPORT.md": "1104c33bb23d29779bcb915ae9f4d0b5d073c8a10834c6e57f3da50868503e60",
+    "AIC001_REMEDIATION_IMPLEMENTATION_REPORT_20261231.md": "55210be1ad83c76fe3b8e0fb961e6784181ca4e6ea81c6e90b0a7a5975a75798",
+    "AIC001_REVISION_NOTES_AND_HISTORY_DIFF.md": "2cba89c325c6254f8ca4f1183c88b339de9101ebd76c65cb63c13e1c0e14ac04",
+    "AIC001_FINAL_PLANNING_02_REMEDIATION_EVIDENCE_20261231.json": "8af12aae97918c1534288353305b717e148e767906fa299002cf579647c21a49"
+  }
+}

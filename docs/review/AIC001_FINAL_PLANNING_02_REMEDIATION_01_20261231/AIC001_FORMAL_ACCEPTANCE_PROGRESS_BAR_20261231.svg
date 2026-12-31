@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400" role="img" aria-labelledby="title desc">
+  <title id="title">AIC-001 正式验收进度：0/9，0%</title>
+  <desc id="desc">九项一级管理交付项均未计入创始人正式验收。S0 为证据冲突/未验证；S1 映射待确认；S2 待最终验收；S3、S4、S5 部分实现未验收；S6 未实施；S7 进行中未验收；DOC0 未实施。</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f7fbfa"/>
+      <stop offset="100%" stop-color="#eef4f8"/>
+    </linearGradient>
+    <style>
+      .title { font: 700 30px system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #132238; }
+      .subtitle { font: 500 16px system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #50657a; }
+      .big { font: 800 58px system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #147d73; }
+      .label { font: 700 15px system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #24384d; text-anchor: middle; }
+      .status { font: 500 12px system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #5d7082; text-anchor: middle; }
+      .foot { font: 500 13px system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #63788c; }
+      .seg { fill: #e9f0f5; stroke: #b7c8d5; stroke-width: 2; }
+      .seg-s0 { fill: #fff3dd; stroke: #d79a2d; stroke-width: 2; }
+      .seg-s1 { fill: #f1f3f5; stroke: #9aa8b5; stroke-width: 2; }
+    </style>
+  </defs>
+  <rect width="1200" height="400" fill="url(#bg)"/>
+  <rect x="0" y="0" width="1200" height="8" fill="#147d73"/>
+  <text x="48" y="64" class="title">AIC-001 正式验收进度</text>
+  <text x="48" y="92" class="subtitle">仅 founder_accepted=true 计入；预检、授权、实施、测试、部署和独立审查均不替代正式验收。</text>
+  <text x="48" y="165" class="big">0/9</text>
+  <text x="210" y="165" style="font:700 28px system-ui,-apple-system,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;fill:#4d6478;">0%</text>
+  <text x="310" y="162" class="subtitle">创始人正式验收完成度（管理目录参考，非加权完成率）</text>
+  <g transform="translate(48,196)">
+    <rect x="0" y="0" width="116" height="56" rx="9" class="seg-s0"/>
+    <rect x="131" y="0" width="116" height="56" rx="9" class="seg-s1"/>
+    <rect x="262" y="0" width="116" height="56" rx="9" class="seg"/>
+    <rect x="393" y="0" width="116" height="56" rx="9" class="seg"/>
+    <rect x="524" y="0" width="116" height="56" rx="9" class="seg"/>
+    <rect x="655" y="0" width="116" height="56" rx="9" class="seg"/>
+    <rect x="786" y="0" width="116" height="56" rx="9" class="seg"/>
+    <rect x="917" y="0" width="116" height="56" rx="9" class="seg"/>
+    <rect x="1048" y="0" width="116" height="56" rx="9" class="seg"/>
+    <g class="label">
+      <text x="58" y="35">S0</text><text x="189" y="35">S1</text><text x="320" y="35">S2</text>
+      <text x="451" y="35">S3</text><text x="582" y="35">S4</text><text x="713" y="35">S5</text>
+      <text x="844" y="35">S6</text><text x="975" y="35">S7</text><text x="1106" y="35">DOC0</text>
+    </g>
+    <g class="status">
+      <text x="58" y="84">冲突 / 未验证</text>
+      <text x="189" y="84">映射待确认</text>
+      <text x="320" y="84">待最终验收</text>
+      <text x="451" y="84">部分 / 未验收</text>
+      <text x="582" y="84">部分 / 未验收</text>
+      <text x="713" y="84">部分 / 未验收</text>
+      <text x="844" y="84">未实施</text>
+      <text x="975" y="84">进行中 / 未验收</text>
+      <text x="1106" y="84">未实施</text>
+    </g>
+  </g>
+  <g transform="translate(48,326)">
+    <circle cx="7" cy="0" r="6" fill="#e1a12f"/>
+    <text x="22" y="5" class="foot">S0：CONFLICTED / UNVERIFIED（不计入，未宣布无效）</text>
+    <circle cx="512" cy="0" r="6" fill="#9aa8b5"/>
+    <text x="527" y="5" class="foot">其余 8 项：均未获创始人正式验收</text>
+  </g>
+  <text x="48" y="375" class="foot">2026-12-31 · FINAL-PLANNING-02 REMEDIATION-01 · 本图是进度可视化，不是阶段验收记录；独立审查与创始人验收仍待完成。</text>
+</svg>

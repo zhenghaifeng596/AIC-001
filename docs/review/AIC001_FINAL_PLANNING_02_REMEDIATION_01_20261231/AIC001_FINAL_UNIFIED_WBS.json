@@ -1,0 +1,3454 @@
+{
+  "schema_version": "2.3-final-planning-02-remediation-01",
+  "task_id": "AIC001-FINAL-PLANNING-02-REMEDIATION-01",
+  "generated_at": "2026-12-31T17:33:12+08:00",
+  "timezone": "Asia/Shanghai",
+  "nature": "FINAL_PLANNING_02_REMEDIATION_01_DOCUMENTATION_AND_GOVERNANCE_CORRECTION",
+  "report_sha256_manifest": "AIC001_FINAL_PLANNING_02_REMEDIATION_SHA256SUMS.txt",
+  "independent_review": "PENDING_CHATGPT_INDEPENDENT_REVIEW_AFTER_R4_REVISION_01",
+  "scope_basis": {
+    "current_product_stage_structure": "创始人 2026-12-31 最终范围决策：9 个一级管理交付项（阶段0-7 + DOC0）；9 项为管理目录，最终权重待创始人批准。",
+    "historical_non_additive": [
+      "docs/PROJECT_MASTER_PLAN.md（V1 阶段0-12）",
+      "V3 技术中心10步顺序",
+      "V3 媒体/发布 M1-M4 提案",
+      "A1-A7 最小运行闭环"
+    ],
+    "dedupe_rule": "同一成果只归属一个一级分母项；P2-D/A5/D5-2–D5-6/S7-DEP 归入阶段7子工作，不另设分母；A6/A7及V3媒体/云/额外角色排除，不在本次分母；9个一级项为管理目录。",
+    "pending_excluded_from_baseline": [
+      "A6",
+      "A7",
+      "V3 media/publishing",
+      "V3 tech center steps 3-5 ownership",
+      "actual cloud deployment/purchase",
+      "extra roles beyond minimum eight-department organization",
+      "advanced visualization / noncritical optimization",
+      "S2-6（A5内部治理子阶段；未定义；不在当前9项分母）"
+    ],
+    "d5_scope_finding": "D5-2至D5-6属于A5原始方案范围；无正式排除决定；D5-5当前不需要迁移；D5-2/D5-3/D5-4/D5-6未授权/未见实现/未验收。",
+    "founder_decision": "AIC001-FOUNDER-SCOPE-DECISION-01：D5-2–D5-6 纳入 A5；A6/A7 暂不纳入本次100%分母；V3媒体/FFmpeg/对象存储/多平台发布、V3技术中心第3–5步未确认归属、实际云部署、额外专业角色、高级可视化/非关键优化不纳入本次P0。",
+    "revision_note": "R1–R5 remediation only. Prior R01–R07 corrections are retained. Review baseline (FINAL-PLANNING-02 export) had remaining effort 174.5–341h; latest REVISION-02 has 158.5–309h after conditional S5 reduction to 8–16h. Both baselines are preserved and reconciled in the resource plan; no S3/S4 earned-value credit is taken without time records."
+  },
+  "denominator": {
+    "definition": "本次范围的管理目录为 9 个一级交付项；最终权重尚未获创始人批准，因此不冻结加权分母。",
+    "items": [
+      "S0",
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "S5",
+      "S6",
+      "S7",
+      "DOC0"
+    ],
+    "weights_status": "PENDING_FOUNDER_APPROVAL",
+    "weights": null,
+    "candidate_weight_example": {
+      "name": "EQUAL_1_9_MANAGEMENT_REFERENCE",
+      "status": "CANDIDATE_ONLY_NOT_APPROVED",
+      "weights": {
+        "S0": 0.1111111111111111,
+        "S1": 0.1111111111111111,
+        "S2": 0.1111111111111111,
+        "S3": 0.1111111111111111,
+        "S4": 0.1111111111111111,
+        "S5": 0.1111111111111111,
+        "S6": 0.1111111111111111,
+        "S7": 0.1111111111111111,
+        "DOC0": 0.1111111111111111
+      }
+    },
+    "official_weighted_completion": null,
+    "not_in_denominator": [
+      "P2-D nodes (S7 internal governance chain; not a separate management denominator)",
+      "A5/D5 packages (children of S7)",
+      "A6",
+      "A7",
+      "V3 media/publishing",
+      "V3 tech center steps 3-5",
+      "actual cloud deployment",
+      "extra roles beyond minimum organization",
+      "S2-6（A5内部治理子阶段；未定义；不在当前9项分母）"
+    ],
+    "pending_scope_effect": "最终权重/新增或排除项必须由创始人另行决定；不得静默改变分母。"
+  },
+  "top_level_items": [
+    {
+      "id": "S0",
+      "name": "阶段0 基础环境",
+      "stage": "S0",
+      "source": [
+        "docs/STAGE0_ENVIRONMENT_REPORT.md",
+        "创始人当前8阶段清单（会话）"
+      ],
+      "approved_scope": true,
+      "current_status": "CONFLICTED / UNVERIFIED",
+      "formally_accepted": null,
+      "in_current_denominator": true,
+      "weight": null,
+      "duplicate_of": null,
+      "dependencies": [],
+      "remaining_tasks": [
+        "创始人核对并决定S0历史验收状态；在决定前不计完成"
+      ],
+      "acceptance_criteria": "创始人确认原始S0正式验收是否有效；决定前保留双方历史证据、不计完成，不重做历史验收，不自行推定有效或无效",
+      "estimated_net_hours": [
+        0,
+        0
+      ],
+      "parallelizable": "not_applicable",
+      "permissions_required": [
+        "read_only"
+      ],
+      "security_risk": "low",
+      "independent_review_required": false,
+      "founder_approval_required": "创始人决定原始验收冲突（CONFLICTED / UNVERIFIED）",
+      "deliverable_files": [
+        "docs/STAGE0_ENVIRONMENT_REPORT.md"
+      ],
+      "children_ids": [],
+      "notes": "原始环境证据JSON记录status=inspection_recorded_awaiting_user_confirmation、formal_acceptance=not_yet_confirmed；后续阶段0报告/进度概述称用户已确认，但未找到独立原始确认件。两个证据方向并存；R3要求标记CONFLICTED / UNVERIFIED并交创始人决定。",
+      "wbs_level": "L1",
+      "management_reference_weight": 0.1111111111111111,
+      "weight_status": "PENDING_FOUNDER_APPROVAL",
+      "historical_acceptance_evidence": [
+        "docs/STAGE0_ENVIRONMENT_REPORT.md (报告文本记载用户确认; 77bec22f...)",
+        "logs/stage0/environment_evidence.json (formal_acceptance=not_yet_confirmed; 1bb1fa0b...)",
+        "docs/governance/review_evidence/07_HISTORICAL_ACCEPTANCE_EVIDENCE.md (FOUND_WITH_CAVEAT; 437dd9d7...)"
+      ],
+      "required_roles": "创始人决定 + 历史证据核对（只读）",
+      "management_counted": false,
+      "remediation_original": {
+        "current_status": "ACCEPTED_HISTORICAL",
+        "formally_accepted": true,
+        "management_counted": true,
+        "historical_acceptance_evidence": [
+          "docs/STAGE0_ENVIRONMENT_REPORT.md"
+        ]
+      },
+      "formal_acceptance_status": "CONFLICTED / UNVERIFIED",
+      "s0_acceptance_conflict": {
+        "status": "CONFLICTED / UNVERIFIED",
+        "independent_original_founder_record_found": false,
+        "evidence_for_confirmation": [
+          {
+            "path": "docs/STAGE0_ENVIRONMENT_REPORT.md",
+            "sha256": "77bec22fb92dd64d01e30e7f48fc3b8b33ba9b3d1eba811a0fac99617f566d07",
+            "observation": "Line 7 and line 144 state that the user confirmed stage 0 on 2026-12-23; this is a later self-authored report, not an independent raw confirmation."
+          },
+          {
+            "path": "docs/DEVELOPMENT_PROGRESS.md",
+            "sha256": "d611c429ff7cfa78aa28613709b788c44c140159b53fd4ae09f45256a097ae5c",
+            "observation": "States stages 0–4 were confirmed by the user; umbrella summary only."
+          }
+        ],
+        "evidence_against_confirmation": [
+          {
+            "path": "logs/stage0/environment_evidence.json",
+            "sha256": "1bb1fa0b79806577782d776e903a026bf82d7fb5ad38fc5f6cb15e768f80bfea",
+            "observation": "Line 10: formal_acceptance = not_yet_confirmed; line 9 status awaiting_user_confirmation."
+          },
+          {
+            "path": "docs/governance/review_evidence/07_HISTORICAL_ACCEPTANCE_EVIDENCE.md",
+            "sha256": "437dd9d7f0a3b9755e3605a3d630080601a29bf2cb779a89de146c59908d045e",
+            "observation": "Records S0 as FOUND_WITH_CAVEAT; independent user confirmation original not found."
+          }
+        ],
+        "founder_decision_required": true,
+        "counted_as_accepted": false,
+        "declared_invalid": false,
+        "treatment": "Keep both historical records and their hashes; do not edit the report/JSON; do not count S0 as formally accepted; final status is for the founder."
+      },
+      "delivery_axes": {
+        "IMPLEMENTED": "HISTORICAL_ENVIRONMENT_INSPECTION_RECORDED",
+        "TESTED": "NOT_APPLICABLE_TO_HISTORICAL_INSPECTION_ACCEPTANCE",
+        "DEPLOYED": "NOT_APPLICABLE",
+        "INDEPENDENTLY_REVIEWED": "NO_INDEPENDENT_CONFIRMATION_RECORD_FOUND",
+        "FOUNDER_ACCEPTED": "CONFLICTED / UNVERIFIED"
+      }
+    },
+    {
+      "id": "S1",
+      "name": "阶段1 AI公司基础架构",
+      "stage": "S1",
+      "source": [
+        "docs/STAGE1_ACCEPTANCE_REPORT.md",
+        "docs/STAGE2_ACCEPTANCE_REPORT.md",
+        "docs/STAGE3_ACCEPTANCE_REPORT.md",
+        "docs/STAGE4_ACCEPTANCE_REPORT.md",
+        "README.md"
+      ],
+      "approved_scope": true,
+      "current_status": "MAPPING_PENDING_FOUNDER_CONFIRMATION",
+      "formally_accepted": false,
+      "in_current_denominator": true,
+      "weight": null,
+      "duplicate_of": null,
+      "dependencies": [],
+      "remaining_tasks": [
+        "创始人确认旧阶段1-4是否映射为当前阶段1；确认前不计入当前阶段正式验收"
+      ],
+      "acceptance_criteria": "当前阶段1的正式验收须有创始人明确映射/验收记录；在此之前不将旧阶段1-4自动计为当前阶段1已验收（历史记录保留）",
+      "estimated_net_hours": [
+        0,
+        0
+      ],
+      "parallelizable": "not_applicable",
+      "permissions_required": [
+        "read_only"
+      ],
+      "security_risk": "low",
+      "independent_review_required": false,
+      "founder_approval_required": "已验收历史",
+      "deliverable_files": [
+        "README.md",
+        "docs/DEVELOPMENT_PROGRESS.md"
+      ],
+      "children_ids": [],
+      "notes": "依据DAY5-FOUNDER-REVIEW-01修正：S1映射证据不足，当前不计完成；历史旧阶段1-4确认记录保留。",
+      "wbs_level": "L1",
+      "management_reference_weight": 0.1111111111111111,
+      "weight_status": "PENDING_FOUNDER_APPROVAL",
+      "historical_acceptance_evidence": [
+        "docs/STAGE1_ACCEPTANCE_REPORT.md",
+        "docs/STAGE2_ACCEPTANCE_REPORT.md",
+        "docs/STAGE3_ACCEPTANCE_REPORT.md",
+        "docs/STAGE4_ACCEPTANCE_REPORT.md"
+      ],
+      "required_roles": "历史证据核对（只读）",
+      "legacy_acceptance": true,
+      "legacy_status": "旧阶段1-4已确认；不自动等同当前阶段1",
+      "mapping_status": "NOT_VERIFIED",
+      "management_counted": false,
+      "stage_numbering_note": "旧V1阶段1–4证据映射到当前S1仍待创始人确认；旧阶段2不是新WBS S2。",
+      "delivery_axes": {
+        "IMPLEMENTED": "OLD_V1_STAGES_1_4_HISTORICAL_RECORDS_ONLY",
+        "TESTED": "HISTORICAL_REPORTS_ONLY",
+        "DEPLOYED": "NOT_VERIFIED",
+        "INDEPENDENTLY_REVIEWED": "NO",
+        "FOUNDER_ACCEPTED": "PENDING_MAPPING_CONFIRMATION"
+      }
+    },
+    {
+      "id": "S2",
+      "name": "阶段2 首个多智能体团队（新WBS S2）",
+      "stage": "S2",
+      "source": [
+        "docs/STAGE5_ACCEPTANCE_REPORT.md",
+        "backend/src/ai_company/services/specialist_catalog.py",
+        "backend/src/ai_company/services/organization.py"
+      ],
+      "approved_scope": true,
+      "current_status": "IMPLEMENTED_PENDING_FINAL_ACCEPTANCE",
+      "formally_accepted": false,
+      "in_current_denominator": true,
+      "weight": null,
+      "duplicate_of": null,
+      "dependencies": [],
+      "remaining_tasks": [
+        "复核历史V1阶段5（现新WBS S2）的实现/测试/受控真实验证证据，提交创始人最终确认"
+      ],
+      "acceptance_criteria": "创始人正式确认新WBS S2（首个多智能体团队）；不重做已通过测试/真实调用；不得把内部P2-D S2-5/S2-6当作新WBS S2最终验收",
+      "estimated_net_hours": [
+        2,
+        4
+      ],
+      "parallelizable": "yes_read_only_review",
+      "permissions_required": [
+        "read_only_review"
+      ],
+      "security_risk": "low",
+      "independent_review_required": true,
+      "founder_approval_required": true,
+      "deliverable_files": [
+        "最终验收记录（新建）"
+      ],
+      "children_ids": [
+        "S2-W1"
+      ],
+      "notes": "旧V1阶段5报告仍写等待最终确认；A层代码验收不等于新WBS S2最终确认。旧V1阶段1–4→当前S1映射仍待创始人确认。",
+      "wbs_level": "L1",
+      "management_reference_weight": 0.1111111111111111,
+      "weight_status": "PENDING_FOUNDER_APPROVAL",
+      "historical_acceptance_evidence": [
+        "docs/STAGE5_ACCEPTANCE_REPORT.md（实施/验证；最终确认待补）"
+      ],
+      "required_roles": "独立审查 + 创始人 + Harness证据准备",
+      "stage_numbering_note": "新WBS S2＝首个多智能体团队；历史旧V1阶段5映射到它。旧V1阶段5不是新WBS S5。 旧V1阶段2属于旧阶段1–4实现证据范围；旧阶段1–4→当前S1映射仍待创始人确认。新WBS S2不是旧V1阶段2。",
+      "delivery_axes": {
+        "IMPLEMENTED": "IMPLEMENTED",
+        "TESTED": "HISTORICAL_TESTS_REPORTED",
+        "DEPLOYED": "NOT_VERIFIED",
+        "INDEPENDENTLY_REVIEWED": "PENDING",
+        "FOUNDER_ACCEPTED": "PENDING_FINAL_ACCEPTANCE"
+      }
+    },
+    {
+      "id": "S3",
+      "name": "阶段3 自动化工作流中心",
+      "stage": "S3",
+      "source": [
+        "docs/PROJECT_MASTER_PLAN.md#阶段6",
+        "docs/V3_ROADMAP_AND_COST.md",
+        "docs/review/AIC001_MINIMAL_EXECUTION_ROADMAP.md"
+      ],
+      "approved_scope": true,
+      "current_status": "PARTIALLY_IMPLEMENTED_NOT_ACCEPTED",
+      "formally_accepted": false,
+      "in_current_denominator": true,
+      "weight": null,
+      "duplicate_of": null,
+      "dependencies": [
+        "S1",
+        "S2"
+      ],
+      "remaining_tasks": [
+        "冻结/签署S3正式阶段测试集，完成S3-6独立审查与创始人验收",
+        "持久化部署与受支持分发验证（需专项授权）",
+        "备份/恢复与故障恢复验证（需资源与授权）",
+        "限流及日志访问管理等对外部署加固（需设计与授权）",
+        "完整核心工作流与阶段验收范围确认（当前仅本地隔离WF10 V2.2证据）"
+      ],
+      "acceptance_criteria": "n8n可在本地/批准环境实际运行；至少一条核心工作流实际配置并可触发；API连接、错误处理、日志、健康检查、测试、独立审查与创始人验收",
+      "estimated_net_hours": [
+        32,
+        64
+      ],
+      "parallelizable": "conditional_yes_with_isolated_env",
+      "permissions_required": [
+        "software_install",
+        "source_write",
+        "test_execution",
+        "evidence_write"
+      ],
+      "security_risk": "medium",
+      "independent_review_required": true,
+      "founder_approval_required": true,
+      "deliverable_files": [
+        "n8n配置/工作流/日志/测试报告（新建）"
+      ],
+      "children_ids": [
+        "S3-W2"
+      ],
+      "notes": "WF10 V2.2 Auditable已在本地隔离n8n环境实现并留有测试证据：Header Auth、认证失败403、显式上游404→503、未捕获错误500、execution日志保留、认证头**hidden**、SQLite全文本无明文测试token；n8n当前停止、5678/5679无监听；临时token文件和临时凭据导入目录已删除，但隔离实例encryption.key文件仍存在（仅核实存在与权限，未读内容），完整临时敏感材料清理未确认。S3-W2仍为NOT_IMPLEMENTED；持久化部署、备份恢复、限流、完整核心工作流、S3-6正式测试集/独立审查/创始人验收均未完成。",
+      "wbs_level": "L1",
+      "management_reference_weight": 0.1111111111111111,
+      "weight_status": "PENDING_FOUNDER_APPROVAL",
+      "historical_acceptance_evidence": [
+        "A2/A3已验收；V3 step1/2已验收；n8n未实现"
+      ],
+      "required_roles": "自动化/后端实现Worker（1）+ 独立审查",
+      "founder_gate": "S1 mapping founder confirmation REQUIRED; S2 final acceptance REQUIRED; currently pending",
+      "delivery_axes": {
+        "IMPLEMENTED": "PARTIAL_LOCAL_ISOLATED_WF10_V2_2",
+        "TESTED": "LOCAL_TEST_EVIDENCE_RECORDED_NOT_STAGE_TEST_SET_SIGNED",
+        "DEPLOYED": "NO_PERSISTENT_PRODUCTION_DEPLOYMENT",
+        "INDEPENDENTLY_REVIEWED": "NO_PENDING",
+        "FOUNDER_ACCEPTED": "NO"
+      },
+      "local_implementation_evidence": {
+        "increment": "S3 n8n WF10 V2.2 Auditable — local isolated environment only",
+        "status": "LOCAL_IMPLEMENTED_AND_TESTED — NOT_S3_ACCEPTED",
+        "v22_report": {
+          "path": "docs/review/AIC001_S3_N8N_WF10_AUTH_V2_AUDITABLE_01_20261231/AIC001_S3_N8N_WF10_AUTH_V2_AUDITABLE_REPORT_20261231.md",
+          "sha256": "b78fc35c7c71dd021827e6c328e0514a8cac309dc95f4b2df2af517c57453ff2"
+        },
+        "v22_evidence": {
+          "path": "docs/review/AIC001_S3_N8N_WF10_AUTH_V2_AUDITABLE_01_20261231/AIC001_S3_N8N_WF10_AUTH_V2_AUDITABLE_EVIDENCE_20261231.json",
+          "sha256": "1e0de7604865cadebc90c7261704c2c36f68724255de732acd40ad21d53eb9fc"
+        },
+        "final_acceptance_review": {
+          "path": "docs/review/AIC001_S3_FINAL_ACCEPTANCE_REVIEW_01_20261231/AIC001_S3_FINAL_ACCEPTANCE_REVIEW_REPORT_20261231.md",
+          "sha256": "397969a4034743a7966ba3e10c5f401bea94cc5c48179516846a531435c8f806"
+        },
+        "final_acceptance_evidence_index": {
+          "path": "docs/review/AIC001_S3_FINAL_ACCEPTANCE_REVIEW_01_20261231/AIC001_S3_FINAL_ACCEPTANCE_EVIDENCE_INDEX_20261231.json",
+          "sha256": "469caf815cef9b2ee99e25f9d8de4d84f9b6d6a19b5d7e7d13a9abcda744f86d"
+        },
+        "tests_recorded": [
+          "Header Auth accepted; missing/wrong token -> HTTP 403",
+          "Main workflow -> HTTP 200 with healthy=true and execution_id",
+          "Explicit upstream 404 failure -> HTTP 503, result=error, error_http_code=404 (n8n execution status success is the expected handled-failure semantic)",
+          "Uncaught error -> HTTP 500 and n8n execution status error",
+          "execution records and logs retained; Webhook output/error branch auth header value is **hidden**; full-text SQLite scan found no plaintext test token"
+        ],
+        "runtime_probe_20261231": {
+          "n8n_stopped_observed": true,
+          "ports_5678_5679_listening": false,
+          "checked_at": "2026-12-31T16:59:46+08:00",
+          "scope": "read-only process/port and file-existence check; no service start/stop or file deletion performed"
+        },
+        "credential_state": {
+          "temporary_token_file": "DELETED_AS_RECORDED_IN_V2_2_REPORT",
+          "temporary_credential_import_directory": "DELETED_AS_RECORDED_IN_V2_2_REPORT",
+          "isolated_instance_encryption_key_file": "EXISTS_AT_/tmp/aic001-n8n-run/encryption.key",
+          "encryption_key_file_mode": "0600",
+          "encryption_key_file_size_bytes": 64,
+          "encryption_key_content_read": false,
+          "full_temporary_credential_cleanup_verified": false,
+          "note": "The V2.2 report states temporary token/credential import files were deleted. A residual isolated-instance encryption.key file exists; cleanup of that key/temp runtime data is not authorized by this documentation-only remediation and requires founder decision. No secret content was read or recorded."
+        },
+        "gaps": [
+          "persistent production deployment",
+          "backup/restore",
+          "rate limiting",
+          "complete core workflow scope",
+          "S3-6 formal stage test set, independent review and founder acceptance",
+          "S3-W2 remains NOT_IMPLEMENTED"
+        ]
+      },
+      "effort_reassessment": {
+        "prior_remaining_hours": [
+          32,
+          64
+        ],
+        "reassessed_remaining_hours": [
+          32,
+          64
+        ],
+        "change": 0,
+        "basis": "Local WF10 V2.2 evidence is partial; no time/earned-value ledger exists. Retain original remaining range pending formal scope and review.",
+        "confidence": "LOW_TO_MEDIUM; independent review and new time records required before reducing."
+      }
+    },
+    {
+      "id": "S4",
+      "name": "阶段4 知识库",
+      "stage": "S4",
+      "source": [
+        "docs/PROJECT_MASTER_PLAN.md#阶段7",
+        "backend/src/ai_company/db/models.py#KnowledgeDoc"
+      ],
+      "approved_scope": true,
+      "current_status": "PARTIALLY_IMPLEMENTED_NOT_ACCEPTED",
+      "formally_accepted": false,
+      "in_current_denominator": true,
+      "weight": null,
+      "duplicate_of": null,
+      "dependencies": [
+        "S1"
+      ],
+      "remaining_tasks": [
+        "模型知识引用强制校验（模型正文引用与授权文档/摘录一致性的服务端验证）",
+        "最小知识前端",
+        "文件上传/二进制文档抽取（当前仅JSON文档内容API）",
+        "持久化审计（数据库迁移需专项授权，当前未批准）",
+        "正式测试集、独立审查和创始人验收",
+        "部署到运行中API并做受控验收（当前未部署，需专项授权）"
+      ],
+      "acceptance_criteria": "文档上传/管理、基本检索、智能体或任务调用；权限控制、审计、测试、独立审查与创始人验收",
+      "estimated_net_hours": [
+        20,
+        40
+      ],
+      "parallelizable": "conditional_yes_with_isolated_env",
+      "permissions_required": [
+        "source_write",
+        "db_write_if_migration_authorized",
+        "test_execution",
+        "evidence_write"
+      ],
+      "security_risk": "medium",
+      "independent_review_required": true,
+      "founder_approval_required": true,
+      "deliverable_files": [
+        "知识库实现/测试/验收报告（新建）"
+      ],
+      "children_ids": [
+        "S4-W3"
+      ],
+      "notes": "本地已实现知识文档管理API、项目范围权限、关键词检索与结构化脱敏审计；经理规划、专业智能体执行、经理汇总、质量审核四个调用面已接入授权知识上下文并记录服务侧引用。29项相关测试通过；全量测试210 passed / 4 failed / 30 subtests passed，4项失败均为既有/health/ready测试问题。新接口未部署到live API。模型知识引用强制校验未完成；最小前端、文件抽取、持久化审计、正式测试集、独立审查和创始人验收未完成。",
+      "wbs_level": "L1",
+      "management_reference_weight": 0.1111111111111111,
+      "weight_status": "PENDING_FOUNDER_APPROVAL",
+      "historical_acceptance_evidence": [],
+      "required_roles": "知识库/后端实现Worker（1）+ 独立审查",
+      "founder_gate": "S1 mapping founder confirmation REQUIRED; currently pending",
+      "remediation_original": {
+        "current_status": "NOT_IMPLEMENTED",
+        "formally_accepted": false,
+        "work_package": "S4-W3 NOT_IMPLEMENTED"
+      },
+      "delivery_axes": {
+        "IMPLEMENTED": "PARTIAL_BACKEND_AND_AGENT_INTEGRATION_LOCAL",
+        "TESTED": "LOCAL_TESTS_RECORDED_29_RELATED_PASS_AND_4_PREEXISTING_HEALTH_FAILURES",
+        "DEPLOYED": "NO_LIVE_API_STILL_OLD_CODE",
+        "INDEPENDENTLY_REVIEWED": "NO",
+        "FOUNDER_ACCEPTED": "NO"
+      },
+      "local_implementation_evidence": {
+        "status": "PARTIALLY_IMPLEMENTED_LOCAL — S4_NOT_ACCEPTED",
+        "backend_increment": {
+          "report": {
+            "path": "docs/review/AIC001_S4_KNOWLEDGE_BACKEND_INCREMENT_01_20261231/AIC001_S4_KNOWLEDGE_BACKEND_INCREMENT_REPORT_20261231.md",
+            "sha256": "88985923672f9420ee6ac6ec85aab05c48b17fb45def5df6de31da805a9681a6"
+          },
+          "evidence": {
+            "path": "docs/review/AIC001_S4_KNOWLEDGE_BACKEND_INCREMENT_01_20261231/AIC001_S4_KNOWLEDGE_BACKEND_INCREMENT_EVIDENCE_20261231.json",
+            "sha256": "0e54970e733cc564b602ce05a58859546243ab1d9d220d21bdeb0db86d2f01af"
+          },
+          "implemented": [
+            "knowledge document CRUD/archive API",
+            "global/project scope permission isolation",
+            "keyword search with default Top-5",
+            "structured redacted stderr audit"
+          ]
+        },
+        "agent_increment": {
+          "report": {
+            "path": "docs/review/AIC001_S4_KNOWLEDGE_AGENT_INTEGRATION_01_20261231/AIC001_S4_KNOWLEDGE_AGENT_INTEGRATION_REPORT_20261231.md",
+            "sha256": "d6b38b7f3d6a1598d6dac83adeb3550aec06385d8cb0770d7828a8976a66816c"
+          },
+          "evidence": {
+            "path": "docs/review/AIC001_S4_KNOWLEDGE_AGENT_INTEGRATION_01_20261231/AIC001_S4_KNOWLEDGE_AGENT_INTEGRATION_EVIDENCE_20261231.json",
+            "sha256": "3c796d95558d5f68023f6c9a68bb00486f69a37d962c7bf721a673b5667af007"
+          },
+          "implemented": [
+            "task-owner-authorized knowledge context for manager plan and specialist run",
+            "service-side citation metadata and TaskLog events"
+          ]
+        },
+        "full_flow_increment": {
+          "report": {
+            "path": "docs/review/AIC001_S4_KNOWLEDGE_FULL_FLOW_INTEGRATION_01_20261231/AIC001_S4_KNOWLEDGE_FULL_FLOW_INTEGRATION_REPORT_20261231.md",
+            "sha256": "575a94c2ff01de95858280ab4176801e89bbe62ffe8e730bea85b78de93ffc67"
+          },
+          "evidence": {
+            "path": "docs/review/AIC001_S4_KNOWLEDGE_FULL_FLOW_INTEGRATION_01_20261231/AIC001_S4_KNOWLEDGE_FULL_FLOW_INTEGRATION_EVIDENCE_20261231.json",
+            "sha256": "8f021ad07b45110075e84e99ca3830f8d872538f800ffa2daee708f6b7df6b7b"
+          },
+          "implemented": [
+            "manager summary knowledge context",
+            "quality review knowledge context",
+            "four-surface citations and TaskLog",
+            "full-flow authorized knowledge test"
+          ]
+        },
+        "tests": {
+          "related": {
+            "passed": 29,
+            "failed": 0,
+            "errors": 0,
+            "skipped": 0,
+            "summary": "docs/review/AIC001_S4_KNOWLEDGE_FULL_FLOW_INTEGRATION_01_20261231/AIC001_S4_KNOWLEDGE_FULL_FLOW_INTEGRATION_TARGETED_TEST_SUMMARY_20261231.json",
+            "sha256": "38150238e9b506cb9b0eff2909d0083d16e431c78eddf7294268b40438bc8df3"
+          },
+          "full_suite": {
+            "passed": 210,
+            "failed": 4,
+            "subtests_passed": 30,
+            "failure_note": "All four failures are pre-existing /health/ready async-mock test failures; full suite is not green.",
+            "summary": "docs/review/AIC001_S4_KNOWLEDGE_FULL_FLOW_INTEGRATION_01_20261231/AIC001_S4_KNOWLEDGE_FULL_FLOW_INTEGRATION_FULL_SUITE_SUMMARY_20261231.json",
+            "sha256": "f89746fddc477d21c80158ff12f83352e36cd7a00db948e1449ea7bf04d423bb"
+          }
+        },
+        "not_completed": [
+          "model-emitted knowledge citation validation",
+          "minimum knowledge frontend",
+          "file/binary upload and extraction",
+          "persistent audit database/log shipping",
+          "formal S4 test set",
+          "ChatGPT independent review",
+          "founder acceptance"
+        ],
+        "deployment": {
+          "deployed_to_live_api": false,
+          "note": "No service restart/deployment performed; new knowledge endpoints are not deployed to the running API."
+        }
+      },
+      "effort_reassessment": {
+        "prior_remaining_hours": [
+          20,
+          40
+        ],
+        "reassessed_remaining_hours": [
+          20,
+          40
+        ],
+        "change": 0,
+        "basis": "Local backend/agent increments exist; no time/earned-value ledger exists. Retain original remaining range; remaining frontend/file-extraction/citation-validation/audit/acceptance work is non-trivial.",
+        "confidence": "LOW_TO_MEDIUM; independent review and new time records required before reducing."
+      }
+    },
+    {
+      "id": "S5",
+      "name": "阶段5 八大部门（新WBS S5）",
+      "stage": "S5",
+      "source": [
+        "docs/PROJECT_MASTER_PLAN.md#组织",
+        "docs/review/AIC001_MINIMAL_EXECUTION_ROADMAP.md",
+        "backend/src/ai_company/services/organization.py"
+      ],
+      "approved_scope": true,
+      "current_status": "PARTIALLY_IMPLEMENTED_NOT_ACCEPTED",
+      "formally_accepted": false,
+      "in_current_denominator": true,
+      "weight": null,
+      "duplicate_of": null,
+      "dependencies": [
+        "S1"
+      ],
+      "remaining_tasks": [
+        "核对八大业务部门存在；为每个部门确认负责人或对应智能体（默认不新增5名主管/额外专业角色）；验证任务分配、执行、结果汇总、质量审核；权限/审计/测试/验收"
+      ],
+      "acceptance_criteria": "八大业务部门全部存在；S5-W4的八部门责任主体映射表8/8有真实可核验责任主体并经创始人确认；任务分配/执行/汇总/质量审核可运行；权限/审计/测试/独立审查/创始人验收；不默认新增5个部门主管或额外专业角色；现有种子中五个部门无直属责任人，须由创始人决定，未确认前不得宣称满足映射。",
+      "estimated_net_hours": [
+        8,
+        16
+      ],
+      "parallelizable": "conditional_yes_with_isolated_env",
+      "permissions_required": [
+        "source_write",
+        "db_write_if_authorized",
+        "test_execution",
+        "evidence_write"
+      ],
+      "security_risk": "medium",
+      "independent_review_required": true,
+      "founder_approval_required": true,
+      "deliverable_files": [
+        "八部门责任主体映射表（待填/待批）",
+        "组织种子/权限矩阵/验收报告（新建）"
+      ],
+      "children_ids": [
+        "S5-W4"
+      ],
+      "notes": "按ChatGPT审查修订：删除“必须补齐5个部门主管/额外专业角色”默认要求；按八大部门最小可运行组织；当前种子仅显示strategy（AI总经理归属）、market_research、content_marketing有候选责任主体，其余五个业务部门无直属种子责任人，均待创始人决定；8–16h仅为不新增角色并复用现有角色映射的条件性估算，未确认，若需新增角色须另批重估。",
+      "wbs_level": "L1",
+      "management_reference_weight": 0.1111111111111111,
+      "weight_status": "PENDING_FOUNDER_APPROVAL",
+      "approval_scope_note": "八大业务部门最小可运行组织；不要求本次完成约32个专业角色",
+      "historical_acceptance_evidence": [
+        "组织种子/阶段5报告；最终确认待补"
+      ],
+      "required_roles": "组织/后端实现Worker（1）+ 独立审查",
+      "founder_gate": "S1 mapping founder confirmation REQUIRED; currently pending",
+      "estimate_status": "CONDITIONAL_NOT_CONFIRMED_LOW_CONFIDENCE",
+      "department_mapping_status": "PLANNING_TEMPLATE_ONLY_NOT_RUNTIME_DB_VERIFIED_NOT_FOUNDER_ACCEPTED",
+      "stage_numbering_note": "新WBS S5＝八大业务部门（最小可运行组织）；来源是旧V1阶段12/组织扩展；不是旧V1阶段5。",
+      "delivery_axes": {
+        "IMPLEMENTED": "PARTIAL",
+        "TESTED": "NOT_REVERIFIED_IN_THIS_REMEDIATION",
+        "DEPLOYED": "NOT_VERIFIED",
+        "INDEPENDENTLY_REVIEWED": "NO",
+        "FOUNDER_ACCEPTED": "NO"
+      }
+    },
+    {
+      "id": "S6",
+      "name": "阶段6 管理后台",
+      "stage": "S6",
+      "source": [
+        "docs/PROJECT_MASTER_PLAN.md#阶段8",
+        "frontend/src/App.tsx"
+      ],
+      "approved_scope": true,
+      "current_status": "NOT_IMPLEMENTED",
+      "formally_accepted": false,
+      "in_current_denominator": true,
+      "weight": null,
+      "duplicate_of": null,
+      "dependencies": [
+        "S1",
+        "S3",
+        "S4"
+      ],
+      "remaining_tasks": [
+        "登录/仪表盘/组织/智能体/任务/审批/日志/成本/审计前端与API对接/测试"
+      ],
+      "acceptance_criteria": "登录、任务列表/详情/状态、人工审批、日志与成本、部门/智能体基础管理、权限/审计、测试、独立审查与创始人验收",
+      "estimated_net_hours": [
+        40,
+        80
+      ],
+      "parallelizable": "conditional_yes_with_contract_mock",
+      "permissions_required": [
+        "source_write",
+        "test_execution",
+        "evidence_write",
+        "service_window_if_any"
+      ],
+      "security_risk": "medium",
+      "independent_review_required": true,
+      "founder_approval_required": true,
+      "deliverable_files": [
+        "前端页面/测试/验收报告（新建）"
+      ],
+      "children_ids": [
+        "S6-W5"
+      ],
+      "notes": "当前仅最小状态页；不含V3媒体审批/发布UI（若V3纳入另计）。",
+      "wbs_level": "L1",
+      "management_reference_weight": 0.1111111111111111,
+      "weight_status": "PENDING_FOUNDER_APPROVAL",
+      "historical_acceptance_evidence": [],
+      "required_roles": "前端/全栈实现Worker（1–2）+ 集成测试 + 独立审查",
+      "founder_gate": "S1 mapping founder confirmation REQUIRED; S3 and S4 acceptance REQUIRED; currently pending",
+      "delivery_axes": {
+        "IMPLEMENTED": "NOT_IMPLEMENTED",
+        "TESTED": "NO",
+        "DEPLOYED": "NO",
+        "INDEPENDENTLY_REVIEWED": "NO",
+        "FOUNDER_ACCEPTED": "NO"
+      }
+    },
+    {
+      "id": "S7",
+      "name": "阶段7 运行优化及内部技术治理",
+      "stage": "S7",
+      "source": [
+        "docs/review/AIC001_MINIMAL_EXECUTION_ROADMAP.md",
+        "docs/review/AIC001_A5_BASIC_LOGGING_HEALTH_PLAN_02_20261229/AIC001_A5_FINAL_PLAN_AND_FOUNDER_DECISION_RECORD_20261229.md",
+        "docs/review/AIC001_A5_D5_7_P2_D_INTEGRATED_SECURITY_IMPLEMENTATION_PLAN_01_20261230/AIC001_A5_D5_7_P2_D_COMPREHENSIVE_IMPLEMENTATION_PLAN_20261230.md",
+        "docs/review/AIC001_A4_RUNTIME_INTEGRATION_STAGEC_I6_01_20261229",
+        "docs/review/AIC001_FINAL_PLANNING_01_20261231/AIC001_FINAL_SCOPE_DECISION_RECORD.md"
+      ],
+      "approved_scope": true,
+      "current_status": "IN_PROGRESS_NOT_ACCEPTED",
+      "formally_accepted": false,
+      "in_current_denominator": true,
+      "weight": null,
+      "duplicate_of": null,
+      "dependencies": [
+        "S1"
+      ],
+      "remaining_tasks": [
+        "D5-2–D5-6全部关闭；P2-D十节点与E1；S7-A5-FINAL（A5整体最终验收）",
+        "本地稳定运行/部署准备",
+        "A1历史条件仅记录偏差/保留限制，不默认整改",
+        "A6/A7不在本阶段本次100%分母，不实施"
+      ],
+      "acceptance_criteria": "D5-2–D5-6全部关闭；P2-D十节点与E1完成；S7-A5-FINAL（A5整体最终验收）完成并正式验收；本地稳定运行/部署准备验收；A1历史条件记录/保留限制（不自动整改）；A6/A7不纳入、不启动；最终由创始人正式验收。历史D5-7测试计划仅覆盖D5-1，不能替代S7-A5-FINAL。",
+      "estimated_net_hours": [
+        48.5,
+        89
+      ],
+      "parallelizable": "governance_serial; A6 may overlap S7 only with separate worker",
+      "permissions_required": [
+        "db_write",
+        "hba_write",
+        "service_restart",
+        "source_write",
+        "test_execution",
+        "evidence_write"
+      ],
+      "security_risk": "high",
+      "independent_review_required": true,
+      "founder_approval_required": true,
+      "deliverable_files": [
+        "A5/D5证据、P2-D节点证据、S7-DEP本地运行准备证据、运行手册（新建）"
+      ],
+      "children_ids": [
+        "P2D-S1",
+        "P2D-S2",
+        "P2D-S3",
+        "P2D-S4a",
+        "P2D-S4b",
+        "P2D-S5",
+        "P2D-S6",
+        "P2D-S7",
+        "P2D-S8",
+        "P2D-E1",
+        "S7-A5-D5-2",
+        "S7-A5-D5-3",
+        "S7-A5-D5-4",
+        "S7-A5-D5-5",
+        "S7-A5-D5-6",
+        "S7-A5-FINAL",
+        "S7-DEP"
+      ],
+      "notes": "A6/A7按创始人2026-12-31决定暂不纳入本次100%分母，保留历史与未来规划；P2-D为S7内部治理子链；S7-A5-FINAL是当前A5整体最终验收；历史D5-7测试计划仅覆盖D5-1，不等同A5整体或已完成。S7剩余工时48.5–89h（D5-2–6 14.5–27 + P2-D剩余22–38 + 本地部署12–24）。 P2-D节点统一使用P2D-S1..P2D-E1唯一编号，不与产品阶段编号混用。 S7交付证据不包含A6/A7；A1条件仅记录/保留限制，若整改需另列可选工作包并经创始人批准。",
+      "wbs_level": "L1",
+      "management_reference_weight": 0.1111111111111111,
+      "weight_status": "PENDING_FOUNDER_APPROVAL",
+      "historical_acceptance_evidence": [
+        "A1条件/A2-A4、Stage A/B/C/I-6、S1/S2部分历史验收；A5/D5整体未验收"
+      ],
+      "required_roles": "治理/安全Worker + 部署/运维Worker + 集成测试 + 独立审查 + 创始人",
+      "planned_window": "2027-01-01 to 2027-01-08 (conditional; governance serial; S7-DEP 01-08)",
+      "time_basis_note": "按系统时间2026-12-31标注；若创始人确认Day5/2027-01-01需整体更新。",
+      "a5_final_work_package": "S7-A5-FINAL",
+      "a5_final_name": "A5 整体最终验收（S7-A5-FINAL）",
+      "delivery_axes": {
+        "IMPLEMENTED": "PARTIAL_EXISTING_RECORDS",
+        "TESTED": "NOT_REVERIFIED_IN_THIS_REMEDIATION",
+        "DEPLOYED": "PARTIAL_LOCAL_RUNTIME_ONLY",
+        "INDEPENDENTLY_REVIEWED": "NO",
+        "FOUNDER_ACCEPTED": "NO"
+      }
+    },
+    {
+      "id": "DOC0",
+      "name": "操作、维护和交付文档",
+      "stage": "DOC0",
+      "source": [
+        "创始人当前100%范围说明（会话）",
+        "docs/PROJECT_MASTER_PLAN.md"
+      ],
+      "approved_scope": true,
+      "current_status": "NOT_IMPLEMENTED",
+      "formally_accepted": false,
+      "in_current_denominator": true,
+      "weight": null,
+      "duplicate_of": null,
+      "dependencies": [
+        "S0",
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "remaining_tasks": [
+        "运行/维护/备份恢复/权限治理/验收复现/交付文档"
+      ],
+      "acceptance_criteria": "操作/维护/交付文档与实现一致、可复现、经独立复核并由创始人验收",
+      "estimated_net_hours": [
+        8,
+        16
+      ],
+      "parallelizable": "conditional_yes",
+      "permissions_required": [
+        "document_write",
+        "evidence_write"
+      ],
+      "security_risk": "low",
+      "independent_review_required": true,
+      "founder_approval_required": true,
+      "deliverable_files": [
+        "操作/维护/交付文档（新建）"
+      ],
+      "children_ids": [
+        "DOC0-W"
+      ],
+      "notes": "现有 README/DEVELOPMENT_PROGRESS 更新至2026-12-26，不能代表当前状态。",
+      "wbs_level": "L1",
+      "management_reference_weight": 0.1111111111111111,
+      "weight_status": "PENDING_FOUNDER_APPROVAL",
+      "historical_acceptance_evidence": [],
+      "required_roles": "文档/QA Worker + 独立审查 + 创始人",
+      "delivery_axes": {
+        "IMPLEMENTED": "NOT_IMPLEMENTED",
+        "TESTED": "NO",
+        "DEPLOYED": "NO",
+        "INDEPENDENTLY_REVIEWED": "NO",
+        "FOUNDER_ACCEPTED": "NO"
+      }
+    }
+  ],
+  "work_packages": [
+    {
+      "id": "S2-W1",
+      "name": "S2 最终验收复核（新WBS阶段2；S2-W1）",
+      "parent": "S2",
+      "stage": "S2",
+      "source": [
+        "docs/STAGE5_ACCEPTANCE_REPORT.md"
+      ],
+      "approved_scope": true,
+      "current_status": "IMPLEMENTED_PENDING_ACCEPTANCE",
+      "formally_accepted": false,
+      "in_current_denominator": false,
+      "duplicate_of": null,
+      "dependencies": [],
+      "remaining_tasks": [
+        "复核历史V1阶段5（现新WBS S2）的实现/测试/受控真实验证证据",
+        "按新WBS S2范围提交创始人最终确认；不混同内部P2-D S2-1..S2-6节点"
+      ],
+      "test_requirements": "复核既有证据；不自动重跑142/53；如需复测另行授权",
+      "independent_review_required": true,
+      "founder_approval_required": true,
+      "acceptance_criteria": "创始人正式确认新WBS S2（首个多智能体团队）完成；不重做已通过测试/真实调用；不得把P2-D的S2-5或S2-6内部子阶段验收当作新WBS S2最终验收",
+      "estimated_net_hours": [
+        2,
+        4
+      ],
+      "parallelizable": "yes",
+      "permissions_required": [
+        "read_only_review"
+      ],
+      "security_risk": "low",
+      "deliverable_files": [
+        "阶段2最终验收记录"
+      ],
+      "risk_failure_handling": "发现缺陷则停止验收，另行授权修复；不改历史",
+      "wbs_level": "L2",
+      "required_roles": "独立审查 + 创始人 + Harness证据准备",
+      "historical_acceptance_evidence": "docs/STAGE5_ACCEPTANCE_REPORT.md（实现/测试/真实验证；最终确认待补）",
+      "planned_window": "2027-01-01 (read-only review/founder confirmation; pending independent review; no implementation)",
+      "stage_numbering_note": "新WBS S2=首个多智能体团队，对应历史旧V1阶段5；旧V1阶段2不等同新WBS S2。P2D-S2/S2-5等是D5-7治理链内部编号，不是本工作包S2-W1。",
+      "scheduling_status": "AWAITING_INDEPENDENT_REVIEW_AND_FOUNDER_DECISION",
+      "deferral_reason": "Read-only acceptance review; no implementation scheduled; founder/independent review pending."
+    },
+    {
+      "id": "S3-W2",
+      "name": "自动化工作流中心/n8n剩余工作",
+      "parent": "S3",
+      "stage": "S3",
+      "source": [
+        "docs/PROJECT_MASTER_PLAN.md#阶段6",
+        "docs/V3_ROADMAP_AND_COST.md",
+        "docs/review/AIC001_MINIMAL_EXECUTION_ROADMAP.md"
+      ],
+      "approved_scope": true,
+      "current_status": "NOT_IMPLEMENTED",
+      "formally_accepted": false,
+      "in_current_denominator": false,
+      "duplicate_of": null,
+      "dependencies": [
+        "S1",
+        "S2"
+      ],
+      "remaining_tasks": [
+        "n8n持久化/受支持分发与配置",
+        "完整核心工作流/API连接/日志/错误处理",
+        "备份恢复与限流等部署加固（待批准）",
+        "独立测试环境、S3-6正式测试集/独立审查/创始人验收"
+      ],
+      "test_requirements": "独立测试环境；实际n8n/工作流证据；不把设计/Mock当验收",
+      "independent_review_required": true,
+      "founder_approval_required": true,
+      "acceptance_criteria": "n8n实际运行/测试/日志/验收通过；阶段3正式验收",
+      "estimated_net_hours": [
+        32,
+        64
+      ],
+      "parallelizable": "conditional_yes",
+      "permissions_required": [
+        "software_install",
+        "source_write",
+        "test_execution",
+        "evidence_write"
+      ],
+      "security_risk": "medium",
+      "deliverable_files": [
+        "n8n配置/工作流/日志/测试报告"
+      ],
+      "risk_failure_handling": "安装/外部依赖/配置失败即停；不自动修；不写生产库",
+      "wbs_level": "L2",
+      "required_roles": "自动化/后端实现Worker（1）+ 独立审查",
+      "historical_acceptance_evidence": "A2/A3最小工作流、V3 step1/2历史验收；自动化中心未实现",
+      "planned_window": "NO WINDOW SELECTED — deferred unless founder resumes development and selects this single candidate track; S3 also needs S1 mapping + S2 final acceptance, S4 needs S1 mapping; acceptance not promised in this window.",
+      "founder_gate": "S1 mapping founder confirmation REQUIRED; S2 final acceptance REQUIRED; currently pending",
+      "dependency_notes": "不得依赖父级S3；S1/S2为前置；S1映射/S2最终验收未完成前不得绕过；需要独立测试环境/单独授权。",
+      "scheduling_status": "CANDIDATE_TRACK_ONLY_IF_FOUNDER_RESUMES_AND_SELECTS_S3_FIRST",
+      "deferral_reason": "Not selected/authorized; 32–64h cannot be committed together with S4 within the 80h forward envelope; requires S1 mapping + S2 final acceptance and separate environment/authorization.",
+      "notes": "S3 top-level has local isolated WF10 V2.2 evidence, but S3-W2 remains NOT_IMPLEMENTED and must not be marked implemented or accepted. Persistent deployment, backup/restore, rate limiting, complete core workflow scope, S3-6 formal stage test set, independent review and founder acceptance remain incomplete.",
+      "relation_to_latest_increment": "WF10 V2.2 is local top-level partial evidence (S3-1..S3-5 local tests only); it does not satisfy all S3-W2 remaining tasks."
+    },
+    {
+      "id": "S4-W3",
+      "name": "知识库实现",
+      "parent": "S4",
+      "stage": "S4",
+      "source": [
+        "docs/PROJECT_MASTER_PLAN.md#阶段7"
+      ],
+      "approved_scope": true,
+      "current_status": "PARTIALLY_IMPLEMENTED_NOT_ACCEPTED",
+      "formally_accepted": false,
+      "in_current_denominator": false,
+      "duplicate_of": null,
+      "dependencies": [
+        "S1"
+      ],
+      "remaining_tasks": [
+        "模型知识引用强制校验",
+        "最小知识前端",
+        "文件上传/二进制文档抽取",
+        "持久化审计（DB迁移需专项授权）",
+        "正式测试集/独立审查/创始人验收",
+        "live API部署与受控验收（需专项授权）"
+      ],
+      "test_requirements": "独立测试库；不污染a5最终测试；检索/权限/隔离测试",
+      "independent_review_required": true,
+      "founder_approval_required": true,
+      "acceptance_criteria": "知识库API/检索/调用测试通过并验收",
+      "estimated_net_hours": [
+        20,
+        40
+      ],
+      "parallelizable": "conditional_yes",
+      "permissions_required": [
+        "source_write",
+        "test_execution",
+        "db_write_if_authorized",
+        "evidence_write"
+      ],
+      "security_risk": "medium",
+      "deliverable_files": [
+        "知识库后端/测试/验收报告"
+      ],
+      "risk_failure_handling": "权限/数据隔离/检索测试失败即停；无自动回滚",
+      "wbs_level": "L2",
+      "required_roles": "知识库/后端实现Worker（1）+ 独立审查",
+      "historical_acceptance_evidence": "无（未实现）",
+      "planned_window": "NO WINDOW SELECTED — deferred unless founder resumes development and selects this single candidate track; S3 also needs S1 mapping + S2 final acceptance, S4 needs S1 mapping; acceptance not promised in this window.",
+      "founder_gate": "S1 mapping founder confirmation REQUIRED; currently pending",
+      "scheduling_status": "CANDIDATE_TRACK_ONLY_IF_FOUNDER_RESUMES_AND_SELECTS_S4_FIRST",
+      "deferral_reason": "Not selected/authorized; 20–40h local residual is the alternate candidate; requires S1 mapping; DB audit/deployment outside this planning window unless separately authorized.",
+      "notes": "Implemented local parts: knowledge document API, permission isolation, keyword search, structured audit, and four agent surfaces (manager plan, specialist run, manager summary, quality review). Model citation enforcement, minimum frontend, file upload/extraction, persistent audit, formal test set, independent review and founder acceptance remain incomplete; no live deployment.",
+      "relation_to_latest_increment": "S4 local increments are partial implementation evidence; S4-W3 is PARTIALLY_IMPLEMENTED_NOT_ACCEPTED, not accepted.",
+      "local_implementation_evidence": "See S4.local_implementation_evidence in this WBS; the evidence files and hashes are recorded there."
+    },
+    {
+      "id": "S5-W4",
+      "name": "八大部门最小可运行组织",
+      "parent": "S5",
+      "stage": "S5",
+      "source": [
+        "docs/PROJECT_MASTER_PLAN.md#组织",
+        "backend/src/ai_company/services/organization.py"
+      ],
+      "approved_scope": true,
+      "current_status": "PARTIALLY_IMPLEMENTED",
+      "formally_accepted": false,
+      "in_current_denominator": false,
+      "duplicate_of": null,
+      "dependencies": [
+        "S1"
+      ],
+      "remaining_tasks": [
+        "核对八大业务部门存在",
+        "逐部门建立责任主体映射表（优先现有角色/智能体；不默认新增5主管；不默认新增32专业角色；不虚构）",
+        "验证任务分配/执行/汇总/质量审核；权限/审计/测试/验收",
+        "任何无现有角色覆盖的部门先提交创始人决定；未确认前不宣称满足最低映射"
+      ],
+      "test_requirements": "八部门责任主体映射完整性检查：8/8均有可核验的责任主体且状态为已确认；幂等种子测试、权限/分配/质量审核测试；独立测试库",
+      "independent_review_required": true,
+      "founder_approval_required": true,
+      "acceptance_criteria": "八大业务部门全部存在；S5-W4责任主体映射表八行全部有真实、可核验的负责人或对应智能体，并由创始人确认责任范围和映射；任务分配/执行/汇总/质量审核可运行；测试/独立审查/创始人验收。任何候选、未覆盖、未确认状态不得通过；不得以不存在的角色充数；不默认新增5个部门主管或额外专业角色。",
+      "estimated_net_hours": [
+        8,
+        16
+      ],
+      "parallelizable": "conditional_yes",
+      "permissions_required": [
+        "source_write",
+        "test_execution",
+        "db_write_if_authorized",
+        "evidence_write"
+      ],
+      "security_risk": "medium",
+      "deliverable_files": [
+        "八部门责任主体映射表（8行；待创始人确认）",
+        "组织种子/权限矩阵/测试/验收报告"
+      ],
+      "risk_failure_handling": "现有角色无法覆盖部门时，标记NOT_COVERED_PENDING_FOUNDER_DECISION并停止该部门映射；不得虚构责任人或默认新增5主管/32角色；若需新增角色，另提范围/资源/授权，重估工时。",
+      "wbs_level": "L2",
+      "required_roles": "组织/后端实现Worker（1）+ 独立审查",
+      "historical_acceptance_evidence": "组织种子/阶段5相关证据；阶段5最终确认待补",
+      "planned_window": "DEFERRED beyond 2027-01-10 — not scheduled; see scheduling_status and deferral_reason",
+      "founder_gate": "S1 mapping founder confirmation REQUIRED; currently pending",
+      "estimate_status": "CONDITIONAL_NOT_CONFIRMED_LOW_CONFIDENCE",
+      "estimate_confidence": "LOW",
+      "estimate_basis": "保留8–16h仅作为“使用现有角色/责任人映射并做最小验证”的条件性估算；当前源码种子显示strategy由AI总经理归属、market_research/content_marketing已有部门主管，另五个业务部门的种子无直属责任主体。若创始人要求为这五部门新增角色或智能体，本估算不成立，须另批并重新估算。",
+      "department_mapping_status": "PLANNING_TEMPLATE_ONLY_NOT_RUNTIME_DB_VERIFIED_NOT_FOUNDER_ACCEPTED",
+      "mapping_acceptance_rule": "八部门全部有明确责任主体并记录后才满足最低组织映射验收；候选或未解决项的部门不得计为已映射。",
+      "runtime_organization_db_checked": false,
+      "mapping_source_evidence": [
+        "backend/src/ai_company/services/organization.py（种子；本轮只读，未连接DB）",
+        "backend/src/ai_company/services/specialist_catalog.py（专业角色；本轮只读）"
+      ],
+      "department_mapping_table": [
+        {
+          "department_id": "strategy",
+          "department_name": "战略与管理部",
+          "responsible_person_or_agent": {
+            "type": "agent",
+            "name": "AI总经理",
+            "slug": "ai-general-manager"
+          },
+          "responsibility_scope": "现有AI总经理职责为任务接收、理解、拆解、分配与结果汇总；种子将其部门归属为strategy。是否正式作为该部门责任主体待确认。",
+          "existing_role_can_cover": "候选可部分覆盖：AI总经理是全公司执行角色，不是专门部门主管；需创始人确认边界。",
+          "mapping_status": "CANDIDATE_ONLY_PENDING_FOUNDER_CONFIRMATION",
+          "unresolved_issue": "确认AI总经理是否正式担任战略与管理部责任主体或另指定现有角色；本轮不创建/修改智能体。"
+        },
+        {
+          "department_id": "market_research",
+          "department_name": "市场研究部",
+          "responsible_person_or_agent": {
+            "type": "agent",
+            "name": "市场研究部主管",
+            "slug": "head-market-research"
+          },
+          "responsibility_scope": "市场研究部主管；市场调研智能体（specialist-market-research）提供研究支持。",
+          "existing_role_can_cover": "种子已有明确部门主管候选；运行时DB是否存在/有效未核验；需创始人确认映射。",
+          "mapping_status": "CANDIDATE_ONLY_PENDING_FOUNDER_CONFIRMATION",
+          "unresolved_issue": "创始人确认该主管的部门责任主体身份、职责边界和权限；不得以候选冒充已确认。"
+        },
+        {
+          "department_id": "content_marketing",
+          "department_name": "内容营销部",
+          "responsible_person_or_agent": {
+            "type": "agent",
+            "name": "内容营销部主管",
+            "slug": "head-content-marketing"
+          },
+          "responsibility_scope": "内容营销部主管；内容策划、文案创作、图片视频创作智能体提供支持。",
+          "existing_role_can_cover": "种子已有明确部门主管候选；运行时DB是否存在/有效未核验；需创始人确认映射。",
+          "mapping_status": "CANDIDATE_ONLY_PENDING_FOUNDER_CONFIRMATION",
+          "unresolved_issue": "创始人确认该主管的部门责任主体身份、职责边界和权限；不得以候选冒充已确认。"
+        },
+        {
+          "department_id": "sales_customer_service",
+          "department_name": "销售与客服部",
+          "responsible_person_or_agent": null,
+          "responsibility_scope": "销售与客户服务；现有种子仅有部门定义，未提供该部门责任人或对应智能体。",
+          "existing_role_can_cover": "现有源码种子未见直属责任主体；不能判定为可覆盖。",
+          "mapping_status": "NOT_COVERED_PENDING_FOUNDER_DECISION",
+          "unresolved_issue": "需创始人决定由哪个既有角色兼任，或是否另行批准新增角色/智能体；不得默认新增主管/专业角色。"
+        },
+        {
+          "department_id": "product_rd",
+          "department_name": "产品研发部",
+          "responsible_person_or_agent": null,
+          "responsibility_scope": "产品研发；现有种子仅有部门定义，未提供该部门责任人或对应智能体。",
+          "existing_role_can_cover": "现有源码种子未见直属责任主体；技术与自动化中心角色不自动等同产品研发部；不能判定为可覆盖。",
+          "mapping_status": "NOT_COVERED_PENDING_FOUNDER_DECISION",
+          "unresolved_issue": "需创始人决定责任主体/是否另批新增；不得把支持中心角色在未获批时自动改派。"
+        },
+        {
+          "department_id": "operations",
+          "department_name": "运营管理部",
+          "responsible_person_or_agent": null,
+          "responsibility_scope": "运营管理；现有种子仅有部门定义，未提供该部门责任人或对应智能体。",
+          "existing_role_can_cover": "现有源码种子未见直属责任主体；不能判定为可覆盖。",
+          "mapping_status": "NOT_COVERED_PENDING_FOUNDER_DECISION",
+          "unresolved_issue": "需创始人决定由哪个既有角色兼任，或是否另行批准新增角色/智能体；不得默认新增。"
+        },
+        {
+          "department_id": "finance",
+          "department_name": "财务分析部",
+          "responsible_person_or_agent": null,
+          "responsibility_scope": "财务分析；现有种子仅有部门定义，未提供该部门责任人或对应智能体。",
+          "existing_role_can_cover": "现有源码种子未见直属责任主体；不能判定为可覆盖。",
+          "mapping_status": "NOT_COVERED_PENDING_FOUNDER_DECISION",
+          "unresolved_issue": "需创始人决定由哪个既有角色兼任，或是否另行批准新增角色/智能体；不得默认新增。"
+        },
+        {
+          "department_id": "hr_admin",
+          "department_name": "行政人事部",
+          "responsible_person_or_agent": null,
+          "responsibility_scope": "行政人事；现有种子仅有部门定义，未提供该部门责任人或对应智能体。",
+          "existing_role_can_cover": "现有源码种子未见直属责任主体；不能判定为可覆盖。",
+          "mapping_status": "NOT_COVERED_PENDING_FOUNDER_DECISION",
+          "unresolved_issue": "需创始人决定由哪个既有角色兼任，或是否另行批准新增角色/智能体；不得默认新增。"
+        }
+      ],
+      "scheduling_status": "DEFERRED_FOUNDER_ROLE_MAPPING_AND_CAPACITY",
+      "deferral_reason": "Deferred beyond 2027-01-10; five departments lack direct seed owners; 8–16h conditional and not in capacity commitment."
+    },
+    {
+      "id": "S6-W5",
+      "name": "管理后台剩余工作",
+      "parent": "S6",
+      "stage": "S6",
+      "source": [
+        "docs/PROJECT_MASTER_PLAN.md#阶段8",
+        "frontend/src/App.tsx"
+      ],
+      "approved_scope": true,
+      "current_status": "NOT_IMPLEMENTED",
+      "formally_accepted": false,
+      "in_current_denominator": false,
+      "duplicate_of": null,
+      "dependencies": [
+        "S1",
+        "S3",
+        "S4"
+      ],
+      "remaining_tasks": [
+        "登录/仪表盘/组织/智能体/任务/审批/日志/成本/审计页面",
+        "API对接/测试/验收"
+      ],
+      "test_requirements": "前端单测/类型/构建；独立测试API；审批/权限安全检查",
+      "independent_review_required": true,
+      "founder_approval_required": true,
+      "acceptance_criteria": "管理后台最小可用、测试通过、创始人验收",
+      "estimated_net_hours": [
+        40,
+        80
+      ],
+      "parallelizable": "conditional_yes_with_mock_contract",
+      "permissions_required": [
+        "source_write",
+        "test_execution",
+        "evidence_write"
+      ],
+      "security_risk": "medium",
+      "deliverable_files": [
+        "前端实现/测试/验收报告"
+      ],
+      "risk_failure_handling": "权限/审批绕过或UI重大缺陷即停；不降标准",
+      "wbs_level": "L2",
+      "required_roles": "前端/全栈实现Worker（1–2）+ 集成测试 + 独立审查",
+      "historical_acceptance_evidence": "无（未实现）",
+      "planned_window": "DEFERRED beyond 2027-01-10 — not scheduled; see scheduling_status and deferral_reason",
+      "founder_gate": "S1 mapping founder confirmation REQUIRED; S3/S4 acceptance REQUIRED; currently pending",
+      "scheduling_status": "DEFERRED_CAPACITY_AND_S3_S4_GATE",
+      "deferral_reason": "Deferred beyond 2027-01-10; 40–80h plus S3/S4 acceptance gates."
+    },
+    {
+      "id": "S7-A5-D5-2",
+      "name": "D5-2 日志配置与脱敏",
+      "parent": "S7",
+      "stage": "S7",
+      "source": [
+        "docs/review/AIC001_A5_BASIC_LOGGING_HEALTH_PLAN_02_20261229/AIC001_A5_FINAL_PLAN_AND_FOUNDER_DECISION_RECORD_20261229.md",
+        "docs/review/AIC001_A5_BASIC_LOGGING_HEALTH_PLAN_02_20261229/AIC001_A5_D5_2_LOGGING_REDACTION_IMPLEMENTATION_APPLICATION_FINAL_20261229.md"
+      ],
+      "approved_scope": true,
+      "current_status": "NOT_AUTHORIZED_NOT_IMPLEMENTED",
+      "formally_accepted": false,
+      "in_current_denominator": false,
+      "duplicate_of": null,
+      "dependencies": [],
+      "remaining_tasks": [
+        "JSONL日志/脱敏/轮转/单writer/Uvicorn策略实现与测试"
+      ],
+      "test_requirements": "日志脱敏sentinel、权限、轮转、单writer、Uvicorn测试；a5/临时目录；不写I-6旧日志",
+      "independent_review_required": true,
+      "founder_approval_required": true,
+      "acceptance_criteria": "D5-2测试/证据/验收通过；默认禁用；D5-6启用另行授权",
+      "estimated_net_hours": [
+        4,
+        8
+      ],
+      "parallelizable": "no_serial_shared_worker_py_config",
+      "permissions_required": [
+        "source_write",
+        "test_execution",
+        "evidence_write"
+      ],
+      "security_risk": "high",
+      "deliverable_files": [
+        "D5-2源码/测试/报告"
+      ],
+      "risk_failure_handling": "泄密/权限/测试失败即停；不回退旧日志；不自动修",
+      "wbs_level": "L2",
+      "scope_decision": "AIC001-FOUNDER-SCOPE-DECISION-01 明确纳入本次A5范围",
+      "required_roles": "A5/安全 Worker（1）",
+      "historical_acceptance_evidence": "无（未授权/未见实现）",
+      "planned_window": "DEFERRED beyond 2027-01-10 — not scheduled; see scheduling_status and deferral_reason",
+      "parallel_note": "与D5-3/D5-4共享worker.py/config，不得并行；与P2-D不同源文件可否并行仍需独立工作区/测试环境，当前未具备。",
+      "external_prerequisites": [
+        "D5-1历史验收",
+        "A5 D1–D4创始人决定"
+      ],
+      "scheduling_status": "DEFERRED_NOT_AUTHORIZED",
+      "deferral_reason": "Deferred; D5-2 implementation is not authorized; no window is granted by this plan."
+    },
+    {
+      "id": "S7-A5-D5-3",
+      "name": "D5-3 Worker启动机制",
+      "parent": "S7",
+      "stage": "S7",
+      "source": [
+        "docs/review/AIC001_A5_BASIC_LOGGING_HEALTH_PLAN_02_20261229/AIC001_A5_FINAL_PLAN_AND_FOUNDER_DECISION_RECORD_20261229.md"
+      ],
+      "approved_scope": true,
+      "current_status": "NOT_AUTHORIZED_NOT_IMPLEMENTED",
+      "formally_accepted": false,
+      "in_current_denominator": false,
+      "duplicate_of": null,
+      "dependencies": [
+        "S7-A5-D5-2"
+      ],
+      "remaining_tasks": [
+        "可选最小常驻Worker/advisory lock/信号退出实现与测试"
+      ],
+      "test_requirements": "单实例锁、无锁退出、信号/停止、测试环境；不改Task语义",
+      "independent_review_required": true,
+      "founder_approval_required": true,
+      "acceptance_criteria": "D5-3/D1行为测试/证据/验收通过",
+      "estimated_net_hours": [
+        4,
+        8
+      ],
+      "parallelizable": "no_serial_shared_worker_py_config",
+      "permissions_required": [
+        "source_write",
+        "test_execution",
+        "evidence_write"
+      ],
+      "security_risk": "high",
+      "deliverable_files": [
+        "worker.py/config/测试/报告"
+      ],
+      "risk_failure_handling": "锁/进程/状态异常即停；不自动重试/恢复",
+      "wbs_level": "L2",
+      "scope_decision": "AIC001-FOUNDER-SCOPE-DECISION-01 明确纳入本次A5范围",
+      "required_roles": "A5/安全 Worker（1）",
+      "historical_acceptance_evidence": "无（未授权/未见实现）",
+      "planned_window": "DEFERRED beyond 2027-01-10 — not scheduled; see scheduling_status and deferral_reason",
+      "parallel_note": "D5-2→D5-3→D5-4串行；不得独立并行。",
+      "external_prerequisites": [
+        "D5-1历史验收",
+        "D5-3数据库目标待创始人确认：a2_worker_test为任务标记，不是数据库"
+      ],
+      "db_target": "UNVERIFIED / PENDING FOUNDER DECISION. a2_worker_test is a Task input marker, not a database. Historical A2 test DB aic001_a2_test; production aic001_min and a5_test must not be assumed/used for D5-3 without explicit approval.",
+      "scheduling_status": "DEFERRED_NOT_AUTHORIZED",
+      "deferral_reason": "Deferred; D5-3 not authorized and DB target is UNVERIFIED/pending founder decision."
+    },
+    {
+      "id": "S7-A5-D5-4",
+      "name": "D5-4 心跳实现",
+      "parent": "S7",
+      "stage": "S7",
+      "source": [
+        "docs/review/AIC001_A5_BASIC_LOGGING_HEALTH_PLAN_02_20261229/AIC001_A5_FINAL_PLAN_AND_FOUNDER_DECISION_RECORD_20261229.md"
+      ],
+      "approved_scope": true,
+      "current_status": "NOT_AUTHORIZED_NOT_IMPLEMENTED",
+      "formally_accepted": false,
+      "in_current_denominator": false,
+      "duplicate_of": null,
+      "dependencies": [
+        "S7-A5-D5-3"
+      ],
+      "remaining_tasks": [
+        "心跳写入/原子写/权限/身份/测试"
+      ],
+      "test_requirements": "独立测试目录；原子写/权限/读写一致性；不写真实runtime直至启用",
+      "independent_review_required": true,
+      "founder_approval_required": true,
+      "acceptance_criteria": "D5-4测试/证据/验收通过",
+      "estimated_net_hours": [
+        4,
+        6
+      ],
+      "parallelizable": "no_serial_shared_worker_py_config",
+      "permissions_required": [
+        "source_write",
+        "test_execution",
+        "evidence_write"
+      ],
+      "security_risk": "medium",
+      "deliverable_files": [
+        "心跳写入实现/测试/报告"
+      ],
+      "risk_failure_handling": "权限/原子写失败即停；不假绿",
+      "wbs_level": "L2",
+      "scope_decision": "AIC001-FOUNDER-SCOPE-DECISION-01 明确纳入本次A5范围",
+      "required_roles": "A5/安全 Worker（1）",
+      "historical_acceptance_evidence": "无（未授权/未见实现）",
+      "planned_window": "DEFERRED beyond 2027-01-10 — not scheduled; see scheduling_status and deferral_reason",
+      "external_prerequisites": [
+        "D5-1 reader"
+      ],
+      "scheduling_status": "DEFERRED_NOT_AUTHORIZED",
+      "deferral_reason": "Deferred; D5-4 not authorized."
+    },
+    {
+      "id": "S7-A5-D5-5",
+      "name": "D5-5 数据库迁移状态核对及闭环",
+      "parent": "S7",
+      "stage": "S7",
+      "source": [
+        "docs/review/AIC001_A5_BASIC_LOGGING_HEALTH_PLAN_02_20261229/AIC001_A5_FINAL_PLAN_AND_FOUNDER_DECISION_RECORD_20261229.md"
+      ],
+      "approved_scope": true,
+      "current_status": "NOT_AUTHORIZED_STATUS_CLOSURE",
+      "formally_accepted": false,
+      "in_current_denominator": false,
+      "duplicate_of": null,
+      "dependencies": [],
+      "remaining_tasks": [
+        "核对A5历史D2决定：独立心跳文件；不新增DB表、不执行0004",
+        "D5-5单独获批后，只读核对迁移head/当前schema/无0004/无新表证据",
+        "完成D5-5状态核对与A5闭环记录；不得记0h"
+      ],
+      "test_requirements": "只读核对；不执行0004；不创建worker_heartbeats表；若提出新数据库方案必须重开D2并另行授权",
+      "independent_review_required": false,
+      "founder_approval_required": true,
+      "acceptance_criteria": "D5-5单独获批后，只读核对D2历史决定与当前迁移/表状态，确认无0004/无新增表/无隐藏schema变更，并形成状态与证据闭环；保留0.5–1h净工时；D2历史决定存在不等于D5-5已完成；最终由S7-A5-FINAL及创始人正式验收。",
+      "estimated_net_hours": [
+        0.5,
+        1
+      ],
+      "parallelizable": "read_only_can_parallel_with_approval",
+      "permissions_required": [
+        "read_only",
+        "document_write"
+      ],
+      "security_risk": "low",
+      "deliverable_files": [
+        "A5状态记录"
+      ],
+      "risk_failure_handling": "不得仅因不迁移记0h；须完成D5-5只读核对/闭环；如创始人改变D2走数据库表，必须重开决定、重估工时并另行批准0004/备份/回滚。",
+      "wbs_level": "L2",
+      "scope_decision": "AIC001-FOUNDER-SCOPE-DECISION-01 明确纳入本次A5范围",
+      "required_roles": "治理/文档 Worker（只读核对）",
+      "historical_acceptance_evidence": "A5历史D2决定（独立心跳文件/无0004）；D5-5未授权、未见独立验收",
+      "planned_window": "2027-01-02 execution (only if D5-5 separately authorized); 2027-01-03 verification/review; 2027-01-05 founder decision; no D5-5 work on 2027-01-01 or 2027-01-04",
+      "external_prerequisites": [
+        {
+          "id": "D2",
+          "name": "D2最终决定：独立心跳文件；不新增DB表、不执行0004",
+          "status": "FOUNDER_DECISION_RECORDED_HISTORICALLY",
+          "source": "docs/review/AIC001_A5_BASIC_LOGGING_HEALTH_PLAN_02_20261229/AIC001_A5_FINAL_PLAN_AND_FOUNDER_DECISION_RECORD_20261229.md#§4",
+          "sha256": "505706dd5fa9b0cc9a378a4634393f1056cd3b305311f6e90423d63460357dc7",
+          "decision_context": "A5 历史D2决定（心跳存储）"
+        },
+        {
+          "id": "D5-5_SEPARATE_AUTHORIZATION",
+          "name": "D5-5只读核对/闭环的单独实施授权",
+          "status": "NOT_AUTHORIZED"
+        }
+      ],
+      "d2_decision_reference": {
+        "decision_id": "D2",
+        "decision_context": "A5 历史D2决定（心跳存储）",
+        "decision_name": "D2最终决定：独立心跳文件；不新增DB表、不执行0004",
+        "decision_status": "FOUNDER_DECISION_RECORDED_HISTORICALLY",
+        "decision_date_context": "A5 2026-12-29最终方案记录",
+        "source": "docs/review/AIC001_A5_BASIC_LOGGING_HEALTH_PLAN_02_20261229/AIC001_A5_FINAL_PLAN_AND_FOUNDER_DECISION_RECORD_20261229.md",
+        "section": "§4",
+        "source_sha256": "505706dd5fa9b0cc9a378a4634393f1056cd3b305311f6e90423d63460357dc7",
+        "corroborating_sources": [
+          {
+            "path": "docs/review/AIC001_A5_BASIC_LOGGING_HEALTH_PLAN_02_20261229/AIC001_A5_FINAL_VERIFICATION_RESULT_REPORT_20261229.md",
+            "sha256": "40868b42d1211893a65d0af4296c3f809a7fed013d67889db075934d5fe6f751",
+            "note": "记载D2=独立心跳文件、不建表、不执行0004"
+          },
+          {
+            "path": "docs/review/AIC001_A5_BASIC_LOGGING_HEALTH_PLAN_02_20261229/AIC001_A5_D5_PACKAGE_STATUS_20261229.md",
+            "sha256": "c3d1debdaaf327f0c73d01e7853fe308995de53265dc7cc6541c7e21df1707fd",
+            "note": "记载D5-5未授权且当前方案不需要0004；D2采用文件方案"
+          }
+        ],
+        "used_by": "S7-A5-D5-5（只读核对及闭环）",
+        "limits": "本决定不代表D5-5已完成、已授权或已正式验收；如改走数据库表/0004必须重开决定并另行授权。",
+        "no_schema_change_scope": "独立心跳文件方案，不新增worker_heartbeats表，不执行0004迁移；D5-5仍须完成只读状态核对与闭环，工时0.5–1h。"
+      },
+      "d2_decision_id": "D2",
+      "d2_decision_name": "D2最终决定：独立心跳文件；不新增DB表、不执行0004",
+      "d2_decision_source": "docs/review/AIC001_A5_BASIC_LOGGING_HEALTH_PLAN_02_20261229/AIC001_A5_FINAL_PLAN_AND_FOUNDER_DECISION_RECORD_20261229.md#§4",
+      "d2_decision_status": "FOUNDER_DECISION_RECORDED_HISTORICALLY",
+      "scheduling_status": "PLANNED_ONLY_IF_D5_5_SEPARATELY_AUTHORIZED",
+      "deferral_reason": "Planned window is conditional and does not change NOT_AUTHORIZED_STATUS_CLOSURE; see planned_windows.",
+      "planned_windows_202701": {
+        "authorization_status_at_planning": "NOT_AUTHORIZED_STATUS_CLOSURE",
+        "status_check": {
+          "date": "2027-01-02",
+          "window": "execution window, only if D5-5 separate authorization is granted before start",
+          "work": "read-only status check and closure evidence (0.5–1h total)",
+          "do_not_start_if": "No explicit D5-5 authorization, ambiguous scope, or no approved read-only target."
+        },
+        "implementation_window": {
+          "date": "2027-01-02",
+          "note": "D5-5 is read-only; no schema/DB/service changes. This is the only execution window."
+        },
+        "verification_review": {
+          "date": "2027-01-03",
+          "work": "Harness read-only re-check of evidence and closure draft; no new execution."
+        },
+        "founder_approval_node": {
+          "date": "2027-01-05",
+          "work": "Founder decides closure/next steps; no new D5-5 work; status changes only after explicit founder decision."
+        },
+        "no_activity_dates": [
+          "2027-01-01",
+          "2027-01-04"
+        ],
+        "stop_conditions": [
+          "Not authorized before the 1/2 window start -> do not start; status remains NOT_AUTHORIZED_STATUS_CLOSURE.",
+          "Unexpected migration/table/schema discrepancy -> stop, preserve read-only evidence, no remediation/closure, return to founder.",
+          "Any request to modify DB, migration, permissions, service or budget -> stop; separate approval required.",
+          "No automatic rescheduling or automatic approval if the window is missed."
+        ],
+        "status_change_rule": "Planning this window does not authorize D5-5 or change its WBS status; any closure requires separate authorization, evidence and founder decision."
+      }
+    },
+    {
+      "id": "S7-A5-D5-6",
+      "name": "D5-6 服务重启与新日志切换",
+      "parent": "S7",
+      "stage": "S7",
+      "source": [
+        "docs/review/AIC001_A5_BASIC_LOGGING_HEALTH_PLAN_02_20261229/AIC001_A5_FINAL_PLAN_AND_FOUNDER_DECISION_RECORD_20261229.md"
+      ],
+      "approved_scope": true,
+      "current_status": "NOT_AUTHORIZED_NOT_IMPLEMENTED",
+      "formally_accepted": false,
+      "in_current_denominator": false,
+      "duplicate_of": null,
+      "dependencies": [
+        "S7-A5-D5-2",
+        "S7-A5-D5-3",
+        "S7-A5-D5-4"
+      ],
+      "remaining_tasks": [
+        "服务重启/新日志启用/旧日志保护"
+      ],
+      "test_requirements": "批准窗口；I-6日志不变；服务健康；证据",
+      "independent_review_required": true,
+      "founder_approval_required": true,
+      "acceptance_criteria": "D5-6单独授权/重启/日志切换/验收",
+      "estimated_net_hours": [
+        2,
+        4
+      ],
+      "parallelizable": "no_service_serial_after_D5-2-3-4",
+      "permissions_required": [
+        "service_restart",
+        "config_write",
+        "evidence_write"
+      ],
+      "security_risk": "high",
+      "deliverable_files": [
+        "重启/日志切换证据"
+      ],
+      "risk_failure_handling": "失败即停；不自动重启/回滚；保留I-6日志",
+      "wbs_level": "L2",
+      "scope_decision": "AIC001-FOUNDER-SCOPE-DECISION-01 明确纳入本次A5范围",
+      "required_roles": "治理/运维 Worker（服务窗口）+ 独立审查",
+      "historical_acceptance_evidence": "无（未授权/未见实现）",
+      "planned_window": "DEFERRED beyond 2027-01-10 — not scheduled; see scheduling_status and deferral_reason",
+      "external_prerequisites": [
+        "服务窗口/单独授权"
+      ],
+      "scheduling_status": "DEFERRED_NOT_AUTHORIZED",
+      "deferral_reason": "Deferred; D5-6 service restart/log switch requires D5-2/3/4 and separate authorization."
+    },
+    {
+      "id": "P2D-S1",
+      "name": "P2-D S1 创建受限runner角色（历史已验收）",
+      "parent": "S7",
+      "stage": "S7",
+      "source": [
+        "P2-D综合方案",
+        "S1验收记录"
+      ],
+      "approved_scope": true,
+      "current_status": "ACCEPTED",
+      "formally_accepted": true,
+      "in_current_denominator": false,
+      "duplicate_of": null,
+      "dependencies": [],
+      "remaining_tasks": [],
+      "test_requirements": "历史证据复核，不重做",
+      "independent_review_required": true,
+      "founder_approval_required": "已验收历史",
+      "acceptance_criteria": "S1正式验收",
+      "estimated_net_hours": [
+        0,
+        0
+      ],
+      "parallelizable": "not_applicable",
+      "permissions_required": [
+        "read_only"
+      ],
+      "security_risk": "medium",
+      "deliverable_files": [
+        "S1验收记录"
+      ],
+      "risk_failure_handling": "不改写历史",
+      "wbs_level": "L2",
+      "scope_decision": "AIC001-FOUNDER-SCOPE-DECISION-01 明确纳入本次A5范围",
+      "required_roles": "治理/安全 Worker（历史已验收）",
+      "historical_acceptance_evidence": "S1 正式验收记录（已验收）",
+      "p2d_node": "S1",
+      "scheduling_status": "HISTORICAL_RECORD_PRESERVED_NOT_IN_REMAINING",
+      "deferral_reason": "Historical accepted record retained; no new action in this plan.",
+      "planned_window": "HISTORICAL — no new window"
+    },
+    {
+      "id": "P2D-S2",
+      "name": "P2-D S2 最终只读S2-5验收/节点关闭",
+      "parent": "S7",
+      "stage": "S7",
+      "source": [
+        "P2-D综合方案",
+        "S2-5 SQL协议",
+        "S2-3正式验收记录"
+      ],
+      "approved_scope": true,
+      "current_status": "NOT_AUTHORIZED",
+      "formally_accepted": false,
+      "in_current_denominator": false,
+      "duplicate_of": null,
+      "dependencies": [
+        "P2D-S1"
+      ],
+      "remaining_tasks": [
+        "只读G0/目标矩阵/回归/证据"
+      ],
+      "test_requirements": "只读a5；不执行DDL/DML；不改权限/服务",
+      "independent_review_required": true,
+      "founder_approval_required": true,
+      "acceptance_criteria": "S2最终只读验收通过；S2节点关闭",
+      "estimated_net_hours": [
+        2,
+        3
+      ],
+      "parallelizable": "no_governance_serial",
+      "permissions_required": [
+        "db_read_only"
+      ],
+      "security_risk": "medium",
+      "deliverable_files": [
+        "S2-5只读证据"
+      ],
+      "risk_failure_handling": "漂移即停；不自动修复",
+      "wbs_level": "L2",
+      "scope_decision": "AIC001-FOUNDER-SCOPE-DECISION-01 明确纳入本次A5范围",
+      "required_roles": "治理/数据库安全 Worker（1）",
+      "historical_acceptance_evidence": "S2-1/S2-2/S2-3/S2-4主线验收记录；S2-5未授权",
+      "planned_window": "DEFERRED beyond 2027-01-10 — not scheduled; see scheduling_status and deferral_reason",
+      "p2d_node": "S2",
+      "dependency_notes": "S2-1/S2-2/S2-3/S2-4 历史已验收；P2D-S2执行S2-5只读最终验收",
+      "scheduling_status": "DEFERRED_NOT_AUTHORIZED",
+      "deferral_reason": "Deferred; P2-D nodes require separate authorizations."
+    },
+    {
+      "id": "P2D-S3",
+      "name": "P2-D S3 设置SCRAM密码（仍NOLOGIN）",
+      "parent": "S7",
+      "stage": "S7",
+      "source": [
+        "P2-D综合方案"
+      ],
+      "approved_scope": true,
+      "current_status": "NOT_AUTHORIZED",
+      "formally_accepted": false,
+      "in_current_denominator": false,
+      "duplicate_of": null,
+      "dependencies": [
+        "P2D-S2"
+      ],
+      "remaining_tasks": [
+        "runner SCRAM密码设置/布尔验证"
+      ],
+      "test_requirements": "只读验证；无密码泄漏；角色仍NOLOGIN",
+      "independent_review_required": true,
+      "founder_approval_required": true,
+      "acceptance_criteria": "S3验收；仍不可登录",
+      "estimated_net_hours": [
+        1,
+        2
+      ],
+      "parallelizable": "no_governance_serial",
+      "permissions_required": [
+        "db_role_password_write"
+      ],
+      "security_risk": "high",
+      "deliverable_files": [
+        "S3证据"
+      ],
+      "risk_failure_handling": "认证/写入失败即停；不启用LOGIN；不泄密",
+      "wbs_level": "L2",
+      "scope_decision": "AIC001-FOUNDER-SCOPE-DECISION-01 明确纳入本次A5范围",
+      "required_roles": "治理/数据库安全 Worker（1）",
+      "historical_acceptance_evidence": "无（未授权/未实施）",
+      "planned_window": "DEFERRED beyond 2027-01-10 — not scheduled; see scheduling_status and deferral_reason",
+      "p2d_node": "S3",
+      "scheduling_status": "DEFERRED_NOT_AUTHORIZED",
+      "deferral_reason": "Deferred; P2-D nodes require separate authorizations."
+    },
+    {
+      "id": "P2D-S4a",
+      "name": "P2-D S4a HBA编辑与解析",
+      "parent": "S7",
+      "stage": "S7",
+      "source": [
+        "P2-D综合方案"
+      ],
+      "approved_scope": true,
+      "current_status": "NOT_AUTHORIZED",
+      "formally_accepted": false,
+      "in_current_denominator": false,
+      "duplicate_of": null,
+      "dependencies": [
+        "P2D-S3"
+      ],
+      "remaining_tasks": [
+        "HBA备份/受限规则/解析"
+      ],
+      "test_requirements": "HBA规则/顺序/无语法错误；不reload",
+      "independent_review_required": true,
+      "founder_approval_required": true,
+      "acceptance_criteria": "S4a验收；未reload",
+      "estimated_net_hours": [
+        2,
+        3
+      ],
+      "parallelizable": "no_governance_serial",
+      "permissions_required": [
+        "hba_write"
+      ],
+      "security_risk": "high",
+      "deliverable_files": [
+        "HBA备份/规则/解析证据"
+      ],
+      "risk_failure_handling": "语法/来源/规则异常即停；不reload",
+      "wbs_level": "L2",
+      "scope_decision": "AIC001-FOUNDER-SCOPE-DECISION-01 明确纳入本次A5范围",
+      "required_roles": "治理/HBA安全 Worker（1）",
+      "historical_acceptance_evidence": "无（未授权/未实施）",
+      "planned_window": "DEFERRED beyond 2027-01-10 — not scheduled; see scheduling_status and deferral_reason",
+      "p2d_node": "S4a",
+      "scheduling_status": "DEFERRED_NOT_AUTHORIZED",
+      "deferral_reason": "Deferred; P2-D nodes require separate authorizations."
+    },
+    {
+      "id": "P2D-S4b",
+      "name": "P2-D S4b HBA reload与验证",
+      "parent": "S7",
+      "stage": "S7",
+      "source": [
+        "P2-D综合方案"
+      ],
+      "approved_scope": true,
+      "current_status": "NOT_AUTHORIZED",
+      "formally_accepted": false,
+      "in_current_denominator": false,
+      "duplicate_of": null,
+      "dependencies": [
+        "P2D-S4a"
+      ],
+      "remaining_tasks": [
+        "单独批准后reload/验证加载"
+      ],
+      "test_requirements": "加载时间/规则/hash/无错误；不重启PostgreSQL",
+      "independent_review_required": true,
+      "founder_approval_required": true,
+      "acceptance_criteria": "S4b验收；规则实际生效",
+      "estimated_net_hours": [
+        1,
+        2
+      ],
+      "parallelizable": "no_governance_serial",
+      "permissions_required": [
+        "hba_reload"
+      ],
+      "security_risk": "high",
+      "deliverable_files": [
+        "reload/配置加载证据"
+      ],
+      "risk_failure_handling": "reload失败即停；不启用LOGIN；按批准回滚",
+      "wbs_level": "L2",
+      "scope_decision": "AIC001-FOUNDER-SCOPE-DECISION-01 明确纳入本次A5范围",
+      "required_roles": "治理/HBA安全 Worker（1）",
+      "historical_acceptance_evidence": "无（未授权/未实施）",
+      "planned_window": "DEFERRED beyond 2027-01-10 — not scheduled; see scheduling_status and deferral_reason",
+      "p2d_node": "S4b",
+      "scheduling_status": "DEFERRED_NOT_AUTHORIZED",
+      "deferral_reason": "Deferred; P2-D nodes require separate authorizations."
+    },
+    {
+      "id": "P2D-S5",
+      "name": "P2-D S5 启用runner LOGIN",
+      "parent": "S7",
+      "stage": "S7",
+      "source": [
+        "P2-D综合方案"
+      ],
+      "approved_scope": true,
+      "current_status": "NOT_AUTHORIZED",
+      "formally_accepted": false,
+      "in_current_denominator": false,
+      "duplicate_of": null,
+      "dependencies": [
+        "P2D-S4b"
+      ],
+      "remaining_tasks": [
+        "ALTER ROLE LOGIN/属性验证"
+      ],
+      "test_requirements": "属性/HBA/ACL未变；无S6自动启动",
+      "independent_review_required": true,
+      "founder_approval_required": true,
+      "acceptance_criteria": "S5验收；仅预期属性变更",
+      "estimated_net_hours": [
+        1,
+        1
+      ],
+      "parallelizable": "no_governance_serial",
+      "permissions_required": [
+        "db_role_write"
+      ],
+      "security_risk": "high",
+      "deliverable_files": [
+        "S5证据"
+      ],
+      "risk_failure_handling": "属性/HBA/ACL异常即停；不进入S6",
+      "wbs_level": "L2",
+      "scope_decision": "AIC001-FOUNDER-SCOPE-DECISION-01 明确纳入本次A5范围",
+      "required_roles": "治理/角色安全 Worker（1）",
+      "historical_acceptance_evidence": "无（未授权/未实施）",
+      "planned_window": "DEFERRED beyond 2027-01-10 — not scheduled; see scheduling_status and deferral_reason",
+      "p2d_node": "S5",
+      "scheduling_status": "DEFERRED_NOT_AUTHORIZED",
+      "deferral_reason": "Deferred; P2-D nodes require separate authorizations."
+    },
+    {
+      "id": "P2D-S6",
+      "name": "P2-D S6 无密码DSN+passfile两Engine验证H01",
+      "parent": "S7",
+      "stage": "S7",
+      "source": [
+        "P2-D综合方案",
+        "P2-C passfile方案"
+      ],
+      "approved_scope": true,
+      "current_status": "NOT_AUTHORIZED",
+      "formally_accepted": false,
+      "in_current_denominator": false,
+      "duplicate_of": null,
+      "dependencies": [
+        "P2D-S5"
+      ],
+      "remaining_tasks": [
+        "临时passfile/直接Engine/TestClient Engine验证/清理"
+      ],
+      "test_requirements": "仅a5；不连接aic001_min；无密码入env/日志/argv；清理",
+      "independent_review_required": true,
+      "founder_approval_required": true,
+      "acceptance_criteria": "S6两Engine认证/清理验收；H01结论",
+      "estimated_net_hours": [
+        3,
+        5
+      ],
+      "parallelizable": "no_governance_serial",
+      "permissions_required": [
+        "db_auth_test",
+        "temp_passfile_write",
+        "test_execution"
+      ],
+      "security_risk": "high",
+      "deliverable_files": [
+        "S6证据/H01结论"
+      ],
+      "risk_failure_handling": "任一Engine/路径/清理失败即停；不放宽权限",
+      "wbs_level": "L2",
+      "scope_decision": "AIC001-FOUNDER-SCOPE-DECISION-01 明确纳入本次A5范围",
+      "required_roles": "治理/认证测试 Worker（1）",
+      "historical_acceptance_evidence": "无（未授权/未实施）",
+      "planned_window": "DEFERRED beyond 2027-01-10 — not scheduled; see scheduling_status and deferral_reason",
+      "p2d_node": "S6",
+      "scheduling_status": "DEFERRED_NOT_AUTHORIZED",
+      "deferral_reason": "Deferred; P2-D nodes require separate authorizations."
+    },
+    {
+      "id": "P2D-S7",
+      "name": "P2-D S7 外部测试监督器",
+      "parent": "S7",
+      "stage": "S7",
+      "source": [
+        "P2-D综合方案"
+      ],
+      "approved_scope": true,
+      "current_status": "NOT_AUTHORIZED",
+      "formally_accepted": false,
+      "in_current_denominator": false,
+      "duplicate_of": null,
+      "dependencies": [
+        "P2D-S6"
+      ],
+      "remaining_tasks": [
+        "监督器实现/自测（超时/信号/进程组/残留/管道/清理）"
+      ],
+      "test_requirements": "自测覆盖正常/失败/skip/超时/信号/残留/清理；不自动重试",
+      "independent_review_required": true,
+      "founder_approval_required": true,
+      "acceptance_criteria": "S7验收；不修改53测试",
+      "estimated_net_hours": [
+        6,
+        10
+      ],
+      "parallelizable": "no_governance_serial",
+      "permissions_required": [
+        "source_write",
+        "test_execution",
+        "evidence_write"
+      ],
+      "security_risk": "medium",
+      "deliverable_files": [
+        "监督器源码/自测/报告"
+      ],
+      "risk_failure_handling": "自测失败即停；不调宽超时/不skip",
+      "wbs_level": "L2",
+      "scope_decision": "AIC001-FOUNDER-SCOPE-DECISION-01 明确纳入本次A5范围",
+      "required_roles": "监督器实现 Worker（1）+ 独立审查",
+      "historical_acceptance_evidence": "无（未授权/未实施）",
+      "planned_window": "DEFERRED beyond 2027-01-10 — not scheduled; see scheduling_status and deferral_reason",
+      "p2d_node": "S7",
+      "scheduling_status": "DEFERRED_NOT_AUTHORIZED",
+      "deferral_reason": "Deferred; P2-D nodes require separate authorizations."
+    },
+    {
+      "id": "P2D-S8",
+      "name": "P2-D S8 最终测试前门禁",
+      "parent": "S7",
+      "stage": "S7",
+      "source": [
+        "P2-D综合方案"
+      ],
+      "approved_scope": true,
+      "current_status": "NOT_AUTHORIZED",
+      "formally_accepted": false,
+      "in_current_denominator": false,
+      "duplicate_of": null,
+      "dependencies": [
+        "P2D-S1",
+        "P2D-S2",
+        "P2D-S3",
+        "P2D-S4a",
+        "P2D-S4b",
+        "P2D-S5",
+        "P2D-S6",
+        "P2D-S7"
+      ],
+      "remaining_tasks": [
+        "12项只读门禁/审查/证据"
+      ],
+      "test_requirements": "仅a5/runner；控制面只读HBA核验；任一失败拒绝pytest",
+      "independent_review_required": true,
+      "founder_approval_required": true,
+      "acceptance_criteria": "S8全部门禁通过；不自动运行E1",
+      "estimated_net_hours": [
+        2,
+        4
+      ],
+      "parallelizable": "no_governance_serial",
+      "permissions_required": [
+        "read_only",
+        "evidence_write"
+      ],
+      "security_risk": "high",
+      "deliverable_files": [
+        "S8门禁证据"
+      ],
+      "risk_failure_handling": "任一不满足即不启动pytest；不自动修",
+      "wbs_level": "L2",
+      "scope_decision": "AIC001-FOUNDER-SCOPE-DECISION-01 明确纳入本次A5范围",
+      "required_roles": "治理/门禁 Worker（1）",
+      "historical_acceptance_evidence": "无（未授权/未实施）",
+      "planned_window": "DEFERRED beyond 2027-01-10 — not scheduled; see scheduling_status and deferral_reason",
+      "p2d_node": "S8",
+      "scheduling_status": "DEFERRED_NOT_AUTHORIZED",
+      "deferral_reason": "Deferred; P2-D nodes require separate authorizations."
+    },
+    {
+      "id": "P2D-E1",
+      "name": "P2-D E1 最终53案例单进程执行",
+      "parent": "S7",
+      "stage": "S7",
+      "source": [
+        "P2-D综合方案"
+      ],
+      "approved_scope": true,
+      "current_status": "NOT_AUTHORIZED",
+      "formally_accepted": false,
+      "in_current_denominator": false,
+      "duplicate_of": null,
+      "dependencies": [
+        "P2D-S8"
+      ],
+      "remaining_tasks": [
+        "单进程53项/后置检查/证据"
+      ],
+      "test_requirements": "53 executed/53 passed/0 skip/无残留；不重跑A4 142",
+      "independent_review_required": true,
+      "founder_approval_required": true,
+      "acceptance_criteria": "E1通过；后置检查通过",
+      "estimated_net_hours": [
+        2,
+        4
+      ],
+      "parallelizable": "no_final_test_serial",
+      "permissions_required": [
+        "test_execution",
+        "evidence_write"
+      ],
+      "security_risk": "high",
+      "deliverable_files": [
+        "E1 JUnit/输出/后置证据"
+      ],
+      "risk_failure_handling": "失败/skip/超时/残留即停；分组不替代最终结果",
+      "wbs_level": "L2",
+      "scope_decision": "AIC001-FOUNDER-SCOPE-DECISION-01 明确纳入本次A5范围",
+      "required_roles": "治理/测试 Worker（1）",
+      "historical_acceptance_evidence": "无（未授权/未实施）",
+      "planned_window": "DEFERRED beyond 2027-01-10 — not scheduled; see scheduling_status and deferral_reason",
+      "p2d_node": "E1",
+      "historical_test_plan_note": "历史D5-7测试计划仅覆盖D5-1 health，不覆盖P2-D最终53项治理测试；不得互代。",
+      "scheduling_status": "DEFERRED_NOT_AUTHORIZED",
+      "deferral_reason": "Deferred; P2-D E1 requires separate single-process test authorization."
+    },
+    {
+      "id": "S7-A5-FINAL",
+      "name": "A5 整体最终验收（S7-A5-FINAL）",
+      "parent": "S7",
+      "stage": "S7",
+      "source": [
+        "A5最终方案",
+        "D5包状态",
+        "S2-3正式验收记录"
+      ],
+      "approved_scope": true,
+      "current_status": "NOT_STARTED_UNTIL_D5-2-6_AND_P2-D",
+      "formally_accepted": false,
+      "in_current_denominator": false,
+      "duplicate_of": null,
+      "dependencies": [
+        "P2D-S1",
+        "P2D-S2",
+        "P2D-S3",
+        "P2D-S4a",
+        "P2D-S4b",
+        "P2D-S5",
+        "P2D-S6",
+        "P2D-S7",
+        "P2D-S8",
+        "P2D-E1",
+        "S7-A5-D5-2",
+        "S7-A5-D5-3",
+        "S7-A5-D5-4",
+        "S7-A5-D5-5",
+        "S7-A5-D5-6"
+      ],
+      "remaining_tasks": [
+        "A5整体证据审查与正式验收；覆盖D5-2–D5-6及P2-D全部节点",
+        "保留历史D5-7测试计划（仅D5-1）作为历史记录，不以其替代A5整体验收"
+      ],
+      "test_requirements": "A5全部包覆盖（D5-2–D5-6、P2-D及必要证据）；不得以历史D5-7测试计划仅覆盖D5-1替代A5整体最终验收",
+      "independent_review_required": true,
+      "founder_approval_required": true,
+      "acceptance_criteria": "A5整体正式验收；D5-2–D5-5关闭、D5-6完成、P2D-S1–E1全部关闭；D5-1当前创始人基线已验收不要求重复；最终由创始人正式验收",
+      "estimated_net_hours": [
+        2,
+        4
+      ],
+      "parallelizable": "no_final_acceptance",
+      "permissions_required": [
+        "read_only_review"
+      ],
+      "security_risk": "medium",
+      "deliverable_files": [
+        "A5最终验收记录"
+      ],
+      "risk_failure_handling": "任一包未验收则不接受A5；保留历史标签",
+      "wbs_level": "L2",
+      "required_roles": "独立审查 + 创始人（验收）",
+      "historical_acceptance_evidence": "无（A5整体未验收）",
+      "planned_window": "DEFERRED beyond 2027-01-10 — not scheduled; see scheduling_status and deferral_reason",
+      "historical_d5_7_test_plan_ref": {
+        "path": "docs/review/AIC001_A5_D5_7_TEST_PLAN_01_20261229/AIC001_A5_D5_7_TEST_PLAN_20261229.md",
+        "document_version": "A5-D5-7-TEST-PLAN-1.0",
+        "title": "AIC-001 D5-7 最小测试执行计划（D5-1 R1/R3）",
+        "status": "D5-7 TEST PLAN PREPARED — PENDING FOUNDER APPROVAL；该计划不构成测试执行或A5整体验收",
+        "coverage": "仅D5-1 health；不覆盖D5-2/D5-3/D5-4/D5-6，也不等于A5整体最终验收",
+        "sha256": "f2593f30ac9a76520bf127b58c4ea6d95f94a2cf00cc734a1da5e5c49e3b6e2e",
+        "current_equivalent_acceptance_work_package": "S7-A5-FINAL",
+        "current_work_package_name": "A5 整体最终验收（S7-A5-FINAL）",
+        "current_work_package_status": "未完成；未启动；等待D5-2–D5-6和P2-D全部关闭",
+        "not_completed_note": "历史D5-7测试计划不是A5整体最终验收，不能作为其完成或已验收的替代。"
+      },
+      "naming_note": "S7-A5-FINAL是当前规划中的A5整体最终验收工作包；历史D5-7测试计划仅覆盖D5-1 health，不等同于本工作包或A5完成。",
+      "d5_2_to_d5_6_in_scope": true,
+      "scheduling_status": "DEFERRED_BLOCKED_BY_UPSTREAM",
+      "deferral_reason": "Deferred; requires D5-2–D5-6 and P2-D closure plus independent review/founder acceptance."
+    },
+    {
+      "id": "S7-DEP",
+      "name": "本地部署/监控/运行准备",
+      "parent": "S7",
+      "stage": "S7",
+      "source": [
+        "AIC001_MINIMAL_EXECUTION_ROADMAP.md",
+        "AIC001_DEPLOYMENT_ARCHITECTURE_AND_IMPLEMENTATION_PLAN_01_20261229"
+      ],
+      "approved_scope": true,
+      "current_status": "PARTIAL_LOCAL_RUNTIME_ONLY",
+      "formally_accepted": false,
+      "in_current_denominator": false,
+      "duplicate_of": null,
+      "dependencies": [
+        "S7-A5-FINAL"
+      ],
+      "remaining_tasks": [
+        "本地部署/运行准备/监控/运行手册；A1历史偏差仅记录（不整改）"
+      ],
+      "test_requirements": "本地Docker/健康/日志；不含实际云采购/部署",
+      "independent_review_required": true,
+      "founder_approval_required": true,
+      "acceptance_criteria": "本地稳定运行/部署准备验收；A1历史条件记录/限制保留（不默认整改）；不云部署；A6/A7不纳入",
+      "estimated_net_hours": [
+        12,
+        24
+      ],
+      "parallelizable": "conditional_yes",
+      "permissions_required": [
+        "deploy_write",
+        "service_window",
+        "evidence_write"
+      ],
+      "security_risk": "medium",
+      "deliverable_files": [
+        "部署/监控/运行手册"
+      ],
+      "risk_failure_handling": "镜像/端口/网络失败即停；不扩网络/不购云",
+      "wbs_level": "L2",
+      "required_roles": "部署/运维 Worker（1）+ 独立审查",
+      "historical_acceptance_evidence": "A1-A4/Stage A/B/C/I-6历史验收；部署准备未独立验收",
+      "planned_window": "DEFERRED beyond 2027-01-10 — not scheduled; see scheduling_status and deferral_reason",
+      "external_prerequisites": [
+        "A1–A4历史验收（含A1有条件验收/API未容器化偏差）",
+        "服务窗口/部署授权"
+      ],
+      "scheduling_status": "DEFERRED_PENDING_AUTHORIZATION_AND_CAPACITY",
+      "deferral_reason": "Deferred; no service/deployment/DB/security authorization and beyond committed capacity."
+    },
+    {
+      "id": "DOC0-W",
+      "name": "操作/维护/交付文档编制",
+      "parent": "DOC0",
+      "stage": "DOC0",
+      "source": [
+        "创始人当前100%范围说明（会话）",
+        "docs/PROJECT_MASTER_PLAN.md"
+      ],
+      "approved_scope": true,
+      "current_status": "NOT_IMPLEMENTED",
+      "formally_accepted": false,
+      "in_current_denominator": false,
+      "duplicate_of": null,
+      "dependencies": [
+        "S0",
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "remaining_tasks": [
+        "运行/维护/备份恢复/权限治理/验收复现/交付文档"
+      ],
+      "test_requirements": "文档审阅/可复现性抽查；不替代测试/验收",
+      "independent_review_required": true,
+      "founder_approval_required": true,
+      "acceptance_criteria": "文档与实现一致/可复现/创始人验收",
+      "estimated_net_hours": [
+        8,
+        16
+      ],
+      "parallelizable": "conditional_yes",
+      "permissions_required": [
+        "document_write",
+        "evidence_write"
+      ],
+      "security_risk": "low",
+      "deliverable_files": [
+        "操作/维护/交付文档"
+      ],
+      "risk_failure_handling": "与实现不符则修订；不虚报",
+      "wbs_level": "L2",
+      "required_roles": "文档/QA Worker（1）+ 独立审查",
+      "historical_acceptance_evidence": "无（未完成）",
+      "planned_window": "DEFERRED beyond 2027-01-10 — not scheduled; see scheduling_status and deferral_reason",
+      "scheduling_status": "DEFERRED_CAPACITY_AND_IMPLEMENTATION_STABILITY",
+      "deferral_reason": "Deferred beyond 2027-01-10; final documentation depends on implementation/acceptance stability."
+    }
+  ],
+  "historical_accepted_separately": {
+    "v1_stages_0_4": "S0: CONFLICTED / UNVERIFIED (report says user confirmed; raw JSON says not_yet_confirmed; no independent original found; founder decision required). Old V1 stages 1–4 reports/confirmations retained; old V1→current S1 mapping still pending.",
+    "v1_stage_5": "实现/测试/真实验证完成，等待最终确认；未找到后续正式确认记录",
+    "v3_tech_center_step1_2": "用户已验收",
+    "v3_tech_center_step3": "报告写用户已验收；后续整改/待复台记录并存，状态需确认",
+    "v3_tech_center_step4": "等待验收（未验收）",
+    "v3_step5_plus": "未开始/未验收",
+    "a1": "CONDITIONALLY_ACCEPTED",
+    "a2_a4": "ACCEPTED",
+    "stage_a_b_c_i6": "ACCEPTED",
+    "i7": "CLOSED（不是PASS/实施验收）",
+    "s1_s2_1_s2_2_s2_3_s2_4_mainline": "已验收（S2-4主线7/7；S2节点未最终关闭）",
+    "a5_d5_1": "按创始人2026-12-30基线视为已验收；历史PENDING标签保留",
+    "p2_d": "S1已验收；S2未最终关闭；S3-E1未授权",
+    "a5_overall": "未找到正式最终验收记录",
+    "old_v3_step4_tool_gateway": "实现存在但独立验收未确认（待确认scope）",
+    "a6_a7": "A6/A7 暂不纳入本次100%分母；保留历史记录和未来规划；当前NOT AUTHORIZED",
+    "founder_scope_decision": "AIC001-FOUNDER-SCOPE-DECISION-01 FOUNDER_CONFIRMED（2026-12-31）",
+    "s0_note": "No change to original files; S0 is not counted and not declared invalid."
+  },
+  "dedupe_map": {
+    "W1": "S2-W1",
+    "W2": "S3-W2（n8n only；V3媒体/发布→PENDING-V3-MEDIA；V3技术中心第3-5步→PENDING-V3-TECH）",
+    "W3": "S4-W3",
+    "W4": "S5-W4",
+    "W5": "S6-W5",
+    "W6": "S7-A5-D5-2..D5-6 (D5-5 0.5–1h)",
+    "W7": "P2D-S1..P2D-E1 + S7-A5-FINAL",
+    "W8": "EXCLUDED: A6 (not in denominator)",
+    "W9": "EXCLUDED: A7 (not in denominator)",
+    "W10": "S7-DEP local deployment only; actual cloud excluded",
+    "W11": "DOC0-W (parent DOC0)",
+    "W12": "PENDING-V3-MEDIA（not in denominator）"
+  },
+  "completion": {
+    "time_progress": {
+      "reference_period": [
+        "2026-12-28",
+        "2027-01-10"
+      ],
+      "completed_full_days": 3,
+      "current_day": 4,
+      "total_days": 14,
+      "percent": 21.4,
+      "basis": "Dec28-30,2026 complete; 2026-12-31 used for remediation; time progress 3/14 is calendar time, not completion."
+    },
+    "official_weighted_completion": null,
+    "official_weighted_note": "最终权重未获创始人批准；9项等权仅为管理参考，不得作为正式完成率。",
+    "management_item_count": {
+      "accepted": 0,
+      "conflicted_or_unverified": 1,
+      "pending_mapping": 1,
+      "total": 9,
+      "accepted_ids": [],
+      "conflicted_or_unverified_ids": [
+        "S0"
+      ],
+      "pending_mapping_ids": [
+        "S1"
+      ],
+      "pending_final_or_partial_ids": [
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7",
+        "DOC0"
+      ],
+      "percent": 0.0,
+      "note": "S0 is CONFLICTED / UNVERIFIED and is not counted as accepted; not declared invalid. S1 mapping pending. No top-level item is counted as founder-accepted. 0% is a management-directory reference, not an official weighted completion rate."
+    },
+    "candidate_equal_reference": {
+      "accepted": 0,
+      "conflicted_or_unverified": 1,
+      "pending_mapping": 1,
+      "total": 9,
+      "percent": 0.0,
+      "weights": "1/9 each if separately approved (not approved)",
+      "status": "CANDIDATE_ONLY_NOT_APPROVED"
+    },
+    "p2_d_nodes": {
+      "accepted": 1,
+      "total": 10,
+      "percent": 10.0,
+      "accepted_ids": [
+        "P2D-S1"
+      ],
+      "remaining": 9
+    },
+    "a1_a4": {
+      "a1": "CONDITIONALLY_ACCEPTED",
+      "a2_a4": "ACCEPTED",
+      "note": "A1–A4历史子成果；A5进行中；A6/A7本次排除"
+    },
+    "implementation_pending_acceptance": [
+      {
+        "id": "S2",
+        "status": "新WBS S2（历史旧V1阶段5）已实施/待最终验收；P2D-S2内部S2-5另计",
+        "founder_reacceptance_required": true
+      },
+      {
+        "id": "P2D-S2",
+        "status": "S2内部治理主线已实施；S2-5最终只读授权未获，节点未最终关闭"
+      }
+    ],
+    "authorized_pending_implementation": 0,
+    "unauthorized_top_level_ids": [
+      "S3",
+      "S4",
+      "S5",
+      "S6",
+      "S7",
+      "DOC0"
+    ],
+    "remaining_work_packages": 22,
+    "estimated_remaining_net_hours": {
+      "low": 158.5,
+      "high": 309,
+      "rounded": "约159–309h",
+      "assumptions": "A6/A7 excluded; D5-2–D5-6 included; V3/cloud excluded; D5-5 closure 0.5–1h; S5 8–16h is conditional and low-confidence, assuming re-use of existing roles only; S3/S4 local increments have no earned-value/time ledger and are not deducted; ranges retained pending independent review and founder decisions.",
+      "recheck_basis": "Review baseline 174.5–341h and latest REVISION-02 158.5–309h are both preserved; no implementation-hour credit taken for local S3/S4 evidence."
+    },
+    "broad_gap_vs_80_87h": {
+      "low": 71.5,
+      "high": 229,
+      "rounded": "约72–229h",
+      "note": "Base-range raw gap only (no risk buffer). Historical review baseline 174.5–341h; latest REVISION-02 base range is 158.5–309h. The 371h risk-adjusted case is excluded from this base range and is shown separately in completion.scenarios/capacity_review."
+    },
+    "scenarios": {
+      "scenario_basis": "R4-REVISION-01. Base scenarios use base workload only (158.5–309h) with no buffer. The risk-adjusted scenario is shown separately and is not part of the base range. Capacity reference for this block is the prior 80–87h planning band.",
+      "base_workload_range_hours": [
+        158.5,
+        309
+      ],
+      "base_scenarios_no_buffer": {
+        "optimistic": {
+          "remaining_hours": 159,
+          "formula": "rounded from low 158.5h",
+          "gap_vs_80_87h": [
+            72,
+            79
+          ],
+          "buffer_hours": 0
+        },
+        "base": {
+          "remaining_hours": 234,
+          "formula": "(158.5+309)/2 = 233.75h ≈ 234h",
+          "gap_vs_80_87h": [
+            147,
+            154
+          ],
+          "buffer_hours": 0
+        },
+        "conservative_base": {
+          "remaining_hours": 309,
+          "formula": "base high endpoint 309h; no buffer",
+          "gap_vs_80_87h": [
+            222,
+            229
+          ],
+          "buffer_hours": 0
+        }
+      },
+      "risk_adjusted_scenario": {
+        "conservative_with_20pct_buffer": {
+          "remaining_hours": 371,
+          "base_high_hours": 309,
+          "buffer_percent": 20,
+          "buffer_hours": 61.8,
+          "unrounded_hours": 370.8,
+          "formula": "309h × 1.20 = 370.8h ≈ 371h",
+          "gap_vs_80_87h": [
+            284,
+            291
+          ],
+          "included_in_base_range": false,
+          "buffer_factor_status": "PLANNING_ASSUMPTION",
+          "empirical_basis": "UNVERIFIED",
+          "note": "Risk-adjusted sensitivity only; not part of 158.5–309h and not an approved contingency."
+        }
+      }
+    },
+    "time_basis_note": "系统/运行时间为2026-12-31（Day4）；任务原Day5/2027-01-01标注冲突保留待创始人确认。14天是管理参考路线，不是强制工时授权。",
+    "s1_mapping": "NOT_VERIFIED / PENDING_FOUNDER_CONFIRMATION; old stages1-4 historical acceptance retained; not automatically mapped.",
+    "s0_acceptance": "CONFLICTED / UNVERIFIED — not counted as accepted, not declared invalid; founder decision required.",
+    "status_axes": "See delivery_axis_definitions and per-item delivery_axes; only FOUNDER_ACCEPTED=true counts toward formal completion."
+  },
+  "unverified_items": [
+    "S0 formal acceptance: CONFLICTED / UNVERIFIED — report text says user confirmed; raw JSON says not_yet_confirmed; no independent original confirmation record found; founder decision required; S0 not counted.",
+    "S1 history-to-current mapping: PENDING_FOUNDER_CONFIRMATION; old V1 stage 1–4 reports retained, not automatically counted.",
+    "S3 temp-credential cleanup completeness: temporary token/credential import files reported deleted, but /tmp/aic001-n8n-run/encryption.key still exists (mode 0600, 64 bytes, content not read); full cleanup not confirmed.",
+    "S3 persistent deployment, backup/restore, rate limiting, complete core workflow scope, S3-6 independent review and founder acceptance remain incomplete; S3-W2 remains NOT_IMPLEMENTED.",
+    "S4 model citation enforcement, minimum frontend, file extraction, persistent audit, formal tests, independent review, founder acceptance and live deployment remain incomplete; full suite has 4 pre-existing /health/ready failures.",
+    "Capacity/resource availability is not a commitment: 80–87h historical envelope, 80h forward nominal ceiling only if development resumes; 0h released at remediation time; no Worker/independent workspace/test environment/budget/Git authorization is assumed.",
+    "D5-3 database target UNVERIFIED / PENDING FOUNDER DECISION; a2_worker_test is a task marker, not a DB; historical aic001_a2_test availability unverified.",
+    "S5 responsibility mapping: 3 candidate departments (strategy/AI GM boundary; market_research/content_marketing heads) and 5 departments with no direct seed owner; runtime organization DB not verified; 8–16h conditional and low-confidence.",
+    "Final weights/official weighted completion pending founder approval; time/date baseline and S2 final acceptance, S2-4-2-A label, A5 overall acceptance, A1 conditions and S2-6 definition remain pending/outside this remediation.",
+    "Independent ChatGPT review and founder acceptance of this remediation are pending."
+  ],
+  "implementation_authorization": "NOT_AUTHORIZED",
+  "scope_decision": {
+    "decision_id": "AIC001-FOUNDER-SCOPE-DECISION-01",
+    "decision_date": "2026-12-31",
+    "status": "FOUNDER_CONFIRMED",
+    "implementation_authorization": "NOT_AUTHORIZED",
+    "source": "docs/review/AIC001_FINAL_PLANNING_01_20261231/AIC001_FINAL_SCOPE_DECISION_RECORD.md（已形成并保留；不重新生成）",
+    "revision_note": "REMEDIATION-01 applies the ChatGPT R1–R5 review corrections to the latest local REVISION-02. Scope still has 9 top-level delivery items, 23 work packages, and 22 remaining packages. S0 acceptance is marked CONFLICTED / UNVERIFIED pending founder decision; S1 mapping remains pending; S3 remains partial/not accepted and S3-W2 remains NOT_IMPLEMENTED; S4 becomes PARTIALLY_IMPLEMENTED_NOT_ACCEPTED from local evidence. No scope expansion, no implementation authorization, and no development resumption is implied."
+  },
+  "excluded_from_current_scope": [
+    {
+      "id": "A6",
+      "name": "A6 最小备份/恢复",
+      "status": "EXCLUDED_FROM_CURRENT_100_PERCENT",
+      "reason": "创始人2026-12-31决定暂不纳入本次100%分母；保留历史与未来规划；不得启动。",
+      "source": [
+        "创始人范围决策记录（2026-12-31）",
+        "AIC001_MINIMAL_EXECUTION_ROADMAP.md#A6"
+      ],
+      "in_current_denominator": false
+    },
+    {
+      "id": "A7",
+      "name": "A7 重启/数据持久/第一阶段验收",
+      "status": "EXCLUDED_FROM_CURRENT_100_PERCENT",
+      "reason": "创始人2026-12-31决定暂不纳入本次100%分母；保留历史与未来规划；不得启动。",
+      "source": [
+        "创始人范围决策记录（2026-12-31）",
+        "AIC001_MINIMAL_EXECUTION_ROADMAP.md#A7"
+      ],
+      "in_current_denominator": false
+    },
+    {
+      "id": "PENDING-V3-MEDIA",
+      "name": "V3媒体工作流/真实媒体Provider/FFmpeg/自动发布",
+      "stage": null,
+      "source": [
+        "docs/V3_MERGED_ARCHITECTURE.md",
+        "docs/V3_ROADMAP_AND_COST.md",
+        "docs/V3_WORKFLOW_CATALOG.md",
+        "docs/review/AIC-001_V1_NEXT_PHASE_20261226/F_14_DAY_PLAN_UPDATED_20261226.md",
+        "docs/review/AIC-001_V1_NEXT_PHASE_20261226/G_FOUNDER_DECISIONS_20261226.md",
+        "docs/review/AIC001_MINIMAL_EXECUTION_ROADMAP.md"
+      ],
+      "approved_scope": "UNCONFIRMED",
+      "in_current_denominator": false,
+      "current_status": "HISTORICAL_PROPOSAL_OR_DESIGN_ONLY",
+      "formally_accepted": false,
+      "reason": "V3架构/路线为提案或原则通过；M1-M4未开始；真实Provider/平台/预算未批准；F14天计划明确参考非承诺；最小路线图归B类。",
+      "estimated_net_hours": [
+        272,
+        464
+      ],
+      "historical_full_program_estimate_hours": [
+        504,
+        880
+      ],
+      "dependencies": [
+        "founder scope decision",
+        "provider accounts/budget",
+        "cloud/object storage",
+        "platform authorization",
+        "FFmpeg install"
+      ],
+      "parallelizable": "conditional_only_after_scope_approval",
+      "permissions_required": [
+        "scope_approval",
+        "budget",
+        "external_provider",
+        "software_install",
+        "cloud_purchase_if_any",
+        "publication_authorization"
+      ],
+      "security_risk": "high",
+      "deliverable_files": [
+        "V3 M1-M4 evidence if approved"
+      ],
+      "note": "不计入当前9项分母；若确认纳入，需更新WBS/分母/工时。",
+      "status": "EXCLUDED_FROM_CURRENT_100_PERCENT",
+      "founder_decision_note": "创始人2026-12-31范围决策：不自动计入本次P0；保留待确认/后续扩展"
+    },
+    {
+      "id": "PENDING-V3-TECH",
+      "name": "V3技术中心第3-5步归属/是否纳入",
+      "stage": null,
+      "source": [
+        "docs/V3_TECH_CENTER_STEP1_REPORT.md",
+        "docs/V3_TECH_CENTER_STEP2_REPORT.md",
+        "docs/V3_TECH_CENTER_STEP3_REPORT.md",
+        "docs/V3_TECH_CENTER_STEP4_REPORT.md",
+        "docs/DEVELOPMENT_PROGRESS.md"
+      ],
+      "approved_scope": "UNCONFIRMED",
+      "in_current_denominator": false,
+      "current_status": "STEP1_2_ACCEPTED_STEP3_MIXED_STEP4_PENDING_STEP5_NOT_STARTED",
+      "formally_accepted": false,
+      "reason": "V3第1/2步用户验收；第3步报告有用户验收但后续整改/待复核记录并存；第4步待验收；第5步及以后未开始；与当前8阶段无正式映射。",
+      "estimated_net_hours": null,
+      "dependencies": [
+        "founder scope mapping decision"
+      ],
+      "parallelizable": "unknown",
+      "permissions_required": [
+        "scope_approval"
+      ],
+      "security_risk": "medium",
+      "deliverable_files": [
+        "scope decision/归并记录"
+      ],
+      "note": "不得自动升级为P0或已完成；如归入S1/S3，要重开对应阶段完成状态。",
+      "status": "EXCLUDED_FROM_CURRENT_100_PERCENT",
+      "founder_decision_note": "创始人2026-12-31范围决策：不自动计入本次P0；保留待确认/后续扩展"
+    },
+    {
+      "id": "PENDING-CLOUD",
+      "name": "实际云部署/云资源采购",
+      "stage": null,
+      "source": [
+        "docs/PROJECT_MASTER_PLAN.md#阶段10",
+        "docs/review/AIC001_DEPLOYMENT_ARCHITECTURE_AND_IMPLEMENTATION_PLAN_01_20261229",
+        "docs/V3_ROADMAP_AND_COST.md"
+      ],
+      "approved_scope": "UNCONFIRMED",
+      "in_current_denominator": false,
+      "current_status": "LOCAL_ONLY_NO_CLOUD_RESOURCES",
+      "formally_accepted": false,
+      "reason": "项目长期目标含Linux云持续运行，但当前未购买/部署；最小路线图/部署方案/云阶段均为计划；当前100%是否含实际云部署需创始人确认。",
+      "estimated_net_hours": [
+        40,
+        80
+      ],
+      "dependencies": [
+        "founder scope decision",
+        "cloud purchase/credentials",
+        "domain/ICP if applicable",
+        "deployment window"
+      ],
+      "parallelizable": "no_without_resources",
+      "permissions_required": [
+        "budget",
+        "cloud_purchase",
+        "deployment"
+      ],
+      "security_risk": "high",
+      "deliverable_files": [
+        "cloud evidence if approved"
+      ],
+      "note": "本地部署准备12-24h在S7-DEP；实际云部署不包括在基准.",
+      "status": "EXCLUDED_FROM_CURRENT_100_PERCENT",
+      "founder_decision_note": "创始人2026-12-31范围决策：不自动计入本次P0；保留待确认/后续扩展"
+    },
+    {
+      "id": "PENDING-S2-6",
+      "name": "S2-6（A5内部治理子阶段；未定义）",
+      "stage": null,
+      "source": [
+        "交接摘要/当前指令",
+        "docs/review/AIC001_SCOPE_RECONCILIATION_02_20261231/AIC001_SCOPE_RECONCILIATION_REPORT.md"
+      ],
+      "approved_scope": "UNDEFINED",
+      "in_current_denominator": false,
+      "current_status": "UNDEFINED_NOT_IN_CURRENT_9_ITEM_DENOMINATOR_NOT_STARTED",
+      "formally_accepted": false,
+      "reason": "目前尚未形成完整定义和批准计划；不属于当前9个一级交付项；本轮不启动；未来如需实施，必须先定义范围、验收标准和资源，再单独取得创始人授权。",
+      "estimated_net_hours": null,
+      "dependencies": [
+        "founder definition"
+      ],
+      "parallelizable": "unknown",
+      "permissions_required": [
+        "scope_definition"
+      ],
+      "security_risk": "unknown",
+      "deliverable_files": [],
+      "note": "S2-6是内部治理子阶段候选，不等同新WBS S2或S6；不启动、不计入。",
+      "status": "UNDEFINED_NOT_IN_DENOMINATOR",
+      "founder_decision_note": "S2-6未定义；不纳入当前9项分母；本轮不启动；未来另定范围/验收/资源并单独授权。",
+      "completed_definition_and_approved_plan": false,
+      "in_current_9_item_denominator": false,
+      "started_this_revision": false,
+      "future_authorization_requirements": [
+        "scope_definition",
+        "acceptance_criteria",
+        "resource_estimate",
+        "separate_founder_authorization"
+      ]
+    }
+  ],
+  "meeting_definition": "本次100%=9个一级管理交付项在当前认定范围内全部实施、测试、留证并由创始人正式验收；A6/A7、V3媒体/发布、实际云、额外角色等不计入；P2-D是S7内部治理子链。",
+  "supersedes": "docs/review/AIC001_FINAL_PLANNING_02_REVISION_02_20261231/AIC001_FINAL_UNIFIED_WBS.json (WBS 2.1 / schema 2.2-final-planning-02-revision-02; preserved; sha256=ed33382596ce109cb665eacf7ac6d58803869894181b12987f90f35a7de6d5fe). FINAL-PLANNING-02 originals and REVISION-01/REVISION-02 files are retained unchanged.",
+  "based_on_review": "ChatGPT independent review of AIC001_FINAL_PLANNING_02_REVIEW_EXPORT_20261231: REMEDIATION_REQUIRED — TARGETED DOCUMENTATION AND GOVERNANCE CORRECTION (R1–R5). The nine review-export files match the in-repository FINAL-PLANNING-02 originals by SHA256. This remediation is built on the later local FINAL-PLANNING-02 REVISION-02 and retains both effort baselines.",
+  "time_basis": {
+    "system_date": "2026-12-31",
+    "generated_at": "2026-12-31T17:33:12+08:00",
+    "completed_full_days": 3,
+    "current_day": 4,
+    "total_days": 14,
+    "time_progress_percent": 21.4,
+    "note": "2026-12-31 is remediation time; its remainder is not allocated to product implementation. The forward reference window is 2027-01-01 to 2027-01-10 (10 full days, nominal ceiling 80h). 14 days is a management reference, not a hard founder deadline.",
+    "planning_window_status": "MANAGEMENT_REFERENCE_ONLY_NOT_FOUNDER_HARD_DEADLINE",
+    "execution_mode_current": "B_SERIAL_CURRENT",
+    "released_implementation_capacity_now": 0,
+    "forward_nominal_capacity_hours_if_resumed": [
+      80,
+      80
+    ],
+    "forward_capacity_basis": "1/1–1/10 = 10 days × 8h; excludes founder approval waiting, rework, external waiting and the 12/31 remainder consumed by this remediation; not a guarantee."
+  },
+  "revision_summary": "REMEDIATION-01 (R1–R5): sync S3 local WF10 V2.2/audit state while keeping S3-W2 NOT_IMPLEMENTED; sync S4 local API/permission/search/audit/four-surface integration state and remaining gaps; mark S0 acceptance CONFLICTED / UNVERIFIED with both evidence sides and no self-assumed validity; reconcile review-baseline 174.5–341h and REVISION-02 158.5–309h, recheck forward capacity at 80h, release 0h for implementation under the paused task, and defer work that does not fit; give D5-5 explicit 1/2 execution, 1/3 verification and 1/5 founder-decision windows with stop conditions while retaining NOT_AUTHORIZED_STATUS_CLOSURE.. R4 targeted revision: 371h is separated as 309h base high + 20% planning risk buffer (61.8h), not part of the 158.5–309h base range; base conservative scenario is 309h; historical base high 341h and historical risk-adjusted 410h follow the same rule. The 20% empirical basis is UNVERIFIED. Capacity remains 80h forward nominal / 0h released; scope, packages and 158.5–309h base estimate unchanged.",
+  "current_revision_deliverables": [
+    "AIC001_FINAL_UNIFIED_WBS.json",
+    "AIC001_FINAL_PLANNING_02_REPORT.md",
+    "AIC001_14_DAY_EXECUTION_PLAN.md",
+    "AIC001_DEPENDENCY_AND_PARALLELISM.md",
+    "AIC001_REMAINING_EFFORT_AND_RESOURCE_PLAN.md",
+    "AIC001_FOUNDER_APPROVAL_CHECKLIST.md",
+    "AIC001_REVISION_NOTES_AND_HISTORY_DIFF.md",
+    "AIC001_ACCEPTANCE_CRITERIA.md",
+    "AIC001_REMEDIATION_IMPLEMENTATION_REPORT_20261231.md",
+    "AIC001_REMEDIATION_BEFORE_AFTER_DIFF_20261231.md",
+    "AIC001_NINE_TOP_LEVEL_STATUS_TABLE_20261231.md",
+    "AIC001_FORMAL_ACCEPTANCE_PROGRESS_BAR_20261231.md",
+    "AIC001_FORMAL_ACCEPTANCE_PROGRESS_BAR_20261231.svg",
+    "AIC001_UNRESOLVED_ISSUES_20261231.md",
+    "AIC001_FOUNDER_DECISIONS_20261231.md",
+    "AIC001_AUTHORIZATION_BOUNDARY_STATEMENT_20261231.md",
+    "AIC001_R4_REVISION_REPORT_20261231.md",
+    "AIC001_R4_SCENARIO_CALCULATION_BASIS_20261231.md",
+    "AIC001_R4_BEFORE_AFTER_DIFF_20261231.md",
+    "AIC001_R4_DOCUMENT_CONSISTENCY_CHECK_20261231.txt",
+    "AIC001_FINAL_PLANNING_02_REMEDIATION_EVIDENCE_20261231.json",
+    "AIC001_FINAL_PLANNING_02_REMEDIATION_SHA256SUMS.txt",
+    "AIC001_FINAL_PLANNING_02_REMEDIATION_SHA256SUMS_VALIDATION.txt"
+  ],
+  "current_revision_delivery_status": "REMEDIATION_COMPLETED — PENDING CHATGPT INDEPENDENT REVIEW AND FOUNDER ACCEPTANCE",
+  "governance_reference_documents": [
+    {
+      "path": "docs/review/AIC001_FINAL_PLANNING_01_20261231/AIC001_FINAL_SCOPE_DECISION_RECORD.md",
+      "status": "ALREADY_FORMED_PRESERVED_NOT_REDELIVERED",
+      "note": "已在FINAL-PLANNING-01目录形成；本版不重新生成、不修改。"
+    },
+    {
+      "path": "docs/review/AIC001_A5_BASIC_LOGGING_HEALTH_PLAN_02_20261229/AIC001_A5_FINAL_PLAN_AND_FOUNDER_DECISION_RECORD_20261229.md",
+      "status": "HISTORICAL_FOUNDER_DECISION_RECORD_PRESERVED",
+      "identity": "A5 D2（心跳存储决定；本文件未给出独立全局决定编号，使用“D2”作为该历史决定的编号）",
+      "decision_name": "D2最终决定：独立心跳文件；不新增DB表、不执行0004",
+      "section": "§4",
+      "sha256": "505706dd5fa9b0cc9a378a4634393f1056cd3b305311f6e90423d63460357dc7",
+      "scope": "心跳存储（独立文件）；D5-5仍为单独的只读核对包，未授权；D2决定不授权D5-2/D5-5。"
+    }
+  ],
+  "optional_unapproved_work_packages": [
+    {
+      "id": "OPT-A1-CONTAINERIZATION",
+      "name": "A1 API容器化整改（可选、未批准）",
+      "parent": "S7",
+      "source": [
+        "A1验收记录（API未容器化已知偏差）",
+        "DAY5/Task issue 8"
+      ],
+      "approved_scope": false,
+      "in_current_denominator": false,
+      "reason": "A1当前为历史条件验收/API未容器化偏差；S7-DEP仅本地运行准备，不默认整改；若创始人要求整改，需另批。",
+      "estimated_net_hours": [
+        2,
+        6
+      ],
+      "risk": "Docker/网络/镜像构建失败；服务/配置变更；可能影响A1/I-6证据",
+      "authorization": "需创始人单独批准Docker/网络/服务/源码/配置及窗口",
+      "acceptance": "API镜像构建成功、容器/健康/回归证据；不自动替代A1原验收",
+      "founder_approval_required": true
+    }
+  ],
+  "wbs_business_version": "2.1",
+  "document_revision": "FINAL-PLANNING-02-REMEDIATION-01",
+  "approval_target": "WBS 2.1 / FINAL-PLANNING-02 REMEDIATION-01",
+  "versioning_policy": {
+    "wbs_business_version": "2.1",
+    "business_version_meaning": "WBS scope and management-package version. R1–R5 change status/evidence/schedules but not the 9 top-level items, 23 work packages, 22 remaining packages or retained scope-hour ranges.",
+    "json_schema_version": "2.3-final-planning-02-remediation-01",
+    "json_schema_version_meaning": "JSON document structure/field-set version, separate from the WBS business version.",
+    "document_revision": "FINAL-PLANNING-02-REMEDIATION-01",
+    "approval_object": "WBS 2.1 / FINAL-PLANNING-02 REMEDIATION-01",
+    "approval_status": "PENDING_FOUNDER_APPROVAL",
+    "instruction": "Do not conflate business version 2.1, JSON schema 2.3-final-planning-02-remediation-01, and document revision REMEDIATION-01; do not rewrite old approval objects."
+  },
+  "historical_d5_7_test_plan_reference": {
+    "path": "docs/review/AIC001_A5_D5_7_TEST_PLAN_01_20261229/AIC001_A5_D5_7_TEST_PLAN_20261229.md",
+    "document_version": "A5-D5-7-TEST-PLAN-1.0",
+    "title": "AIC-001 D5-7 最小测试执行计划（D5-1 R1/R3）",
+    "status": "D5-7 TEST PLAN PREPARED — PENDING FOUNDER APPROVAL；该计划不构成测试执行或A5整体验收",
+    "coverage": "仅D5-1 health；不覆盖D5-2/D5-3/D5-4/D5-6，也不等于A5整体最终验收",
+    "sha256": "f2593f30ac9a76520bf127b58c4ea6d95f94a2cf00cc734a1da5e5c49e3b6e2e",
+    "current_equivalent_acceptance_work_package": "S7-A5-FINAL",
+    "current_work_package_name": "A5 整体最终验收（S7-A5-FINAL）",
+    "current_work_package_status": "未完成；未启动；等待D5-2–D5-6和P2-D全部关闭",
+    "not_completed_note": "历史D5-7测试计划不是A5整体最终验收，不能作为其完成或已验收的替代。"
+  },
+  "d2_decision_reference": {
+    "decision_id": "D2",
+    "decision_context": "A5 历史D2决定（心跳存储）",
+    "decision_name": "D2最终决定：独立心跳文件；不新增DB表、不执行0004",
+    "decision_status": "FOUNDER_DECISION_RECORDED_HISTORICALLY",
+    "decision_date_context": "A5 2026-12-29最终方案记录",
+    "source": "docs/review/AIC001_A5_BASIC_LOGGING_HEALTH_PLAN_02_20261229/AIC001_A5_FINAL_PLAN_AND_FOUNDER_DECISION_RECORD_20261229.md",
+    "section": "§4",
+    "source_sha256": "505706dd5fa9b0cc9a378a4634393f1056cd3b305311f6e90423d63460357dc7",
+    "corroborating_sources": [
+      {
+        "path": "docs/review/AIC001_A5_BASIC_LOGGING_HEALTH_PLAN_02_20261229/AIC001_A5_FINAL_VERIFICATION_RESULT_REPORT_20261229.md",
+        "sha256": "40868b42d1211893a65d0af4296c3f809a7fed013d67889db075934d5fe6f751",
+        "note": "记载D2=独立心跳文件、不建表、不执行0004"
+      },
+      {
+        "path": "docs/review/AIC001_A5_BASIC_LOGGING_HEALTH_PLAN_02_20261229/AIC001_A5_D5_PACKAGE_STATUS_20261229.md",
+        "sha256": "c3d1debdaaf327f0c73d01e7853fe308995de53265dc7cc6541c7e21df1707fd",
+        "note": "记载D5-5未授权且当前方案不需要0004；D2采用文件方案"
+      }
+    ],
+    "used_by": "S7-A5-D5-5（只读核对及闭环）",
+    "limits": "本决定不代表D5-5已完成、已授权或已正式验收；如改走数据库表/0004必须重开决定并另行授权。",
+    "no_schema_change_scope": "独立心跳文件方案，不新增worker_heartbeats表，不执行0004迁移；D5-5仍须完成只读状态核对与闭环，工时0.5–1h。"
+  },
+  "historical_status_clarifications": {
+    "F01_D5_1_dual_track": {
+      "current_founder_baseline": "D5-1 已验收（按创始人 2026-12-30 基线；本轮创始人指令再次明确）",
+      "founder_baseline_evidence": [
+        "创始人REVISION-02直接指令：当前创始人基线D5-1已验收",
+        "docs/review/AIC001_SCOPE_RECONCILIATION_02_20261231/AIC001_SCOPE_RECONCILIATION_REPORT.md：按创始人2026-12-30基线视为已验收；历史审查文件仍PENDING，保留双轨",
+        "docs/review/AIC001_A5_D5_1_FINAL_ACCEPTANCE_REVIEW_01_20261229/AIC001_A5_D5_1_FINAL_ACCEPTANCE_REVIEW_REPORT_20261229.md：历史状态PENDING"
+      ],
+      "historical_report_status": "D5-1 IMPLEMENTATION COMPLETED — PENDING FOUNDER ACCEPTANCE",
+      "historical_report_path": "docs/review/AIC001_A5_D5_1_FINAL_ACCEPTANCE_REVIEW_01_20261229/AIC001_A5_D5_1_FINAL_ACCEPTANCE_REVIEW_REPORT_20261229.md",
+      "historical_report_sha256": "22a7d341f4ac6ed4c93a4545d486927ccc8ab2d761cec2d838c7367d4c6c2551",
+      "treatment": "双轨保留：当前基线已验收；历史报告标签不改。不得要求创始人重复验收已确认的D5-1，也不得将历史PENDING改写为已通过。",
+      "founder_reacceptance_required": false,
+      "no_separate_signed_final_acceptance_file_found": true
+    },
+    "F03_stage_numbering": {
+      "systems_are_distinct": [
+        "旧V1阶段编号（历史报告及docs/PROJECT_MASTER_PLAN.md阶段体系）",
+        "新WBS阶段编号S0–S7 + DOC0（当前9个一级管理交付项）",
+        "内部子阶段/验收项编号（A5/P2-D内部治理链的S1..S2-6等，及验收表行号；不是一级阶段）"
+      ],
+      "mapping_and_rules": [
+        "新WBS S2＝首个多智能体团队；历史旧V1阶段5映射到它。旧V1阶段5不是新WBS S5。",
+        "旧V1阶段2属于旧阶段1–4实现证据范围；旧阶段1–4→当前S1映射仍待创始人确认。新WBS S2不是旧V1阶段2。",
+        "新WBS S5＝八大业务部门（最小可运行组织）；来源是旧V1阶段12/组织扩展；不是旧V1阶段5。",
+        "新WBS S2最终验收＝S2顶层及S2-W1的正式验收，当前待创始人确认；不等于A5/P2-D内部治理子链的P2D-S2或S2-5内部节点验收。",
+        "S2内部子阶段S2-1..S2-5是P2-D治理链内部记录；S2-6未定义，不得当成新WBS S6或S2最终验收。"
+      ],
+      "source": "docs/review/AIC001_SCOPE_RECONCILIATION_02_20261231/AIC001_SCOPE_RECONCILIATION_REPORT.md",
+      "source_sha256": "11d3c2eb29c4a5b18869b1638570162cfcfe99d56343ffd3ed430bf0f0e43d59"
+    },
+    "F05_S2_6": {
+      "id": "S2-6",
+      "definition_status": "UNDEFINED / NOT_APPROVED",
+      "complete_definition_and_approved_plan": false,
+      "in_current_9_item_denominator": false,
+      "started_this_revision": false,
+      "future_requirements": [
+        "先定义范围、验收标准和资源",
+        "再单独取得创始人授权",
+        "未定义前不得推断、启动或计入完成"
+      ]
+    }
+  },
+  "stage_numbering": {
+    "systems_are_distinct": [
+      "旧V1阶段编号（历史报告及docs/PROJECT_MASTER_PLAN.md阶段体系）",
+      "新WBS阶段编号S0–S7 + DOC0（当前9个一级管理交付项）",
+      "内部子阶段/验收项编号（A5/P2-D内部治理链的S1..S2-6等，及验收表行号；不是一级阶段）"
+    ],
+    "mapping_and_rules": [
+      "新WBS S2＝首个多智能体团队；历史旧V1阶段5映射到它。旧V1阶段5不是新WBS S5。",
+      "旧V1阶段2属于旧阶段1–4实现证据范围；旧阶段1–4→当前S1映射仍待创始人确认。新WBS S2不是旧V1阶段2。",
+      "新WBS S5＝八大业务部门（最小可运行组织）；来源是旧V1阶段12/组织扩展；不是旧V1阶段5。",
+      "新WBS S2最终验收＝S2顶层及S2-W1的正式验收，当前待创始人确认；不等于A5/P2-D内部治理子链的P2D-S2或S2-5内部节点验收。",
+      "S2内部子阶段S2-1..S2-5是P2-D治理链内部记录；S2-6未定义，不得当成新WBS S6或S2最终验收。"
+    ],
+    "source": "docs/review/AIC001_SCOPE_RECONCILIATION_02_20261231/AIC001_SCOPE_RECONCILIATION_REPORT.md",
+    "source_sha256": "11d3c2eb29c4a5b18869b1638570162cfcfe99d56343ffd3ed430bf0f0e43d59"
+  },
+  "a5_numbering_clarification": {
+    "historical_d5_7_test_plan": {
+      "path": "docs/review/AIC001_A5_D5_7_TEST_PLAN_01_20261229/AIC001_A5_D5_7_TEST_PLAN_20261229.md",
+      "document_version": "A5-D5-7-TEST-PLAN-1.0",
+      "title": "AIC-001 D5-7 最小测试执行计划（D5-1 R1/R3）",
+      "status": "D5-7 TEST PLAN PREPARED — PENDING FOUNDER APPROVAL；该计划不构成测试执行或A5整体验收",
+      "coverage": "仅D5-1 health；不覆盖D5-2/D5-3/D5-4/D5-6，也不等于A5整体最终验收",
+      "sha256": "f2593f30ac9a76520bf127b58c4ea6d95f94a2cf00cc734a1da5e5c49e3b6e2e",
+      "current_equivalent_acceptance_work_package": "S7-A5-FINAL",
+      "current_work_package_name": "A5 整体最终验收（S7-A5-FINAL）",
+      "current_work_package_status": "未完成；未启动；等待D5-2–D5-6和P2-D全部关闭",
+      "not_completed_note": "历史D5-7测试计划不是A5整体最终验收，不能作为其完成或已验收的替代。"
+    },
+    "current_a5_overall_final_acceptance_work_package": "S7-A5-FINAL",
+    "current_a5_final_work_package_name": "A5 整体最终验收（S7-A5-FINAL）",
+    "d5_2_through_d5_6_still_in_current_a5_scope": true,
+    "rule": "在WBS、验收、依赖、工时、14天计划、审批清单及报告中，当前A5整体最终验收统一称S7-A5-FINAL；D5-7只作为历史测试计划标识并注明仅覆盖D5-1。"
+  },
+  "a5_d5_1_dual_track_record": {
+    "current_founder_baseline": "D5-1 已验收（按创始人 2026-12-30 基线；本轮创始人指令再次明确）",
+    "founder_baseline_evidence": [
+      "创始人REVISION-02直接指令：当前创始人基线D5-1已验收",
+      "docs/review/AIC001_SCOPE_RECONCILIATION_02_20261231/AIC001_SCOPE_RECONCILIATION_REPORT.md：按创始人2026-12-30基线视为已验收；历史审查文件仍PENDING，保留双轨",
+      "docs/review/AIC001_A5_D5_1_FINAL_ACCEPTANCE_REVIEW_01_20261229/AIC001_A5_D5_1_FINAL_ACCEPTANCE_REVIEW_REPORT_20261229.md：历史状态PENDING"
+    ],
+    "historical_report_status": "D5-1 IMPLEMENTATION COMPLETED — PENDING FOUNDER ACCEPTANCE",
+    "historical_report_path": "docs/review/AIC001_A5_D5_1_FINAL_ACCEPTANCE_REVIEW_01_20261229/AIC001_A5_D5_1_FINAL_ACCEPTANCE_REVIEW_REPORT_20261229.md",
+    "historical_report_sha256": "22a7d341f4ac6ed4c93a4545d486927ccc8ab2d761cec2d838c7367d4c6c2551",
+    "treatment": "双轨保留：当前基线已验收；历史报告标签不改。不得要求创始人重复验收已确认的D5-1，也不得将历史PENDING改写为已通过。",
+    "founder_reacceptance_required": false,
+    "no_separate_signed_final_acceptance_file_found": true
+  },
+  "undefined_items_status": {
+    "id": "S2-6",
+    "definition_status": "UNDEFINED / NOT_APPROVED",
+    "complete_definition_and_approved_plan": false,
+    "in_current_9_item_denominator": false,
+    "started_this_revision": false,
+    "future_requirements": [
+      "先定义范围、验收标准和资源",
+      "再单独取得创始人授权",
+      "未定义前不得推断、启动或计入完成"
+    ]
+  },
+  "execution_modes": {
+    "current_mode": "B_SERIAL_CURRENT",
+    "mode_A": {
+      "name": "条件性并行",
+      "enabled_currently": false,
+      "requires_all_of": [
+        "独立工作区",
+        "独立测试环境",
+        "Git基线和相应操作授权",
+        "预算及模型额度",
+        "Worker创建和任务授权",
+        "明确的文件写入责任边界",
+        "独立审查与集成条件"
+      ],
+      "rule": "以上条件必须全部满足才允许考虑真正并行；缺一即不得按并行执行。"
+    },
+    "mode_B": {
+      "name": "当前实际执行模式",
+      "active_when": "Mode A任意条件未满足或未获确认",
+      "rules": [
+        "按既定WBS依赖关系安全串行执行；每项仍需单独授权和验收。",
+        "不得把8个子代理上下文当成8个独立工作区。",
+        "不得假设当前未提供的worktree能力。",
+        "不得为了14天参考路线压缩测试、审批和安全验证。",
+        "14天仅为项目管理参考路线，不是创始人对Harness的强制工期或硬性期限授权。"
+      ]
+    },
+    "planning_window": {
+      "reference_period": "2026-12-28 to 2027-01-10",
+      "days": 14,
+      "status": "MANAGEMENT_REFERENCE_ONLY_NOT_HARD_DEADLINE"
+    },
+    "evidence_class": "HARNESS_SELF_REPORTED_FROM_PRIOR_PLANNING; no parallel capability was created or authorized"
+  },
+  "evidence_class_definitions": {
+    "VERIFIED": "本轮直接读取指定原始文件/代码/JSON并计算本地哈希或结构校验的结果；只证明内容/结构，不等于正式验收。",
+    "HARNESS_SELF_REPORTED": "此前规划文档或Harness对自身资源、权限、能力和状态的陈述；本轮未通过独立执行重新验证。",
+    "UNVERIFIED": "证据不足、与运行时状态尚未核验或需创始人决定的事项；不得当作已完成、已批准或已授权。"
+  },
+  "review_evidence_references": [
+    {
+      "item": "R1",
+      "claim": "S3 local WF10 V2.2 Auditable exists and is tested in isolation; n8n stopped; S3-6 review/acceptance pending; S3-W2 remains not implemented. Credential cleanup is only partial (residual encryption.key exists).",
+      "sources": [
+        {
+          "path": "docs/review/AIC001_S3_N8N_WF10_AUTH_V2_AUDITABLE_01_20261231/AIC001_S3_N8N_WF10_AUTH_V2_AUDITABLE_REPORT_20261231.md",
+          "sha256": "b78fc35c7c71dd021827e6c328e0514a8cac309dc95f4b2df2af517c57453ff2"
+        },
+        {
+          "path": "docs/review/AIC001_S3_N8N_WF10_AUTH_V2_AUDITABLE_01_20261231/AIC001_S3_N8N_WF10_AUTH_V2_AUDITABLE_EVIDENCE_20261231.json",
+          "sha256": "1e0de7604865cadebc90c7261704c2c36f68724255de732acd40ad21d53eb9fc"
+        },
+        {
+          "path": "docs/review/AIC001_S3_FINAL_ACCEPTANCE_REVIEW_01_20261231/AIC001_S3_FINAL_ACCEPTANCE_REVIEW_REPORT_20261231.md",
+          "sha256": "397969a4034743a7966ba3e10c5f401bea94cc5c48179516846a531435c8f806"
+        }
+      ]
+    },
+    {
+      "item": "R2",
+      "claim": "S4 local backend and four-surface agent integration are implemented/tested locally; 29 related tests pass; full suite 210 passed/4 pre-existing failures; not deployed; model citation enforcement, frontend, file extraction, persistent audit, formal tests/review/founder acceptance remain incomplete.",
+      "sources": [
+        {
+          "path": "docs/review/AIC001_S4_KNOWLEDGE_BACKEND_INCREMENT_01_20261231/AIC001_S4_KNOWLEDGE_BACKEND_INCREMENT_REPORT_20261231.md",
+          "sha256": "88985923672f9420ee6ac6ec85aab05c48b17fb45def5df6de31da805a9681a6"
+        },
+        {
+          "path": "docs/review/AIC001_S4_KNOWLEDGE_AGENT_INTEGRATION_01_20261231/AIC001_S4_KNOWLEDGE_AGENT_INTEGRATION_REPORT_20261231.md",
+          "sha256": "d6b38b7f3d6a1598d6dac83adeb3550aec06385d8cb0770d7828a8976a66816c"
+        },
+        {
+          "path": "docs/review/AIC001_S4_KNOWLEDGE_FULL_FLOW_INTEGRATION_01_20261231/AIC001_S4_KNOWLEDGE_FULL_FLOW_INTEGRATION_REPORT_20261231.md",
+          "sha256": "575a94c2ff01de95858280ab4176801e89bbe62ffe8e730bea85b78de93ffc67"
+        },
+        {
+          "path": "docs/review/AIC001_S4_KNOWLEDGE_FULL_FLOW_INTEGRATION_01_20261231/AIC001_S4_KNOWLEDGE_FULL_FLOW_INTEGRATION_FULL_SUITE_SUMMARY_20261231.json",
+          "sha256": "f89746fddc477d21c80158ff12f83352e36cd7a00db948e1449ea7bf04d423bb"
+        }
+      ]
+    },
+    {
+      "item": "R3",
+      "claim": "S0 formal acceptance is contradicted: raw environment evidence records not_yet_confirmed, later reports state user confirmation, and no independent original confirmation record was found. Mark CONFLICTED / UNVERIFIED and leave to founder.",
+      "sources": [
+        {
+          "path": "logs/stage0/environment_evidence.json",
+          "sha256": "1bb1fa0b79806577782d776e903a026bf82d7fb5ad38fc5f6cb15e768f80bfea"
+        },
+        {
+          "path": "docs/STAGE0_ENVIRONMENT_REPORT.md",
+          "sha256": "77bec22fb92dd64d01e30e7f48fc3b8b33ba9b3d1eba811a0fac99617f566d07"
+        },
+        {
+          "path": "docs/governance/review_evidence/07_HISTORICAL_ACCEPTANCE_EVIDENCE.md",
+          "sha256": "437dd9d7f0a3b9755e3605a3d630080601a29bf2cb779a89de146c59908d045e"
+        }
+      ]
+    },
+    {
+      "item": "R4",
+      "claim": "The reviewed export recorded 174.5–341h remaining vs 80–87h Harness capacity; latest REVISION-02 had 158.5–309h after conditional S5 reduction. No new resources/workers/test environment exist or are assumed; forward nominal ceiling is 80h, 0h released now, and most work must be deferred.",
+      "sources": [
+        {
+          "path": "docs/review/AIC001_FINAL_PLANNING_02_20261231/AIC001_REMAINING_EFFORT_AND_RESOURCE_PLAN.md",
+          "sha256": "12210739c0efb76b0bdb67ef844a0fa5742b74ee36fcb8a9c8575b742081d4eb"
+        },
+        {
+          "path": "docs/review/AIC001_FINAL_PLANNING_02_REVISION_02_20261231/AIC001_REMAINING_EFFORT_AND_RESOURCE_PLAN.md",
+          "sha256": "0d9b20001fedf001993037e73570f8497655657015205451746aa275a6d37ad0"
+        },
+        {
+          "path": "docs/review/AIC001_FINAL_PLANNING_02_REVISION_02_20261231/AIC001_FINAL_UNIFIED_WBS.json",
+          "sha256": "ed33382596ce109cb665eacf7ac6d58803869894181b12987f90f35a7de6d5fe"
+        }
+      ]
+    },
+    {
+      "item": "R5",
+      "claim": "D5-5 is currently NOT_AUTHORIZED_STATUS_CLOSURE; historical D2 decision exists and is not an authorization. Remediation fixes one execution window (1/2), verification (1/3), founder decision (1/5) and no-activity dates (1/1, 1/4) with stop conditions.",
+      "sources": [
+        {
+          "path": "docs/review/AIC001_FINAL_PLANNING_02_REVISION_02_20261231/AIC001_14_DAY_EXECUTION_PLAN.md",
+          "sha256": "051a1dd6d3ade82ed897bcf7eb893c610dcff4af8c5f88df891d7ad6d3721e88"
+        },
+        {
+          "path": "docs/review/AIC001_A5_BASIC_LOGGING_HEALTH_PLAN_02_20261229/AIC001_A5_FINAL_PLAN_AND_FOUNDER_DECISION_RECORD_20261229.md",
+          "sha256": "505706dd5fa9b0cc9a378a4634393f1056cd3b305311f6e90423d63460357dc7"
+        }
+      ]
+    }
+  ],
+  "current_revision_directory": "docs/review/AIC001_FINAL_PLANNING_02_REMEDIATION_01_20261231/",
+  "revision_scope": {
+    "review_outcome": "REMEDIATION_REQUIRED — TARGETED DOCUMENTATION AND GOVERNANCE CORRECTION",
+    "review_items": [
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5"
+    ],
+    "allowed_operations": [
+      "document inspection and read-only evidence checks",
+      "status mapping and planning document revision",
+      "execution/resource plan adjustment",
+      "evidence index and SHA256 update",
+      "document consistency tests"
+    ],
+    "not_authorized": [
+      "database migration or SQL writes",
+      "production service restart or deployment",
+      "permission/authentication/security policy changes",
+      "new paid resources",
+      "D5-5 implementation",
+      "changing any historical formal acceptance result",
+      "bypassing independent review or founder acceptance",
+      "resuming the paused development task"
+    ],
+    "founder_acceptance": "NOT_GRANTED_BY_THIS_REMEDIATION",
+    "development_task_status": "PAUSED_NOT_RESUMED",
+    "implementation_authorization": "NOT_AUTHORIZED"
+  },
+  "remediation": {
+    "remediation_id": "AIC001-FINAL-PLANNING-02-REMEDIATION-01",
+    "remediation_date": "2026-12-31",
+    "review_target": "AIC001_FINAL_PLANNING_02_REVIEW_EXPORT_20261231",
+    "review_target_export_matches_in_repo_original_by_sha256": true,
+    "review_target_original_directory": "docs/review/AIC001_FINAL_PLANNING_02_20261231/",
+    "remediation_base": "docs/review/AIC001_FINAL_PLANNING_02_REVISION_02_20261231/",
+    "review_outcome": "REMEDIATION_REQUIRED — TARGETED DOCUMENTATION AND GOVERNANCE CORRECTION",
+    "required_items": [
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5"
+    ],
+    "required_items_addressed": [
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5"
+    ],
+    "status": "REMEDIATION_COMPLETED — PENDING CHATGPT INDEPENDENT REVIEW AND FOUNDER ACCEPTANCE",
+    "authorization": "document checks, status mapping, plan/evidence/hash corrections and document consistency checks only",
+    "implementation_authorization": "NOT_AUTHORIZED",
+    "development_task": "PAUSED_AND_NOT_RESUMED_BY_THIS_REMEDIATION",
+    "founder_acceptance": "NOT_GRANTED_BY_THIS_REMEDIATION",
+    "historical_files": "Preserved; no historical acceptance record, original evidence, prior planning file, or S3/S4 source/report is modified by this remediation."
+  },
+  "delivery_axis_definitions": {
+    "purpose": "Separate implementation, local testing, deployment, independent review and founder acceptance; no axis implies another.",
+    "IMPLEMENTED": "Actual code/config/service exists at stated scope. PARTIAL means only a subset exists; NOT_IMPLEMENTED means none.",
+    "TESTED": "Evidence of test execution/coverage at stated scope. Local test evidence does not equal formal stage test-set signing or acceptance.",
+    "DEPLOYED": "Running in the intended runtime. NO means not deployed; LOCAL_ISOLATED is not production/persistent deployment.",
+    "INDEPENDENTLY_REVIEWED": "ChatGPT/independent reviewer conclusion exists. PENDING/NO means no conclusion yet.",
+    "FOUNDER_ACCEPTED": "Founder formal acceptance record exists. CONFLICTED / UNVERIFIED is not counted as accepted and is not declared invalid."
+  },
+  "s0_acceptance_conflict": {
+    "status": "CONFLICTED / UNVERIFIED",
+    "independent_original_founder_record_found": false,
+    "evidence_for_confirmation": [
+      {
+        "path": "docs/STAGE0_ENVIRONMENT_REPORT.md",
+        "sha256": "77bec22fb92dd64d01e30e7f48fc3b8b33ba9b3d1eba811a0fac99617f566d07",
+        "observation": "Line 7 and line 144 state that the user confirmed stage 0 on 2026-12-23; this is a later self-authored report, not an independent raw confirmation."
+      },
+      {
+        "path": "docs/DEVELOPMENT_PROGRESS.md",
+        "sha256": "d611c429ff7cfa78aa28613709b788c44c140159b53fd4ae09f45256a097ae5c",
+        "observation": "States stages 0–4 were confirmed by the user; umbrella summary only."
+      }
+    ],
+    "evidence_against_confirmation": [
+      {
+        "path": "logs/stage0/environment_evidence.json",
+        "sha256": "1bb1fa0b79806577782d776e903a026bf82d7fb5ad38fc5f6cb15e768f80bfea",
+        "observation": "Line 10: formal_acceptance = not_yet_confirmed; line 9 status awaiting_user_confirmation."
+      },
+      {
+        "path": "docs/governance/review_evidence/07_HISTORICAL_ACCEPTANCE_EVIDENCE.md",
+        "sha256": "437dd9d7f0a3b9755e3605a3d630080601a29bf2cb779a89de146c59908d045e",
+        "observation": "Records S0 as FOUND_WITH_CAVEAT; independent user confirmation original not found."
+      }
+    ],
+    "founder_decision_required": true,
+    "counted_as_accepted": false,
+    "declared_invalid": false,
+    "treatment": "Keep both historical records and their hashes; do not edit the report/JSON; do not count S0 as formally accepted; final status is for the founder."
+  },
+  "capacity_review": {
+    "review_date": "2026-12-31",
+    "review_baseline": {
+      "source": "docs/review/AIC001_FINAL_PLANNING_02_20261231/AIC001_REMAINING_EFFORT_AND_RESOURCE_PLAN.md",
+      "source_sha256": "12210739c0efb76b0bdb67ef844a0fa5742b74ee36fcb8a9c8575b742081d4eb",
+      "remaining_hours": [
+        174.5,
+        341
+      ],
+      "capacity_hours": [
+        80,
+        87
+      ],
+      "result": "INSUFFICIENT — far below remaining work",
+      "base_workload_range_hours": [
+        174.5,
+        341
+      ],
+      "base_scenarios_no_buffer": {
+        "optimistic": {
+          "remaining_hours": 175,
+          "formula": "rounded from low 174.5h",
+          "gap_vs_80_87h": [
+            88,
+            95
+          ]
+        },
+        "base": {
+          "remaining_hours": 258,
+          "formula": "(174.5+341)/2 = 257.75h ≈ 258h",
+          "gap_vs_80_87h": [
+            171,
+            178
+          ]
+        },
+        "conservative_base": {
+          "remaining_hours": 341,
+          "formula": "base high endpoint 341h; no buffer",
+          "gap_vs_80_87h": [
+            254,
+            261
+          ]
+        }
+      },
+      "risk_adjusted_scenario": {
+        "remaining_hours": 410,
+        "base_high_hours": 341,
+        "buffer_percent": 20,
+        "buffer_hours": 68.2,
+        "unrounded_hours": 409.2,
+        "formula": "341h × 1.20 = 409.2h ≈ 410h",
+        "gap_vs_80_87h": [
+          323,
+          330
+        ],
+        "included_in_base_range": false,
+        "empirical_basis": "UNVERIFIED"
+      }
+    },
+    "latest_local_baseline": {
+      "source": "docs/review/AIC001_FINAL_PLANNING_02_REVISION_02_20261231/AIC001_REMAINING_EFFORT_AND_RESOURCE_PLAN.md",
+      "source_sha256": "0d9b20001fedf001993037e73570f8497655657015205451746aa275a6d37ad0",
+      "remaining_hours": [
+        158.5,
+        309
+      ],
+      "prior_capacity_hours": [
+        80,
+        87
+      ],
+      "difference_from_review_baseline": "16–32h lower due solely to S5 conditional estimate 24–48h -> 8–16h; no S3/S4 earned-value credit taken",
+      "base_scenarios_no_buffer": {
+        "optimistic": {
+          "remaining_hours": 159,
+          "formula": "rounded from low 158.5h"
+        },
+        "base": {
+          "remaining_hours": 234,
+          "formula": "(158.5+309)/2 = 233.75h ≈ 234h"
+        },
+        "conservative_base": {
+          "remaining_hours": 309,
+          "formula": "base high endpoint 309h; no buffer"
+        }
+      },
+      "risk_adjusted_scenario": {
+        "remaining_hours": 371,
+        "base_high_hours": 309,
+        "buffer_percent": 20,
+        "buffer_hours": 61.8,
+        "unrounded_hours": 370.8,
+        "formula": "309h × 1.20 = 370.8h ≈ 371h",
+        "included_in_base_range": false,
+        "empirical_basis": "UNVERIFIED"
+      }
+    },
+    "workload_recheck": {
+      "retained_remaining_hours": [
+        158.5,
+        309
+      ],
+      "basis": "No time/earned-value ledger for S3/S4 local increments; remaining gaps remain material; retain prior ranges rather than claim unverified reduction. S5 remains conditional; new owner/role creation not included.",
+      "confidence": "LOW_TO_MEDIUM; to be re-estimated after founder decisions and before any implementation.",
+      "risk_buffer_note": "Base estimate unchanged at 158.5–309h. 371h is risk-adjusted, not base; 20% buffer basis is a planning assumption with UNVERIFIED empirical evidence."
+    },
+    "capacity_recheck": {
+      "prior_capacity_hours": [
+        80,
+        87
+      ],
+      "forward_nominal_capacity_hours": [
+        80,
+        80
+      ],
+      "released_implementation_capacity_now": 0,
+      "basis": "2026-12-31 remainder is used for this remediation, not implementation; forward window 2027-01-01 to 2027-01-10 has 10 days × 8h nominal ceiling. Founder approval waiting, rework and external waiting are excluded. Harness is single-threaded; no new resource is assumed; not a guarantee.",
+      "mode": "B_SERIAL_CURRENT"
+    },
+    "scenarios_with_80h_capacity": {
+      "basis": "Forward nominal 80h capacity (10 days × 8h). Base scenarios use base workload only, no buffer; 371h risk-adjusted case is separate and not part of the base range.",
+      "capacity_hours": 80,
+      "base_scenarios_no_buffer": {
+        "optimistic": {
+          "remaining_hours": 159,
+          "buffer_hours": 0,
+          "gap_hours": 79,
+          "formula": "rounded from low 158.5h"
+        },
+        "base": {
+          "remaining_hours": 234,
+          "buffer_hours": 0,
+          "gap_hours": 154,
+          "formula": "(158.5+309)/2 = 233.75h ≈ 234h"
+        },
+        "conservative_base": {
+          "remaining_hours": 309,
+          "buffer_hours": 0,
+          "gap_hours": 229,
+          "formula": "base high 309h; no buffer"
+        }
+      },
+      "risk_adjusted_scenario": {
+        "conservative_with_20pct_buffer": {
+          "remaining_hours": 371,
+          "buffer_hours": 61.8,
+          "gap_hours": 291,
+          "formula": "309h × 1.20 = 370.8h ≈ 371h",
+          "included_in_base_range": false,
+          "empirical_basis": "UNVERIFIED",
+          "unrounded_gap_hours": 290.8,
+          "rounding_note": "370.8h is displayed as 371h; unrounded gap = 370.8-80 = 290.8h, displayed 291h.",
+          "unrounded_hours": 370.8
+        }
+      }
+    },
+    "current_range_gap_with_80h": {
+      "low": 78.5,
+      "high": 229,
+      "rounded": "约79–229h",
+      "note": "Base-range raw min/max only (158.5–309h vs 80h); excludes the separate 371h risk-adjusted case. Prefer the scenario rows."
+    },
+    "resources_not_assumed_available": [
+      "new Worker/sub-agent creation or authorization",
+      "independent worktree/workspace",
+      "independent product test environment",
+      "budget/model quota",
+      "Git baseline/branch/commit authorization",
+      "service restart/deployment window",
+      "DB/HBA/role/password authorization"
+    ],
+    "candidate_tracks": [
+      {
+        "id": "S4_FIRST",
+        "work_package": "S4-W3",
+        "remaining_hours": [
+          20,
+          40
+        ],
+        "conditions": [
+          "founder explicitly resumes paused development task",
+          "founder confirms S1 mapping",
+          "founder selects S4-first",
+          "no DB migration/service deployment unless separately authorized",
+          "tests/independent review remain mandatory"
+        ],
+        "note": "Only local residual scope; formal S4 acceptance is not promised by 2027-01-10. This is a capacity candidate, not authorization."
+      },
+      {
+        "id": "S3_FIRST",
+        "work_package": "S3-W2",
+        "remaining_hours": [
+          32,
+          64
+        ],
+        "conditions": [
+          "founder explicitly resumes paused development task",
+          "founder confirms S1 mapping and S2 final acceptance",
+          "founder selects S3-first",
+          "persistent deployment/backup/rate-limiting/complete workflow scope separately authorized as needed",
+          "tests/independent review remain mandatory"
+        ],
+        "note": "Only candidate track; S3-W2 remains NOT_IMPLEMENTED; formal S3 acceptance is not promised. This is a capacity candidate, not authorization."
+      }
+    ],
+    "single_track_only": true,
+    "both_candidates_not_scheduled_reason": "S3+S4 combined 52–104h exceeds the 80h forward ceiling at the high end and requires different gates; no compression of tests/review is allowed.",
+    "selected_track": "NONE_AT_REMEDIATION_TIME_PENDING_FOUNDER_DECISION",
+    "default_if_no_decision": "NO_IMPLEMENTATION",
+    "explanation": "No implementation is authorized now. If the founder resumes the paused task and selects exactly one candidate track with all gates satisfied, that track is the only named capacity candidate. All other implementation work is deferred; any unused capacity is contingency, not permission.",
+    "deferred_work_packages": [
+      "S5-W4",
+      "S6-W5",
+      "S7-A5-D5-2",
+      "S7-A5-D5-3",
+      "S7-A5-D5-4",
+      "S7-A5-D5-6",
+      "P2D-S2",
+      "P2D-S3",
+      "P2D-S4a",
+      "P2D-S4b",
+      "P2D-S5",
+      "P2D-S6",
+      "P2D-S7",
+      "P2D-S8",
+      "P2D-E1",
+      "S7-A5-FINAL",
+      "S7-DEP",
+      "DOC0-W"
+    ],
+    "d5_5_special": "D5-5 0.5–1h read-only window is separately planned (1/2 execute, 1/3 verify, 1/5 founder decision) only if separately authorized; it is not included in the single candidate track and does not change NOT_AUTHORIZED_STATUS_CLOSURE.",
+    "base_workload_range_hours": [
+      158.5,
+      309
+    ],
+    "historical_review_base_workload_range_hours": [
+      174.5,
+      341
+    ],
+    "scenario_methodology": {
+      "rule": "Base scenarios use only the base workload range (no risk buffer). A risk-adjusted scenario is disclosed separately and is not part of the base range.",
+      "base_scenarios_no_buffer": {
+        "optimistic": "rounded from base low 158.5h -> 159h",
+        "base": "(158.5+309)/2 = 233.75h ≈ 234h",
+        "conservative_base": "base high endpoint 309h"
+      },
+      "risk_adjusted": "conservative base high 309h × 1.20 = 370.8h ≈ 371h; buffer = 61.8h",
+      "historical_equivalent": "historical base high 341h × 1.20 = 409.2h ≈ 410h; buffer = 68.2h",
+      "buffer_factor_status": "PLANNING_ASSUMPTION; empirical basis UNVERIFIED",
+      "comparability_note": "371h is derived from the current 309h high and is not directly comparable with the historical 341h base high. The comparable historical risk-adjusted figure is 410h.",
+      "rounding_note": "Displayed values are rounded to whole hours. Current risk-adjusted: 370.8h displayed 371h; buffer 61.8h; gap 290.8h displayed 291h. Historical risk-adjusted: 409.2h displayed 410h; buffer 68.2h; gap range 322.2-329.2h displayed 323-330h."
+    },
+    "risk_buffer": {
+      "percent": 20,
+      "status": "PLANNING_ASSUMPTION",
+      "empirical_basis": "UNVERIFIED",
+      "source": "Inherited from prior FINAL-PLANNING-02 and REVISION-02 resource plans, which defined the conservative case as base high +20% general rework buffer.",
+      "current_base_high_hours": 309,
+      "current_buffer_hours": 61.8,
+      "current_risk_adjusted_hours": 370.8,
+      "current_display_hours": 371,
+      "historical_base_high_hours": 341,
+      "historical_buffer_hours": 68.2,
+      "historical_risk_adjusted_hours": 409.2,
+      "historical_display_hours": 410,
+      "scope_note": "This is a risk-adjusted sensitivity, not base workload, not an approved budget/contingency, and not a measured rework rate. No new empirical estimate is invented.",
+      "rounding_note": "Displayed 371h/410h are rounded from 370.8h/409.2h. Buffers remain 61.8h/68.2h unrounded; displayed differences 62h/69h include 0.2h rounding."
+    }
+  },
+  "historical_versions_preserved": [
+    {
+      "path": "docs/review/AIC001_FINAL_PLANNING_02_REVISION_02_20261231/AIC001_FINAL_UNIFIED_WBS.json",
+      "sha256": "ed33382596ce109cb665eacf7ac6d58803869894181b12987f90f35a7de6d5fe"
+    },
+    {
+      "path": "docs/review/AIC001_FINAL_PLANNING_02_REVISION_02_20261231/AIC001_14_DAY_EXECUTION_PLAN.md",
+      "sha256": "051a1dd6d3ade82ed897bcf7eb893c610dcff4af8c5f88df891d7ad6d3721e88"
+    },
+    {
+      "path": "docs/review/AIC001_FINAL_PLANNING_02_REVISION_02_20261231/AIC001_ACCEPTANCE_CRITERIA.md",
+      "sha256": "73a25d81e8fbe71693f3bd0369633fc9603f2623b79ed45cda9d3476e06feda1"
+    },
+    {
+      "path": "docs/review/AIC001_FINAL_PLANNING_02_REVISION_02_20261231/AIC001_FINAL_PLANNING_02_REVISION_REPORT.md",
+      "sha256": "8c405855dbd1554956830718a952c9f260979ed30cf80cdd19342fc1a01189c3"
+    }
+  ],
+  "prior_revision_review_evidence_references": [
+    {
+      "item": "R01",
+      "claim": "REVISION-01审批A01使用过期业务版本号，同时其范围列和报告写WBS 2.1；REVISION-01 JSON schema_version为2.1-final-planning-02-revision-01。",
+      "sources": [
+        {
+          "path": "docs/review/AIC001_FINAL_PLANNING_02_REVISION_01_20261231/AIC001_FOUNDER_APPROVAL_CHECKLIST.md",
+          "sha256": "c56d10511d69b52fde05cebad9a0d498854eb8a7a905fc7919d43cfa165be703"
+        },
+        {
+          "path": "docs/review/AIC001_FINAL_PLANNING_02_REVISION_01_20261231/AIC001_FINAL_UNIFIED_WBS.json",
+          "sha256": "dbaf29d89447dccad1dc4a52b4ff1376c3174d3de808d3497688c1ec602e5e78"
+        }
+      ],
+      "evidence_class": "VERIFIED_FROM_PRIOR_DELIVERABLE_TEXT"
+    },
+    {
+      "item": "R02",
+      "claim": "历史D5-7测试计划仅覆盖D5-1 health；A5整体最终验收当前使用S7-A5-FINAL，尚未完成。",
+      "sources": [
+        {
+          "path": "docs/review/AIC001_A5_D5_7_TEST_PLAN_01_20261229/AIC001_A5_D5_7_TEST_PLAN_20261229.md",
+          "version": "A5-D5-7-TEST-PLAN-1.0",
+          "sha256": "f2593f30ac9a76520bf127b58c4ea6d95f94a2cf00cc734a1da5e5c49e3b6e2e"
+        }
+      ],
+      "evidence_class": "VERIFIED_HISTORICAL_PLAN"
+    },
+    {
+      "item": "R03",
+      "claim": "A5历史D2决定为独立心跳文件，不新增DB表、不执行0004；D5-5仍为未授权的只读核对包。",
+      "sources": [
+        "docs/review/AIC001_A5_BASIC_LOGGING_HEALTH_PLAN_02_20261229/AIC001_A5_FINAL_PLAN_AND_FOUNDER_DECISION_RECORD_20261229.md",
+        "docs/review/AIC001_A5_BASIC_LOGGING_HEALTH_PLAN_02_20261229/AIC001_A5_FINAL_VERIFICATION_RESULT_REPORT_20261229.md"
+      ],
+      "evidence_class": "VERIFIED_HISTORICAL_FOUNDER_DECISION_RECORD"
+    },
+    {
+      "item": "R04.F01",
+      "claim": "D5-1当前创始人基线已验收；历史最终验收审查报告保留PENDING FOUNDER ACCEPTANCE；无需重复验收。",
+      "sources": [
+        {
+          "path": "docs/review/AIC001_SCOPE_RECONCILIATION_02_20261231/AIC001_SCOPE_RECONCILIATION_REPORT.md",
+          "sha256": "11d3c2eb29c4a5b18869b1638570162cfcfe99d56343ffd3ed430bf0f0e43d59"
+        },
+        {
+          "path": "docs/review/AIC001_A5_D5_1_FINAL_ACCEPTANCE_REVIEW_01_20261229/AIC001_A5_D5_1_FINAL_ACCEPTANCE_REVIEW_REPORT_20261229.md",
+          "sha256": "22a7d341f4ac6ed4c93a4545d486927ccc8ab2d761cec2d838c7367d4c6c2551"
+        }
+      ],
+      "evidence_class": "FOUNDER_BASELINE_RECORDED / HISTORICAL_LABEL_VERIFIED"
+    },
+    {
+      "item": "R04.F03/F05",
+      "claim": "旧V1阶段、新WBS阶段、内部子阶段是不同编号体系；S2-6未定义，不纳入9项分母，不启动。",
+      "sources": [
+        {
+          "path": "docs/review/AIC001_SCOPE_RECONCILIATION_02_20261231/AIC001_SCOPE_RECONCILIATION_REPORT.md",
+          "sha256": "11d3c2eb29c4a5b18869b1638570162cfcfe99d56343ffd3ed430bf0f0e43d59"
+        }
+      ],
+      "evidence_class": "VERIFIED_FROM_HISTORICAL_SCOPE_RECORD"
+    },
+    {
+      "item": "R05",
+      "claim": "现有种子仅有AI总经理（strategy）、市场研究部主管、内容营销部主管及若干支持中心角色；五个业务部门无直属种子责任主体；运行时组织DB未查询。",
+      "sources": [
+        {
+          "path": "backend/src/ai_company/services/organization.py",
+          "sha256": "9e6ecd02be3f48d6ab36ca0d6b313f6bf210103e4c0355f5e27c195b88178249"
+        },
+        {
+          "path": "backend/src/ai_company/services/specialist_catalog.py",
+          "sha256": "dc82e787aa45c71b0d0fdc8f1ae8e2d0a110d174788bea2ec7da08f9606605a9"
+        }
+      ],
+      "evidence_class": "SEED_SOURCE_VERIFIED; RUNTIME_DB_MAPPING_UNVERIFIED"
+    },
+    {
+      "item": "R06",
+      "claim": "REVISION-01记录当前仅有子代理容量、无独立工作区/worktree工具/独立测试库/预算/Git授权；本版不创建这些资源。",
+      "sources": [
+        {
+          "path": "docs/review/AIC001_FINAL_PLANNING_02_REVISION_01_20261231/AIC001_REMAINING_EFFORT_AND_RESOURCE_PLAN.md",
+          "sha256": "dcc11d9b3e43f31a6b7d1a3f3208f99370d834865571f2a223cf02d9d8163de8"
+        }
+      ],
+      "evidence_class": "HARNESS_SELF_REPORTED_PRIOR_PLANNING; no current capability probe or resource creation this revision"
+    }
+  ],
+  "prior_revision_review_outcome": "REVISE_REQUIRED on FINAL-PLANNING-02 REVISION-01",
+  "prior_revision_review_items": [
+    "R01",
+    "R02",
+    "R03",
+    "R04",
+    "R05",
+    "R06",
+    "R07"
+  ],
+  "r4_revision": {
+    "revision_id": "AIC001-FINAL-PLANNING-02-REMEDIATION-01-R4-REVISION-01",
+    "date": "2026-12-31",
+    "scope": "R4 only; R1/R2/R3/R5 accepted text unchanged",
+    "finding": "The prior conservative scenario (371h) was not identified as a risk-adjusted sensitivity outside the base workload range (158.5–309h); it was therefore read as if it belonged to the base estimate and as comparable with the historical 341h base high.",
+    "resolution": "Separate base three scenarios (optimistic 159h, base 234h, conservative base 309h; all without buffer) from the risk-adjusted scenario (309h × 1.20 = 370.8h ≈ 371h; buffer 61.8h). Historical base scenarios 175h/258h/341h and historical risk-adjusted 410h are handled the same way.",
+    "base_workload_range_hours": [
+      158.5,
+      309
+    ],
+    "base_scenarios_hours": {
+      "optimistic": 159,
+      "base": 234,
+      "conservative_base": 309
+    },
+    "risk_adjusted_scenario_hours": 371,
+    "risk_buffer_percent": 20,
+    "risk_buffer_hours": 61.8,
+    "risk_adjusted_in_base_range": false,
+    "risk_buffer_basis": {
+      "source": "FINAL-PLANNING-02 and REVISION-02 resource plans already defined the conservative case as base high + 20% general rework buffer.",
+      "formula": "309h × 1.20 = 370.8h ≈ 371h; buffer = 61.8h.",
+      "historical_formula": "341h × 1.20 = 409.2h ≈ 410h; buffer = 68.2h.",
+      "factor_status": "PLANNING_ASSUMPTION",
+      "empirical_basis": "UNVERIFIED — no measured rework/timesheet data establishing exactly 20% was found in available records.",
+      "accounting": "The buffer is excluded from the 158.5–309h base range and is not an approved budget/contingency or implementation effort. Empirical basis is marked UNVERIFIED; it is retained only as a separately labelled sensitivity.",
+      "rounding_note": "309h x 1.20 = 370.8h, displayed as 371h. Buffer is 61.8h unrounded. Historical 341h x 1.20 = 409.2h, displayed as 410h; buffer 68.2h."
+    },
+    "capacity_unchanged": {
+      "forward_nominal_capacity_hours": 80,
+      "released_implementation_capacity_now": 0
+    },
+    "historical_baseline_unchanged": [
+      174.5,
+      341
+    ],
+    "scope_unchanged": {
+      "top_level_items": 9,
+      "work_packages": 23,
+      "remaining_work_packages": 22
+    },
+    "status": "R4_TARGETED_REVISION_COMPLETED — PENDING CHATGPT INDEPENDENT REVIEW AND FOUNDER ACCEPTANCE",
+    "references": [
+      "AIC001_R4_REVISION_REPORT_20261231.md",
+      "AIC001_R4_SCENARIO_CALCULATION_BASIS_20261231.md",
+      "AIC001_R4_BEFORE_AFTER_DIFF_20261231.md",
+      "AIC001_R4_DOCUMENT_CONSISTENCY_CHECK_20261231.txt"
+    ],
+    "rounding_note": "Displayed 371h is rounded from 370.8h; the unrounded difference above 309h is 61.8h. The displayed difference 371-309=62h reflects 0.2h display rounding. Displayed gap 291h is rounded from 290.8h."
+  }
+}
