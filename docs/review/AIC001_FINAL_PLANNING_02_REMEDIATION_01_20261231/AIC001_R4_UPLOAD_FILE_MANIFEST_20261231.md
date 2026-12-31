@@ -5,9 +5,11 @@
 - 交付分支：`delivery-r4-complete-23files-20261231`
 - 整改目录：`docs/review/AIC001_FINAL_PLANNING_02_REMEDIATION_01_20261231/`
 - 目录链接：https://github.com/zhenghaifeng596/AIC-001/tree/delivery-r4-complete-23files-20261231/docs/review/AIC001_FINAL_PLANNING_02_REMEDIATION_01_20261231
-- 内容提交（23 文件 + ZIP + ZIP SHA）：`e8832daea3139b9b196096c2e6b3f914115054c5`
+- 内容提交 SHA：`e8832daea3139b9b196096c2e6b3f914115054c5`
 - 内容提交信息：`Add AIC-001 R4 targeted revision complete 23-file package (docs and checksums)`
-- 上传元数据（本清单、上传校验、上传证据、上传说明）位于同一分支的后续提交；最终分支 HEAD SHA 由创始人交付报告记录。
+- 上传元数据提交 SHA：`557a06196b69d5d036dbf25493ab7a6acdd2a685`
+- 上传元数据提交信息：`Add R4 GitHub upload instructions, file manifest, SHA validation and machine evidence`
+- 本清单及上传元数据在后续“远程核验记录”提交中更新；最终分支 HEAD SHA 由创始人交付报告记录。
 
 ## 1. 计数
 
@@ -51,26 +53,24 @@
 | 文件 | 用途 |
 |---|---|
 | `AIC001_R4_TARGETED_REVISION_COMPLETE_23FILES.zip` | 完整 23 文件 ZIP；144358 字节；SHA256 `2cccc9e1b80e000b890cc9958cd7a91c196ec77869dbdd67f45b40778ba8be5e` |
-| `AIC001_R4_TARGETED_REVISION_COMPLETE_23FILES.zip.sha256` | ZIP 文件 SHA256 校验文件；SHA256 `ce32b6922d078d3414d626e05fc853d52d6187d1aa524bceed378ceeb37f15a0` |
+| `AIC001_R4_TARGETED_REVISION_COMPLETE_23FILES.zip.sha256` | ZIP 文件 SHA256 校验文件 |
 | `AIC001_R4_UPLOAD_FILE_MANIFEST_20261231.md` | 本文件目录清单 |
-| `AIC001_R4_UPLOAD_ACTUAL_SHA256_VALIDATION_20261231.txt` | 上传级实际 SHA256 校验记录（核心清单、ZIP、核心文件、上传元数据） |
+| `AIC001_R4_UPLOAD_ACTUAL_SHA256_VALIDATION_20261231.txt` | 上传级实际 SHA256 校验记录（核心清单、ZIP、核心文件、上传元数据、远程复核） |
 | `AIC001_R4_UPLOAD_MACHINE_EVIDENCE_20261231.json` | 上传级机器可读证据 JSON |
-| `AIC001_R4_GITHUB_UPLOAD_INSTRUCTIONS_20261231.md` | GitHub 上传说明（仓库、分支、目录、内容提交信息、复核入口） |
+| `AIC001_R4_GITHUB_UPLOAD_INSTRUCTIONS_20261231.md` | GitHub 上传说明（仓库、分支、目录、提交信息与复核入口） |
 
-## 4. 核心包校验与 ZIP
+## 4. 核心包校验、ZIP 与上传元数据提交
 
-- 核心 SHA256 清单：`AIC001_FINAL_PLANNING_02_REMEDIATION_SHA256SUMS.txt`，SHA256 `47660356c26f72292e808327aeb82a2ef3f58337b32bf8fefad77a570aee2e2e`。
-- 核心实际校验记录：`AIC001_FINAL_PLANNING_02_REMEDIATION_SHA256SUMS_VALIDATION.txt`，SHA256 `ecec8d1b9cabdbf2dedbd631baf3673eefefa3a4d58fc885f32c7d036b2ede28`。
-- 核心机器证据：`AIC001_FINAL_PLANNING_02_REMEDIATION_EVIDENCE_20261231.json`，SHA256 `4bdc746b051f799eeef95ebab413193950ef99fd13908152c9e0af164f730e6a`。
-- ZIP：`AIC001_R4_TARGETED_REVISION_COMPLETE_23FILES.zip`，144358 字节，SHA256 `2cccc9e1b80e000b890cc9958cd7a91c196ec77869dbdd67f45b40778ba8be5e`，包含 23 个文件。
-- ZIP 内容逐项与本地核心 23 文件 SHA256/字节比较一致；ZIP SHA256 文件校验通过。
+- 核心 SHA256 清单：`AIC001_FINAL_PLANNING_02_REMEDIATION_SHA256SUMS.txt`，SHA256 `47660356c26f72292e808327aeb82a2ef3f58337b32bf8fefad77a570aee2e2e`；核心校验文件 SHA256 `ecec8d1b9cabdbf2dedbd631baf3673eefefa3a4d58fc885f32c7d036b2ede28`；核心机器证据 SHA256 `4bdc746b051f799eeef95ebab413193950ef99fd13908152c9e0af164f730e6a`。
+- ZIP：`AIC001_R4_TARGETED_REVISION_COMPLETE_23FILES.zip`，144358 字节，SHA256 `2cccc9e1b80e000b890cc9958cd7a91c196ec77869dbdd67f45b40778ba8be5e`，包含 23 个文件；ZIP SHA256 文件校验通过。
+- ZIP 内 23 文件与核心 23 文件 SHA256/字节逐项一致；核心清单（21 个内容文件）校验通过。
+- 上传元数据提交 `557a06196b69d5d036dbf25493ab7a6acdd2a685` 添加文件清单、上传级实际校验、上传级机器证据和本上传说明；上传后的远程复核结果记录在后续元数据更新提交及创始人报告。
 
 ## 5. 公开上传安全检查摘要
 
 - 对核心 23 文件执行只读模式扫描：GitHub Token、AWS access key、Google API key、Slack token、OpenAI-like key、JWT、PEM 私钥、带密码 URL、密码/Token/密钥赋值等高风险模式均 0 命中；未发现邮箱。
-- 核心文件包含 12 处本地/临时路径引用及 12 个文件对隔离实例 `encryption.key` 的路径/状态说明；扫描未发现密钥内容、Token 值或可复用凭证。因核心 23 文件已固化 SHA/ZIP，本次不修改其内容。
-- 公开仓库内容仅包含 R4 文档、校验/证据 JSON、ZIP 与上传元数据；不包含数据库、服务配置、源码树、Worker 凭证或开发产物。
+- 核心文件包含 12 处本地/临时路径引用及 12 个文件对隔离实例 `encryption.key` 的路径/状态说明；扫描未发现密钥内容、Token 值或可复用凭证。核心 23 文件已固化 SHA/ZIP，本次未修改。
 
 ## 6. 状态
 
-`R4_GITHUB_UPLOAD_METADATA_PREPARED`；远程完整性复验结果见创始人交付报告。待 ChatGPT 独立审查与创始人正式验收；不合并 PR，不进入下一阶段。
+`R4_GITHUB_UPLOAD_COMPLETED — PENDING CHATGPT INDEPENDENT REVIEW AND FOUNDER ACCEPTANCE`。远程复核已通过；待 ChatGPT 独立审查与创始人正式验收；不合并 PR，不进入下一阶段。

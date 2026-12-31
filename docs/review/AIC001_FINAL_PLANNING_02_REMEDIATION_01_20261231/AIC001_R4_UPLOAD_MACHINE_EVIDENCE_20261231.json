@@ -1,7 +1,7 @@
 {
   "schema": "AIC001-R4-GITHUB-UPLOAD-EVIDENCE-1.0",
   "date": "2026-12-31",
-  "generated_at_utc": "2026-12-31T09:52:41+00:00",
+  "generated_at_utc": "2026-12-31T09:55:23+00:00",
   "repo": "zhenghaifeng596/AIC-001",
   "repo_url": "https://github.com/zhenghaifeng596/AIC-001",
   "visibility": "public",
@@ -162,13 +162,13 @@
   "additional_upload_metadata": [
     {
       "name": "AIC001_R4_UPLOAD_FILE_MANIFEST_20261231.md",
-      "bytes": 6740,
-      "sha256": "abd434f766904c121a4fa0084552eafb1155ec2929566e21a0cc686538b78adc"
+      "bytes": 6815,
+      "sha256": "0fecf3d91b1938613734da002e06a4be7f6e045b1dc0702960c4eb19fc3e1cf4"
     },
     {
       "name": "AIC001_R4_GITHUB_UPLOAD_INSTRUCTIONS_20261231.md",
-      "bytes": 3829,
-      "sha256": "283b0ff035f3cb31ac455d315a0e3a24adbd2ea76a29d0742cb4d465caf04910"
+      "bytes": 4069,
+      "sha256": "4b2011af03630cbbadb95888540b4b2381eafbeeb3ff0501e6123eaa43084f3c"
     },
     {
       "name": "AIC001_R4_UPLOAD_MACHINE_EVIDENCE_20261231.json",
@@ -195,11 +195,33 @@
     "key_values_found": false,
     "note": "Only paths/status references to encryption.key were found; no key content, token value, or reusable credential was found in the package."
   },
-  "metadata_commit_note": "Upload metadata is in the immediate follow-up commit on the same branch; final branch HEAD is recorded in the founder delivery report.",
-  "status": "R4_GITHUB_UPLOAD_METADATA_PREPARED — REMOTE_VERIFICATION_PENDING",
+  "metadata_commit_note": "Upload metadata was committed as 557a06196b69d5d036dbf25493ab7a6acdd2a685. A subsequent metadata-only commit records the remote verification result; final branch HEAD is in the founder delivery report.",
+  "status": "R4_GITHUB_UPLOAD_COMPLETED — PENDING CHATGPT INDEPENDENT REVIEW AND FOUNDER ACCEPTANCE",
   "limits": [
     "Core 23 files are not modified by upload metadata.",
     "No source, database, service, deployment, permission, authentication, D5-5 or development changes.",
     "No PR merge; main branch not overwritten."
-  ]
+  ],
+  "metadata_commit": {
+    "sha": "557a06196b69d5d036dbf25493ab7a6acdd2a685",
+    "message": "Add R4 GitHub upload instructions, file manifest, SHA validation and machine evidence",
+    "file_count": 4
+  },
+  "remote_verification": {
+    "result": "PASS",
+    "verified_branch": "delivery-r4-complete-23files-20261231",
+    "verified_commit_b": "557a06196b69d5d036dbf25493ab7a6acdd2a685",
+    "verified_at_utc": "2026-12-31T09:55:23+00:00",
+    "remote_directory_entries": 29,
+    "remote_core_files_checked": 23,
+    "remote_sha_manifest_entries_checked": 21,
+    "zip_bytes": 144358,
+    "zip_sha256": "2cccc9e1b80e000b890cc9958cd7a91c196ec77869dbdd67f45b40778ba8be5e",
+    "wbs_json_parseable": true,
+    "planning_report_readable": true,
+    "core_evidence_json_parseable": true,
+    "upload_evidence_json_parseable": true,
+    "main_branch_overwritten": false,
+    "pr_merged": false
+  }
 }

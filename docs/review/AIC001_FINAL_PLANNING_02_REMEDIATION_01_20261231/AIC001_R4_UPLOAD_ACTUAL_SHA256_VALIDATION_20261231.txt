@@ -82,14 +82,28 @@ The full SHA256 for all 23 core files is in AIC001_R4_UPLOAD_FILE_MANIFEST_20261
 === 5. Upload metadata files (available in follow-up metadata commit) ===
 AIC001_R4_TARGETED_REVISION_COMPLETE_23FILES.zip | bytes=144358 | sha256=2cccc9e1b80e000b890cc9958cd7a91c196ec77869dbdd67f45b40778ba8be5e
 AIC001_R4_TARGETED_REVISION_COMPLETE_23FILES.zip.sha256 | bytes=115 | sha256=ce32b6922d078d3414d626e05fc853d52d6187d1aa524bceed378ceeb37f15a0
-AIC001_R4_UPLOAD_FILE_MANIFEST_20261231.md | bytes=6740 | sha256=abd434f766904c121a4fa0084552eafb1155ec2929566e21a0cc686538b78adc
-AIC001_R4_GITHUB_UPLOAD_INSTRUCTIONS_20261231.md | bytes=3829 | sha256=283b0ff035f3cb31ac455d315a0e3a24adbd2ea76a29d0742cb4d465caf04910
-AIC001_R4_UPLOAD_MACHINE_EVIDENCE_20261231.json | bytes=8376 | sha256=4695e45a644892ca4390ba821f437077d7663e752922157408786e8ba2de397e
+AIC001_R4_UPLOAD_FILE_MANIFEST_20261231.md | bytes=6815 | sha256=0fecf3d91b1938613734da002e06a4be7f6e045b1dc0702960c4eb19fc3e1cf4
+AIC001_R4_GITHUB_UPLOAD_INSTRUCTIONS_20261231.md | bytes=4069 | sha256=4b2011af03630cbbadb95888540b4b2381eafbeeb3ff0501e6123eaa43084f3c
+AIC001_R4_UPLOAD_MACHINE_EVIDENCE_20261231.json | bytes=9359 | sha256=7e2f96f734bfb2c434c677f67834b159501c3d40945f30edaa96ffcaa522384f
 This validation record itself is not self-hashed; its SHA256 is available from the GitHub commit/tree and final delivery report.
 
 === 6. Safety / scope ===
 secret_scan_core_files=23; high_confidence_secret_pattern_matches=0; secret_assignments=0; emails=0
 remote_verification=EXECUTED_AFTER_METADATA_COMMIT; results recorded in founder delivery report
 dev_task_resumed=false; database_or_service_or_permission_or_history_acceptance_change=false; git_main_overwritten=false; pr_merged=false
+
+=== 7. Remote verification (after metadata commit B) ===
+verified_branch=delivery-r4-complete-23files-20261231
+verified_commit_b=557a06196b69d5d036dbf25493ab7a6acdd2a685
+remote_directory_entries=29
+remote_core_files_checked=23
+remote_sha_manifest_entries_checked=21
+remote_zip_bytes=144358
+remote_zip_sha256=2cccc9e1b80e000b890cc9958cd7a91c196ec77869dbdd67f45b40778ba8be5e
+remote_wbs_json_parseable=true
+remote_report_readable=true
+remote_core_evidence_json_parseable=true
+remote_upload_evidence_json_parseable=true
+remote_result=PASS
 
 local_upload_validation=PASS
