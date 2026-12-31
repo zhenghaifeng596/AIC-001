@@ -1,0 +1,205 @@
+{
+  "schema": "AIC001-R4-GITHUB-UPLOAD-EVIDENCE-1.0",
+  "date": "2026-12-31",
+  "generated_at_utc": "2026-12-31T09:52:41+00:00",
+  "repo": "zhenghaifeng596/AIC-001",
+  "repo_url": "https://github.com/zhenghaifeng596/AIC-001",
+  "visibility": "public",
+  "default_branch": "main",
+  "delivery_branch": "delivery-r4-complete-23files-20261231",
+  "directory": "docs/review/AIC001_FINAL_PLANNING_02_REMEDIATION_01_20261231",
+  "directory_url": "https://github.com/zhenghaifeng596/AIC-001/tree/delivery-r4-complete-23files-20261231/docs/review/AIC001_FINAL_PLANNING_02_REMEDIATION_01_20261231",
+  "zip": {
+    "name": "AIC001_R4_TARGETED_REVISION_COMPLETE_23FILES.zip",
+    "url": "https://github.com/zhenghaifeng596/AIC-001/blob/delivery-r4-complete-23files-20261231/docs/review/AIC001_FINAL_PLANNING_02_REMEDIATION_01_20261231/AIC001_R4_TARGETED_REVISION_COMPLETE_23FILES.zip",
+    "raw_url": "https://raw.githubusercontent.com/zhenghaifeng596/AIC-001/delivery-r4-complete-23files-20261231/docs/review/AIC001_FINAL_PLANNING_02_REMEDIATION_01_20261231/AIC001_R4_TARGETED_REVISION_COMPLETE_23FILES.zip",
+    "path": "docs/review/AIC001_FINAL_PLANNING_02_REMEDIATION_01_20261231/AIC001_R4_TARGETED_REVISION_COMPLETE_23FILES.zip",
+    "bytes": 144358,
+    "sha256": "2cccc9e1b80e000b890cc9958cd7a91c196ec77869dbdd67f45b40778ba8be5e",
+    "file_count": 23,
+    "top_level_directory": "AIC001_FINAL_PLANNING_02_REMEDIATION_01_20261231/"
+  },
+  "content_commit": {
+    "sha": "e8832daea3139b9b196096c2e6b3f914115054c5",
+    "message": "Add AIC-001 R4 targeted revision complete 23-file package (docs and checksums)",
+    "file_count": 25,
+    "core_file_count": 23,
+    "zip_count": 1,
+    "zip_sha_file_count": 1
+  },
+  "core_files": [
+    {
+      "name": "AIC001_14_DAY_EXECUTION_PLAN.md",
+      "bytes": 11791,
+      "sha256": "08fe8417882ac2aee020e8deff6c666f8ae463272f46be5c329229a09f705513"
+    },
+    {
+      "name": "AIC001_ACCEPTANCE_CRITERIA.md",
+      "bytes": 29661,
+      "sha256": "2029d34780488f5f315eff7a7270234ec575ff39891a22a3e951d8b0f45e6a0e"
+    },
+    {
+      "name": "AIC001_AUTHORIZATION_BOUNDARY_STATEMENT_20261231.md",
+      "bytes": 3520,
+      "sha256": "a10f9f7609990480c6dd1d62f2fe82acab35040cb2fc1b1e41192737f539cb01"
+    },
+    {
+      "name": "AIC001_DEPENDENCY_AND_PARALLELISM.md",
+      "bytes": 7647,
+      "sha256": "88d475e4abe9432272631c1a002e71a14f4e68a6f6b9ee31d5138145d8870545"
+    },
+    {
+      "name": "AIC001_FINAL_PLANNING_02_REMEDIATION_EVIDENCE_20261231.json",
+      "bytes": 46706,
+      "sha256": "4bdc746b051f799eeef95ebab413193950ef99fd13908152c9e0af164f730e6a"
+    },
+    {
+      "name": "AIC001_FINAL_PLANNING_02_REMEDIATION_SHA256SUMS.txt",
+      "bytes": 3568,
+      "sha256": "47660356c26f72292e808327aeb82a2ef3f58337b32bf8fefad77a570aee2e2e"
+    },
+    {
+      "name": "AIC001_FINAL_PLANNING_02_REMEDIATION_SHA256SUMS_VALIDATION.txt",
+      "bytes": 4133,
+      "sha256": "ecec8d1b9cabdbf2dedbd631baf3673eefefa3a4d58fc885f32c7d036b2ede28"
+    },
+    {
+      "name": "AIC001_FINAL_PLANNING_02_REPORT.md",
+      "bytes": 11848,
+      "sha256": "acf1506b7db5364b2391f28676c97be795fc33620ca300b0c4c150614a77734f"
+    },
+    {
+      "name": "AIC001_FINAL_UNIFIED_WBS.json",
+      "bytes": 164733,
+      "sha256": "a90717cd8c9f266c645518fa306aeb1500b197e4379e31e78df4478430e7a4ab"
+    },
+    {
+      "name": "AIC001_FORMAL_ACCEPTANCE_PROGRESS_BAR_20261231.md",
+      "bytes": 2951,
+      "sha256": "6c200ba0b2c615c44b5f39cdd004e880ddcd9aec31f11c8653bb2ac804389e70"
+    },
+    {
+      "name": "AIC001_FORMAL_ACCEPTANCE_PROGRESS_BAR_20261231.svg",
+      "bytes": 4383,
+      "sha256": "27e9f20b019f7d7b23f3802a1901907ba1e2347acb4c2e99f1262d6c68c04e31"
+    },
+    {
+      "name": "AIC001_FOUNDER_APPROVAL_CHECKLIST.md",
+      "bytes": 20828,
+      "sha256": "5517e80a8ee82dad46a8bcb053400433cec0896d0ee25efc53b6b016962fc5b2"
+    },
+    {
+      "name": "AIC001_FOUNDER_DECISIONS_20261231.md",
+      "bytes": 8003,
+      "sha256": "0c3b466052f61643933bb9460739b2106d754531630481ae905395300a7881e3"
+    },
+    {
+      "name": "AIC001_NINE_TOP_LEVEL_STATUS_TABLE_20261231.md",
+      "bytes": 6317,
+      "sha256": "e978f035297f432e8fad4664ae3eae319dd449a1e378c03904b3facd05664feb"
+    },
+    {
+      "name": "AIC001_R4_BEFORE_AFTER_DIFF_20261231.md",
+      "bytes": 6567,
+      "sha256": "a094930e3a0a46ee1ecf7f096c2f60eca9fda4ac805d551ba5fc46645cf82d5e"
+    },
+    {
+      "name": "AIC001_R4_DOCUMENT_CONSISTENCY_CHECK_20261231.txt",
+      "bytes": 2597,
+      "sha256": "93f4e98745f8bb771e6347dd0dda09822206b4ddc84a995ca0da9d5889db724b"
+    },
+    {
+      "name": "AIC001_R4_REVISION_REPORT_20261231.md",
+      "bytes": 4855,
+      "sha256": "8376a7ac6b68acc0d82deb8b0b3fbfc7d89438755cd3fb6f6889f3cdcf3280b8"
+    },
+    {
+      "name": "AIC001_R4_SCENARIO_CALCULATION_BASIS_20261231.md",
+      "bytes": 6831,
+      "sha256": "1ec0c61d4acb8d564d0b7453a15863d6fb5bed520e169feffa25abed5dc1a23e"
+    },
+    {
+      "name": "AIC001_REMAINING_EFFORT_AND_RESOURCE_PLAN.md",
+      "bytes": 13832,
+      "sha256": "6284e9ba98707474cb13d93c9de6a1ba5df238fd8c1437692770bd1b7634a234"
+    },
+    {
+      "name": "AIC001_REMEDIATION_BEFORE_AFTER_DIFF_20261231.md",
+      "bytes": 7249,
+      "sha256": "718f7a6cda5a5021595165b00178776826a8b08b001867ffd3cefea6fbe9ccc9"
+    },
+    {
+      "name": "AIC001_REMEDIATION_IMPLEMENTATION_REPORT_20261231.md",
+      "bytes": 11085,
+      "sha256": "eecefbda711a158182e0dc534782d3a9921c03665a14a28e4635f6d8050e9b76"
+    },
+    {
+      "name": "AIC001_REVISION_NOTES_AND_HISTORY_DIFF.md",
+      "bytes": 13624,
+      "sha256": "5a8927e6fdee9706d14cf6dd70aa84888bb5099de72b3ee1c0282b6732fa94c8"
+    },
+    {
+      "name": "AIC001_UNRESOLVED_ISSUES_20261231.md",
+      "bytes": 7554,
+      "sha256": "1ddc219974f5a236bd94936e3a244e16280c7cedd7e85a4e1e1535a980aef239"
+    }
+  ],
+  "core_sha_manifest": {
+    "name": "AIC001_FINAL_PLANNING_02_REMEDIATION_SHA256SUMS.txt",
+    "sha256": "47660356c26f72292e808327aeb82a2ef3f58337b32bf8fefad77a570aee2e2e",
+    "bytes": 3568
+  },
+  "core_validation": {
+    "name": "AIC001_FINAL_PLANNING_02_REMEDIATION_SHA256SUMS_VALIDATION.txt",
+    "sha256": "ecec8d1b9cabdbf2dedbd631baf3673eefefa3a4d58fc885f32c7d036b2ede28",
+    "bytes": 4133
+  },
+  "core_machine_evidence": {
+    "name": "AIC001_FINAL_PLANNING_02_REMEDIATION_EVIDENCE_20261231.json",
+    "sha256": "4bdc746b051f799eeef95ebab413193950ef99fd13908152c9e0af164f730e6a",
+    "bytes": 46706
+  },
+  "additional_upload_metadata": [
+    {
+      "name": "AIC001_R4_UPLOAD_FILE_MANIFEST_20261231.md",
+      "bytes": 6740,
+      "sha256": "abd434f766904c121a4fa0084552eafb1155ec2929566e21a0cc686538b78adc"
+    },
+    {
+      "name": "AIC001_R4_GITHUB_UPLOAD_INSTRUCTIONS_20261231.md",
+      "bytes": 3829,
+      "sha256": "283b0ff035f3cb31ac455d315a0e3a24adbd2ea76a29d0742cb4d465caf04910"
+    },
+    {
+      "name": "AIC001_R4_UPLOAD_MACHINE_EVIDENCE_20261231.json",
+      "note": "this file; cannot self-hash"
+    },
+    {
+      "name": "AIC001_R4_UPLOAD_ACTUAL_SHA256_VALIDATION_20261231.txt",
+      "note": "generated after manifest/instructions/upload evidence"
+    }
+  ],
+  "zip_sha256_file": {
+    "name": "AIC001_R4_TARGETED_REVISION_COMPLETE_23FILES.zip.sha256",
+    "path": "docs/review/AIC001_FINAL_PLANNING_02_REMEDIATION_01_20261231/AIC001_R4_TARGETED_REVISION_COMPLETE_23FILES.zip.sha256",
+    "bytes": 115,
+    "sha256": "ce32b6922d078d3414d626e05fc853d52d6187d1aa524bceed378ceeb37f15a0"
+  },
+  "secret_scan": {
+    "scanned_core_files": 23,
+    "high_confidence_matches": 0,
+    "assigned_secret_like_matches": 0,
+    "email_like_matches": 0,
+    "local_or_tmp_path_occurrences": 12,
+    "files_referencing_encryption_key_by_path_or_status": 12,
+    "key_values_found": false,
+    "note": "Only paths/status references to encryption.key were found; no key content, token value, or reusable credential was found in the package."
+  },
+  "metadata_commit_note": "Upload metadata is in the immediate follow-up commit on the same branch; final branch HEAD is recorded in the founder delivery report.",
+  "status": "R4_GITHUB_UPLOAD_METADATA_PREPARED — REMOTE_VERIFICATION_PENDING",
+  "limits": [
+    "Core 23 files are not modified by upload metadata.",
+    "No source, database, service, deployment, permission, authentication, D5-5 or development changes.",
+    "No PR merge; main branch not overwritten."
+  ]
+}
