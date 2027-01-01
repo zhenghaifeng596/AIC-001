@@ -1,0 +1,206 @@
+{
+  "schema_version": "aic001.followup_remediation.evidence/1.0",
+  "report_id": "AIC001-FOLLOWUP-REMEDIATION-EVIDENCE-20270101",
+  "date": "2027-01-01",
+  "timezone": "Asia/Shanghai",
+  "project_id": "AIC-001",
+  "status": "FOLLOWUP_REMEDIATION_COMPLETED_FOR_THIS_ROUND — PENDING CHATGPT/FOUNDER REVIEW",
+  "base_commit": "cf8c10403a6c01dcdb759c09a9bec753a14e6ad7",
+  "planned_review_branch": "review-followup-20270101",
+  "review_principles": "Substantive security/function/data-integrity corrections only; no unnecessary re-tests, history rewrite, or scope expansion.",
+  "items": {
+    "S0": "CONFLICTED / UNVERIFIED retained; V1.1 corrected; no fabricated acceptance; founder decision pending.",
+    "S1": "Old V1 stages 1-4 mapping retained as proposal; not auto-equal to current S1 acceptance; founder confirmation pending.",
+    "S2": "Founder formal acceptance decision summary prepared; scope includes 7 roles, 11 organization seed subjects, professional execution/task management/quality review, historical tests and controlled real model validation; excludes production/cloud deployment; status remains pending final acceptance.",
+    "S4_model_citations": "Increment review passed; 39/39 tests retained, not rerun; no semantic truth overclaim.",
+    "S4_upload_extraction": "Conditionally accepted; source_uri security fix applied; 22 relevant tests rerun and passed; no antivirus/sandbox/new infrastructure.",
+    "GitHub_public_governance": "Repo Public; Secret Scanning/Push Protection enabled; alerts 0; scans before/after 0 credential findings; residual metadata disclosed; Deploy Key retained; PAT not rotated.",
+    "V1.1": "Revision 2 draft: S0 corrected to CONFLICTED / UNVERIFIED; 7.4 revised so ordinary increments do not freeze unrelated work; public repository rules updated; still DRAFT pending founder approval.",
+    "next_work": "S4 minimal knowledge frontend; then formal S4 evidence and remaining work; S3 plan documented."
+  },
+  "tests": {
+    "targeted": {
+      "tests": 22,
+      "passed": 22,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "command": "AI-Company/.venv/bin/python -m pytest backend/tests/test_knowledge_api.py backend/tests/test_knowledge_agent_api.py backend/tests/test_knowledge_extraction.py -q -ra --junitxml=/tmp/aic001-s4-followup-targeted.xml",
+      "environment": "temporary isolated PostgreSQL container ai-company-pg-test-s4-followup on 127.0.0.1:55432, migrated to alembic head 20261229_0003; container removed by trap",
+      "note": "22 relevant tests passed after the source_uri security fix (7 knowledge API + 7 knowledge agent API + 8 extraction unit). No unrelated full-suite re-run; previously accepted citation tests 39/39 were not repeated."
+    },
+    "previous_citation_39_39_retained_not_rerun": true,
+    "full_suite_not_rerun_reason": "No unrelated code change requiring full regression; founder instructed not to repeat evidence-sufficient tests."
+  },
+  "source_uri_fix": {
+    "problem": "Upload default source_uri embedded original filename; create/update/upload accepted source_uri with embedded userinfo credentials.",
+    "fix": "Default upload source_uri changed to upload://sha256/<content_sha256>; source_uri validator rejects URL userinfo (username/password) for create/update/upload.",
+    "no_new_infrastructure": true,
+    "tests_cover": [
+      "default source_uri contains opaque content hash, not filename",
+      "credential-bearing source_uri rejected for create",
+      "credential-bearing source_uri rejected for update",
+      "credential-bearing source_uri rejected for upload",
+      "audit log does not record source_uri/filename/title/content"
+    ],
+    "file_hashes": {
+      "backend/src/ai_company/schemas/knowledge.py": {
+        "before": "15d91cdebba5085ad5dc76a60633ece29c3b637d21a85e21f5cf98f44b49b294",
+        "after": "9c1c7593c5f049f82e9571c30ac79e5e59e2c5d9fe2d78a7acd667c3dafd7293"
+      },
+      "backend/src/ai_company/services/knowledge_extraction.py": {
+        "before": "1a49e0a638785a620f8017d7ac9d87c1b7488db3f3b3b5840966747f496d78db",
+        "after": "08c825bffd2413d0e84a4cf18c24a2f90f69738d63a1110d02832889ebd5e74e"
+      },
+      "backend/src/ai_company/services/knowledge.py": {
+        "before": "a00c49b29feade1b171bc9dc2607aca53bc4625571cf9f7bc2dcbb56284c9265",
+        "after": "55f72aeab294a1f76209a4d6de8c3cde31b73f095fa7d4c74094fca6d69a4529"
+      },
+      "backend/tests/test_knowledge_api.py": {
+        "before": "05a6eaa9f72467d9852a5706dd790425572cc77db5648aed5f5ee4e96e0bc054",
+        "after": "5ccdc1cb6e1050de8a37fb93a6d5f28dc2ec8a9ab5533e4e55e90e6f358adca8"
+      },
+      "backend/tests/test_knowledge_extraction.py": {
+        "before": "7cad11dae25709922a50c73743ed268a8040cc9900650773876e2c2bdbf1f091",
+        "after": "0b7f45f8257953628d57e058484bd7a69ce2b7e18f2881d6d6d212c1027338b9"
+      }
+    }
+  },
+  "v1_1_revision": {
+    "initial_sha256": "bc348641cb9d222a1e6f61a6b9183f0d6f8bf9111d4455d907db7bcf82a3c42c",
+    "revised_sha256": "fd457ae1242b5418b08b58087cb3922567c562e9141a8608d99e437e019a79e7",
+    "revision_note_sha256": "10bd54b134c1f0731b1d2df08de050122b88cb5976af0d53d6437234968637",
+    "changed": [
+      "S0 status corrected to CONFLICTED / UNVERIFIED in two places",
+      "7.4 revised: ordinary increment review does not freeze unrelated development; pause only at stage gates/major risks/special authorization/explicit dependencies",
+      "public repository status/rules updated",
+      "status/version wording revised"
+    ],
+    "status": "DRAFT / PENDING CHATGPT REVIEW AND FOUNDER APPROVAL"
+  },
+  "github_security": {
+    "visibility": "public",
+    "secret_scanning": "enabled",
+    "push_protection": "enabled",
+    "secret_scanning_alerts": 0,
+    "pre_and_post_public_scan_findings": 0,
+    "deploy_key_retained": true,
+    "pat_rotated": false,
+    "history_rewritten": false,
+    "public_commit_rules": "No real secrets/unredacted sensitive data; continue scanning every public submission."
+  },
+  "remaining_boundaries": [
+    "No antivirus/sandbox/OCR",
+    "Original binary not retained",
+    "No upload rate limiting beyond per-file cap",
+    "No minimal frontend yet",
+    "No DB audit table (requires migration approval)",
+    "No live API deployment or S4 final acceptance",
+    "Residual local path/test port/security metadata and initial commit personal email metadata already public from earlier commits; not rewritten"
+  ],
+  "acceptance_state": {
+    "S0": "CONFLICTED / UNVERIFIED",
+    "S1": "MAPPING_PENDING_FOUNDER_CONFIRMATION",
+    "S2": "IMPLEMENTED_PENDING_FINAL_ACCEPTANCE",
+    "S3": "PARTIALLY_IMPLEMENTED_NOT_ACCEPTED",
+    "S4": "PARTIALLY_IMPLEMENTED_NOT_ACCEPTED",
+    "S5": "PARTIALLY_IMPLEMENTED_NOT_ACCEPTED",
+    "S6": "NOT_IMPLEMENTED",
+    "S7": "IN_PROGRESS_NOT_ACCEPTED",
+    "DOC0": "NOT_IMPLEMENTED"
+  },
+  "evidence_artifacts": [
+    {
+      "path": "docs/review/AIC001_FOLLOWUP_REMEDIATION_20270101/AIC001_REVIEW_CONCLUSIONS_IMPLEMENTATION_CHECKLIST_20270101.md",
+      "bytes": 3114,
+      "sha256": "6a75b62201fa992993c9d203e314cc16d45155a31e5e3877b5cab7d9c91d90b0"
+    },
+    {
+      "path": "docs/review/AIC001_FOLLOWUP_REMEDIATION_20270101/AIC001_S0_S1_S2_HISTORY_STATUS_AND_FOUNDER_DECISIONS_20270101.md",
+      "bytes": 2228,
+      "sha256": "0d22226d5a1cfbcac7166268f802541bd7b7e157936819a36e0300a2a82ddd7f"
+    },
+    {
+      "path": "docs/review/AIC001_FOLLOWUP_REMEDIATION_20270101/AIC001_S2_FOUNDER_FORMAL_ACCEPTANCE_DECISION_SUMMARY_20270101.md",
+      "bytes": 3371,
+      "sha256": "d4a5b2c7efd82a4626a3be8c8d742b118ffcc1eda59eff6a61b49c485de344a0"
+    },
+    {
+      "path": "docs/review/AIC001_FOLLOWUP_REMEDIATION_20270101/AIC001_S4_CITATIONS_AND_UPLOAD_FINAL_STATUS_20270101.md",
+      "bytes": 5159,
+      "sha256": "2d165381b58eed08015bdd87c4e6c7cdce10f1a0762cba82c53b7687cb44d7ea"
+    },
+    {
+      "path": "docs/review/AIC001_FOLLOWUP_REMEDIATION_20270101/AIC001_GITHUB_SECURITY_GOVERNANCE_UPDATE_PUBLIC_20270101.md",
+      "bytes": 3083,
+      "sha256": "8768776cb37cc2ebf0ae7d0207566823e253f686a223ced097ddab3353125297"
+    },
+    {
+      "path": "docs/review/AIC001_FOLLOWUP_REMEDIATION_20270101/AIC001_S4_REMAINING_WORK_AND_S3_PLAN_20270101.md",
+      "bytes": 3589,
+      "sha256": "c5548c0876b15f09503bab09c79b96c05ee82a04071b665b5e4c44df96d5e585"
+    },
+    {
+      "path": "docs/review/AIC001_FOLLOWUP_REMEDIATION_20270101/AIC001_FOLLOWUP_REVIEW_INDEX_20270101.md",
+      "bytes": 3335,
+      "sha256": "66091eea883c26b7d9435d9551540c2b90852184b3b0c83ab5e4c475fda4e17d"
+    },
+    {
+      "path": "docs/review/AIC001_FOLLOWUP_REMEDIATION_20270101/AIC001_FOLLOWUP_SOURCE_URI_FIX_DIFF_20270101.patch",
+      "bytes": 5702,
+      "sha256": "0b13d083d034df32a974445df1444a1dd55a05a75fdd2130b2b0a1c46798189a"
+    },
+    {
+      "path": "docs/review/AIC001_FOLLOWUP_REMEDIATION_20270101/AIC001_FOLLOWUP_V1.1_R2_DIFF_20270101.patch",
+      "bytes": 11724,
+      "sha256": "6aa76446dc7feccb4b33094fda7ac314cc61380f046a0305e9e3a2262cd6b63d"
+    },
+    {
+      "path": "docs/review/AIC001_FOLLOWUP_REMEDIATION_20270101/AIC001_FOLLOWUP_TARGETED_JUNIT_20270101.xml",
+      "bytes": 3111,
+      "sha256": "9e2fa3326379c1a97aaef9e57feaf056fc75693f5411f90f888fb758a8ff74b8"
+    },
+    {
+      "path": "docs/review/AIC001_FOLLOWUP_REMEDIATION_20270101/AIC001_FOLLOWUP_TARGETED_TEST_SUMMARY_20270101.json",
+      "bytes": 4516,
+      "sha256": "05aa60f029360a8be47f4a9b3333f72f47861b68e5d2faa7aca01725da183e8e"
+    },
+    {
+      "path": "docs/review/AIC001_FOLLOWUP_REMEDIATION_20270101/source_snapshot/backend/src/ai_company/schemas/knowledge.py",
+      "bytes": 5212,
+      "sha256": "9c1c7593c5f049f82e9571c30ac79e5e59e2c5d9fe2d78a7acd667c3dafd7293"
+    },
+    {
+      "path": "docs/review/AIC001_FOLLOWUP_REMEDIATION_20270101/source_snapshot/backend/src/ai_company/services/knowledge.py",
+      "bytes": 20652,
+      "sha256": "55f72aeab294a1f76209a4d6de8c3cde31b73f095fa7d4c74094fca6d69a4529"
+    },
+    {
+      "path": "docs/review/AIC001_FOLLOWUP_REMEDIATION_20270101/source_snapshot/backend/src/ai_company/services/knowledge_extraction.py",
+      "bytes": 10491,
+      "sha256": "08c825bffd2413d0e84a4cf18c24a2f90f69738d63a1110d02832889ebd5e74e"
+    },
+    {
+      "path": "docs/review/AIC001_FOLLOWUP_REMEDIATION_20270101/source_snapshot/backend/tests/test_knowledge_api.py",
+      "bytes": 30105,
+      "sha256": "5ccdc1cb6e1050de8a37fb93a6d5f28dc2ec8a9ab5533e4e55e90e6f358adca8"
+    },
+    {
+      "path": "docs/review/AIC001_FOLLOWUP_REMEDIATION_20270101/source_snapshot/backend/tests/test_knowledge_extraction.py",
+      "bytes": 5476,
+      "sha256": "0b7f45f8257953628d57e058484bd7a69ce2b7e18f2881d6d6d212c1027338b9"
+    },
+    {
+      "path": "docs/governance/AIC-001_PROJECT_DEVELOPMENT_MASTER_PLAN_DRAFT_V1.1.md",
+      "bytes": 37318,
+      "sha256": "fd457ae1242b5418b08b58087cb3922567c562e9141a8608d99e437e019a79e7"
+    },
+    {
+      "path": "docs/governance/AIC-001_PROJECT_DEVELOPMENT_MASTER_PLAN_V1.1_REVISION_NOTE_R2_20270101.md",
+      "bytes": 3236,
+      "sha256": "10bd54b134c1f0731b1d2df08de050122b88cb5976af0d53dcd6437234968637"
+    }
+  ],
+  "collected_at_utc": "2027-01-01T15:56:14+00:00"
+}

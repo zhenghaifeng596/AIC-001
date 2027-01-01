@@ -1,0 +1,126 @@
+{
+  "tests_reported_by_junit": 22,
+  "reported_testcase_elements": 22,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "time_seconds": 4.256,
+  "timestamp": "2027-01-01T23:54:19.422203+08:00",
+  "command": "AI-Company/.venv/bin/python -m pytest backend/tests/test_knowledge_api.py backend/tests/test_knowledge_agent_api.py backend/tests/test_knowledge_extraction.py -q -ra --junitxml=/tmp/aic001-s4-followup-targeted.xml",
+  "environment": "temporary isolated PostgreSQL container ai-company-pg-test-s4-followup on 127.0.0.1:55432, migrated to alembic head 20261229_0003; container removed by trap",
+  "exit_code": 0,
+  "testcases": [
+    {
+      "classname": "backend.tests.test_knowledge_api",
+      "name": "test_founder_document_lifecycle_search_and_audit",
+      "time_seconds": 0.281
+    },
+    {
+      "classname": "backend.tests.test_knowledge_api",
+      "name": "test_project_scope_permissions_and_denials",
+      "time_seconds": 0.291
+    },
+    {
+      "classname": "backend.tests.test_knowledge_api",
+      "name": "test_validation_authentication_and_missing_project",
+      "time_seconds": 0.174
+    },
+    {
+      "classname": "backend.tests.test_knowledge_api",
+      "name": "test_search_default_top_five",
+      "time_seconds": 0.165
+    },
+    {
+      "classname": "backend.tests.test_knowledge_api",
+      "name": "test_audit_logger_emits_structured_redacted_lines",
+      "time_seconds": 0.156
+    },
+    {
+      "classname": "backend.tests.test_knowledge_api",
+      "name": "test_upload_extracts_text_pdf_and_docx_with_audit",
+      "time_seconds": 0.198
+    },
+    {
+      "classname": "backend.tests.test_knowledge_api",
+      "name": "test_upload_permissions_and_validation",
+      "time_seconds": 0.301
+    },
+    {
+      "classname": "backend.tests.test_knowledge_agent_api",
+      "name": "test_manager_plan_uses_only_task_owner_authorized_knowledge",
+      "time_seconds": 0.32
+    },
+    {
+      "classname": "backend.tests.test_knowledge_agent_api",
+      "name": "test_specialist_run_uses_authorized_knowledge_and_records_citations",
+      "time_seconds": 0.288
+    },
+    {
+      "classname": "backend.tests.test_knowledge_agent_api",
+      "name": "test_full_manager_summary_and_quality_flow_uses_authorized_knowledge",
+      "time_seconds": 0.346
+    },
+    {
+      "classname": "backend.tests.test_knowledge_agent_api",
+      "name": "test_manager_plan_rejects_unverifiable_model_citation",
+      "time_seconds": 0.295
+    },
+    {
+      "classname": "backend.tests.test_knowledge_agent_api",
+      "name": "test_specialist_run_rejects_unverifiable_model_citation",
+      "time_seconds": 0.291
+    },
+    {
+      "classname": "backend.tests.test_knowledge_agent_api",
+      "name": "test_manager_summary_rejects_unverifiable_model_citation",
+      "time_seconds": 0.31
+    },
+    {
+      "classname": "backend.tests.test_knowledge_agent_api",
+      "name": "test_quality_review_rejects_unverifiable_model_citation",
+      "time_seconds": 0.333
+    },
+    {
+      "classname": "backend.tests.test_knowledge_extraction",
+      "name": "test_extract_text_utf8_and_gb18030",
+      "time_seconds": 0.003
+    },
+    {
+      "classname": "backend.tests.test_knowledge_extraction",
+      "name": "test_extract_html_skips_script_and_style",
+      "time_seconds": 0.0
+    },
+    {
+      "classname": "backend.tests.test_knowledge_extraction",
+      "name": "test_extract_docx_paragraphs_and_tables",
+      "time_seconds": 0.013
+    },
+    {
+      "classname": "backend.tests.test_knowledge_extraction",
+      "name": "test_extract_pdf_text_and_page_count",
+      "time_seconds": 0.001
+    },
+    {
+      "classname": "backend.tests.test_knowledge_extraction",
+      "name": "test_rejects_unsupported_empty_binary_and_invalid_docx_files",
+      "time_seconds": 0.0
+    },
+    {
+      "classname": "backend.tests.test_knowledge_extraction",
+      "name": "test_upload_limits_are_enforced",
+      "time_seconds": 0.001
+    },
+    {
+      "classname": "backend.tests.test_knowledge_extraction",
+      "name": "test_docx_archive_safety_limit",
+      "time_seconds": 0.014
+    },
+    {
+      "classname": "backend.tests.test_knowledge_extraction",
+      "name": "test_filename_title_and_source_uri_helpers",
+      "time_seconds": 0.0
+    }
+  ],
+  "note": "22 relevant tests passed after the source_uri security fix (7 knowledge API + 7 knowledge agent API + 8 extraction unit). No unrelated full-suite re-run; previously accepted citation tests 39/39 were not repeated.",
+  "pass_count": 22
+}
