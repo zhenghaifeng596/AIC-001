@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="6" failures="0" errors="0" time="0.011323917">
+    <testsuite name="src/appStatus.test.ts" timestamp="2027-01-01T16:01:48.591Z" hostname="zhenghaifengdeMacBook-Air.local" tests="2" failures="0" errors="0" skipped="0" time="0.001465458">
+        <testcase classname="src/appStatus.test.ts" name="S4 知识库前端状态 &gt; 返回 AI-COMPANY 的身份和当前阶段" time="0.000672417">
+        </testcase>
+        <testcase classname="src/appStatus.test.ts" name="S4 知识库前端状态 &gt; 明确说明最小知识前端不代表阶段验收通过" time="0.000255792">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/knowledge.test.ts" timestamp="2027-01-01T16:01:48.591Z" hostname="zhenghaifengdeMacBook-Air.local" tests="4" failures="0" errors="0" skipped="0" time="0.009858459">
+        <testcase classname="src/knowledge.test.ts" name="知识库前端辅助逻辑 &gt; 解析中英文逗号标签并去重" time="0.000878167">
+        </testcase>
+        <testcase classname="src/knowledge.test.ts" name="知识库前端辅助逻辑 &gt; 格式化 API 错误信息" time="0.000178458">
+        </testcase>
+        <testcase classname="src/knowledge.test.ts" name="知识库前端辅助逻辑 &gt; 格式化日期和短 ID" time="0.00010225">
+        </testcase>
+        <testcase classname="src/knowledge.test.ts" name="知识库前端辅助逻辑 &gt; 构造上传表单时不伪造来源 URI 或空字段" time="0.008127584">
+        </testcase>
+    </testsuite>
+</testsuites>

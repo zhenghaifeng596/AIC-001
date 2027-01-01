@@ -1,0 +1,2005 @@
+--- a/frontend/README.md
++++ b/frontend/README.md
+@@ -1,7 +1,16 @@
+-# 前端工程骨架
++# 最小知识库前端
+ 
+-本目录是 AI-COMPANY 的 React + TypeScript 前端。当前仅处于阶段 1：保留最小启动页、状态数据、类型检查、Oxlint、Vitest 测试和构建验证，**没有实现登录、仪表盘、任务、审批等业务页面**。
++本目录是 AI-COMPANY 的 React + TypeScript 前端。本轮已接入 **S4 最小知识库工作区**：
+ 
++- 使用已有账号登录（`/api/v1/auth/login`），令牌仅保存在 `sessionStorage`；
++- 列出授权范围内的知识文档、关键词检索、项目 UUID 过滤；
++- 查看文档详情、正文、标签、来源、版本、校验和与时间；
++- 新建文本知识文档、上传并抽取文本/HTML/PDF/DOCX、编辑标题/正文/摘要/标签、归档；
++- 401/403/404/413/415/422 等错误在界面上直接显示；
++- 不创建创始人、不绕过权限、不提供用户管理界面。
++
++当前仍是 S4 阶段的**增量前端**，不代表 S4 已通过独立审查或创始人验收；任务、审批、自动化工作流、业务部门、管理后台等页面尚未实现。
++
+ - 框架：React 19 + TypeScript 7
+ - 构建：Vite 8
+ - Lint：Oxlint
+@@ -20,4 +29,6 @@
+ npm run build
+ ```
+ 
+-当前仅验证工程骨架可以运行。正式管理后台属于后续阶段。
++开发服务器将 `/api` 代理到 `http://127.0.0.1:8000`。生产构建默认使用同源 `/api/v1`；可通过 `VITE_API_BASE_URL` 指定其他 API 基础地址。
++
++当前最小工作区不引入新前端依赖，不修改后端权限模型或数据库结构。
+--- a/frontend/src/App.css
++++ b/frontend/src/App.css
+@@ -1,78 +1,526 @@
+-.page {
+-  min-height: 100svh;
+-  display: grid;
+-  place-items: center;
+-  padding: 32px 20px;
+-  box-sizing: border-box;
++#root {
++  min-height: 100vh;
+ }
+ 
+-.card {
+-  width: min(720px, 100%);
+-  padding: clamp(32px, 7vw, 64px);
+-  border: 1px solid var(--line);
+-  border-radius: 24px;
+-  background: var(--surface);
+-  box-shadow: 0 24px 80px rgb(29 46 65 / 10%);
++.app-shell {
++  width: min(1480px, 100%);
++  margin: 0 auto;
++  padding: 28px 20px 48px;
++  display: flex;
++  flex-direction: column;
++  gap: 18px;
+ }
+ 
++.app-header {
++  display: flex;
++  justify-content: space-between;
++  align-items: flex-start;
++  gap: 20px;
++  flex-wrap: wrap;
++}
++
++.app-header h1,
++.login-panel h1 {
++  margin: 0;
++  color: var(--ink);
++  font-size: clamp(2rem, 5vw, 3.6rem);
++  letter-spacing: -0.05em;
++  line-height: 1.05;
++}
++
+ .eyebrow {
+-  margin: 0 0 20px;
++  margin: 0 0 12px;
+   color: var(--accent);
+-  font-size: 0.8rem;
++  font-size: 0.78rem;
+   font-weight: 700;
+   letter-spacing: 0.12em;
+   text-transform: uppercase;
+ }
+ 
+-h1 {
+-  margin: 0;
++.header-note {
++  margin: 12px 0 0;
++  color: var(--muted);
++  line-height: 1.7;
++  max-width: 64ch;
++}
++
++.user-box {
++  display: flex;
++  align-items: center;
++  gap: 12px;
++  flex-wrap: wrap;
++  padding: 10px 12px;
++  border: 1px solid var(--line);
++  border-radius: 14px;
++  background: rgb(255 255 255 / 76%);
+   color: var(--ink);
+-  font-size: clamp(2.8rem, 9vw, 5.2rem);
+-  letter-spacing: -0.06em;
+-  line-height: 1;
++  font-size: 0.86rem;
++  font-weight: 650;
+ }
+ 
+-.lead {
+-  margin: 24px 0 12px;
++.login-shell {
++  min-height: 100svh;
++  display: grid;
++  place-items: center;
++  padding: 32px 20px;
++}
++
++.login-panel {
++  width: min(600px, 100%);
++}
++
++.login-panel .lead {
++  margin: 18px 0 8px;
+   color: var(--ink);
+-  font-size: clamp(1.2rem, 3vw, 1.5rem);
++  font-size: 1.05rem;
+   font-weight: 650;
+ }
+ 
+-.description,
+-.note {
++.login-panel .note {
+   margin: 0;
+-  max-width: 58ch;
++  color: var(--muted);
++  line-height: 1.7;
++  font-size: 0.86rem;
+ }
+ 
+-.description {
++.panel {
++  min-width: 0;
++  padding: 22px;
++  border: 1px solid var(--line);
++  border-radius: 22px;
++  background: var(--surface);
++  box-shadow: 0 18px 60px rgb(29 46 65 / 9%);
++}
++
++.workspace-grid {
++  display: grid;
++  grid-template-columns: minmax(0, 1.08fr) minmax(380px, 0.92fr);
++  gap: 18px;
++  align-items: start;
++}
++
++.panel-heading {
++  display: flex;
++  justify-content: space-between;
++  align-items: flex-start;
++  gap: 16px;
++}
++
++.panel h2 {
++  margin: 0;
++  color: var(--ink);
++  font-size: 1.25rem;
++}
++
++.panel h3 {
++  margin: 0;
++  color: var(--ink);
++  font-size: 1.05rem;
++}
++
++.panel-note {
++  margin: 6px 0 0;
+   color: var(--muted);
+-  line-height: 1.8;
++  font-size: 0.82rem;
++  line-height: 1.6;
+ }
+ 
+-.toolchain {
++.count-badge,
++.version-badge,
++.archived-badge,
++.score-badge,
++.tag {
++  display: inline-flex;
++  align-items: center;
++  border-radius: 999px;
++  padding: 4px 9px;
++  font-size: 0.74rem;
++  font-weight: 700;
++}
++
++.count-badge {
++  border: 1px solid var(--line);
++  background: var(--chip);
++  color: var(--accent);
++  white-space: nowrap;
++}
++
++.version-badge {
++  background: #eef4f8;
++  color: var(--muted);
++}
++
++.archived-badge {
++  background: #fff4e5;
++  color: #9a5b00;
++}
++
++.score-badge {
++  background: #e8f6f3;
++  color: var(--accent);
++}
++
++.tag {
++  background: var(--chip);
++  color: var(--ink);
++  border: 1px solid #e2efec;
++  font-weight: 600;
++}
++
++.toolbar {
++  display: grid;
++  grid-template-columns: minmax(0, 1.4fr) minmax(170px, 0.65fr) auto auto;
++  gap: 10px;
++  margin-top: 16px;
++}
++
++.action-row,
++.form-actions,
++.detail-actions,
++.pagination-actions {
+   display: flex;
++  gap: 8px;
+   flex-wrap: wrap;
+-  gap: 10px;
+-  margin: 28px 0;
+-  padding: 0;
+-  list-style: none;
++  align-items: center;
+ }
+ 
+-.toolchain li {
+-  padding: 8px 12px;
++.action-row {
++  margin-top: 10px;
++}
++
++input,
++textarea,
++select {
++  width: 100%;
++  min-width: 0;
+   border: 1px solid var(--line);
+-  border-radius: 999px;
++  border-radius: 10px;
++  background: #fff;
+   color: var(--ink);
+-  background: var(--chip);
+-  font-size: 0.85rem;
+-  font-weight: 600;
++  padding: 10px 12px;
++  outline: none;
++  transition:
++    border-color 120ms ease,
++    box-shadow 120ms ease;
+ }
+ 
+-.note {
+-  padding-top: 22px;
+-  border-top: 1px solid var(--line);
+-  color: var(--muted);
+-  font-size: 0.85rem;
++input:focus,
++textarea:focus,
++select:focus {
++  border-color: var(--accent);
++  box-shadow: 0 0 0 3px rgb(20 125 115 / 13%);
++}
++
++textarea {
++  resize: vertical;
++  line-height: 1.65;
++}
++
++input[type='file'] {
++  padding: 10px;
++  border-style: dashed;
++  background: #f7fbfa;
++}
++
++button {
++  border: 0;
++  border-radius: 10px;
++  padding: 10px 14px;
++  font: inherit;
++  font-weight: 650;
++  cursor: pointer;
++  transition:
++    background-color 120ms ease,
++    border-color 120ms ease,
++    opacity 120ms ease;
++}
++
++button:disabled {
++  opacity: 0.55;
++  cursor: not-allowed;
++}
++
++.primary-button {
++  background: var(--accent);
++  color: #fff;
++}
++
++.primary-button:hover:not(:disabled) {
++  background: #0f695f;
++}
++
++.secondary-button {
++  background: #fff;
++  color: var(--ink);
++  border: 1px solid var(--line);
++}
++
++.secondary-button:hover:not(:disabled) {
++  border-color: #8fb9b2;
++  background: #f7fbfa;
++}
++
++.danger-button {
++  background: #fff4f2;
++  color: #a52a1f;
++  border: 1px solid #f1b8b2;
++}
++
++.danger-button:hover:not(:disabled) {
++  background: #ffe8e4;
++}
++
++.clear-button,
++.link-button {
++  background: transparent;
++  color: var(--accent);
++  padding-left: 0;
++  padding-right: 0;
++}
++
++.form-grid {
++  display: flex;
++  flex-direction: column;
++  gap: 12px;
++  margin-top: 18px;
++}
++
++.form-card {
++  display: flex;
++  flex-direction: column;
++  gap: 12px;
++  margin-top: 14px;
++  padding: 16px;
++  border: 1px dashed #b8d5cf;
++  border-radius: 14px;
++  background: #fbfefd;
++}
++
++.form-row {
++  display: grid;
++  grid-template-columns: 1fr 1fr;
++  gap: 12px;
++}
++
++label {
++  display: flex;
++  flex-direction: column;
++  gap: 6px;
++  color: var(--muted);
++  font-size: 0.8rem;
++  font-weight: 650;
++}
++
++.doc-list {
++  display: grid;
++  gap: 10px;
++  margin-top: 14px;
++}
++
++.doc-card {
++  display: flex;
++  flex-direction: column;
++  gap: 8px;
++  width: 100%;
++  padding: 14px;
++  border: 1px solid var(--line);
++  border-radius: 14px;
++  background: #fff;
++  color: var(--ink);
++  text-align: left;
++}
++
++.doc-card:hover {
++  border-color: #8fb9b2;
++  box-shadow: 0 8px 24px rgb(29 46 65 / 8%);
++  background: #fff;
++}
++
++.doc-card.is-selected {
++  border-color: var(--accent);
++  background: #f7fdfb;
++  box-shadow: 0 0 0 2px rgb(20 125 115 / 12%);
++}
++
++.doc-card-title {
++  display: flex;
++  align-items: center;
++  flex-wrap: wrap;
++  gap: 8px;
++}
++
++.doc-card-title strong {
++  font-size: 0.98rem;
++  overflow-wrap: anywhere;
++}
++
++.doc-excerpt {
++  color: var(--muted);
++  font-size: 0.84rem;
++  line-height: 1.6;
++  display: -webkit-box;
++  overflow: hidden;
++  -webkit-line-clamp: 2;
++  -webkit-box-orient: vertical;
++}
++
++.doc-meta {
++  display: flex;
++  flex-wrap: wrap;
++  gap: 8px;
++  align-items: center;
++  color: var(--muted);
++  font-size: 0.75rem;
++}
++
++.tag-list {
++  display: flex;
++  flex-wrap: wrap;
++  gap: 6px;
++}
++
++.pagination {
++  display: flex;
++  justify-content: space-between;
++  align-items: center;
++  flex-wrap: wrap;
++  gap: 12px;
++  margin-top: 14px;
++  color: var(--muted);
++  font-size: 0.8rem;
++}
++
++.empty-state {
++  margin: 14px 0;
++  padding: 18px;
++  border: 1px dashed var(--line);
++  border-radius: 12px;
++  color: var(--muted);
++  text-align: center;
++  line-height: 1.6;
++  background: #fbfdfd;
++}
++
++.error-box,
++.notice-box {
++  margin: 12px 0;
++  padding: 10px 12px;
++  border-radius: 10px;
++  font-size: 0.84rem;
++  line-height: 1.5;
++}
++
++.error-box {
++  background: #fff4f2;
++  border: 1px solid #f1c5bf;
++  color: #a52a1f;
++}
++
++.notice-box {
++  background: #eefbf6;
++  border: 1px solid #bfe3d5;
++  color: #116b5f;
++}
++
++.detail-body {
++  margin-top: 12px;
++}
++
++.detail-heading {
++  display: flex;
++  justify-content: space-between;
++  align-items: flex-start;
++  flex-wrap: wrap;
++  gap: 12px;
++}
++
++.detail-heading h3 {
++  overflow-wrap: anywhere;
++}
++
++.detail-heading .tag-list {
++  margin-top: 8px;
++}
++
++.excerpt-box {
++  margin: 14px 0;
++  padding: 10px 12px;
++  border-left: 3px solid var(--accent);
++  border-radius: 8px;
++  background: #f5fbf9;
++  color: var(--muted);
++  line-height: 1.65;
++  font-size: 0.86rem;
++}
++
++.detail-content {
++  margin: 0;
++  padding: 16px;
++  max-height: 470px;
++  overflow: auto;
++  border-radius: 12px;
++  background: #0f1e2e;
++  color: #e8f2f8;
++  white-space: pre-wrap;
++  overflow-wrap: anywhere;
++  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
++  font-size: 0.84rem;
+   line-height: 1.7;
+ }
++
++.meta-grid {
++  display: grid;
++  grid-template-columns: repeat(2, minmax(0, 1fr));
++  gap: 12px 16px;
++  margin: 16px 0 0;
++}
++
++.meta-grid div {
++  min-width: 0;
++}
++
++.meta-grid dt {
++  margin-bottom: 3px;
++  color: var(--muted);
++  font-size: 0.68rem;
++  font-weight: 700;
++  letter-spacing: 0.08em;
++  text-transform: uppercase;
++}
++
++.meta-grid dd {
++  margin: 0;
++  color: var(--ink);
++  font-size: 0.82rem;
++  line-height: 1.5;
++}
++
++.meta-full {
++  grid-column: 1 / -1;
++}
++
++.break-all {
++  word-break: break-all;
++}
++
++@media (max-width: 1040px) {
++  .workspace-grid {
++    grid-template-columns: 1fr;
++  }
++}
++
++@media (max-width: 760px) {
++  .app-shell {
++    padding: 20px 14px 36px;
++  }
++
++  .toolbar,
++  .form-row,
++  .meta-grid {
++    grid-template-columns: 1fr;
++  }
++
++  .panel {
++    padding: 16px;
++  }
++}
+--- a/frontend/src/App.tsx
++++ b/frontend/src/App.tsx
+@@ -1,30 +1,18 @@
+ import './App.css'
+ 
++import { useEffect } from 'react'
++
+ import { getStageOneSummary } from './appStatus.ts'
++import KnowledgeWorkspace from './KnowledgeWorkspace.tsx'
+ 
++const summary = getStageOneSummary()
++
+ function App() {
+-  const summary = getStageOneSummary()
++  useEffect(() => {
++    document.title = `${summary.projectName} · ${summary.stage}`
++  }, [])
+ 
+-  return (
+-    <main className="page">
+-      <section className="card" aria-labelledby="project-title">
+-        <p className="eyebrow">
+-          {summary.projectName} · {summary.version} · {summary.stage}
+-        </p>
+-        <h1 id="project-title">{summary.projectName}</h1>
+-        <p className="lead">{summary.status}</p>
+-        <p className="description">{summary.description}</p>
+-        <ul className="toolchain" aria-label="已完成的基础工具">
+-          {summary.completedTools.map((tool) => (
+-            <li key={tool}>{tool}</li>
+-          ))}
+-        </ul>
+-        <p className="note">
+-          当前页面不代表 MVP 已完成；请以项目文档中的阶段验收记录为准。
+-        </p>
+-      </section>
+-    </main>
+-  )
++  return <KnowledgeWorkspace />
+ }
+ 
+ export default App
+--- a/frontend/src/appStatus.test.ts
++++ b/frontend/src/appStatus.test.ts
+@@ -2,19 +2,19 @@
+ 
+ import { getStageOneSummary } from './appStatus.ts'
+ 
+-describe('阶段 1 前端工程状态', () => {
++describe('S4 知识库前端状态', () => {
+   it('返回 AI-COMPANY 的身份和当前阶段', () => {
+     const summary = getStageOneSummary()
+ 
+     expect(summary.projectName).toBe('AI-COMPANY')
+     expect(summary.version).toBe('V2.0')
+-    expect(summary.stage).toBe('阶段 1')
++    expect(summary.stage).toContain('S4')
+   })
+ 
+-  it('明确说明业务功能尚未实现', () => {
++  it('明确说明最小知识前端不代表阶段验收通过', () => {
+     const summary = getStageOneSummary()
+ 
+-    expect(summary.description).toContain('当前没有业务管理功能')
++    expect(summary.description).toContain('不代表 S4 阶段验收通过')
+     expect(summary.completedTools).toContain('React 19')
+   })
+ })
+--- a/frontend/src/appStatus.ts
++++ b/frontend/src/appStatus.ts
+@@ -11,10 +11,10 @@
+   return {
+     projectName: 'AI-COMPANY',
+     version: 'V2.0',
+-    stage: '阶段 1',
+-    status: '基础工程骨架已就绪',
++    stage: 'S4 知识库（增量）',
++    status: '最小知识前端已接入，待独立审查与创始人验收',
+     description:
+-      '此页面只验证 React + TypeScript + Vite 工程可以编译、测试和构建。完整业务流程将在后续阶段逐项实现，当前没有业务管理功能。',
+-    completedTools: ['Python 3.13', 'Node.js 26 LTS', 'React 19', 'TypeScript'],
++      '此页面提供登录、知识文档列表/检索/详情、上传抽取、创建/编辑与归档的最小知识库工作区；不代表 S4 阶段验收通过。',
++    completedTools: ['React 19', 'TypeScript', 'Vite 8', '知识库 API'],
+   }
+ }
+--- a/frontend/vite.config.ts
++++ b/frontend/vite.config.ts
+@@ -4,4 +4,12 @@
+ // https://vite.dev/config/
+ export default defineConfig({
+   plugins: [react()],
++  server: {
++    proxy: {
++      '/api': {
++        target: 'http://127.0.0.1:8000',
++        changeOrigin: true,
++      },
++    },
++  },
+ })
+--- /dev/null
++++ b/frontend/src/KnowledgeWorkspace.tsx
+@@ -0,0 +1,923 @@
++import { useEffect, useState } from 'react'
++import type { FormEvent } from 'react'
++
++import { errorMessage, formatDate, parseTags, shortId } from './knowledge.ts'
++import type {
++  AuthUser,
++  KnowledgeDoc,
++  KnowledgeDocSummary,
++  KnowledgeSearchItem,
++} from './knowledgeApi.ts'
++import {
++  archiveKnowledgeDoc,
++  createKnowledgeDoc,
++  getKnowledgeDoc,
++  getMe,
++  listKnowledgeDocs,
++  login,
++  searchKnowledgeDocs,
++  updateKnowledgeDoc,
++  uploadKnowledgeDoc,
++} from './knowledgeApi.ts'
++
++const TOKEN_KEY = 'aic001.access_token'
++const PAGE_SIZE = 20
++const ALLOWED_UPLOAD_ACCEPT =
++  '.txt,.md,.markdown,.csv,.tsv,.json,.log,.yaml,.yml,.xml,.html,.htm,.pdf,.docx'
++
++type ListItem = KnowledgeDocSummary | KnowledgeSearchItem
++type FormMode = 'none' | 'create' | 'upload'
++
++function isSearchItem(item: ListItem): item is KnowledgeSearchItem {
++  return 'match_excerpt' in item
++}
++
++function readStoredToken(): string | null {
++  try {
++    return window.sessionStorage.getItem(TOKEN_KEY)
++  } catch {
++    return null
++  }
++}
++
++function storeToken(token: string | null): void {
++  try {
++    if (token) {
++      window.sessionStorage.setItem(TOKEN_KEY, token)
++    } else {
++      window.sessionStorage.removeItem(TOKEN_KEY)
++    }
++  } catch {
++    // Storage may be unavailable; the in-memory session still works.
++  }
++}
++
++function TagList({ tags }: { tags: string[] }) {
++  if (tags.length === 0) {
++    return null
++  }
++  return (
++    <div className="tag-list">
++      {tags.map((tag) => (
++        <span className="tag" key={tag}>
++          {tag}
++        </span>
++      ))}
++    </div>
++  )
++}
++
++export default function KnowledgeWorkspace() {
++  const [token, setToken] = useState<string | null>(() => readStoredToken())
++  const [user, setUser] = useState<AuthUser | null>(null)
++  const [checkingSession, setCheckingSession] = useState(Boolean(token))
++  const [email, setEmail] = useState('')
++  const [password, setPassword] = useState('')
++  const [authError, setAuthError] = useState('')
++  const [authBusy, setAuthBusy] = useState(false)
++
++  useEffect(() => {
++    let cancelled = false
++    if (!token) {
++      return
++    }
++    setCheckingSession(true)
++    getMe(token)
++      .then((me) => {
++        if (!cancelled) {
++          setUser(me)
++        }
++      })
++      .catch((error: unknown) => {
++        if (!cancelled) {
++          setAuthError(errorMessage(error))
++          storeToken(null)
++          setToken(null)
++          setUser(null)
++        }
++      })
++      .finally(() => {
++        if (!cancelled) {
++          setCheckingSession(false)
++        }
++      })
++    return () => {
++      cancelled = true
++    }
++  }, [token])
++
++  async function handleLogin(event: FormEvent<HTMLFormElement>) {
++    event.preventDefault()
++    setAuthError('')
++    if (!email.trim() || !password) {
++      setAuthError('请输入邮箱和密码')
++      return
++    }
++    setAuthBusy(true)
++    try {
++      const result = await login(email.trim(), password)
++      storeToken(result.access_token)
++      setAuthError('')
++      setPassword('')
++      setToken(result.access_token)
++    } catch (error: unknown) {
++      setAuthError(errorMessage(error))
++    } finally {
++      setAuthBusy(false)
++    }
++  }
++
++  function handleLogout() {
++    storeToken(null)
++    setToken(null)
++    setUser(null)
++    setAuthError('')
++  }
++
++  if (checkingSession) {
++    return (
++      <main className="login-shell">
++        <section className="panel login-panel">
++          <p className="eyebrow">AI-COMPANY · S4 知识库</p>
++          <h1>正在验证登录会话…</h1>
++        </section>
++      </main>
++    )
++  }
++
++  if (!token || !user) {
++    return (
++      <main className="login-shell">
++        <section className="panel login-panel" aria-labelledby="login-title">
++          <p className="eyebrow">AI-COMPANY · S4 知识库</p>
++          <h1 id="login-title">知识库工作台</h1>
++          <p className="lead">使用已有账号登录，管理授权范围内的知识文档。</p>
++          <p className="note">
++            本页不会创建创始人或绕过权限；全局文档仅创始人/管理员可创建，项目文档仅项目所有者或创始人/管理员可管理。
++          </p>
++          <form className="form-grid" onSubmit={handleLogin}>
++            <label>
++              邮箱
++              <input
++                autoComplete="username"
++                type="email"
++                value={email}
++                onChange={(event) => setEmail(event.target.value)}
++                required
++              />
++            </label>
++            <label>
++              密码
++              <input
++                autoComplete="current-password"
++                type="password"
++                value={password}
++                onChange={(event) => setPassword(event.target.value)}
++                required
++              />
++            </label>
++            {authError ? (
++              <p className="error-box" role="alert">
++                {authError}
++              </p>
++            ) : null}
++            <button className="primary-button" type="submit" disabled={authBusy}>
++              {authBusy ? '登录中…' : '登录'}
++            </button>
++          </form>
++        </section>
++      </main>
++    )
++  }
++
++  return <KnowledgeDashboard token={token} user={user} onLogout={handleLogout} />
++}
++
++function KnowledgeDashboard({
++  token,
++  user,
++  onLogout,
++}: {
++  token: string
++  user: AuthUser
++  onLogout: () => void
++}) {
++  const [docs, setDocs] = useState<ListItem[]>([])
++  const [total, setTotal] = useState(0)
++  const [offset, setOffset] = useState(0)
++  const [listLoading, setListLoading] = useState(false)
++  const [listError, setListError] = useState('')
++  const [searchInput, setSearchInput] = useState('')
++  const [appliedQuery, setAppliedQuery] = useState('')
++  const [projectInput, setProjectInput] = useState('')
++  const [appliedProject, setAppliedProject] = useState('')
++  const [reloadNonce, setReloadNonce] = useState(0)
++  const [formMode, setFormMode] = useState<FormMode>('none')
++  const [selectedId, setSelectedId] = useState<string | null>(null)
++  const [detail, setDetail] = useState<KnowledgeDoc | null>(null)
++  const [detailLoading, setDetailLoading] = useState(false)
++  const [detailError, setDetailError] = useState('')
++  const [detailMode, setDetailMode] = useState<'view' | 'edit'>('view')
++  const [archiveBusy, setArchiveBusy] = useState(false)
++  const [notice, setNotice] = useState('')
++
++  function refresh() {
++    setReloadNonce((value) => value + 1)
++  }
++
++  useEffect(() => {
++    let cancelled = false
++    setListLoading(true)
++    setListError('')
++    const params = {
++      projectId: appliedProject.trim() || undefined,
++      limit: PAGE_SIZE,
++      offset,
++    }
++    const load = appliedQuery.trim()
++      ? searchKnowledgeDocs(token, appliedQuery.trim(), params)
++      : listKnowledgeDocs(token, params)
++    load
++      .then((response) => {
++        if (!cancelled) {
++          setDocs(response.items)
++          setTotal(response.total)
++        }
++      })
++      .catch((error: unknown) => {
++        if (!cancelled) {
++          setDocs([])
++          setTotal(0)
++          setListError(errorMessage(error))
++        }
++      })
++      .finally(() => {
++        if (!cancelled) {
++          setListLoading(false)
++        }
++      })
++    return () => {
++      cancelled = true
++    }
++  }, [token, appliedQuery, appliedProject, offset, reloadNonce])
++
++  useEffect(() => {
++    let cancelled = false
++    if (!selectedId) {
++      setDetail(null)
++      setDetailError('')
++      setDetailLoading(false)
++      return
++    }
++    setDetailLoading(true)
++    setDetailError('')
++    setDetailMode('view')
++    setDetail(null)
++    getKnowledgeDoc(token, selectedId)
++      .then((doc) => {
++        if (!cancelled) {
++          setDetail(doc)
++        }
++      })
++      .catch((error: unknown) => {
++        if (!cancelled) {
++          setDetail(null)
++          setDetailError(errorMessage(error))
++        }
++      })
++      .finally(() => {
++        if (!cancelled) {
++          setDetailLoading(false)
++        }
++      })
++    return () => {
++      cancelled = true
++    }
++  }, [token, selectedId])
++
++  function handleSearch(event: FormEvent<HTMLFormElement>) {
++    event.preventDefault()
++    setOffset(0)
++    setAppliedQuery(searchInput.trim())
++    setAppliedProject(projectInput.trim())
++  }
++
++  function clearFilters() {
++    setSearchInput('')
++    setProjectInput('')
++    setAppliedQuery('')
++    setAppliedProject('')
++    setOffset(0)
++  }
++
++  function handleCreated(doc: KnowledgeDoc) {
++    setFormMode('none')
++    setNotice('知识文档已创建')
++    setOffset(0)
++    setSelectedId(doc.id)
++    refresh()
++  }
++
++  function handleUploaded(doc: KnowledgeDoc) {
++    setFormMode('none')
++    setNotice('文件已上传并抽取正文')
++    setOffset(0)
++    setSelectedId(doc.id)
++    refresh()
++  }
++
++  function handleUpdated(doc: KnowledgeDoc) {
++    setDetail(doc)
++    setDetailMode('view')
++    setNotice('知识文档已更新')
++    refresh()
++  }
++
++  async function handleArchive() {
++    if (!detail) {
++      return
++    }
++    if (!window.confirm(`确认归档知识文档“${detail.title}”？归档后普通列表将不再显示。`)) {
++      return
++    }
++    setArchiveBusy(true)
++    setDetailError('')
++    try {
++      await archiveKnowledgeDoc(token, detail.id)
++      setSelectedId(null)
++      setDetail(null)
++      setDetailMode('view')
++      setNotice('知识文档已归档')
++      setOffset(0)
++      refresh()
++    } catch (error: unknown) {
++      setDetailError(errorMessage(error))
++    } finally {
++      setArchiveBusy(false)
++    }
++  }
++
++  const rangeStart = total === 0 ? 0 : offset + 1
++  const rangeEnd = Math.min(offset + PAGE_SIZE, total)
++
++  return (
++    <div className="app-shell">
++      <header className="app-header">
++        <div>
++          <p className="eyebrow">AI-COMPANY · S4 知识库</p>
++          <h1>知识库工作台</h1>
++          <p className="header-note">
++            最小知识前端：登录、检索、查看、上传抽取、创建、编辑与归档。
++          </p>
++        </div>
++        <div className="user-box">
++          <span>
++            {user.display_name} · {user.role}
++          </span>
++          <button className="secondary-button" type="button" onClick={onLogout}>
++            退出登录
++          </button>
++        </div>
++      </header>
++
++      {notice ? (
++        <p className="notice-box" role="status">
++          {notice}
++        </p>
++      ) : null}
++
++      <main className="workspace-grid">
++        <section className="panel library-panel" aria-labelledby="library-title">
++          <div className="panel-heading">
++            <div>
++              <h2 id="library-title">授权知识文档</h2>
++              <p className="panel-note">
++                仅显示当前账号有权读取的文档；项目过滤可留空。
++              </p>
++            </div>
++            <span className="count-badge">共 {total} 条</span>
++          </div>
++
++          <form className="toolbar" onSubmit={handleSearch}>
++            <input
++              aria-label="检索知识文档"
++              placeholder="关键词检索，例如：客户、流程、验收"
++              value={searchInput}
++              onChange={(event) => setSearchInput(event.target.value)}
++            />
++            <input
++              aria-label="项目 UUID 过滤"
++              placeholder="项目 UUID（可选）"
++              value={projectInput}
++              onChange={(event) => setProjectInput(event.target.value)}
++            />
++            <button className="primary-button" type="submit">
++              检索
++            </button>
++            <button className="secondary-button" type="button" onClick={clearFilters}>
++              清空
++            </button>
++          </form>
++
++          <div className="action-row">
++            <button
++              className="secondary-button"
++              type="button"
++              onClick={() => setFormMode(formMode === 'create' ? 'none' : 'create')}
++            >
++              {formMode === 'create' ? '收起新建' : '新建文本'}
++            </button>
++            <button
++              className="secondary-button"
++              type="button"
++              onClick={() => setFormMode(formMode === 'upload' ? 'none' : 'upload')}
++            >
++              {formMode === 'upload' ? '收起上传' : '上传文件'}
++            </button>
++            <button className="secondary-button" type="button" onClick={refresh}>
++              刷新列表
++            </button>
++          </div>
++
++          {formMode === 'create' ? (
++            <CreateDocForm
++              token={token}
++              defaultProjectId={appliedProject}
++              onCancel={() => setFormMode('none')}
++              onCreated={handleCreated}
++            />
++          ) : null}
++          {formMode === 'upload' ? (
++            <UploadDocForm
++              token={token}
++              defaultProjectId={appliedProject}
++              onCancel={() => setFormMode('none')}
++              onUploaded={handleUploaded}
++            />
++          ) : null}
++
++          {listError ? (
++            <p className="error-box" role="alert">
++              {listError}
++            </p>
++          ) : null}
++
++          <div className="doc-list" aria-busy={listLoading}>
++            {listLoading ? <p className="empty-state">正在加载知识文档…</p> : null}
++            {!listLoading && docs.length === 0 && !listError ? (
++              <p className="empty-state">暂无匹配的知识文档。</p>
++            ) : null}
++            {docs.map((item) => (
++              <button
++                className={`doc-card ${selectedId === item.id ? 'is-selected' : ''}`}
++                type="button"
++                key={item.id}
++                onClick={() => {
++                  setNotice('')
++                  setSelectedId(item.id)
++                }}
++              >
++                <span className="doc-card-title">
++                  <strong>{item.title}</strong>
++                  <span className="version-badge">v{item.version}</span>
++                  {item.is_archived ? <span className="archived-badge">已归档</span> : null}
++                </span>
++                <span className="doc-excerpt">
++                  {isSearchItem(item) ? item.match_excerpt : item.excerpt || '暂无摘要'}
++                </span>
++                <span className="doc-meta">
++                  {isSearchItem(item) ? <span className="score-badge">相关度 {item.score}</span> : null}
++                  <span>{shortId(item.project_id)}</span>
++                  <span>{item.mime_type}</span>
++                </span>
++                <TagList tags={item.tags} />
++              </button>
++            ))}
++          </div>
++
++          <div className="pagination">
++            <span>
++              {rangeStart}–{rangeEnd} / {total}
++            </span>
++            <div className="pagination-actions">
++              <button
++                className="secondary-button"
++                type="button"
++                disabled={offset === 0 || listLoading}
++                onClick={() => setOffset(Math.max(0, offset - PAGE_SIZE))}
++              >
++                上一页
++              </button>
++              <button
++                className="secondary-button"
++                type="button"
++                disabled={offset + PAGE_SIZE >= total || listLoading}
++                onClick={() => setOffset(offset + PAGE_SIZE)}
++              >
++                下一页
++              </button>
++            </div>
++          </div>
++        </section>
++
++        <aside className="panel detail-panel" aria-labelledby="detail-title">
++          <h2 id="detail-title">文档详情</h2>
++          {!selectedId ? (
++            <p className="empty-state">从左侧选择一条知识文档查看正文与元数据。</p>
++          ) : null}
++          {detailLoading ? <p className="empty-state">正在加载文档详情…</p> : null}
++          {detailError ? (
++            <p className="error-box" role="alert">
++              {detailError}
++            </p>
++          ) : null}
++          {detail && detailMode === 'view' ? (
++            <div className="detail-body">
++              <div className="detail-heading">
++                <div>
++                  <h3>{detail.title}</h3>
++                  <TagList tags={detail.tags} />
++                </div>
++                <div className="detail-actions">
++                  <button
++                    className="secondary-button"
++                    type="button"
++                    onClick={() => setDetailMode('edit')}
++                  >
++                    编辑
++                  </button>
++                  {!detail.is_archived ? (
++                    <button
++                      className="danger-button"
++                      type="button"
++                      disabled={archiveBusy}
++                      onClick={() => {
++                        void handleArchive()
++                      }}
++                    >
++                      {archiveBusy ? '归档中…' : '归档'}
++                    </button>
++                  ) : null}
++                </div>
++              </div>
++              <p className="excerpt-box">{detail.excerpt || '暂无摘要'}</p>
++              <pre className="detail-content">{detail.content}</pre>
++              <dl className="meta-grid">
++                <div>
++                  <dt>项目</dt>
++                  <dd>{detail.project_id ? detail.project_id : '未归属项目（全局）'}</dd>
++                </div>
++                <div>
++                  <dt>版本 / 状态</dt>
++                  <dd>
++                    v{detail.version} · {detail.is_archived ? '已归档' : '可读'}
++                  </dd>
++                </div>
++                <div>
++                  <dt>MIME</dt>
++                  <dd>{detail.mime_type}</dd>
++                </div>
++                <div>
++                  <dt>来源</dt>
++                  <dd className="break-all">{detail.source_uri || '未记录'}</dd>
++                </div>
++                <div>
++                  <dt>上传者</dt>
++                  <dd>{shortId(detail.uploaded_by_id)}</dd>
++                </div>
++                <div>
++                  <dt>更新时间</dt>
++                  <dd>{formatDate(detail.updated_at)}</dd>
++                </div>
++                <div className="meta-full">
++                  <dt>内容 SHA256</dt>
++                  <dd className="break-all">{detail.checksum_sha256}</dd>
++                </div>
++              </dl>
++            </div>
++          ) : null}
++          {detail && detailMode === 'edit' ? (
++            <EditDocForm
++              key={`${detail.id}-${detail.updated_at}`}
++              token={token}
++              doc={detail}
++              onCancel={() => setDetailMode('view')}
++              onUpdated={handleUpdated}
++            />
++          ) : null}
++        </aside>
++      </main>
++    </div>
++  )
++}
++
++function CreateDocForm({
++  token,
++  defaultProjectId,
++  onCancel,
++  onCreated,
++}: {
++  token: string
++  defaultProjectId: string
++  onCancel: () => void
++  onCreated: (doc: KnowledgeDoc) => void
++}) {
++  const [title, setTitle] = useState('')
++  const [content, setContent] = useState('')
++  const [projectId, setProjectId] = useState(defaultProjectId)
++  const [tags, setTags] = useState('')
++  const [mimeType, setMimeType] = useState('text/plain')
++  const [busy, setBusy] = useState(false)
++  const [error, setError] = useState('')
++
++  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
++    event.preventDefault()
++    setError('')
++    if (!title.trim() || !content.trim()) {
++      setError('标题和正文不能为空')
++      return
++    }
++    setBusy(true)
++    try {
++      const doc = await createKnowledgeDoc(token, {
++        title: title.trim(),
++        content,
++        project_id: projectId.trim() || null,
++        tags: parseTags(tags),
++        mime_type: mimeType,
++      })
++      onCreated(doc)
++    } catch (err: unknown) {
++      setError(errorMessage(err))
++    } finally {
++      setBusy(false)
++    }
++  }
++
++  return (
++    <form className="form-card" onSubmit={handleSubmit}>
++      <h3>新建文本知识文档</h3>
++      <div className="form-row">
++        <label>
++          标题
++          <input
++            maxLength={240}
++            value={title}
++            onChange={(event) => setTitle(event.target.value)}
++            required
++          />
++        </label>
++        <label>
++          MIME 类型
++          <select value={mimeType} onChange={(event) => setMimeType(event.target.value)}>
++            <option value="text/plain">text/plain</option>
++            <option value="text/markdown">text/markdown</option>
++          </select>
++        </label>
++      </div>
++      <label>
++        正文
++        <textarea
++          rows={6}
++          value={content}
++          onChange={(event) => setContent(event.target.value)}
++          required
++        />
++      </label>
++      <div className="form-row">
++        <label>
++          项目 UUID（可选）
++          <input
++            placeholder="留空表示全局文档；成员需填写自有项目"
++            value={projectId}
++            onChange={(event) => setProjectId(event.target.value)}
++          />
++        </label>
++        <label>
++          标签（逗号分隔）
++          <input
++            placeholder="例如：客户,流程"
++            value={tags}
++            onChange={(event) => setTags(event.target.value)}
++          />
++        </label>
++      </div>
++      {error ? (
++        <p className="error-box" role="alert">
++          {error}
++        </p>
++      ) : null}
++      <div className="form-actions">
++        <button className="primary-button" type="submit" disabled={busy}>
++          {busy ? '创建中…' : '创建文档'}
++        </button>
++        <button className="secondary-button" type="button" onClick={onCancel}>
++          取消
++        </button>
++      </div>
++    </form>
++  )
++}
++
++function UploadDocForm({
++  token,
++  defaultProjectId,
++  onCancel,
++  onUploaded,
++}: {
++  token: string
++  defaultProjectId: string
++  onCancel: () => void
++  onUploaded: (doc: KnowledgeDoc) => void
++}) {
++  const [file, setFile] = useState<File | null>(null)
++  const [title, setTitle] = useState('')
++  const [projectId, setProjectId] = useState(defaultProjectId)
++  const [tags, setTags] = useState('')
++  const [sourceUri, setSourceUri] = useState('')
++  const [busy, setBusy] = useState(false)
++  const [error, setError] = useState('')
++
++  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
++    event.preventDefault()
++    setError('')
++    if (!file) {
++      setError('请先选择要上传的文件')
++      return
++    }
++    setBusy(true)
++    try {
++      const doc = await uploadKnowledgeDoc(token, {
++        file,
++        title: title.trim() || undefined,
++        projectId: projectId.trim() || undefined,
++        tags: parseTags(tags),
++        sourceUri: sourceUri.trim() || undefined,
++      })
++      onUploaded(doc)
++    } catch (err: unknown) {
++      setError(errorMessage(err))
++    } finally {
++      setBusy(false)
++    }
++  }
++
++  return (
++    <form className="form-card" onSubmit={handleSubmit}>
++      <h3>上传文件并抽取正文</h3>
++      <p className="panel-note">
++        支持文本、Markdown、CSV、JSON、YAML、XML、HTML、PDF、DOCX；最大 10 MiB。仅保存抽取后的文本与元数据，不保留原始二进制文件。
++      </p>
++      <label>
++        文件
++        <input
++          accept={ALLOWED_UPLOAD_ACCEPT}
++          type="file"
++          onChange={(event) => setFile(event.target.files?.[0] ?? null)}
++          required
++        />
++      </label>
++      <div className="form-row">
++        <label>
++          标题（可选）
++          <input
++            maxLength={240}
++            placeholder="留空时使用文件名"
++            value={title}
++            onChange={(event) => setTitle(event.target.value)}
++          />
++        </label>
++        <label>
++          项目 UUID（可选）
++          <input
++            placeholder="留空表示全局文档；成员需填写自有项目"
++            value={projectId}
++            onChange={(event) => setProjectId(event.target.value)}
++          />
++        </label>
++      </div>
++      <div className="form-row">
++        <label>
++          标签（逗号分隔）
++          <input
++            placeholder="例如：上传,资料"
++            value={tags}
++            onChange={(event) => setTags(event.target.value)}
++          />
++        </label>
++        <label>
++          来源 URI（可选）
++          <input
++            placeholder="留空时使用内容哈希；不能包含用户名/密码"
++            value={sourceUri}
++            onChange={(event) => setSourceUri(event.target.value)}
++          />
++        </label>
++      </div>
++      {error ? (
++        <p className="error-box" role="alert">
++          {error}
++        </p>
++      ) : null}
++      <div className="form-actions">
++        <button className="primary-button" type="submit" disabled={busy}>
++          {busy ? '上传抽取中…' : '上传并抽取'}
++        </button>
++        <button className="secondary-button" type="button" onClick={onCancel}>
++          取消
++        </button>
++      </div>
++    </form>
++  )
++}
++
++function EditDocForm({
++  token,
++  doc,
++  onCancel,
++  onUpdated,
++}: {
++  token: string
++  doc: KnowledgeDoc
++  onCancel: () => void
++  onUpdated: (doc: KnowledgeDoc) => void
++}) {
++  const [title, setTitle] = useState(doc.title)
++  const [content, setContent] = useState(doc.content)
++  const [excerpt, setExcerpt] = useState(doc.excerpt ?? '')
++  const [tags, setTags] = useState(doc.tags.join(', '))
++  const [busy, setBusy] = useState(false)
++  const [error, setError] = useState('')
++
++  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
++    event.preventDefault()
++    setError('')
++    if (!title.trim() || !content.trim()) {
++      setError('标题和正文不能为空')
++      return
++    }
++    setBusy(true)
++    try {
++      const updated = await updateKnowledgeDoc(token, doc.id, {
++        title: title.trim(),
++        content,
++        excerpt: excerpt.trim() ? excerpt.trim() : null,
++        tags: parseTags(tags),
++      })
++      onUpdated(updated)
++    } catch (err: unknown) {
++      setError(errorMessage(err))
++    } finally {
++      setBusy(false)
++    }
++  }
++
++  return (
++    <form className="form-card" onSubmit={handleSubmit}>
++      <h3>编辑知识文档</h3>
++      <label>
++        标题
++        <input
++          maxLength={240}
++          value={title}
++          onChange={(event) => setTitle(event.target.value)}
++          required
++        />
++      </label>
++      <label>
++        正文
++        <textarea
++          rows={10}
++          value={content}
++          onChange={(event) => setContent(event.target.value)}
++          required
++        />
++      </label>
++      <label>
++        摘要（留空则由服务端从正文重新生成）
++        <input
++          maxLength={1000}
++          value={excerpt}
++          onChange={(event) => setExcerpt(event.target.value)}
++        />
++      </label>
++      <label>
++        标签（逗号分隔）
++        <input value={tags} onChange={(event) => setTags(event.target.value)} />
++      </label>
++      {error ? (
++        <p className="error-box" role="alert">
++          {error}
++        </p>
++      ) : null}
++      <div className="form-actions">
++        <button className="primary-button" type="submit" disabled={busy}>
++          {busy ? '保存中…' : '保存修改'}
++        </button>
++        <button className="secondary-button" type="button" onClick={onCancel}>
++          取消
++        </button>
++      </div>
++    </form>
++  )
++}
+--- /dev/null
++++ b/frontend/src/knowledge.test.ts
+@@ -0,0 +1,53 @@
++import { describe, expect, it } from 'vitest'
++
++import {
++  ApiError,
++  describeDetail,
++  errorMessage,
++  formatDate,
++  parseTags,
++  shortId,
++} from './knowledge.ts'
++import { API_BASE, buildUploadFormData } from './knowledgeApi.ts'
++
++describe('知识库前端辅助逻辑', () => {
++  it('解析中英文逗号标签并去重', () => {
++    expect(parseTags('客户, 流程，客户,  ,验收')).toEqual(['客户', '流程', '验收'])
++    expect(parseTags('')).toEqual([])
++  })
++
++  it('格式化 API 错误信息', () => {
++    expect(describeDetail('无权限')).toBe('无权限')
++    expect(describeDetail([{ msg: '标题不能为空' }, { msg: 'MIME 类型错误' }])).toBe(
++      '标题不能为空；MIME 类型错误',
++    )
++    expect(describeDetail({ code: 'knowledge_error', message: '知识库错误' })).toBe('知识库错误')
++    expect(errorMessage(new ApiError(403, '无权访问'))).toBe('无权访问')
++    expect(errorMessage(new Error('网络错误'))).toBe('网络错误')
++  })
++
++  it('格式化日期和短 ID', () => {
++    expect(formatDate(null)).toBe('—')
++    expect(formatDate('not-a-date')).toBe('not-a-date')
++    expect(shortId(null)).toBe('未归属项目')
++    expect(shortId('1234567890abcdef')).toBe('12345678…')
++    expect(shortId('short')).toBe('short')
++  })
++
++  it('构造上传表单时不伪造来源 URI 或空字段', () => {
++    const file = new File(['AIC-上传测试'], '资料.txt', { type: 'text/plain' })
++    const form = buildUploadFormData({
++      file,
++      title: ' 上传标题 ',
++      projectId: ' project-1 ',
++      tags: ['上传', '资料'],
++      sourceUri: '  ',
++    })
++    expect(API_BASE).toBe('/api/v1')
++    expect(form.get('file')).toBeInstanceOf(File)
++    expect(form.get('title')).toBe('上传标题')
++    expect(form.get('project_id')).toBe('project-1')
++    expect(form.getAll('tags')).toEqual(['上传', '资料'])
++    expect(form.get('source_uri')).toBeNull()
++  })
++})
+--- /dev/null
++++ b/frontend/src/knowledge.ts
+@@ -0,0 +1,86 @@
++export class ApiError extends Error {
++  status: number
++  detail: unknown
++
++  constructor(status: number, detail: unknown) {
++    super(describeDetail(detail) || `请求失败（HTTP ${status}）`)
++    this.name = 'ApiError'
++    this.status = status
++    this.detail = detail
++  }
++}
++
++function isRecord(value: unknown): value is Record<string, unknown> {
++  return typeof value === 'object' && value !== null
++}
++
++export function describeDetail(detail: unknown): string {
++  if (typeof detail === 'string') {
++    return detail
++  }
++  if (Array.isArray(detail)) {
++    const messages = detail
++      .map((item) => {
++        if (isRecord(item) && typeof item.msg === 'string') {
++          return item.msg
++        }
++        return ''
++      })
++      .filter(Boolean)
++    return messages.join('；')
++  }
++  if (isRecord(detail)) {
++    if (typeof detail.message === 'string') {
++      return detail.message
++    }
++    if (typeof detail.code === 'string') {
++      return detail.code
++    }
++  }
++  return ''
++}
++
++export function errorMessage(error: unknown): string {
++  if (error instanceof Error) {
++    return error.message
++  }
++  return '请求失败，请稍后重试'
++}
++
++export function parseTags(value: string): string[] {
++  const seen = new Set<string>()
++  const tags: string[] = []
++  for (const raw of value.split(/[,，]/)) {
++    const tag = raw.trim()
++    if (!tag || seen.has(tag)) {
++      continue
++    }
++    seen.add(tag)
++    tags.push(tag)
++  }
++  return tags
++}
++
++export function formatDate(value: string | null | undefined): string {
++  if (!value) {
++    return '—'
++  }
++  const date = new Date(value)
++  if (Number.isNaN(date.getTime())) {
++    return value
++  }
++  return new Intl.DateTimeFormat('zh-CN', {
++    year: 'numeric',
++    month: '2-digit',
++    day: '2-digit',
++    hour: '2-digit',
++    minute: '2-digit',
++  }).format(date)
++}
++
++export function shortId(value: string | null | undefined): string {
++  if (!value) {
++    return '未归属项目'
++  }
++  return value.length > 8 ? `${value.slice(0, 8)}…` : value
++}
+--- /dev/null
++++ b/frontend/src/knowledgeApi.ts
+@@ -0,0 +1,229 @@
++import { ApiError } from './knowledge.ts'
++
++const configuredBase = import.meta.env.VITE_API_BASE_URL ?? '/api/v1'
++
++export const API_BASE = configuredBase.replace(/\/$/, '')
++
++export interface AuthUser {
++  id: string
++  email: string
++  display_name: string
++  role: string
++  department_id: string | null
++  is_active: boolean
++  created_at: string
++  updated_at: string
++}
++
++export interface TokenResponse {
++  access_token: string
++  token_type: string
++  expires_in_minutes: number
++}
++
++export interface KnowledgeDocSummary {
++  id: string
++  project_id: string | null
++  title: string
++  excerpt: string | null
++  source_uri: string | null
++  mime_type: string
++  checksum_sha256: string
++  tags: string[]
++  version: number
++  is_archived: boolean
++  uploaded_by_id: string | null
++  created_at: string
++  updated_at: string
++}
++
++export interface KnowledgeDoc extends KnowledgeDocSummary {
++  content: string
++}
++
++export interface KnowledgeSearchItem extends KnowledgeDocSummary {
++  score: number
++  match_excerpt: string
++}
++
++export interface KnowledgeListResponse {
++  items: KnowledgeDocSummary[]
++  total: number
++  limit: number
++  offset: number
++}
++
++export interface KnowledgeSearchResponse {
++  items: KnowledgeSearchItem[]
++  total: number
++  limit: number
++  offset: number
++}
++
++export interface KnowledgeDocCreateInput {
++  title: string
++  content: string
++  excerpt?: string | null
++  source_uri?: string | null
++  mime_type?: string
++  tags?: string[]
++  project_id?: string | null
++}
++
++export interface KnowledgeDocUpdateInput {
++  title?: string
++  content?: string
++  excerpt?: string | null
++  source_uri?: string | null
++  mime_type?: string
++  tags?: string[]
++}
++
++export interface UploadKnowledgeInput {
++  file: File
++  title?: string
++  projectId?: string
++  tags?: string[]
++  sourceUri?: string
++}
++
++async function request<T>(
++  path: string,
++  options: RequestInit = {},
++  token?: string,
++): Promise<T> {
++  const headers = new Headers(options.headers)
++  headers.set('Accept', 'application/json')
++  if (token) {
++    headers.set('Authorization', `Bearer ${token}`)
++  }
++  if (options.body && !(options.body instanceof FormData) && !headers.has('Content-Type')) {
++    headers.set('Content-Type', 'application/json')
++  }
++  const response = await fetch(`${API_BASE}${path}`, { ...options, headers })
++  const text = await response.text()
++  let payload: unknown = null
++  if (text) {
++    try {
++      payload = JSON.parse(text) as unknown
++    } catch {
++      payload = text
++    }
++  }
++  if (!response.ok) {
++    const detail =
++      payload && typeof payload === 'object' && 'detail' in payload
++        ? (payload as { detail: unknown }).detail
++        : payload
++    throw new ApiError(response.status, detail)
++  }
++  return payload as T
++}
++
++export async function login(email: string, password: string): Promise<TokenResponse> {
++  return request<TokenResponse>('/auth/login', {
++    method: 'POST',
++    body: JSON.stringify({ email, password }),
++  })
++}
++
++export async function getMe(token: string): Promise<AuthUser> {
++  return request<AuthUser>('/auth/me', {}, token)
++}
++
++function queryString(params: Record<string, string | number | undefined>): string {
++  const search = new URLSearchParams()
++  for (const [key, value] of Object.entries(params)) {
++    if (value !== undefined && value !== '') {
++      search.set(key, String(value))
++    }
++  }
++  const value = search.toString()
++  return value ? `?${value}` : ''
++}
++
++export async function listKnowledgeDocs(
++  token: string,
++  options: { projectId?: string; limit: number; offset: number },
++): Promise<KnowledgeListResponse> {
++  const query = queryString({
++    project_id: options.projectId,
++    limit: options.limit,
++    offset: options.offset,
++  })
++  return request<KnowledgeListResponse>(`/knowledge/docs${query}`, {}, token)
++}
++
++export async function searchKnowledgeDocs(
++  token: string,
++  search: string,
++  options: { projectId?: string; limit: number; offset: number },
++): Promise<KnowledgeSearchResponse> {
++  const query = queryString({
++    q: search,
++    project_id: options.projectId,
++    limit: options.limit,
++    offset: options.offset,
++  })
++  return request<KnowledgeSearchResponse>(`/knowledge/search${query}`, {}, token)
++}
++
++export async function getKnowledgeDoc(token: string, id: string): Promise<KnowledgeDoc> {
++  return request<KnowledgeDoc>(`/knowledge/docs/${encodeURIComponent(id)}`, {}, token)
++}
++
++export async function createKnowledgeDoc(
++  token: string,
++  payload: KnowledgeDocCreateInput,
++): Promise<KnowledgeDoc> {
++  return request<KnowledgeDoc>(
++    '/knowledge/docs',
++    { method: 'POST', body: JSON.stringify(payload) },
++    token,
++  )
++}
++
++export async function updateKnowledgeDoc(
++  token: string,
++  id: string,
++  payload: KnowledgeDocUpdateInput,
++): Promise<KnowledgeDoc> {
++  return request<KnowledgeDoc>(
++    `/knowledge/docs/${encodeURIComponent(id)}`,
++    { method: 'PATCH', body: JSON.stringify(payload) },
++    token,
++  )
++}
++
++export async function archiveKnowledgeDoc(token: string, id: string): Promise<void> {
++  await request<void>(`/knowledge/docs/${encodeURIComponent(id)}`, { method: 'DELETE' }, token)
++}
++
++export function buildUploadFormData(input: UploadKnowledgeInput): FormData {
++  const form = new FormData()
++  form.append('file', input.file)
++  if (input.title?.trim()) {
++    form.append('title', input.title.trim())
++  }
++  if (input.projectId?.trim()) {
++    form.append('project_id', input.projectId.trim())
++  }
++  for (const tag of input.tags ?? []) {
++    form.append('tags', tag)
++  }
++  if (input.sourceUri?.trim()) {
++    form.append('source_uri', input.sourceUri.trim())
++  }
++  return form
++}
++
++export async function uploadKnowledgeDoc(
++  token: string,
++  input: UploadKnowledgeInput,
++): Promise<KnowledgeDoc> {
++  return request<KnowledgeDoc>(
++    '/knowledge/docs/upload',
++    { method: 'POST', body: buildUploadFormData(input) },
++    token,
++  )
++}

@@ -1,0 +1,259 @@
+{
+  "schema_version": "aic001.s4.knowledge_frontend.evidence/1.0",
+  "report_id": "AIC001-S4-KNOWLEDGE-FRONTEND-REPORT-20270101",
+  "date": "2027-01-01",
+  "timezone": "Asia/Shanghai",
+  "project_id": "AIC-001",
+  "stage": "S4",
+  "status": "S4_KNOWLEDGE_FRONTEND_INCREMENT_COMPLETED — PENDING INDEPENDENT REVIEW",
+  "acceptance_claimed": false,
+  "wbs_stage_status": "PARTIALLY_IMPLEMENTED_NOT_ACCEPTED",
+  "implementation": {
+    "summary": "Replaced stage-1 placeholder with minimal knowledge workspace: login/logout, list/search/project filter, document detail, create text doc, file upload/extraction, edit, archive.",
+    "api_base": "VITE_API_BASE_URL or same-origin /api/v1",
+    "dev_proxy": "Vite proxies /api to http://127.0.0.1:8000; no backend CORS change",
+    "auth": "/auth/login + /auth/me; token stored only in sessionStorage; password never stored; no founder bootstrap UI",
+    "knowledge_endpoints": [
+      "GET /knowledge/docs",
+      "GET /knowledge/search",
+      "GET /knowledge/docs/{id}",
+      "POST /knowledge/docs",
+      "POST /knowledge/docs/upload",
+      "PATCH /knowledge/docs/{id}",
+      "DELETE /knowledge/docs/{id}"
+    ],
+    "features": [
+      "login/logout",
+      "authorized list/search",
+      "project UUID filter",
+      "pagination",
+      "document detail",
+      "create text doc",
+      "upload file for extraction",
+      "edit title/content/excerpt/tags",
+      "archive with confirmation",
+      "API error display"
+    ],
+    "security_notes": [
+      "React text rendering; no dangerouslySetInnerHTML",
+      "server-side permissions/size/type/source_uri/audit rules remain authoritative",
+      "no new frontend dependencies",
+      "no backend changes"
+    ]
+  },
+  "files": {
+    "modified": [
+      {
+        "path": "frontend/src/App.tsx",
+        "sha256": "bac74cd7f0dbf23e6db1f64f3dffbd6bed3452ccd898fd829fc380070ec8001f"
+      },
+      {
+        "path": "frontend/src/App.css",
+        "sha256": "06a7f62171216b46f0180d20e234a6daaad5795b677d669502df4498640547b5"
+      },
+      {
+        "path": "frontend/src/appStatus.ts",
+        "sha256": "97468f655de2f1821204e0b736fabf07f68cabda77522f1754b38b6af3104a27"
+      },
+      {
+        "path": "frontend/src/appStatus.test.ts",
+        "sha256": "94f15eb15215c9f94995147fc076bd80204cf37d0c116972c0fab49afcfd7cf2"
+      },
+      {
+        "path": "frontend/vite.config.ts",
+        "sha256": "a10d3ea2ef02a9fe6164579adf7cd2b372950edf6be513edbb1c6a41f76994cc"
+      },
+      {
+        "path": "frontend/README.md",
+        "sha256": "478646553071a7a449b8725ae2403f7fb90637e22f5d4bb24d7ff3c2e085a991"
+      }
+    ],
+    "added": [
+      {
+        "path": "frontend/src/knowledge.ts",
+        "sha256": "1afe811813640467baed6323f7e599604da094bab256bd924af588b3d02cfea4"
+      },
+      {
+        "path": "frontend/src/knowledgeApi.ts",
+        "sha256": "b90b555a895419cd0907aa641e020ab899381f33cc36f225ed6b3041e4a8d28d"
+      },
+      {
+        "path": "frontend/src/KnowledgeWorkspace.tsx",
+        "sha256": "2ee9fa557d90897b777d971573916391392c681b1ab8fdce2c3dc7f490fd1281"
+      },
+      {
+        "path": "frontend/src/knowledge.test.ts",
+        "sha256": "df90ab3ea4ec40f8630508f34ead1fe7c8a7f6a90c9ff9d7129f4d71da65f960"
+      }
+    ]
+  },
+  "checks": {
+    "lint": {
+      "command": "npm run lint",
+      "exit_code": 0,
+      "errors": 0,
+      "advisory_warnings": 3,
+      "warning_topic": "react(set-state-in-effect) in KnowledgeWorkspace.tsx"
+    },
+    "typecheck": {
+      "command": "npm run typecheck",
+      "exit_code": 0
+    },
+    "test": {
+      "command": "npm test -- --reporter=junit --outputFile=/tmp/aic001-s4-frontend-vitest.xml",
+      "exit_code": 0,
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "suites": [
+        {
+          "name": "src/appStatus.test.ts",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "name": "src/knowledge.test.ts",
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      ],
+      "testcases": [
+        {
+          "suite": "src/appStatus.test.ts",
+          "name": "S4 知识库前端状态 > 返回 AI-COMPANY 的身份和当前阶段",
+          "time_seconds": 0.000672417
+        },
+        {
+          "suite": "src/appStatus.test.ts",
+          "name": "S4 知识库前端状态 > 明确说明最小知识前端不代表阶段验收通过",
+          "time_seconds": 0.000255792
+        },
+        {
+          "suite": "src/knowledge.test.ts",
+          "name": "知识库前端辅助逻辑 > 解析中英文逗号标签并去重",
+          "time_seconds": 0.000878167
+        },
+        {
+          "suite": "src/knowledge.test.ts",
+          "name": "知识库前端辅助逻辑 > 格式化 API 错误信息",
+          "time_seconds": 0.000178458
+        },
+        {
+          "suite": "src/knowledge.test.ts",
+          "name": "知识库前端辅助逻辑 > 格式化日期和短 ID",
+          "time_seconds": 0.00010225
+        },
+        {
+          "suite": "src/knowledge.test.ts",
+          "name": "知识库前端辅助逻辑 > 构造上传表单时不伪造来源 URI 或空字段",
+          "time_seconds": 0.008127584
+        }
+      ]
+    },
+    "build": {
+      "command": "npm run build",
+      "exit_code": 0,
+      "note": "tsc -b && vite build succeeded; production assets emitted under frontend/dist"
+    }
+  },
+  "browser_e2e": {
+    "executed": false,
+    "reason": "No browser automation access in this environment; backend API tests and frontend build/unit checks are available. Visual E2E remains for review."
+  },
+  "limitations": [
+    "No real browser visual/E2E test in this environment",
+    "Project UUID is manually entered because no project-list API exists",
+    "No task/approval/user-admin/workflow/admin pages",
+    "No base-path CORS change; production expects same-origin/reverse proxy",
+    "S4 stage remains partially implemented and not accepted"
+  ],
+  "no_backend_tests_rerun": true,
+  "no_backend_changes": true,
+  "evidence_artifacts": [
+    {
+      "path": "docs/review/AIC001_S4_KNOWLEDGE_FRONTEND_01_20270101/AIC001_S4_KNOWLEDGE_FRONTEND_REPORT_20270101.md",
+      "bytes": 7076,
+      "sha256": "c6e5fc79cacbcb1788279ca797f9813874e5916830ee16aeb032eb7c5aa23e15"
+    },
+    {
+      "path": "docs/review/AIC001_S4_KNOWLEDGE_FRONTEND_01_20270101/AIC001_S4_KNOWLEDGE_FRONTEND_REVIEW_REQUEST_20270101.md",
+      "bytes": 1908,
+      "sha256": "5ffb8be7c17b74472ef0ed97c0c2c2b1bb514c0bdc9543222d538ecc14b80848"
+    },
+    {
+      "path": "docs/review/AIC001_S4_KNOWLEDGE_FRONTEND_01_20270101/AIC001_S4_KNOWLEDGE_FRONTEND_CHECK_RESULTS_20270101.json",
+      "bytes": 2719,
+      "sha256": "ca6b31b163043f01961dcfd3806718ca190f4083f119eca541b20dfe540fd926"
+    },
+    {
+      "path": "docs/review/AIC001_S4_KNOWLEDGE_FRONTEND_01_20270101/AIC001_S4_KNOWLEDGE_FRONTEND_VITEST_JUNIT_20270101.xml",
+      "bytes": 1583,
+      "sha256": "33074035473042849aa33d36fe5791272b3308bc7d927d1818992288c8e58056"
+    },
+    {
+      "path": "docs/review/AIC001_S4_KNOWLEDGE_FRONTEND_01_20270101/AIC001_S4_KNOWLEDGE_FRONTEND_CHECKS_20270101.log",
+      "bytes": 3917,
+      "sha256": "574cca2c8cd44d058b5cabb66317dc90bb7e79c4bfd210c4c756dd7e1ccb4e31"
+    },
+    {
+      "path": "docs/review/AIC001_S4_KNOWLEDGE_FRONTEND_01_20270101/AIC001_S4_KNOWLEDGE_FRONTEND_SOURCE_DIFF_20270101.patch",
+      "bytes": 53417,
+      "sha256": "be7dee125beb6e8d018f01ad7bec626144f0cdd6ce7468ac0a8f89cc40cd69e4"
+    },
+    {
+      "path": "docs/review/AIC001_S4_KNOWLEDGE_FRONTEND_01_20270101/source_snapshot/frontend/README.md",
+      "bytes": 1372,
+      "sha256": "478646553071a7a449b8725ae2403f7fb90637e22f5d4bb24d7ff3c2e085a991"
+    },
+    {
+      "path": "docs/review/AIC001_S4_KNOWLEDGE_FRONTEND_01_20270101/source_snapshot/frontend/src/App.css",
+      "bytes": 8195,
+      "sha256": "06a7f62171216b46f0180d20e234a6daaad5795b677d669502df4498640547b5"
+    },
+    {
+      "path": "docs/review/AIC001_S4_KNOWLEDGE_FRONTEND_01_20270101/source_snapshot/frontend/src/App.tsx",
+      "bytes": 371,
+      "sha256": "bac74cd7f0dbf23e6db1f64f3dffbd6bed3452ccd898fd829fc380070ec8001f"
+    },
+    {
+      "path": "docs/review/AIC001_S4_KNOWLEDGE_FRONTEND_01_20270101/source_snapshot/frontend/src/KnowledgeWorkspace.tsx",
+      "bytes": 27350,
+      "sha256": "2ee9fa557d90897b777d971573916391392c681b1ab8fdce2c3dc7f490fd1281"
+    },
+    {
+      "path": "docs/review/AIC001_S4_KNOWLEDGE_FRONTEND_01_20270101/source_snapshot/frontend/src/appStatus.test.ts",
+      "bytes": 644,
+      "sha256": "94f15eb15215c9f94995147fc076bd80204cf37d0c116972c0fab49afcfd7cf2"
+    },
+    {
+      "path": "docs/review/AIC001_S4_KNOWLEDGE_FRONTEND_01_20270101/source_snapshot/frontend/src/appStatus.ts",
+      "bytes": 665,
+      "sha256": "97468f655de2f1821204e0b736fabf07f68cabda77522f1754b38b6af3104a27"
+    },
+    {
+      "path": "docs/review/AIC001_S4_KNOWLEDGE_FRONTEND_01_20270101/source_snapshot/frontend/src/knowledge.test.ts",
+      "bytes": 1932,
+      "sha256": "df90ab3ea4ec40f8630508f34ead1fe7c8a7f6a90c9ff9d7129f4d71da65f960"
+    },
+    {
+      "path": "docs/review/AIC001_S4_KNOWLEDGE_FRONTEND_01_20270101/source_snapshot/frontend/src/knowledge.ts",
+      "bytes": 1996,
+      "sha256": "1afe811813640467baed6323f7e599604da094bab256bd924af588b3d02cfea4"
+    },
+    {
+      "path": "docs/review/AIC001_S4_KNOWLEDGE_FRONTEND_01_20270101/source_snapshot/frontend/src/knowledgeApi.ts",
+      "bytes": 5779,
+      "sha256": "b90b555a895419cd0907aa641e020ab899381f33cc36f225ed6b3041e4a8d28d"
+    },
+    {
+      "path": "docs/review/AIC001_S4_KNOWLEDGE_FRONTEND_01_20270101/source_snapshot/frontend/vite.config.ts",
+      "bytes": 292,
+      "sha256": "a10d3ea2ef02a9fe6164579adf7cd2b372950edf6be513edbb1c6a41f76994cc"
+    }
+  ],
+  "collected_at_utc": "2027-01-01T16:02:32+00:00"
+}

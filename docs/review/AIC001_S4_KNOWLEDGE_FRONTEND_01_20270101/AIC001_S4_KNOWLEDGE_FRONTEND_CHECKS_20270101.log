@@ -1,0 +1,92 @@
+# AIC-001 S4 minimal knowledge frontend — checks (2027-01-01)
+
+## npm run lint
+exit_code=0
+
+> ai-company-frontend@0.1.0 lint
+> oxlint
+
+
+  ! react(set-state-in-effect): Calling setState synchronously within an effect can trigger cascading renders
+    ,-[src/KnowledgeWorkspace.tsx:84:5]
+ 78 | 
+ 79 |   useEffect(() => {
+    :   ^^^^|^^^^
+    :       `-- This is the containing effect
+ 80 |     let cancelled = false
+ 81 |     if (!token) {
+ 82 |       return
+ 83 |     }
+ 84 |     setCheckingSession(true)
+    :     ^^^^^^^^^|^^^^^^^^
+    :              `-- Avoid calling setState() directly within an effect
+ 85 |     getMe(token)
+    `----
+  help: Effects should synchronize React with external systems. Calling setState synchronously inside an effect starts another render and is usually unnecessary. Derive the value during render, initialize state directly, or update it from the event that caused the change. Use an effect only when synchronizing with an external system.
+  note: React Compiler skipped optimizing this component or hook. Additional guidance: https://react.dev/reference/eslint-plugin-react-hooks/lints/set-state-in-effect
+
+  ! react(set-state-in-effect): Calling setState synchronously within an effect can trigger cascading renders
+     ,-[src/KnowledgeWorkspace.tsx:230:5]
+ 227 | 
+ 228 |   useEffect(() => {
+     :   ^^^^|^^^^
+     :       `-- This is the containing effect
+ 229 |     let cancelled = false
+ 230 |     setListLoading(true)
+     :     ^^^^^^^|^^^^^^
+     :            `-- Avoid calling setState() directly within an effect
+ 231 |     setListError('')
+     `----
+  help: Effects should synchronize React with external systems. Calling setState synchronously inside an effect starts another render and is usually unnecessary. Derive the value during render, initialize state directly, or update it from the event that caused the change. Use an effect only when synchronizing with an external system.
+  note: React Compiler skipped optimizing this component or hook. Additional guidance: https://react.dev/reference/eslint-plugin-react-hooks/lints/set-state-in-effect
+
+  ! react(set-state-in-effect): Calling setState synchronously within an effect can trigger cascading renders
+     ,-[src/KnowledgeWorkspace.tsx:267:7]
+ 263 | 
+ 264 |   useEffect(() => {
+     :   ^^^^|^^^^
+     :       `-- This is the containing effect
+ 265 |     let cancelled = false
+ 266 |     if (!selectedId) {
+ 267 |       setDetail(null)
+     :       ^^^^|^^^^
+     :           `-- Avoid calling setState() directly within an effect
+ 268 |       setDetailError('')
+     `----
+  help: Effects should synchronize React with external systems. Calling setState synchronously inside an effect starts another render and is usually unnecessary. Derive the value during render, initialize state directly, or update it from the event that caused the change. Use an effect only when synchronizing with an external system.
+  note: React Compiler skipped optimizing this component or hook. Additional guidance: https://react.dev/reference/eslint-plugin-react-hooks/lints/set-state-in-effect
+
+Found 3 warnings and 0 errors.
+Finished in 42ms on 9 files with 116 rules using 10 threads.
+
+## npm run typecheck
+exit_code=0
+
+> ai-company-frontend@0.1.0 typecheck
+> tsc -b --pretty false
+
+
+## npm test
+exit_code=0
+
+> ai-company-frontend@0.1.0 test
+> vitest run --reporter=junit --outputFile=/tmp/aic001-s4-frontend-vitest.xml
+
+JUNIT report written to /tmp/aic001-s4-frontend-vitest.xml
+
+## npm run build
+exit_code=0
+
+> ai-company-frontend@0.1.0 build
+> tsc -b && vite build
+
+vite v8.4.5 building client environment for production...
+transforming...
+✓ 21 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.57 kB │ gzip:  0.42 kB
+dist/assets/index-C8yF93XW.css    7.06 kB │ gzip:  2.23 kB
+dist/assets/index-B_TZB0KR.js   236.80 kB │ gzip: 73.89 kB
+
+✓ built in 68ms
