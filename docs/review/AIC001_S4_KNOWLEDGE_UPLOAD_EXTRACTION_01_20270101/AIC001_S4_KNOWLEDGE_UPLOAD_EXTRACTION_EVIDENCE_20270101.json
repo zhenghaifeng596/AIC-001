@@ -1,0 +1,208 @@
+{
+  "schema_version": "aic001.s4.knowledge_upload_extraction.evidence/1.0",
+  "report_id": "AIC001-S4-KNOWLEDGE-UPLOAD-EXTRACTION-REPORT-20270101",
+  "date": "2027-01-01",
+  "timezone": "Asia/Shanghai",
+  "project_id": "AIC-001",
+  "stage": "S4",
+  "status": "S4_UPLOAD_EXTRACTION_INCREMENT_COMPLETED — PENDING INDEPENDENT REVIEW; S4 STAGE STILL PARTIALLY_IMPLEMENTED_NOT_ACCEPTED",
+  "acceptance_claimed": false,
+  "wbs_stage_status": "PARTIALLY_IMPLEMENTED_NOT_ACCEPTED",
+  "paused_for_review": true,
+  "implementation": {
+    "endpoint": "POST /api/v1/knowledge/docs/upload",
+    "content_type": "multipart/form-data",
+    "fields": [
+      "file",
+      "project_id(optional)",
+      "title(optional)",
+      "tags(optional,repeatable)",
+      "source_uri(optional)"
+    ],
+    "response": "KnowledgeDocRead HTTP 201",
+    "supported_extensions": [
+      ".txt",
+      ".md",
+      ".markdown",
+      ".csv",
+      ".tsv",
+      ".json",
+      ".log",
+      ".yaml",
+      ".yml",
+      ".xml",
+      ".html",
+      ".htm",
+      ".pdf",
+      ".docx"
+    ],
+    "extractors": {
+      "text": "stdlib text decoding UTF-8/UTF-16/GB18030 + normalization",
+      "html": "stdlib HTMLParser visible text; skips script/style/noscript/template",
+      "pdf": "pypdf 7.4.2 text extraction; encrypted PDFs rejected",
+      "docx": "python-docx 1.2.0 paragraphs and table cells"
+    },
+    "limits": {
+      "max_upload_bytes": 10485760,
+      "max_extracted_characters": 200000,
+      "max_pdf_pages": 200,
+      "max_docx_members": 2000,
+      "max_docx_member_bytes": 20971520,
+      "max_docx_uncompressed_bytes": 52428800
+    },
+    "rejections": [
+      "unsupported extension",
+      "empty file",
+      "binary content masquerading as text",
+      "encrypted password-protected PDF",
+      "invalid/corrupt DOCX",
+      "no extractable text"
+    ],
+    "persistence": "Extracted text stored in existing KnowledgeDoc.content; metadata in existing fields; no original binary retained; no DB schema or permission changes.",
+    "permissions": "Same as creation: global docs only founder/admin; project docs only project owner or founder/admin; permission pre-check before reading file.",
+    "audit": "Existing structured logger action=upload with success/failure/denied; details exclude document body, original filename and title.",
+    "no_original_binary_storage": true,
+    "ocr_supported": false,
+    "antivirus_supported": false,
+    "frontend_changed": false
+  },
+  "dependencies": {
+    "declared_additions": [
+      "python-multipart>=0.0.37,<1",
+      "pypdf>=7.4,<8",
+      "python-docx>=1.2,<2"
+    ],
+    "installed_versions": {
+      "python-multipart": "0.0.37",
+      "pypdf": "7.4.2",
+      "python-docx": "1.2.0",
+      "lxml": "6.2.1"
+    },
+    "paid_or_external_services_added": false
+  },
+  "source_files": {
+    "modified": [
+      {
+        "path": "backend/src/ai_company/services/knowledge.py",
+        "before_sha256": "86c7ba896d8195368379d288bbb3bba9d44944178eb6bf42d52487c55efd5944",
+        "after_sha256": "a00c49b29feade1b171bc9dc2607aca53bc4625571cf9f7bc2dcbb56284c9265"
+      },
+      {
+        "path": "backend/src/ai_company/api/routes/knowledge.py",
+        "before_sha256": "02c40b58ca9b02c7484e29cae52860b79f66868c7861d5fd7129af975f85e964",
+        "after_sha256": "dbdb6ae0b7ca832410903c848b4630246aa457b206e19bc0cf507ef8b17b1218"
+      },
+      {
+        "path": "backend/tests/test_knowledge_api.py",
+        "before_sha256": "f42f35457e902c4ba1fb020d9cfe6ffd51080fec846e101bcc4f54c0bdfcd9d1",
+        "after_sha256": "05a6eaa9f72467d9852a5706dd790425572cc77db5648aed5f5ee4e96e0bc054"
+      },
+      {
+        "path": "pyproject.toml",
+        "before_sha256": "c78bd169f2ab9fc0dd7e40de646fcabec984fd68046ce8e6cae0c3813d17c5fd",
+        "after_sha256": "cde780e60191808326e61bebbb6ad6635be6a3dac9a7e3bd436f51d59654f3f3"
+      }
+    ],
+    "added": [
+      {
+        "path": "backend/src/ai_company/services/knowledge_extraction.py",
+        "sha256": "1a49e0a638785a620f8017d7ac9d87c1b7488db3f3b3b5840966747f496d78db"
+      },
+      {
+        "path": "backend/tests/test_knowledge_extraction.py",
+        "sha256": "7cad11dae25709922a50c73743ed268a8040cc9900650773876e2c2bdbf1f091"
+      }
+    ],
+    "baseline_note": "Before hashes for knowledge.py/routes/test match previously recorded S4 evidence hashes; pyproject before hash reconstructed by removing the three new dependency lines; source diff is provided."
+  },
+  "tests": {
+    "targeted": {
+      "tests": 22,
+      "passed": 22,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "environment": "temporary isolated PostgreSQL container ai-company-pg-test-s4-upload on 127.0.0.1:55432, migrated to alembic head 20261229_0003; container removed by trap",
+      "command": "AI-Company/.venv/bin/python -m pytest backend/tests/test_knowledge_api.py backend/tests/test_knowledge_agent_api.py backend/tests/test_knowledge_extraction.py -q -ra --junitxml=/tmp/aic001-s4-upload-targeted.xml",
+      "note": "22 tests = 7 knowledge API + 7 knowledge agent API + 8 extraction unit tests. New tests: 2 knowledge API upload tests and 8 extraction unit tests."
+    },
+    "full_suite": {
+      "tests_reported": 264,
+      "explicit_testcase_elements": 234,
+      "passed": 260,
+      "failures": 4,
+      "errors": 0,
+      "skipped": 0,
+      "exit_code": 1,
+      "environment": "temporary isolated PostgreSQL container ai-company-pg-test-s4-upload-full on 127.0.0.1:55432, migrated to alembic head 20261229_0003; container removed by trap",
+      "command": "AI-Company/.venv/bin/python -m pytest -q -ra --junitxml=/tmp/aic001-s4-upload-full.xml",
+      "known_existing_failures": [
+        "backend.tests.test_a5_health::test_a5_ready_worker_not_required_db_only",
+        "backend.tests.test_a5_health::test_a5_ready_200_db_ok_worker_fresh",
+        "backend.tests.test_a5_health::test_a5_ready_503_worker_missing",
+        "backend.tests.test_a5_health::test_a5_ready_worker_unconfigured"
+      ],
+      "root_cause": "backend/src/ai_company/api/routes/health.py:86 TypeError: object DatabaseReadinessResult can't be used in 'await' expression (pre-existing)"
+    },
+    "alembic": {
+      "current": "20261229_0003 (head)",
+      "check_exit_code": 0,
+      "result": "No new upgrade operations detected."
+    }
+  },
+  "limitations": [
+    "No original binary file retention; only extracted text and metadata are stored.",
+    "No OCR; image-only PDFs are rejected.",
+    "No antivirus/malware scanning or parser sandbox.",
+    "No upload rate limit/quota beyond per-file size limit.",
+    "No minimal frontend.",
+    "No persistent DB audit table; structured logs only.",
+    "No embedding/semantic search.",
+    "No live API deployment, production validation or real model call.",
+    "Four pre-existing /health/ready tests still fail.",
+    "S4 stage remains partially implemented and not accepted."
+  ],
+  "review_required": {
+    "chatgpt_independent_review": true,
+    "founder_decision_on_increment_and_next_step": true,
+    "next_work_paused": true
+  },
+  "evidence_artifacts": [
+    {
+      "path": "docs/review/AIC001_S4_KNOWLEDGE_UPLOAD_EXTRACTION_01_20270101/AIC001_S4_KNOWLEDGE_UPLOAD_EXTRACTION_REPORT_20270101.md",
+      "bytes": 9409,
+      "sha256": "6eaf329086c1c36cf12d8bdc7d9801f29227341d25058471c84b9d54c5b3f2a8"
+    },
+    {
+      "path": "docs/review/AIC001_S4_KNOWLEDGE_UPLOAD_EXTRACTION_01_20270101/AIC001_S4_KNOWLEDGE_UPLOAD_EXTRACTION_REVIEW_REQUEST_20270101.md",
+      "bytes": 2587,
+      "sha256": "605a8b0a461bc7435126348d5e79bede14dae005d20d41f4de698211163e1b95"
+    },
+    {
+      "path": "docs/review/AIC001_S4_KNOWLEDGE_UPLOAD_EXTRACTION_01_20270101/AIC001_S4_KNOWLEDGE_UPLOAD_EXTRACTION_SOURCE_DIFF_20270101.patch",
+      "bytes": 37018,
+      "sha256": "4c16c6700ea5151ccabbe17548faf73dd746c804718b96846d0a9735e42e33a0"
+    },
+    {
+      "path": "docs/review/AIC001_S4_KNOWLEDGE_UPLOAD_EXTRACTION_01_20270101/AIC001_S4_KNOWLEDGE_UPLOAD_EXTRACTION_TARGETED_JUNIT_20270101.xml",
+      "bytes": 3111,
+      "sha256": "158cee198ca56f95fb3ac35f2bc8f2f76f23fc1ecf280f870b428da57acb2908"
+    },
+    {
+      "path": "docs/review/AIC001_S4_KNOWLEDGE_UPLOAD_EXTRACTION_01_20270101/AIC001_S4_KNOWLEDGE_UPLOAD_EXTRACTION_TARGETED_TEST_SUMMARY_20270101.json",
+      "bytes": 4464,
+      "sha256": "85992876464b9eb66320d80d6cfc1dcb32a20b0d59500a18d14b3dbc93f7a18e"
+    },
+    {
+      "path": "docs/review/AIC001_S4_KNOWLEDGE_UPLOAD_EXTRACTION_01_20270101/AIC001_S4_KNOWLEDGE_UPLOAD_EXTRACTION_FULL_SUITE_JUNIT_20270101.xml",
+      "bytes": 58585,
+      "sha256": "c2d25ae5edbce610f28cf5e09600a292775cd08f6b13d1b14c0763c5b85d95b6"
+    },
+    {
+      "path": "docs/review/AIC001_S4_KNOWLEDGE_UPLOAD_EXTRACTION_01_20270101/AIC001_S4_KNOWLEDGE_UPLOAD_EXTRACTION_FULL_SUITE_TEST_SUMMARY_20270101.json",
+      "bytes": 40582,
+      "sha256": "e9f0d74dc824a7d4a3fcbef32225bfd2d395efc47e5a516b2e1796e9d633a30c"
+    }
+  ]
+}

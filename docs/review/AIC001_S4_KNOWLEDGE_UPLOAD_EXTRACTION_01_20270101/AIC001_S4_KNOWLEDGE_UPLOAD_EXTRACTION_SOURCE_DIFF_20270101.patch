@@ -1,0 +1,1087 @@
+--- /tmp/aic001-s4-upload-before/knowledge.py
++++ backend/src/ai_company/services/knowledge.py
+@@ -9,6 +9,7 @@
+ from uuid import UUID
+ 
+ from fastapi import HTTPException, status
++from pydantic import ValidationError
+ from sqlalchemy import and_, case, func, literal, or_, select
+ from sqlalchemy.exc import IntegrityError
+ from sqlalchemy.orm import Session
+@@ -21,6 +22,13 @@
+     KnowledgeDocUpdate,
+     KnowledgeSearchItem,
+     KnowledgeSearchResponse,
++)
++from ai_company.services.knowledge_extraction import (
++    KnowledgeExtractionError,
++    extract_knowledge_file,
++    safe_upload_filename,
++    source_uri_from_upload,
++    title_from_upload,
+ )
+ 
+ audit_logger = logging.getLogger("ai_company.audit.knowledge")
+@@ -276,10 +284,45 @@
+     user: User,
+     payload: KnowledgeDocCreate,
+ ) -> KnowledgeDoc:
+-    if payload.project_id is None:
++    _ensure_create_allowed(db, user, payload.project_id, action="create")
++    document = _new_document(
++        user,
++        payload,
++    )
++    document = _save_new_document(
++        db,
++        user,
++        document,
++        action="create",
++        project_id=payload.project_id,
++    )
++    _audit(
++        "create",
++        "success",
++        user,
++        doc_id=document.id,
++        project_id=document.project_id,
++        details={
++            "version": document.version,
++            "content_length": len(document.content),
++            "checksum_sha256": document.checksum_sha256,
++            "tags_count": len(document.tags),
++        },
++    )
++    return document
++
++
++def _ensure_create_allowed(
++    db: Session,
++    user: User,
++    project_id: UUID | None,
++    *,
++    action: str,
++) -> None:
++    if project_id is None:
+         if not _is_privileged(user):
+             _audit(
+-                "create",
++                action,
+                 "denied",
+                 user,
+                 details={"reason": "global_document_creation_requires_privileged_user"},
+@@ -288,10 +331,20 @@
+                 status_code=status.HTTP_403_FORBIDDEN,
+                 detail="仅创始人或管理员可创建未归属项目的知识文档",
+             )
+-    else:
+-        _get_project(db, payload.project_id, user, action="create")
++        return
++    _get_project(db, project_id, user, action=action)
+ 
+-    document = KnowledgeDoc(
++
++def ensure_upload_allowed(
++    db: Session,
++    user: User,
++    project_id: UUID | None,
++) -> None:
++    _ensure_create_allowed(db, user, project_id, action="upload")
++
++
++def _new_document(user: User, payload: KnowledgeDocCreate) -> KnowledgeDoc:
++    return KnowledgeDoc(
+         project_id=payload.project_id,
+         title=payload.title,
+         content=payload.content,
+@@ -304,16 +357,26 @@
+         is_archived=False,
+         uploaded_by_id=user.id,
+     )
++
++
++def _save_new_document(
++    db: Session,
++    user: User,
++    document: KnowledgeDoc,
++    *,
++    action: str,
++    project_id: UUID | None,
++) -> KnowledgeDoc:
+     db.add(document)
+     try:
+         db.commit()
+     except IntegrityError as exc:
+         db.rollback()
+         _audit(
+-            "create",
++            action,
+             "failure",
+             user,
+-            project_id=payload.project_id,
++            project_id=project_id,
+             details={"reason": "integrity_error"},
+         )
+         raise HTTPException(
+@@ -321,8 +384,63 @@
+             detail="知识文档数据违反数据库约束",
+         ) from exc
+     db.refresh(document)
++    return document
++
++
++def upload_knowledge_doc(
++    db: Session,
++    user: User,
++    *,
++    filename: str | None,
++    data: bytes,
++    project_id: UUID | None,
++    title: str | None,
++    tags: list[str] | None,
++    source_uri: str | None,
++) -> KnowledgeDoc:
++    _ensure_create_allowed(db, user, project_id, action="upload")
++    try:
++        safe_name = safe_upload_filename(filename)
++        extracted = extract_knowledge_file(safe_name, data)
++        payload = KnowledgeDocCreate(
++            title=title_from_upload(title, safe_name),
++            content=extracted.content,
++            source_uri=source_uri if source_uri is not None else source_uri_from_upload(safe_name),
++            mime_type=extracted.mime_type,
++            tags=tags or [],
++            project_id=project_id,
++        )
++    except KnowledgeExtractionError as exc:
++        _audit(
++            "upload",
++            "failure",
++            user,
++            project_id=project_id,
++            details={"reason": exc.reason, "file_bytes": len(data)},
++        )
++        raise HTTPException(status_code=exc.http_status, detail=exc.detail) from exc
++    except ValidationError as exc:
++        _audit(
++            "upload",
++            "failure",
++            user,
++            project_id=project_id,
++            details={"reason": "validation_error", "file_bytes": len(data)},
++        )
++        raise HTTPException(
++            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
++            detail=exc.errors(include_url=False, include_context=False, include_input=False),
++        ) from exc
++
++    document = _save_new_document(
++        db,
++        user,
++        _new_document(user, payload),
++        action="upload",
++        project_id=project_id,
++    )
+     _audit(
+-        "create",
++        "upload",
+         "success",
+         user,
+         doc_id=document.id,
+@@ -332,6 +450,11 @@
+             "content_length": len(document.content),
+             "checksum_sha256": document.checksum_sha256,
+             "tags_count": len(document.tags),
++            "source_bytes": extracted.source_bytes,
++            "extracted_characters": extracted.extracted_characters,
++            "extractor": extracted.extractor,
++            "source_extension": extracted.extension,
++            "pdf_pages": extracted.pages,
+         },
+     )
+     return document
+--- /tmp/aic001-s4-upload-before/routes_knowledge.py
++++ backend/src/ai_company/api/routes/knowledge.py
+@@ -3,7 +3,7 @@
+ from typing import Annotated
+ from uuid import UUID
+ 
+-from fastapi import APIRouter, Query, Response, status
++from fastapi import APIRouter, File, Form, Query, Response, UploadFile, status
+ 
+ from ai_company.api.deps import CurrentUser, SessionDep
+ from ai_company.db.models import KnowledgeDoc
+@@ -15,6 +15,7 @@
+     KnowledgeSearchResponse,
+ )
+ from ai_company.services import knowledge as knowledge_service
++from ai_company.services.knowledge_extraction import MAX_UPLOAD_BYTES
+ 
+ router = APIRouter(prefix="/knowledge", tags=["knowledge"])
+ 
+@@ -33,6 +34,38 @@
+     return knowledge_service.create_knowledge_doc(db, current_user, payload)
+ 
+ 
++@router.post(
++    "/docs/upload",
++    response_model=KnowledgeDocRead,
++    status_code=status.HTTP_201_CREATED,
++    summary="上传文件并抽取正文创建知识文档",
++)
++async def upload_knowledge_document(
++    db: SessionDep,
++    current_user: CurrentUser,
++    file: Annotated[UploadFile, File(description="待抽取的文件，最大 10 MiB")],
++    project_id: Annotated[UUID | None, Form()] = None,
++    title: Annotated[str | None, Form(max_length=240)] = None,
++    tags: Annotated[list[str] | None, Form()] = None,
++    source_uri: Annotated[str | None, Form(max_length=2000)] = None,
++) -> KnowledgeDoc:
++    knowledge_service.ensure_upload_allowed(db, current_user, project_id)
++    try:
++        data = await file.read(MAX_UPLOAD_BYTES + 1)
++    finally:
++        await file.close()
++    return knowledge_service.upload_knowledge_doc(
++        db,
++        current_user,
++        filename=file.filename,
++        data=data,
++        project_id=project_id,
++        title=title,
++        tags=tags,
++        source_uri=source_uri,
++    )
++
++
+ @router.get(
+     "/docs",
+     response_model=KnowledgeDocListResponse,
+--- /tmp/aic001-s4-upload-before/test_knowledge_api.py
++++ backend/tests/test_knowledge_api.py
+@@ -1,6 +1,7 @@
+ from __future__ import annotations
+ 
+ import hashlib
++import io
+ import json
+ import logging
+ import os
+@@ -10,6 +11,7 @@
+ from uuid import UUID, uuid4
+ 
+ import pytest
++from docx import Document
+ from fastapi.testclient import TestClient
+ from sqlalchemy import create_engine, text
+ from sqlalchemy.engine import Engine
+@@ -165,6 +167,48 @@
+         str(call.args[0])
+         for call in audit_info.call_args_list  # type: ignore[attr-defined]
+     )
++
++
++def _build_pdf(text: str) -> bytes:
++    content = f"BT /F1 12 Tf 72 72 Td ({text}) Tj ET".encode("ascii")
++    objects = [
++        b"<< /Type /Catalog /Pages 2 0 R >>",
++        b"<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
++        (
++            b"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 300 144] "
++            b"/Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>"
++        ),
++        b"<< /Length " + str(len(content)).encode() + b" >>\nstream\n" + content + b"\nendstream",
++        b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>",
++    ]
++    output = bytearray(b"%PDF-1.4\n%\xe2\xe3\xcf\xd3\n")
++    offsets = [0]
++    for index, obj in enumerate(objects, 1):
++        offsets.append(len(output))
++        output.extend(f"{index} 0 obj\n".encode())
++        output.extend(obj)
++        output.extend(b"\nendobj\n")
++    xref = len(output)
++    output.extend(f"xref\n0 {len(objects) + 1}\n".encode())
++    output.extend(b"0000000000 65535 f \n")
++    for offset in offsets[1:]:
++        output.extend(f"{offset:010d} 00000 n \n".encode())
++    output.extend(
++        f"trailer\n<< /Size {len(objects) + 1} /Root 1 0 R >>\nstartxref\n{xref}\n%%EOF\n".encode()
++    )
++    return bytes(output)
++
++
++def _build_docx() -> bytes:
++    document = Document()
++    document.add_heading("AIC-KB-UPLOAD-DOCX-HEADING-20270101", level=1)
++    document.add_paragraph("AIC-KB-UPLOAD-DOCX-MARKER-20270101 正文")
++    table = document.add_table(rows=1, cols=2)
++    table.cell(0, 0).text = "列一"
++    table.cell(0, 1).text = "列二"
++    buffer = io.BytesIO()
++    document.save(buffer)
++    return buffer.getvalue()
+ 
+ 
+ def test_founder_document_lifecycle_search_and_audit(
+@@ -529,3 +573,282 @@
+     messages = "\n".join(record.getMessage() for record in caplog.records)
+     assert token not in messages
+     assert "审计日志验证正文" not in messages
++
++
++def test_upload_extracts_text_pdf_and_docx_with_audit(
++    client: TestClient,
++    api_engine: Engine,
++) -> None:
++    founder, headers = _bootstrap(client)
++    del api_engine
++    text_marker = "AIC-KB-UPLOAD-TEXT-20270101"
++    pdf_marker = "AIC-KB-UPLOAD-PDF-20270101"
++    docx_marker = "AIC-KB-UPLOAD-DOCX-MARKER-20270101"
++    text_content = f"{text_marker} 文本上传正文"
++    with patch.object(knowledge_service.audit_logger, "info") as audit_info:
++        text_response = client.post(
++            f"{API}/knowledge/docs/upload",
++            headers=headers,
++            files={"file": ("upload-notes.txt", text_content.encode(), "text/plain")},
++            data={"tags": ["upload", "验收"]},
++        )
++        assert text_response.status_code == 201, text_response.text
++        text_doc = text_response.json()
++        assert text_doc["title"] == "upload-notes"
++        assert text_doc["content"] == text_content
++        assert text_doc["mime_type"] == "text/plain"
++        assert text_doc["source_uri"] == "upload://upload-notes.txt"
++        assert text_doc["tags"] == ["upload", "验收"]
++        assert text_doc["version"] == 1
++        assert text_doc["uploaded_by_id"] == founder["id"]
++        assert (
++            text_doc["checksum_sha256"] == hashlib.sha256(text_content.encode("utf-8")).hexdigest()
++        )
++
++        pdf_response = client.post(
++            f"{API}/knowledge/docs/upload",
++            headers=headers,
++            files={"file": ("upload-report.pdf", _build_pdf(pdf_marker), "application/pdf")},
++            data={"title": "PDF 上传报告", "source_uri": "doc://uploaded-pdf"},
++        )
++        assert pdf_response.status_code == 201, pdf_response.text
++        pdf_doc = pdf_response.json()
++        assert pdf_doc["title"] == "PDF 上传报告"
++        assert pdf_doc["mime_type"] == "application/pdf"
++        assert pdf_doc["source_uri"] == "doc://uploaded-pdf"
++        assert pdf_marker in pdf_doc["content"]
++
++        docx_response = client.post(
++            f"{API}/knowledge/docs/upload",
++            headers=headers,
++            files={
++                "file": (
++                    "upload-docx.docx",
++                    _build_docx(),
++                    "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
++                )
++            },
++            data={"title": "DOCX 上传文档"},
++        )
++        assert docx_response.status_code == 201, docx_response.text
++        docx_doc = docx_response.json()
++        assert docx_doc["title"] == "DOCX 上传文档"
++        assert docx_doc["mime_type"].endswith("wordprocessingml.document")
++        assert docx_marker in docx_doc["content"]
++        assert "列一 | 列二" in docx_doc["content"]
++
++        for marker, doc_id in (
++            (text_marker, text_doc["id"]),
++            (pdf_marker, pdf_doc["id"]),
++            (docx_marker, docx_doc["id"]),
++        ):
++            search = client.get(
++                f"{API}/knowledge/search",
++                headers=headers,
++                params={"q": marker},
++            )
++            assert search.status_code == 200, search.text
++            assert search.json()["total"] == 1
++            assert search.json()["items"][0]["id"] == doc_id
++
++        events = _audit_events(audit_info)
++        upload_events = [
++            event
++            for event in events
++            if event["action"] == "upload" and event["outcome"] == "success"
++        ]
++        assert len(upload_events) == 3
++        assert {event["details"]["extractor"] for event in upload_events} == {  # type: ignore[index]
++            "text-decoder",
++            "pypdf",
++            "python-docx",
++        }
++        assert {event["details"]["source_extension"] for event in upload_events} == {  # type: ignore[index]
++            ".txt",
++            ".pdf",
++            ".docx",
++        }
++        messages = _audit_messages(audit_info)
++        for forbidden in (
++            "upload-notes.txt",
++            "upload-report.pdf",
++            text_marker,
++            pdf_marker,
++            docx_marker,
++        ):
++            assert forbidden not in messages
++
++
++def test_upload_permissions_and_validation(
++    client: TestClient,
++    api_engine: Engine,
++) -> None:
++    founder, founder_headers = _bootstrap(client)
++    member, member_headers = _create_member(
++        client,
++        founder_headers,
++        email="knowledge-upload-member@example.com",
++    )
++    _other_member, other_headers = _create_member(
++        client,
++        founder_headers,
++        email="knowledge-upload-other@example.com",
++    )
++    founder_project = _create_project(
++        api_engine,
++        "Upload Founder Project",
++        str(founder["id"]),
++    )
++    member_project = _create_project(
++        api_engine,
++        "Upload Member Project",
++        str(member["id"]),
++    )
++    marker = "AIC-KB-UPLOAD-PERM-20270101"
++    upload_url = f"{API}/knowledge/docs/upload"
++
++    def upload(
++        headers: dict[str, str] | None,
++        *,
++        filename: str = "project-notes.txt",
++        body: bytes = marker.encode(),
++        fields: dict[str, object] | None = None,
++    ):
++        return client.post(
++            upload_url,
++            headers=headers,
++            files={"file": (filename, body, "text/plain")},
++            data=fields or {},
++        )
++
++    assert upload(None).status_code == 401
++    with patch.object(knowledge_service.audit_logger, "info") as audit_info:
++        denied_global = upload(
++            member_headers,
++            fields={"title": "越权全局上传"},
++        )
++        assert denied_global.status_code == 403
++        denied_project = upload(
++            member_headers,
++            fields={"title": "越权项目上传", "project_id": founder_project},
++        )
++        assert denied_project.status_code == 403
++
++        own = upload(
++            member_headers,
++            fields={
++                "title": "成员自有项目上传",
++                "project_id": member_project,
++                "tags": ["upload", "成员"],
++            },
++        )
++        assert own.status_code == 201, own.text
++        own_doc = own.json()
++        assert own_doc["project_id"] == member_project
++        assert own_doc["tags"] == ["upload", "成员"]
++        assert own_doc["content"] == marker
++
++        assert (
++            client.get(
++                f"{API}/knowledge/docs/{own_doc['id']}",
++                headers=other_headers,
++            ).status_code
++            == 403
++        )
++        other_search = client.get(
++            f"{API}/knowledge/search",
++            headers=other_headers,
++            params={"q": marker},
++        )
++        assert other_search.status_code == 200
++        assert other_search.json()["total"] == 0
++        founder_search = client.get(
++            f"{API}/knowledge/search",
++            headers=founder_headers,
++            params={"q": marker},
++        )
++        assert founder_search.status_code == 200
++        assert founder_search.json()["total"] == 1
++
++        global_response = upload(
++            founder_headers,
++            filename="global.txt",
++            fields={"title": "创始人全局上传"},
++        )
++        assert global_response.status_code == 201, global_response.text
++
++        assert (
++            upload(
++                founder_headers,
++                filename="missing-project.txt",
++                fields={"title": "缺失项目", "project_id": str(uuid4())},
++            ).status_code
++            == 404
++        )
++        assert (
++            upload(
++                founder_headers,
++                filename="malware.exe",
++                body=b"MZ",
++                fields={"title": "不支持类型"},
++            ).status_code
++            == 415
++        )
++        assert (
++            upload(
++                founder_headers,
++                filename="empty.txt",
++                body=b"",
++                fields={"title": "空文件"},
++            ).status_code
++            == 422
++        )
++        assert (
++            upload(
++                founder_headers,
++                filename="binary.txt",
++                body=b"\x00\x01\x02",
++                fields={"title": "二进制文本"},
++            ).status_code
++            == 422
++        )
++        assert (
++            upload(
++                founder_headers,
++                filename="whitespace-title.txt",
++                fields={"title": "   "},
++            ).status_code
++            == 422
++        )
++        assert (
++            upload(
++                founder_headers,
++                filename="invalid-tags.txt",
++                fields={"title": "非法标签", "tags": [""]},
++            ).status_code
++            == 422
++        )
++
++        listed = client.get(f"{API}/knowledge/docs", headers=founder_headers)
++        assert listed.status_code == 200
++        assert listed.json()["total"] == 2
++
++        events = _audit_events(audit_info)
++        denied_reasons = {
++            event["details"]["reason"]  # type: ignore[index]
++            for event in events
++            if event["outcome"] == "denied"
++        }
++        assert {
++            "global_document_creation_requires_privileged_user",
++            "project_access_denied",
++        } <= denied_reasons
++        failure_reasons = {
++            event["details"]["reason"]  # type: ignore[index]
++            for event in events
++            if event["action"] == "upload" and event["outcome"] == "failure"
++        }
++        assert {"unsupported_file", "extraction_failed", "validation_error"} <= failure_reasons
++        messages = _audit_messages(audit_info)
++        assert marker not in messages
++        assert "malware.exe" not in messages
+--- /tmp/aic001-s4-upload-before/pyproject.toml
++++ pyproject.toml
+@@ -16,7 +16,10 @@
+   "psycopg[binary]>=3.3,<4",
+   "pydantic>=2.14,<3",
+   "pydantic-settings>=2.16,<3",
++  "pypdf>=7.4,<8",
+   "PyJWT>=2.15,<3",
++  "python-docx>=1.2,<2",
++  "python-multipart>=0.0.37,<1",
+   "sqlalchemy>=2.1,<3",
+   "uvicorn>=0.58,<1",
+ ]
+--- /dev/null
++++ backend/src/ai_company/services/knowledge_extraction.py
+@@ -0,0 +1,318 @@
++from __future__ import annotations
++
++import io
++import re
++import zipfile
++from dataclasses import dataclass
++from html.parser import HTMLParser
++from pathlib import PurePosixPath
++from urllib.parse import quote
++
++MAX_UPLOAD_BYTES = 10 * 1024 * 1024
++MAX_EXTRACTED_CHARACTERS = 200_000
++MAX_PDF_PAGES = 200
++MAX_DOCX_MEMBERS = 2_000
++MAX_DOCX_UNCOMPRESSED_BYTES = 50 * 1024 * 1024
++MAX_DOCX_MEMBER_BYTES = 20 * 1024 * 1024
++
++TEXT_EXTENSIONS: dict[str, str] = {
++    ".txt": "text/plain",
++    ".md": "text/markdown",
++    ".markdown": "text/markdown",
++    ".csv": "text/csv",
++    ".tsv": "text/tab-separated-values",
++    ".json": "application/json",
++    ".log": "text/plain",
++    ".yaml": "application/yaml",
++    ".yml": "application/yaml",
++    ".html": "text/html",
++    ".htm": "text/html",
++    ".xml": "application/xml",
++}
++SUPPORTED_EXTENSIONS = tuple(sorted([*TEXT_EXTENSIONS, ".pdf", ".docx"]))
++
++
++class KnowledgeExtractionError(ValueError):
++    http_status = 422
++    reason = "extraction_failed"
++
++    def __init__(self, detail: str) -> None:
++        super().__init__(detail)
++        self.detail = detail
++
++
++class KnowledgeUnsupportedFile(KnowledgeExtractionError):
++    http_status = 415
++    reason = "unsupported_file"
++
++
++class KnowledgeUploadTooLarge(KnowledgeExtractionError):
++    http_status = 413
++    reason = "too_large"
++
++
++class _VisibleTextParser(HTMLParser):
++    _SKIP_TAGS = {"script", "style", "noscript", "template"}
++    _BLOCK_TAGS = {
++        "address",
++        "article",
++        "aside",
++        "blockquote",
++        "br",
++        "dd",
++        "div",
++        "dl",
++        "dt",
++        "figcaption",
++        "figure",
++        "footer",
++        "h1",
++        "h2",
++        "h3",
++        "h4",
++        "h5",
++        "h6",
++        "header",
++        "hr",
++        "li",
++        "main",
++        "nav",
++        "ol",
++        "p",
++        "pre",
++        "section",
++        "table",
++        "td",
++        "th",
++        "tr",
++        "ul",
++    }
++
++    def __init__(self) -> None:
++        super().__init__(convert_charrefs=True)
++        self._skip_depth = 0
++        self.parts: list[str] = []
++
++    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
++        del attrs
++        if tag in self._SKIP_TAGS:
++            self._skip_depth += 1
++        elif tag in self._BLOCK_TAGS:
++            self.parts.append("\n")
++
++    def handle_endtag(self, tag: str) -> None:
++        if tag in self._SKIP_TAGS:
++            self._skip_depth = max(0, self._skip_depth - 1)
++        elif tag in self._BLOCK_TAGS:
++            self.parts.append("\n")
++
++    def handle_data(self, data: str) -> None:
++        if self._skip_depth == 0:
++            self.parts.append(data)
++
++
++@dataclass(frozen=True)
++class ExtractedKnowledge:
++    content: str
++    mime_type: str
++    extension: str
++    extractor: str
++    source_bytes: int
++    pages: int | None = None
++
++    @property
++    def extracted_characters(self) -> int:
++        return len(self.content)
++
++
++def safe_upload_filename(filename: str | None) -> str:
++    raw = (filename or "").replace("\\", "/").rsplit("/", 1)[-1]
++    cleaned = "".join(
++        character for character in raw if ord(character) >= 32 and character != "\x7f"
++    )
++    cleaned = cleaned.strip()
++    if not cleaned:
++        raise KnowledgeUnsupportedFile("上传文件缺少有效文件名")
++    return cleaned[:240]
++
++
++def title_from_upload(title: str | None, filename: str) -> str:
++    if title is not None:
++        stripped = title.strip()
++        if not stripped:
++            raise KnowledgeExtractionError("知识文档标题不能为空")
++        if len(stripped) > 240:
++            raise KnowledgeExtractionError("知识文档标题最长 240 个字符")
++        return stripped
++    stem = PurePosixPath(filename).stem.strip()
++    return (stem or "未命名文档")[:240]
++
++
++def source_uri_from_upload(filename: str) -> str:
++    return "upload://" + quote(filename, safe="")
++
++
++def _normalize_text(value: str) -> str:
++    text = value.replace("\r\n", "\n").replace("\r", "\n")
++    text = "".join(
++        character for character in text if character in {"\n", "\t"} or ord(character) >= 32
++    )
++    text = re.sub(r"[ \t]+\n", "\n", text)
++    text = re.sub(r"\n{3,}", "\n\n", text)
++    return text.strip()
++
++
++def _decode_text(data: bytes) -> str:
++    if data.startswith((b"\xff\xfe", b"\xfe\xff")):
++        try:
++            return data.decode("utf-16")
++        except UnicodeDecodeError as exc:
++            raise KnowledgeExtractionError("文本文件编码无效，无法解码") from exc
++    if b"\x00" in data:
++        raise KnowledgeExtractionError("文件看起来是二进制格式，不能按文本文件解析")
++    try:
++        return data.decode("utf-8-sig")
++    except UnicodeDecodeError:
++        pass
++    try:
++        return data.decode("gb18030")
++    except UnicodeDecodeError as exc:
++        raise KnowledgeExtractionError("文本文件需使用 UTF-8、UTF-16 或 GB18030 编码") from exc
++
++
++def _extract_html(data: bytes) -> str:
++    parser = _VisibleTextParser()
++    parser.feed(_decode_text(data))
++    parser.close()
++    return _normalize_text("".join(parser.parts))
++
++
++def _extract_pdf(data: bytes) -> tuple[str, int]:
++    try:
++        from pypdf import PdfReader
++    except ImportError as exc:  # pragma: no cover - dependency is declared in pyproject
++        raise KnowledgeExtractionError("PDF 解析组件不可用") from exc
++    try:
++        reader = PdfReader(io.BytesIO(data), strict=False)
++    except Exception as exc:
++        raise KnowledgeExtractionError("PDF 文件无法解析") from exc
++    if reader.is_encrypted:
++        raise KnowledgeExtractionError("暂不支持加密或需要口令的 PDF 文件")
++    pages = len(reader.pages)
++    if pages == 0:
++        raise KnowledgeExtractionError("PDF 文件没有页面")
++    if pages > MAX_PDF_PAGES:
++        raise KnowledgeUploadTooLarge(f"PDF 页数超过上限 {MAX_PDF_PAGES} 页")
++    parts: list[str] = []
++    total = 0
++    for page in reader.pages:
++        try:
++            page_text = page.extract_text() or ""
++        except Exception as exc:
++            raise KnowledgeExtractionError("PDF 文本抽取失败") from exc
++        total += len(page_text)
++        if total > MAX_EXTRACTED_CHARACTERS:
++            raise KnowledgeUploadTooLarge(f"PDF 抽取文本超过上限 {MAX_EXTRACTED_CHARACTERS} 个字符")
++        if page_text.strip():
++            parts.append(page_text)
++    return _normalize_text("\n\n".join(parts)), pages
++
++
++def _validate_docx_archive(data: bytes) -> None:
++    try:
++        with zipfile.ZipFile(io.BytesIO(data)) as archive:
++            members = archive.infolist()
++            if len(members) > MAX_DOCX_MEMBERS:
++                raise KnowledgeUploadTooLarge("DOCX 压缩包成员数量超过安全上限")
++            total = 0
++            for member in members:
++                if member.is_dir():
++                    continue
++                if member.file_size > MAX_DOCX_MEMBER_BYTES:
++                    raise KnowledgeUploadTooLarge("DOCX 内部文件超过安全上限")
++                total += member.file_size
++                if total > MAX_DOCX_UNCOMPRESSED_BYTES:
++                    raise KnowledgeUploadTooLarge("DOCX 解压后体积超过安全上限")
++    except KnowledgeUploadTooLarge:
++        raise
++    except (zipfile.BadZipFile, OSError) as exc:
++        raise KnowledgeExtractionError("DOCX 文件无法解析") from exc
++
++
++def _extract_docx(data: bytes) -> str:
++    _validate_docx_archive(data)
++    try:
++        from docx import Document as DocxDocument
++    except ImportError as exc:  # pragma: no cover - dependency is declared in pyproject
++        raise KnowledgeExtractionError("DOCX 解析组件不可用") from exc
++    try:
++        document = DocxDocument(io.BytesIO(data))
++    except Exception as exc:
++        raise KnowledgeExtractionError("DOCX 文件无法解析") from exc
++    parts: list[str] = []
++    total = 0
++    try:
++        blocks = list(document.iter_inner_content())
++    except AttributeError:  # pragma: no cover - compatibility with older python-docx
++        blocks = [*document.paragraphs, *document.tables]
++    for block in blocks:
++        if hasattr(block, "rows"):
++            for row in block.rows:
++                cells = [cell.text.strip() for cell in row.cells]
++                if any(cells):
++                    text = " | ".join(cells)
++                    total += len(text)
++                    parts.append(text)
++        else:
++            text = block.text.strip()
++            if text:
++                total += len(text)
++                parts.append(text)
++        if total > MAX_EXTRACTED_CHARACTERS:
++            raise KnowledgeUploadTooLarge(
++                f"DOCX 抽取文本超过上限 {MAX_EXTRACTED_CHARACTERS} 个字符"
++            )
++    return _normalize_text("\n".join(parts))
++
++
++def extract_knowledge_file(filename: str | None, data: bytes) -> ExtractedKnowledge:
++    safe_name = safe_upload_filename(filename)
++    extension = PurePosixPath(safe_name).suffix.casefold()
++    if extension not in SUPPORTED_EXTENSIONS:
++        supported = ", ".join(SUPPORTED_EXTENSIONS)
++        raise KnowledgeUnsupportedFile(f"不支持的文件类型；当前支持: {supported}")
++    if len(data) > MAX_UPLOAD_BYTES:
++        raise KnowledgeUploadTooLarge(f"上传文件超过上限 {MAX_UPLOAD_BYTES} 字节")
++    if not data:
++        raise KnowledgeExtractionError("上传文件为空")
++    if extension == ".pdf":
++        content, pages = _extract_pdf(data)
++        extractor = "pypdf"
++        mime_type = "application/pdf"
++    elif extension == ".docx":
++        content = _extract_docx(data)
++        pages = None
++        extractor = "python-docx"
++        mime_type = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
++    elif extension in {".html", ".htm"}:
++        content = _extract_html(data)
++        pages = None
++        extractor = "stdlib-html"
++        mime_type = TEXT_EXTENSIONS[extension]
++    else:
++        content = _normalize_text(_decode_text(data))
++        pages = None
++        extractor = "text-decoder"
++        mime_type = TEXT_EXTENSIONS[extension]
++    if not content:
++        raise KnowledgeExtractionError("文件中未抽取到可用文本")
++    if len(content) > MAX_EXTRACTED_CHARACTERS:
++        raise KnowledgeUploadTooLarge(f"抽取文本超过上限 {MAX_EXTRACTED_CHARACTERS} 个字符")
++    return ExtractedKnowledge(
++        content=content,
++        mime_type=mime_type,
++        extension=extension,
++        extractor=extractor,
++        source_bytes=len(data),
++        pages=pages,
++    )
+--- /dev/null
++++ backend/tests/test_knowledge_extraction.py
+@@ -0,0 +1,140 @@
++from __future__ import annotations
++
++import io
++
++import pytest
++from docx import Document
++
++from ai_company.services import knowledge_extraction as extraction
++from ai_company.services.knowledge_extraction import (
++    KnowledgeExtractionError,
++    KnowledgeUnsupportedFile,
++    KnowledgeUploadTooLarge,
++    extract_knowledge_file,
++    safe_upload_filename,
++    source_uri_from_upload,
++    title_from_upload,
++)
++
++
++def _build_pdf(text: str) -> bytes:
++    content = f"BT /F1 12 Tf 72 72 Td ({text}) Tj ET".encode("ascii")
++    objects = [
++        b"<< /Type /Catalog /Pages 2 0 R >>",
++        b"<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
++        (
++            b"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 300 144] "
++            b"/Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>"
++        ),
++        b"<< /Length " + str(len(content)).encode() + b" >>\nstream\n" + content + b"\nendstream",
++        b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>",
++    ]
++    output = bytearray(b"%PDF-1.4\n%\xe2\xe3\xcf\xd3\n")
++    offsets = [0]
++    for index, obj in enumerate(objects, 1):
++        offsets.append(len(output))
++        output.extend(f"{index} 0 obj\n".encode())
++        output.extend(obj)
++        output.extend(b"\nendobj\n")
++    xref = len(output)
++    output.extend(f"xref\n0 {len(objects) + 1}\n".encode())
++    output.extend(b"0000000000 65535 f \n")
++    for offset in offsets[1:]:
++        output.extend(f"{offset:010d} 00000 n \n".encode())
++    output.extend(
++        f"trailer\n<< /Size {len(objects) + 1} /Root 1 0 R >>\nstartxref\n{xref}\n%%EOF\n".encode()
++    )
++    return bytes(output)
++
++
++def _build_docx() -> bytes:
++    document = Document()
++    document.add_heading("AIC-DOCX 标题", level=1)
++    document.add_paragraph("AIC-DOCX-PARAGRAPH-20270101 正文")
++    table = document.add_table(rows=1, cols=2)
++    table.cell(0, 0).text = "列一"
++    table.cell(0, 1).text = "列二"
++    buffer = io.BytesIO()
++    document.save(buffer)
++    return buffer.getvalue()
++
++
++def test_extract_text_utf8_and_gb18030() -> None:
++    utf8 = extract_knowledge_file("plain.txt", "AIC-UTF8 文本 ✅".encode())
++    assert utf8.mime_type == "text/plain"
++    assert utf8.extractor == "text-decoder"
++    assert utf8.content == "AIC-UTF8 文本 ✅"
++    gb = extract_knowledge_file("gb.txt", "AIC-GB18030 中文".encode("gb18030"))
++    assert gb.content == "AIC-GB18030 中文"
++
++
++def test_extract_html_skips_script_and_style() -> None:
++    html = (
++        "<html><head><style>BAD-STYLE</style></head><body>"
++        "<script>BAD-SCRIPT</script><h1>AIC-HTML 标题</h1>"
++        "<p>正文 &amp; 内容</p></body></html>"
++    ).encode()
++    extracted = extract_knowledge_file("page.html", html)
++    assert extracted.mime_type == "text/html"
++    assert "AIC-HTML 标题" in extracted.content
++    assert "正文 & 内容" in extracted.content
++    assert "BAD-SCRIPT" not in extracted.content
++    assert "BAD-STYLE" not in extracted.content
++
++
++def test_extract_docx_paragraphs_and_tables() -> None:
++    extracted = extract_knowledge_file("sample.docx", _build_docx())
++    assert extracted.extractor == "python-docx"
++    assert extracted.mime_type.endswith("wordprocessingml.document")
++    assert "AIC-DOCX 标题" in extracted.content
++    assert "AIC-DOCX-PARAGRAPH-20270101 正文" in extracted.content
++    assert "列一 | 列二" in extracted.content
++
++
++def test_extract_pdf_text_and_page_count() -> None:
++    extracted = extract_knowledge_file(
++        "sample.pdf",
++        _build_pdf("AIC-KB-PDF-MARKER-20270101"),
++    )
++    assert extracted.mime_type == "application/pdf"
++    assert extracted.extractor == "pypdf"
++    assert extracted.pages == 1
++    assert "AIC-KB-PDF-MARKER-20270101" in extracted.content
++
++
++def test_rejects_unsupported_empty_binary_and_invalid_docx_files() -> None:
++    with pytest.raises(KnowledgeUnsupportedFile):
++        extract_knowledge_file("malware.exe", b"MZ")
++    with pytest.raises(KnowledgeExtractionError):
++        extract_knowledge_file("empty.txt", b"")
++    with pytest.raises(KnowledgeExtractionError):
++        extract_knowledge_file("binary.txt", b"\x00\x01\x02")
++    with pytest.raises(KnowledgeExtractionError):
++        extract_knowledge_file("broken.docx", b"not-a-zip")
++
++
++def test_upload_limits_are_enforced(
++    monkeypatch: pytest.MonkeyPatch,
++) -> None:
++    monkeypatch.setattr(extraction, "MAX_UPLOAD_BYTES", 8)
++    with pytest.raises(KnowledgeUploadTooLarge):
++        extract_knowledge_file("large.txt", b"123456789")
++    monkeypatch.setattr(extraction, "MAX_UPLOAD_BYTES", 10 * 1024 * 1024)
++    monkeypatch.setattr(extraction, "MAX_EXTRACTED_CHARACTERS", 5)
++    with pytest.raises(KnowledgeUploadTooLarge):
++        extract_knowledge_file("long.txt", b"123456")
++
++
++def test_docx_archive_safety_limit(monkeypatch: pytest.MonkeyPatch) -> None:
++    monkeypatch.setattr(extraction, "MAX_DOCX_UNCOMPRESSED_BYTES", 1)
++    with pytest.raises(KnowledgeUploadTooLarge):
++        extract_knowledge_file("sample.docx", _build_docx())
++
++
++def test_filename_title_and_source_uri_helpers() -> None:
++    assert safe_upload_filename(r"C:\fakepath\市场资料.txt") == "市场资料.txt"
++    assert title_from_upload(None, "市场资料.txt") == "市场资料"
++    assert title_from_upload("自定义标题", "市场资料.txt") == "自定义标题"
++    assert source_uri_from_upload("市场资料.txt").startswith("upload://")
++    with pytest.raises(KnowledgeExtractionError):
++        title_from_upload("   ", "市场资料.txt")

@@ -1,0 +1,36 @@
+AIC-001 S0/S1/S2 EVIDENCE PREPARATION — SHA256SUMS VALIDATION
+Date: 2027-01-01 (Asia/Shanghai)
+Scope: evidence packaging control only; no stage acceptance, no tests, no database/HTTP/service/network operations.
+Working directory: /Users/zhenghaifeng/Desktop/ai自动化/AI-Company
+
+Manifest:
+  docs/review/AIC001_S0_S1_S2_EVIDENCE_PREPARATION_20270101/AIC001_S0_S1_S2_EVIDENCE_SHA256SUMS_20270101.txt
+Manifest SHA256:
+  c3887c4d3a8b851ffa3109f2115c35ad90dca62a6d530230f3c2076ac1e547b0
+Manifest lines: 6
+Manifest size: 1107 bytes
+
+Command executed:
+  shasum -a 256 -c docs/review/AIC001_S0_S1_S2_EVIDENCE_PREPARATION_20270101/AIC001_S0_S1_S2_EVIDENCE_SHA256SUMS_20270101.txt
+
+Actual output:
+docs/review/AIC001_S0_S1_S2_EVIDENCE_PREPARATION_20270101/AIC001_S0_HISTORY_ACCEPTANCE_CONFLICT_EVIDENCE_20270101.md: OK
+docs/review/AIC001_S0_S1_S2_EVIDENCE_PREPARATION_20270101/AIC001_S1_OLD_V1_STAGES_1_4_MAPPING_EVIDENCE_20270101.md: OK
+docs/review/AIC001_S0_S1_S2_EVIDENCE_PREPARATION_20270101/AIC001_S2_IMPLEMENTATION_TEST_DEPLOY_REAL_VALIDATION_EVIDENCE_20270101.md: OK
+docs/review/AIC001_S0_S1_S2_EVIDENCE_PREPARATION_20270101/AIC001_S2_INDEPENDENT_REVIEW_AND_FOUNDER_ACCEPTANCE_REQUEST_20270101.md: OK
+docs/review/AIC001_S0_S1_S2_EVIDENCE_PREPARATION_20270101/AIC001_S0_S1_S2_EVIDENCE_INDEX_20270101.json: OK
+docs/review/AIC001_S0_S1_S2_EVIDENCE_PREPARATION_20270101/AIC001_S0_S1_S2_EVIDENCE_PREPARATION_REPORT_20270101.md: OK
+
+Exit code: 0
+Result: 6/6 OK
+
+Manifest scope:
+  Six evidence content files (DEL-01 through DEL-06), including the JSON index.
+Manifest exclusions:
+  AIC001_S0_S1_S2_EVIDENCE_SHA256SUMS_20270101.txt (the manifest itself)
+  AIC001_S0_S1_S2_EVIDENCE_SHA256SUMS_VALIDATION_20270101.txt (this validation output)
+
+Control-file boundary:
+  The manifest is not hashed inside itself. This validation file is not hashed inside the manifest.
+  The manifest SHA256 above is recorded for traceability of this verification run.
+  This validation verifies only the six listed evidence content files; it is not a stage-acceptance record.

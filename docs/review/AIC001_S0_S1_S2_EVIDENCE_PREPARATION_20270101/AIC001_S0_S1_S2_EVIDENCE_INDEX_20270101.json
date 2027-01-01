@@ -1,0 +1,336 @@
+{
+  "schema_version": "1.0",
+  "report_id": "AIC001-S0-S1-S2-EVIDENCE-INDEX-20270101",
+  "generated_at": "2027-01-01",
+  "timezone": "Asia/Shanghai",
+  "project_id": "AIC-001",
+  "project_root": "/Users/zhenghaifeng/Desktop/ai自动化/AI-Company",
+  "package_directory": "docs/review/AIC001_S0_S1_S2_EVIDENCE_PREPARATION_20270101",
+  "hash_algorithm": "SHA-256",
+  "path_base": "project_root",
+  "nature": "EVIDENCE_ONLY_SOURCE_AND_DELIVERABLE_INVENTORY",
+  "status": "EVIDENCE_ONLY_PENDING_INDEPENDENT_REVIEW_AND_FOUNDER_DECISION_OR_FINAL_ACCEPTANCE",
+  "acceptance_claimed": false,
+  "existing_files_modified": false,
+  "tests_rerun": false,
+  "database_accessed": false,
+  "http_or_service_accessed": false,
+  "network_accessed": false,
+  "stage_status_snapshot": {
+    "source": "SRC-15",
+    "note": "Existing R4 planning snapshot only; this package does not change these labels and does not adjudicate S0 or confirm S1/S2.",
+    "S0": {
+      "status": "CONFLICTED / UNVERIFIED",
+      "formally_accepted": null,
+      "management_counted": false,
+      "founder_decision_required": true
+    },
+    "S1": {
+      "status": "MAPPING_PENDING_FOUNDER_CONFIRMATION",
+      "formally_accepted": false,
+      "mapping_status": "NOT_VERIFIED",
+      "management_counted": false
+    },
+    "S2": {
+      "status": "IMPLEMENTED_PENDING_FINAL_ACCEPTANCE",
+      "formally_accepted": false,
+      "independent_review_required": true,
+      "deployed_axis": "NOT_VERIFIED"
+    },
+    "S2-W1": {
+      "status": "IMPLEMENTED_PENDING_ACCEPTANCE",
+      "formally_accepted": false,
+      "scheduling_status": "AWAITING_INDEPENDENT_REVIEW_AND_FOUNDER_DECISION"
+    },
+    "S2-3": {
+      "status": "S2_3_ACCEPTED",
+      "acceptance_status": "ACCEPTED",
+      "acceptance_subject": "FOUNDER",
+      "scope": "A5/D5-7/P2-D internal S2-3 a5 permission transaction; not new WBS S2 and not reopened by this package",
+      "source": "SRC-17"
+    }
+  },
+  "verification": {
+    "source_hashes_recomputed_for_this_package": true,
+    "historical_baseline_commit": "3f01122ea1b72171890dbcd00af5d9e44d516f78",
+    "historical_baseline_commit_exists": true,
+    "historical_baseline_is_ancestor_of_HEAD": true,
+    "stage5_report_and_json_equal_to_historical_commit": true,
+    "stage5_pytest_raw_stdout_located": false,
+    "production_or_cloud_deployment_verified": false,
+    "s2_live_validation_top_level_total_tokens_used": 19135,
+    "s2_live_validation_final_snapshot_total_tokens": 46615,
+    "s2_live_validation_token_counter_consistent": false
+  },
+  "source_files": [
+    {
+      "id": "SRC-01",
+      "path": "docs/governance/review_evidence/07_HISTORICAL_ACCEPTANCE_EVIDENCE.md",
+      "sha256": "437dd9d7f0a3b9755e3605a3d630080601a29bf2cb779a89de146c59908d045e",
+      "bytes": 19871,
+      "lines": 136,
+      "category": "governance_evidence",
+      "role": "Historical acceptance evidence review; S0 and S1 conflict findings"
+    },
+    {
+      "id": "SRC-02",
+      "path": "docs/STAGE0_ENVIRONMENT_REPORT.md",
+      "sha256": "77bec22fb92dd64d01e30e7f48fc3b8b33ba9b3d1eba811a0fac99617f566d07",
+      "bytes": 12486,
+      "lines": 148,
+      "category": "stage0_report",
+      "role": "Report text claiming user confirmation on 2026-12-23"
+    },
+    {
+      "id": "SRC-03",
+      "path": "logs/stage0/environment_evidence.json",
+      "sha256": "1bb1fa0b79806577782d776e903a026bf82d7fb5ad38fc5f6cb15e768f80bfea",
+      "bytes": 5054,
+      "lines": 113,
+      "category": "stage0_json",
+      "role": "Environment evidence retaining formal_acceptance=not_yet_confirmed"
+    },
+    {
+      "id": "SRC-04",
+      "path": "docs/STAGE1_ACCEPTANCE_REPORT.md",
+      "sha256": "d20d27ef347cef23bac0fff453db2e9fafdbeb06308d4989728e9f95a9a49dd8",
+      "bytes": 9994,
+      "lines": 107,
+      "category": "old_v1_stage1_report",
+      "role": "Old V1 stage 1 implementation and acceptance text"
+    },
+    {
+      "id": "SRC-05",
+      "path": "logs/stage1/acceptance_evidence.json",
+      "sha256": "924993a9963d52a7548951ed2216d95523839fd64f2bc12d87a26bfda8f5aa4e",
+      "bytes": 4773,
+      "lines": 80,
+      "category": "old_v1_stage1_json",
+      "role": "Old V1 stage 1 evidence with formal_acceptance=not_yet_confirmed"
+    },
+    {
+      "id": "SRC-06",
+      "path": "docs/STAGE2_ACCEPTANCE_REPORT.md",
+      "sha256": "485dbefd3e8bbc1958c349f7f8a038035dc09041b763e7fbc86a6536edfa56b1",
+      "bytes": 9994,
+      "lines": 104,
+      "category": "old_v1_stage2_report",
+      "role": "Old V1 stage 2 implementation and acceptance text"
+    },
+    {
+      "id": "SRC-07",
+      "path": "logs/stage2/acceptance_evidence.json",
+      "sha256": "1b66e5cf096fb76645da3cffed73c27a036b6464b336d59c419dd977255951e1",
+      "bytes": 5189,
+      "lines": 114,
+      "category": "old_v1_stage2_json",
+      "role": "Old V1 stage 2 evidence with formal_acceptance=not_yet_confirmed"
+    },
+    {
+      "id": "SRC-08",
+      "path": "docs/STAGE3_ACCEPTANCE_REPORT.md",
+      "sha256": "e88f9c61a9d7bb88e49148bd731931b8b2d04f27d367369a3efec0ef938bd55a",
+      "bytes": 8398,
+      "lines": 116,
+      "category": "old_v1_stage3_report",
+      "role": "Old V1 stage 3 implementation and acceptance text including quoted confirmation"
+    },
+    {
+      "id": "SRC-09",
+      "path": "logs/stage3/acceptance_evidence.json",
+      "sha256": "35b601140125f294f7b2bbec0325cca4719047a18a7748af668a1219ea64fb5d",
+      "bytes": 3551,
+      "lines": 92,
+      "category": "old_v1_stage3_json",
+      "role": "Old V1 stage 3 evidence with formal_acceptance=not_yet_confirmed"
+    },
+    {
+      "id": "SRC-10",
+      "path": "docs/STAGE4_ACCEPTANCE_REPORT.md",
+      "sha256": "c286b30fc222859baafc65f5f07b42d87f5ffe0a7d569decf62c9c3104a0f0aa",
+      "bytes": 12608,
+      "lines": 172,
+      "category": "old_v1_stage4_report",
+      "role": "Old V1 stage 4 AI manager implementation, validation and acceptance text"
+    },
+    {
+      "id": "SRC-11",
+      "path": "logs/stage4/acceptance_evidence.json",
+      "sha256": "45a0ec86210bf48d7f9924f3437d7800655198f6404715993205d0769b3c0d71",
+      "bytes": 6406,
+      "lines": 174,
+      "category": "old_v1_stage4_json",
+      "role": "Old V1 stage 4 evidence with formal_acceptance=confirmed_by_user and confirmation text"
+    },
+    {
+      "id": "SRC-12",
+      "path": "docs/STAGE5_ACCEPTANCE_REPORT.md",
+      "sha256": "1b13de45af615c4fa90bc049f66b563e6ba3a32c2db6c78de6c454773900f213",
+      "bytes": 10010,
+      "lines": 102,
+      "category": "old_v1_stage5_report",
+      "role": "Historical source for new WBS S2 implementation, tests, real validation and limitations"
+    },
+    {
+      "id": "SRC-13",
+      "path": "logs/stage5/acceptance_evidence.json",
+      "sha256": "e0257ef5921a91fa18ea943123635194cfadcbeb425b8f35abb33f53ffd04c18",
+      "bytes": 11239,
+      "lines": 289,
+      "category": "old_v1_stage5_json",
+      "role": "Structured S2 implementation, tests, budget, real validation and known limitations evidence"
+    },
+    {
+      "id": "SRC-14",
+      "path": "logs/stage5/live_validation_results.json",
+      "sha256": "4bac51e0b28328e44a52464ae45416fefe002518b4cd25ba7c52114fbc2bc498",
+      "bytes": 82099,
+      "lines": 1631,
+      "category": "old_v1_stage5_live_validation",
+      "role": "Real-provider validation call log, final database snapshot, failure/retry and counters"
+    },
+    {
+      "id": "SRC-15",
+      "path": "docs/review/AIC001_FINAL_PLANNING_02_REMEDIATION_01_20261231/AIC001_FINAL_UNIFIED_WBS.json",
+      "sha256": "a90717cd8c9f266c645518fa306aeb1500b197e4379e31e78df4478430e7a4ab",
+      "bytes": 164733,
+      "lines": 3454,
+      "category": "r4_planning_baseline",
+      "role": "Existing R4 planning baseline: S0 conflict, S1 mapping pending, S2/S2-W1 pending, delivery axes"
+    },
+    {
+      "id": "SRC-16",
+      "path": "docs/review/AIC001_S2_FINAL_ACCEPTANCE_REVIEW_01_20261231/AIC001_S2_FINAL_ACCEPTANCE_REVIEW_REPORT_20261231.md",
+      "sha256": "1b925046f398a40e480f002fa6f395bc3c3807fd99907fccb9c107d2cf6e44e4",
+      "bytes": 15006,
+      "lines": 152,
+      "category": "existing_s2_final_acceptance_review",
+      "role": "Existing read-only S2 final acceptance review package; pending independent review/founder confirmation"
+    },
+    {
+      "id": "SRC-17",
+      "path": "docs/review/AIC001_A5_D5_7_S2_3_FOUNDER_ACCEPTANCE_FINALIZATION_01_20261230/AIC001_A5_D5_7_S2_3_FOUNDER_FORMAL_ACCEPTANCE_RECORD_20261230.md",
+      "sha256": "3262be6ba6e767acabb5e2de8c8fd6270af0ad8542b9291011dbc32af6aa7e10",
+      "bytes": 5865,
+      "lines": 95,
+      "category": "accepted_s2_3_record",
+      "role": "Existing accepted S2-3 founder record; preserved and not reopened"
+    },
+    {
+      "id": "SRC-18",
+      "path": "docs/review/AIC001_A5_D5_7_S2_3_FOUNDER_ACCEPTANCE_FINALIZATION_01_20261230/AIC001_A5_D5_7_S2_3_PROJECT_CURRENT_STATUS_20261230.md",
+      "sha256": "e37ab1f9dd8e619394bdd9a1077fdb00872cd8086853c4f6acaf10b32cf93040",
+      "bytes": 3164,
+      "lines": 54,
+      "category": "accepted_s2_3_current_status",
+      "role": "S2-3 acceptance status and preserved limits"
+    },
+    {
+      "id": "SRC-19",
+      "path": "docs/review/AIC001_A5_D5_7_S2_3_FOUNDER_ACCEPTANCE_FINALIZATION_01_20261230/AIC001_A5_D5_7_S2_3_FOUNDER_ACCEPTANCE_FINALIZATION_REPORT_20261230.md",
+      "sha256": "9fd23339e640fc4c58df098b01f8b1be4943800da124d2f847a52ad7148c5edc",
+      "bytes": 12529,
+      "lines": 178,
+      "category": "accepted_s2_3_finalization_report",
+      "role": "S2-3 acceptance finalization implementation report and hash cross-check"
+    },
+    {
+      "id": "SRC-20",
+      "path": "docs/DEVELOPMENT_PROGRESS.md",
+      "sha256": "d611c429ff7cfa78aa28613709b788c44c140159b53fd4ae09f45256a097ae5c",
+      "bytes": 17009,
+      "lines": 139,
+      "category": "progress_summary",
+      "role": "Later umbrella summary stating stages 0-4 were confirmed; not an independent original confirmation"
+    }
+  ],
+  "deliverable_files": [
+    {
+      "id": "DEL-01",
+      "path": "docs/review/AIC001_S0_S1_S2_EVIDENCE_PREPARATION_20270101/AIC001_S0_HISTORY_ACCEPTANCE_CONFLICT_EVIDENCE_20270101.md",
+      "sha256": "7bbfab8fb8a7a7dc8229ab4109aaf217106369dd0813c7e9f20b435174e21c5c",
+      "bytes": 9999,
+      "lines": 95,
+      "type": "markdown_evidence",
+      "stage": "S0",
+      "status": "EVIDENCE_ONLY_PENDING_FOUNDER_DECISION",
+      "acceptance_claimed": false
+    },
+    {
+      "id": "DEL-02",
+      "path": "docs/review/AIC001_S0_S1_S2_EVIDENCE_PREPARATION_20270101/AIC001_S1_OLD_V1_STAGES_1_4_MAPPING_EVIDENCE_20270101.md",
+      "sha256": "f3bec497aa62c6f4f96e4d99c46b5fc156c6a48e31dd26cb8e81d67a016a7bf9",
+      "bytes": 14721,
+      "lines": 129,
+      "type": "markdown_evidence_and_proposal",
+      "stage": "S1",
+      "status": "EVIDENCE_ONLY_PENDING_FOUNDER_MAPPING_CONFIRMATION",
+      "acceptance_claimed": false
+    },
+    {
+      "id": "DEL-03",
+      "path": "docs/review/AIC001_S0_S1_S2_EVIDENCE_PREPARATION_20270101/AIC001_S2_IMPLEMENTATION_TEST_DEPLOY_REAL_VALIDATION_EVIDENCE_20270101.md",
+      "sha256": "021506823b62685e54ea08d5fa7d44ff1bb69108eca96e9141cba1c0732641e8",
+      "bytes": 17375,
+      "lines": 141,
+      "type": "markdown_evidence_summary",
+      "stage": "S2",
+      "status": "EVIDENCE_ONLY_PENDING_INDEPENDENT_REVIEW_AND_FOUNDER_FINAL_ACCEPTANCE",
+      "acceptance_claimed": false
+    },
+    {
+      "id": "DEL-04",
+      "path": "docs/review/AIC001_S0_S1_S2_EVIDENCE_PREPARATION_20270101/AIC001_S2_INDEPENDENT_REVIEW_AND_FOUNDER_ACCEPTANCE_REQUEST_20270101.md",
+      "sha256": "117e6fc973cb01021cf4292b24b0869ff817ef7c10dcd8bde4940f14a16d54f6",
+      "bytes": 6693,
+      "lines": 58,
+      "type": "markdown_review_and_acceptance_request",
+      "stage": "S2",
+      "status": "REQUEST_ONLY_PENDING_INDEPENDENT_REVIEW_AND_FOUNDER_FINAL_ACCEPTANCE",
+      "acceptance_claimed": false
+    },
+    {
+      "id": "DEL-05",
+      "path": "docs/review/AIC001_S0_S1_S2_EVIDENCE_PREPARATION_20270101/AIC001_S0_S1_S2_EVIDENCE_INDEX_20270101.json",
+      "sha256": null,
+      "bytes": null,
+      "lines": null,
+      "type": "json_source_and_deliverable_index",
+      "stage": "S0_S1_S2",
+      "status": "PACKAGE_INDEX",
+      "acceptance_claimed": false,
+      "hash_status": "SELF_HASH_NOT_EMBEDDED",
+      "hash_note": "An index cannot contain its own content hash. This file is covered by the sibling SHA256SUMS manifest and validation file."
+    },
+    {
+      "id": "DEL-06",
+      "path": "docs/review/AIC001_S0_S1_S2_EVIDENCE_PREPARATION_20270101/AIC001_S0_S1_S2_EVIDENCE_PREPARATION_REPORT_20270101.md",
+      "sha256": "cf2b63dec4fad29117eca497f5c216d40f863383d822fedf6758d66e4096a35a",
+      "bytes": 8200,
+      "lines": 62,
+      "type": "markdown_preparation_report",
+      "stage": "S0_S1_S2",
+      "status": "EVIDENCE_ONLY_PENDING_INDEPENDENT_REVIEW_AND_FOUNDER_DECISION_OR_FINAL_ACCEPTANCE",
+      "acceptance_claimed": false
+    }
+  ],
+  "control_files": {
+    "manifest": "docs/review/AIC001_S0_S1_S2_EVIDENCE_PREPARATION_20270101/AIC001_S0_S1_S2_EVIDENCE_SHA256SUMS_20270101.txt",
+    "validation": "docs/review/AIC001_S0_S1_S2_EVIDENCE_PREPARATION_20270101/AIC001_S0_S1_S2_EVIDENCE_SHA256SUMS_VALIDATION_20270101.txt",
+    "manifest_scope": "Six content files DEL-01..DEL-06 (including this index)",
+    "manifest_excludes": [
+      "AIC001_S0_S1_S2_EVIDENCE_SHA256SUMS_20270101.txt",
+      "AIC001_S0_S1_S2_EVIDENCE_SHA256SUMS_VALIDATION_20270101.txt"
+    ],
+    "note": "The manifest and validation are control files added after this index; they are intentionally not hashed into the index."
+  },
+  "notes": [
+    "All paths are relative to project_root and all SHA256 values were recomputed from the local files on 2027-01-01.",
+    "Source files were read only. No source, WBS, test, code, database, service, historical acceptance record or Git state was modified.",
+    "No product tests, database/SQL, HTTP, service, model or network operation was executed for this package.",
+    "The 2027-01-01 R4 planning-package acceptance referenced in the package documents is a routing context, not a source file and not a stage acceptance.",
+    "S0 validity is not adjudicated; S1 mapping is not confirmed; S2/S2-W1 final acceptance is not claimed.",
+    "S2-3 is separately and previously accepted under A5/D5-7/P2-D; that record is preserved and not reopened.",
+    "The S2 live-validation JSON contains total_tokens_used=19135 at top level versus final_snapshot.total_tokens=46615; both are recorded without alteration for independent review."
+  ]
+}

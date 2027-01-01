@@ -1,0 +1,163 @@
+{
+  "schema_version": "aic001.s4.model_citations.evidence/1.0",
+  "report_id": "AIC001-S4-MODEL-CITATIONS-VERIFICATION-REPORT-20270101",
+  "date": "2027-01-01",
+  "timezone": "Asia/Shanghai",
+  "project_id": "AIC-001",
+  "stage": "S4",
+  "status": "S4_MODEL_CITATIONS_INCREMENT_COMPLETED — S4 REMAINS PARTIAL / PENDING FULL S4 TESTING, INDEPENDENT REVIEW AND FOUNDER ACCEPTANCE",
+  "acceptance_claimed": false,
+  "wbs_stage_status": "PARTIALLY_IMPLEMENTED_NOT_ACCEPTED",
+  "source_snapshot": "/tmp/aic001-s4-citation-source-snapshot (pre-increment local snapshot; not uploaded)",
+  "implementation": {
+    "summary": "Added server-side verification that model-authored knowledge citations reference only documents supplied in authorized knowledge_context and quote the supplied content_excerpt; enforced in manager plan, manager summary, specialist run and quality review.",
+    "citation_schema": {
+      "file": "backend/src/ai_company/schemas/knowledge_citations.py",
+      "fields": [
+        "document_id: UUID",
+        "quote: str 8..240"
+      ],
+      "extra": "forbid",
+      "output_serialization": "excluded"
+    },
+    "validation_service": "backend/src/ai_company/services/knowledge_model_citations.py",
+    "rules": [
+      "require 1-4 citations when knowledge_context is supplied",
+      "reject non-empty citations when no knowledge_context is supplied",
+      "document_id must be present in supplied context",
+      "quote must be a normalized-whitespace/casefold substring of that document content_excerpt",
+      "deduplicate identical citations",
+      "store verified metadata with title/version/checksum/source_uri/verified_against=provided_content_excerpt"
+    ],
+    "failure_http_status": 502,
+    "failure_codes": [
+      "manager_output_invalid",
+      "specialist_output_invalid",
+      "quality_review_output_invalid"
+    ],
+    "new_task_log_event": "knowledge.model_citations_verified",
+    "existing_service_side_citations_preserved": true,
+    "external_business_json_changed": false
+  },
+  "source_files": {
+    "modified": [
+      {
+        "path": "backend/src/ai_company/services/manager.py",
+        "before_sha256": "3c62eb6a4d7bf26d37e8b77aedcad308d19a2d48094d85d496537fd170bd7e42",
+        "after_sha256": "d4aa9dd916f2ef0e43bf7e8623cc22a47c175d818232d6d871d9d423c7bcedc1"
+      },
+      {
+        "path": "backend/src/ai_company/services/professional.py",
+        "before_sha256": "18e66ae51c731eddfecdfde848f4645b466479f64348620cdd920236c2f88500",
+        "after_sha256": "b7d1d92471dfb8be6d3d25b0838c83c3d971c678b6b55dfb593725c0d0118459"
+      },
+      {
+        "path": "backend/src/ai_company/schemas/manager.py",
+        "before_sha256": "ffbb2d37f5041f9a53f75ad5d123543e9636511634c77a6fda88ca815cbe31e6",
+        "after_sha256": "11f20b03852bb3ea389dab6d3d6f8f22945b24a6501df49ba5b46e3ed0716030"
+      },
+      {
+        "path": "backend/src/ai_company/schemas/specialists.py",
+        "before_sha256": "ccbcef755b4a0f883b1e6a7a4974cc83624e316993305da44a7d56b496c29569",
+        "after_sha256": "a446e5775f56684477a900788ef4af7bfbdf74014fcbda6c99ad7780b8652c64"
+      },
+      {
+        "path": "backend/tests/test_knowledge_agent_api.py",
+        "before_sha256": "f94a9046d888a535c2cc60bae6e003bd9fbb5c4ccb6eb6d804b9c4a74b752545",
+        "after_sha256": "8b3becbb7a68d7f77ae001def8ac984f92927876457b402776367f58437ce351"
+      }
+    ],
+    "added": [
+      {
+        "path": "backend/src/ai_company/schemas/knowledge_citations.py",
+        "sha256": "20c221135151ddd2cfe9910725ecb64ef127e02560efa3b596552e5109fb7c0a"
+      },
+      {
+        "path": "backend/src/ai_company/services/knowledge_model_citations.py",
+        "sha256": "31f40d524d82442ea334b69ea8ee0ec549226b63c633f9b58c4577102091001c"
+      },
+      {
+        "path": "backend/tests/test_knowledge_model_citations.py",
+        "sha256": "b6b07a56b41602d2345ab6d238cf967ef152f276c1b4ddc5599a95c31afa1ad3"
+      }
+    ],
+    "unchanged": [
+      {
+        "path": "backend/src/ai_company/services/knowledge_task_context.py",
+        "sha256": "a12016558081af79d58946d7bb01b74f44c203956c64eee593030994161c7147"
+      }
+    ]
+  },
+  "tests": {
+    "targeted": {
+      "tests": 39,
+      "passed": 39,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "environment": "temporary isolated PostgreSQL container ai-company-pg-test-s4-cit on 127.0.0.1:55432, migrated to alembic head 20261229_0003; container removed by trap",
+      "command": "AI-Company/.venv/bin/python -m pytest backend/tests/test_knowledge_api.py backend/tests/test_knowledge_agent_api.py backend/tests/test_manager_api.py backend/tests/test_specialists_api.py backend/tests/test_knowledge_model_citations.py -q -ra --junitxml=/tmp/aic001-s4-citations-tests.xml",
+      "note": "39 tests = 5 knowledge API + 7 knowledge agent API (3 existing including full flow + 4 new rejection tests) + 10 manager API + 11 specialist API + 6 pure citation-validation unit tests."
+    },
+    "full_suite": {
+      "tests_reported": 254,
+      "explicit_testcase_elements": 224,
+      "passed": 250,
+      "failures": 4,
+      "errors": 0,
+      "skipped": 0,
+      "exit_code": 1,
+      "environment": "temporary isolated PostgreSQL container ai-company-pg-test-s4-full on 127.0.0.1:55432, migrated to alembic head 20261229_0003; container removed by trap",
+      "command": "AI-Company/.venv/bin/python -m pytest -q -ra --junitxml=/tmp/aic001-s4-full-tests.xml",
+      "note": "254 tests reported by pytest/JUnit (includes 30 subtest units not materialized as individual testcase elements); 250 passed, 4 failed. The 4 failures are the previously known /health/ready await mismatch at backend/src/ai_company/api/routes/health.py:86; no new failures introduced by this S4 increment.",
+      "known_existing_failures": [
+        "backend.tests.test_a5_health::test_a5_ready_worker_not_required_db_only",
+        "backend.tests.test_a5_health::test_a5_ready_200_db_ok_worker_fresh",
+        "backend.tests.test_a5_health::test_a5_ready_503_worker_missing",
+        "backend.tests.test_a5_health::test_a5_ready_worker_unconfigured"
+      ],
+      "root_cause": "backend/src/ai_company/api/routes/health.py:86 TypeError: object DatabaseReadinessResult can't be used in 'await' expression (pre-existing, not introduced by this increment)"
+    }
+  },
+  "limitations": [
+    "S4 remains partially implemented and not accepted.",
+    "No file/binary upload, content extraction, minimal frontend, embedding/semantic retrieval, persistent audit table or external log collection was implemented in this increment.",
+    "Tests use FakeProvider, not a live provider; no new live model call was made.",
+    "Quote validation is normalized verbatim substring matching against the provided content_excerpt, not semantic entailment; content_excerpt truncation is not separately validated.",
+    "task.output_data.model_knowledge_citations retains the most recent successful stage; per-stage copies are in extra_data/output extra_data.",
+    "Four pre-existing /health/ready tests fail on the full suite."
+  ],
+  "evidence_artifacts": [
+    {
+      "path": "docs/review/AIC001_S4_MODEL_CITATIONS_VERIFICATION_01_20270101/AIC001_S4_MODEL_CITATIONS_VERIFICATION_REPORT_20270101.md",
+      "bytes": 8969,
+      "sha256": "025b216380884406ce63b09ca37528fc466fc3b581713c25ce555f6984050228"
+    },
+    {
+      "path": "docs/review/AIC001_S4_MODEL_CITATIONS_VERIFICATION_01_20270101/AIC001_S4_MODEL_CITATIONS_TARGETED_JUNIT_20270101.xml",
+      "bytes": 5546,
+      "sha256": "3eb4c78d96d15205b8405be301f05af57bc720e2ec0fabafc6882cba18acc368"
+    },
+    {
+      "path": "docs/review/AIC001_S4_MODEL_CITATIONS_VERIFICATION_01_20270101/AIC001_S4_MODEL_CITATIONS_TARGETED_TEST_SUMMARY_20270101.json",
+      "bytes": 7618,
+      "sha256": "4730c32f308d935c47f524deb3fa811b53a2ab318fea95767af73cc3237acce2"
+    },
+    {
+      "path": "docs/review/AIC001_S4_MODEL_CITATIONS_VERIFICATION_01_20270101/AIC001_S4_MODEL_CITATIONS_FULL_SUITE_JUNIT_20270101.xml",
+      "bytes": 57347,
+      "sha256": "43ea462c4898758c6983cf8bffa6c056a49288524add764214987c2db9bf6492"
+    },
+    {
+      "path": "docs/review/AIC001_S4_MODEL_CITATIONS_VERIFICATION_01_20270101/AIC001_S4_MODEL_CITATIONS_FULL_SUITE_TEST_SUMMARY_20270101.json",
+      "bytes": 38951,
+      "sha256": "2d2604fa5fa63e1012e54987da1b50893ac0a041e318073e0ce5cad2ad4cb5c3"
+    },
+    {
+      "path": "docs/review/AIC001_S4_MODEL_CITATIONS_VERIFICATION_01_20270101/AIC001_S4_MODEL_CITATIONS_SOURCE_DIFF_20270101.patch",
+      "bytes": 50374,
+      "sha256": "e1b67e5f801c473698268786e8e6a00cd80518fe3fedce6ffe81a3a7be86dec2"
+    }
+  ]
+}

@@ -1,0 +1,244 @@
+{
+  "schema_version": "aic001.github.security_evidence/1.0",
+  "report_id": "AIC001-GITHUB-SECURITY-EVIDENCE-20270101",
+  "date": "2027-01-01",
+  "timezone": "Asia/Shanghai",
+  "project_id": "AIC-001",
+  "status": "GITHUB_SECURITY_HARDENING_IMPLEMENTED — CHATGPT CONNECTOR ACCESS VERIFICATION PENDING; FOUNDER CREDENTIAL ROTATION RECOMMENDED",
+  "no_secret_values_recorded": true,
+  "github": {
+    "repository": "zhenghaifeng596/AIC-001",
+    "visibility": "private",
+    "private": true,
+    "default_branch": "main",
+    "main_head": "443ed407ac08699a18dac51599827d47ac088535",
+    "delivery_branch": "delivery-r4-complete-23files-20261231",
+    "delivery_head": "1b821a04abcdd80c42d018918f738f8f857ef80d",
+    "collaborators": 1,
+    "collaborator_identity": "owner only",
+    "pending_invitations": 0,
+    "deploy_keys": 1,
+    "deploy_key": {
+      "title": "harness-readonly-20270101",
+      "id": 175158611,
+      "read_only": true,
+      "type": "ssh-ed25519",
+      "fingerprint_public": "SHA256:hUfD2NWbWX7gJ5SFrUCkTExbK350+3Pzd/QYXGPFXS4",
+      "private_path": "/Users/zhenghaifeng/.config/aic001/github/aic001_harness_readonly_ed25519",
+      "private_permissions": "600, directory 700, no passphrase"
+    },
+    "webhooks": 0,
+    "pull_requests": 0,
+    "forks": 0,
+    "network_count": 0,
+    "has_pages": false,
+    "custom_domain_evidence": "none found",
+    "actions": {
+      "enabled": true,
+      "allowed_actions": "all",
+      "default_workflow_permissions": "read",
+      "can_approve_pull_request_reviews": false,
+      "secrets": 0,
+      "self_hosted_runners": 0,
+      "environments": 0
+    },
+    "private_repo_feature_availability": {
+      "secret_scanning": "disabled (API 404 on free private repository)",
+      "push_protection": "unavailable with secret scanning on free private repository",
+      "branch_protection": "unavailable (API 403, requires GitHub Pro)",
+      "rulesets": "unavailable (API 403, requires GitHub Pro)",
+      "vulnerability_alerts": "disabled",
+      "dependabot_alerts": "disabled"
+    },
+    "history": {
+      "distinct_commits": 4,
+      "unique_blobs": 34,
+      "high_confidence_secret_matches": 0,
+      "public_era_secret_scanning_alerts": 0,
+      "personal_email_in_initial_commit": true,
+      "history_rewritten": false
+    },
+    "unauthenticated_repo_api_status": 404
+  },
+  "access_verification": {
+    "harness_api": "PASS via founder classic PAT; repository private; API 200",
+    "harness_read_only_deploy_key": "PASS: private clone of delivery branch HEAD 1b821a04..., 29 target files, ZIP 144358 bytes SHA256 2cccc9e1..., 21/21 core manifest OK",
+    "chatgpt_connector": "PENDING — not verified; founder/ChatGPT-side verification required",
+    "harness_current_pat": {
+      "owner": "zhenghaifeng596",
+      "type": "classic PAT via local osxkeychain",
+      "scopes": "read:user, repo, user:email, workflow",
+      "least_privilege": false,
+      "rotated_by_this_task": false
+    }
+  },
+  "privatization": {
+    "from": "public",
+    "to": "private",
+    "branches_and_history_preserved": true,
+    "fork_or_pages_impact": "none (0 forks, no pages, no custom domain evidence)",
+    "anonymous_access_closed": true
+  },
+  "encryption": {
+    "tool": "age v1.4.0 (Homebrew)",
+    "sops": "not installed; evaluated but not adopted",
+    "key_algorithm": "age 1.4.0 default post-quantum hybrid ML-KEM-768 + X25519 identity",
+    "key_directory": "/Users/zhenghaifeng/.config/aic001/age",
+    "key_directory_permissions": "700",
+    "identity_path": "/Users/zhenghaifeng/.config/aic001/age/aic001_private.age.key",
+    "identity_permissions": "600",
+    "recipients_path": "/Users/zhenghaifeng/.config/aic001/age/recipients.txt",
+    "recipients_permissions": "600",
+    "key_values_recorded": false,
+    "identity_has_passphrase": false,
+    "offsite_backup": "PENDING FOUNDER DECISION",
+    "actual_sensitive_project_file_encrypted_yet": false,
+    "test": {
+      "synthetic_only": true,
+      "plaintext_sha256": "719772add6897ec504d65d6449450f537f84a31247a1c6291f1ae3b01ba63b61",
+      "ciphertext_sha256": "fe6494f16757e1c2d891523be77706822d5878d2d618ae62af0188909ddf9721",
+      "ciphertext_bytes": 1729,
+      "plaintext_marker_in_ciphertext": false,
+      "roundtrip_match": true,
+      "decrypted_permissions": "600",
+      "temporary_files_removed": true
+    }
+  },
+  "leak_protection": {
+    "scanner": "AI-Company/scripts/security/scan_secrets.py",
+    "modes": [
+      "--staged",
+      "--all",
+      "--path",
+      "--json"
+    ],
+    "prints_matched_values": false,
+    "pre_commit_hook_installed_at": "/Users/zhenghaifeng/Desktop/ai自动化/.git/hooks/pre-commit",
+    "hook_fail_closed": true,
+    "hook_test": {
+      "temporary_repo": true,
+      "benign_commit": "PASS",
+      "synthetic_github_token": "BLOCKED, commit count unchanged",
+      "synthetic_personal_email": "BLOCKED, commit count unchanged"
+    },
+    "scans": {
+      "r4_delivery_dir": {
+        "files": 29,
+        "findings": 0,
+        "result": "PASS"
+      },
+      "s0_s1_s2_evidence_dir": {
+        "files": 8,
+        "findings": 0,
+        "result": "PASS"
+      },
+      "security_tooling_dir": {
+        "files": 5,
+        "findings": 0,
+        "result": "PASS"
+      },
+      "git_tracked_baseline": {
+        "files": 287,
+        "findings": 0,
+        "result": "PASS"
+      },
+      "project_working_tree": {
+        "files": 2259,
+        "findings": 3,
+        "result": "BLOCKED",
+        "findings_detail": [
+          "AI-Company/.env sensitive_filename",
+          "AI-Company/.env openai_like_key",
+          "AI-Company/deploy/minimal/.env sensitive_filename"
+        ],
+        "both_files_gitignored": true,
+        "both_files_tracked": false,
+        "values_recorded": false
+      }
+    },
+    "server_side_limitation": "Free private GitHub repository lacks Secret Scanning/Push Protection/branch protection. Hooks only cover local commits; API uploads and other machines are not automatically protected."
+  },
+  "local_sensitive_file_notes": [
+    {
+      "path": "AI-Company/.env",
+      "gitignored": true,
+      "tracked": false,
+      "value_recorded": false
+    },
+    {
+      "path": "AI-Company/deploy/minimal/.env",
+      "gitignored": true,
+      "tracked": false,
+      "value_recorded": false
+    }
+  ],
+  "unresolved": [
+    "ChatGPT connector access PENDING.",
+    "Founder classic PAT still present; founder should rotate/revoke or replace with least-privilege credential.",
+    "Off-site age key backup PENDING founder decision.",
+    "Server-side scanning/branch protection unavailable on GitHub Free private repository; founder decision on paid plan or alternative.",
+    "No actual sensitive project file has been encrypted yet; mechanism ready and tested."
+  ],
+  "evidence_artifacts": [
+    {
+      "path": "docs/review/AIC001_GITHUB_SECURITY_ENCRYPTION_ACCESS_20270101/AIC001_GITHUB_SECURITY_AUDIT_REPORT_20270101.md",
+      "bytes": 11773,
+      "sha256": "2cfb9b1606bda8c6adcece5523e7a4772b8a4fd6ff792df782fa23acabbedc1f"
+    },
+    {
+      "path": "docs/review/AIC001_GITHUB_SECURITY_ENCRYPTION_ACCESS_20270101/AIC001_GITHUB_PRIVATIZATION_RESULT_20270101.md",
+      "bytes": 2976,
+      "sha256": "baff615c512dbc6192fe84ff7c92428dd25521bafa399a979510c459445951b6"
+    },
+    {
+      "path": "docs/review/AIC001_GITHUB_SECURITY_ENCRYPTION_ACCESS_20270101/AIC001_ENCRYPTION_AND_KEY_MANAGEMENT_PLAN_20270101.md",
+      "bytes": 5540,
+      "sha256": "7f9df78708b961c1551e6be5b111c547255c1d69db0502c3c7f139f7dfd1f8fa"
+    },
+    {
+      "path": "docs/review/AIC001_GITHUB_SECURITY_ENCRYPTION_ACCESS_20270101/AIC001_ACCESS_VERIFICATION_HARNESS_CHATGPT_20270101.md",
+      "bytes": 3471,
+      "sha256": "6cb7a76a308edc824e7883d71eca4f61bb03e816b5188d679fb79e3a1626973b"
+    },
+    {
+      "path": "docs/review/AIC001_GITHUB_SECURITY_ENCRYPTION_ACCESS_20270101/AIC001_CREDENTIAL_LEAK_PROTECTION_IMPLEMENTATION_20270101.md",
+      "bytes": 4316,
+      "sha256": "94d50ba10fc486969c21ab86a19894b9dec984b4975893417304f270ab6dd7a9"
+    },
+    {
+      "path": "docs/review/AIC001_GITHUB_SECURITY_ENCRYPTION_ACCESS_20270101/AIC001_GITHUB_SECURITY_CHANGE_LOG_AND_EVIDENCE_20270101.md",
+      "bytes": 4156,
+      "sha256": "a82bc72f38b071a829f50299b0b8db4f004b7ebdae3ea622e7a8fd8a41f2953a"
+    },
+    {
+      "path": "docs/review/AIC001_GITHUB_SECURITY_ENCRYPTION_ACCESS_20270101/AIC001_GITHUB_POST_PRIVATE_API_AUDIT_20270101.json",
+      "bytes": 7084,
+      "sha256": "9ec6a63f3ad8f8a5957981ff460027579968c7cb00d8cd580871f0f115b45414"
+    },
+    {
+      "path": "scripts/security/scan_secrets.py",
+      "bytes": 10210,
+      "sha256": "7ff4e4c11ad74d06ad3dca5ab5cfe24cf23ecb54e4e0abe9431005c3467dee67"
+    },
+    {
+      "path": "scripts/security/install_git_hooks.sh",
+      "bytes": 629,
+      "sha256": "e1953dc14989847879f7bea1656573b89424f652fe59057781cf0717a86fe63f"
+    },
+    {
+      "path": "scripts/security/age_encrypt.sh",
+      "bytes": 1375,
+      "sha256": "d31400f0e5277d69f060b8ed6da83883d059fbdac5c4a906be03d738a0d4a431"
+    },
+    {
+      "path": "scripts/security/age_decrypt.sh",
+      "bytes": 950,
+      "sha256": "06879c4eec1f3440f2689257b571805456c390bca11a99b0f54860941f5c3f4b"
+    },
+    {
+      "path": "scripts/security/git-hooks/pre-commit",
+      "bytes": 524,
+      "sha256": "1d2b2e86341186bcc92ba3b76cdc36712289ae8822376374d7a874dd0d9f3eb2"
+    }
+  ]
+}

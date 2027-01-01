@@ -1,0 +1,84 @@
+{
+  "schema_version": "aic001.r4_acceptance.next_route.evidence/1.0",
+  "report_id": "AIC001-R4-ACCEPTANCE-AND-NEXT-ROUTE-20270101",
+  "date": "2027-01-01",
+  "timezone": "Asia/Shanghai",
+  "project_id": "AIC-001",
+  "r4_acceptance": {
+    "status": "R4_FOUNDER_ACCEPTED",
+    "accepted_on": "2027-01-01",
+    "accepted_deliverable": "R4 targeted revision complete 23-file package",
+    "local_directory": "docs/review/AIC001_FINAL_PLANNING_02_REMEDIATION_01_20261231",
+    "github_repo": "zhenghaifeng596/AIC-001",
+    "branch": "delivery-r4-complete-23files-20261231",
+    "branch_head": "1b821a04abcdd80c42d018918f738f8f857ef80d",
+    "content_commit_a": "e8832daea3139b9b196096c2e6b3f914115054c5",
+    "commit_b": "557a06196b69d5d036dbf25493ab7a6acdd2a685",
+    "commit_c_final_head": "1b821a04abcdd80c42d018918f738f8f857ef80d",
+    "zip_bytes": 144358,
+    "zip_sha256": "2cccc9e1b80e000b890cc9958cd7a91c196ec77869dbdd67f45b40778ba8be5e",
+    "directory_files": 29,
+    "stage_acceptances_changed": false,
+    "r4_files_changed": false
+  },
+  "stage_status_snapshot_from_r4_wbs": {
+    "S0": "CONFLICTED / UNVERIFIED",
+    "S1": "MAPPING_PENDING_FOUNDER_CONFIRMATION",
+    "S2": "IMPLEMENTED_PENDING_FINAL_ACCEPTANCE",
+    "S3": "PARTIALLY_IMPLEMENTED_NOT_ACCEPTED",
+    "S4": "PARTIALLY_IMPLEMENTED_NOT_ACCEPTED",
+    "S5": "PARTIALLY_IMPLEMENTED_NOT_ACCEPTED",
+    "S6": "NOT_IMPLEMENTED",
+    "S7": "IN_PROGRESS_NOT_ACCEPTED",
+    "DOC0": "NOT_IMPLEMENTED"
+  },
+  "route": {
+    "founder_confirmed_priority": [
+      "S4",
+      "S3",
+      "S5",
+      "S6",
+      "S7",
+      "DOC0"
+    ],
+    "implementation_flexibility": "Harness may adjust concrete work-package order for real dependencies/risk within authorized scope; no scope expansion.",
+    "s4_next_sequence": [
+      "model citation verification (increment completed in separate S4 package)",
+      "file upload / content extraction (no DB migration unless specially approved)",
+      "minimal knowledge frontend",
+      "formal S4 test set and defect fixes",
+      "persistent audit design (DB migration requires special approval)",
+      "independent review and founder acceptance",
+      "live API deployment only with special approval"
+    ],
+    "parallel_tracks": [
+      "S0/S1/S2 evidence decisions and review",
+      "GitHub security/access/credential items"
+    ]
+  },
+  "decisions_required": [
+    "D1 S0 conflict",
+    "D2 S1 mapping/acceptance",
+    "D3 S2/S2-W1 final acceptance after independent review",
+    "D4 ChatGPT connector verification and least-privilege setup",
+    "D5 founder classic PAT rotation/revocation and Deploy Key retention",
+    "D6 GitHub Pro paid plan for server-side protection",
+    "D7 age private key offline backup/passphrase",
+    "D8 S4 DB migration if needed",
+    "D9 S4 live API deployment",
+    "D10 S3-W2 deployment/backup/rate-limit operations"
+  ],
+  "status": "NEXT_STAGE_ROUTE_RECOMMENDED — S4-FIRST IN PROGRESS; S0/S1/S2 DECISIONS PENDING; GITHUB SECURITY ACCESS/CREDENTIAL ITEMS PENDING",
+  "evidence_artifacts": [
+    {
+      "path": "docs/review/AIC001_R4_ACCEPTANCE_AND_NEXT_STAGE_ROUTE_20270101/AIC001_R4_FOUNDER_ACCEPTANCE_RECORD_20270101.md",
+      "bytes": 2736,
+      "sha256": "ec8efe91db999f15378839403798b00109cbfe24bb06206a50339e7a50a618a2"
+    },
+    {
+      "path": "docs/review/AIC001_R4_ACCEPTANCE_AND_NEXT_STAGE_ROUTE_20270101/AIC001_NEXT_STAGE_IMPLEMENTATION_ROUTE_RECOMMENDATION_20270101.md",
+      "bytes": 7396,
+      "sha256": "1001fdf8cb8be5e2fac2a9715f86665fa90146383888f370c76239d61ec71ba3"
+    }
+  ]
+}

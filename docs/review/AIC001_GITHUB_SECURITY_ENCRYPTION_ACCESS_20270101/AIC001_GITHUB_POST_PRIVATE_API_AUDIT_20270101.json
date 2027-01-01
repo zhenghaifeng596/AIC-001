@@ -1,0 +1,190 @@
+{
+  "schema_version": "aic001.github.security_audit/1.0",
+  "project_id": "AIC-001",
+  "report_date": "2027-01-01",
+  "timezone": "Asia/Shanghai",
+  "collected_at_utc": "2027-01-01T02:31:42+00:00",
+  "method": "GitHub REST API read-only audit using the founder account credential available to Harness; no credential value is recorded in this file.",
+  "repository": {
+    "full_name": "zhenghaifeng596/AIC-001",
+    "private": true,
+    "visibility": "private",
+    "fork": false,
+    "forks_count": 0,
+    "network_count": 0,
+    "has_pages": false,
+    "archived": false,
+    "disabled": false,
+    "allow_forking": true,
+    "is_template": false,
+    "default_branch": "main",
+    "html_url": "https://github.com/zhenghaifeng596/AIC-001",
+    "stargazers_count": 0,
+    "subscribers_count": 0
+  },
+  "repository_api_status": 200,
+  "authenticated_principal": {
+    "login": "zhenghaifeng596",
+    "oauth_scopes": "read:user, repo, user:email, workflow",
+    "token_type": "classic_pat_via_osxkeychain"
+  },
+  "access_inventory": {
+    "collaborators": {
+      "status": 200,
+      "items": [
+        {
+          "login": "zhenghaifeng596",
+          "permissions": {
+            "admin": true,
+            "maintain": true,
+            "push": true,
+            "triage": true,
+            "pull": true
+          },
+          "role_name": "admin"
+        }
+      ]
+    },
+    "pending_invitations": {
+      "status": 200,
+      "items": []
+    },
+    "deploy_keys": {
+      "status": 200,
+      "items": [
+        {
+          "id": 175158611,
+          "title": "harness-readonly-20270101",
+          "read_only": true,
+          "verified": true,
+          "created_at": "2027-01-01T02:21:02Z",
+          "key_type": "ssh-ed25519"
+        }
+      ],
+      "public_key_fingerprint_sha256": "SHA256:hUfD2NWbWX7gJ5SFrUCkTExbK350+3Pzd/QYXGPFXS4"
+    },
+    "webhooks": {
+      "status": 200,
+      "items": []
+    },
+    "pull_requests_all_states": {
+      "status": 200,
+      "count": 0
+    },
+    "github_apps_or_connectors": {
+      "user_installations_status": 403,
+      "repo_installation_status": 401,
+      "enumeration_status": "PENDING / NOT VERIFIABLE BY CURRENT CREDENTIAL",
+      "note": "The classic PAT cannot enumerate GitHub App installations or the ChatGPT connector. No conclusion that none exist."
+    }
+  },
+  "actions": {
+    "permissions": {
+      "status": 200,
+      "data": {
+        "enabled": true,
+        "allowed_actions": "all"
+      }
+    },
+    "default_workflow_permissions": {
+      "status": 200,
+      "data": {
+        "default_workflow_permissions": "read",
+        "can_approve_pull_request_reviews": false
+      }
+    },
+    "secrets": {
+      "status": 200,
+      "total_count": 0
+    },
+    "self_hosted_runners": {
+      "status": 200,
+      "total_count": 0
+    },
+    "environments": {
+      "status": 200,
+      "total_count": 0
+    },
+    "workflows_present": "None observed in the R4 delivery branch at upload verification time; repository initial README only on main."
+  },
+  "private_repo_feature_availability": {
+    "rulesets": {
+      "status": 403,
+      "message": "Upgrade to GitHub Pro or make this repository public to enable this feature."
+    },
+    "branch_protection": {
+      "status": 403,
+      "message": "Upgrade to GitHub Pro or make this repository public to enable this feature."
+    },
+    "secret_scanning_alerts": {
+      "status": 404,
+      "message": "Secret scanning is disabled on this repository."
+    },
+    "vulnerability_alerts": {
+      "status": 404,
+      "message": "Vulnerability alerts are disabled."
+    },
+    "dependabot_alerts": {
+      "status": 403,
+      "message": "Dependabot alerts are disabled for this repository."
+    },
+    "account_plan": "free",
+    "note": "Before privatization on the public repository, Secret Scanning and Push Protection were enabled and Secret Scanning alerts were 0. On the current free private repository server-side scanning/push protection and branch protection/rulesets are unavailable. This is a visibility/plan consequence, not a claim that a configured protection was deleted."
+  },
+  "branches": {
+    "main": {
+      "sha": "443ed407ac08699a18dac51599827d47ac088535",
+      "protected": false,
+      "role": "initial README only"
+    },
+    "delivery-r4-complete-23files-20261231": {
+      "sha": "1b821a04abcdd80c42d018918f738f8f857ef80d",
+      "protected": false,
+      "role": "R4 delivery branch"
+    }
+  },
+  "history_scan": {
+    "distinct_commits_total": 4,
+    "unique_blobs_scanned": 34,
+    "high_confidence_secret_pattern_matches": 0,
+    "secret_scanning_alerts_when_public": 0,
+    "commit_subjects": [
+      {
+        "sha": "443ed407ac08699a18dac51599827d47ac088535",
+        "message": "Initial commit",
+        "finding": "author used a personal QQ mailbox; value intentionally masked in this evidence file"
+      },
+      {
+        "sha": "e8832daea3139b9b196096c2e6b3f914115054c5",
+        "message": "Add AIC-001 R4 targeted revision complete 23-file package (docs and checksums)"
+      },
+      {
+        "sha": "557a06196b69d5d036dbf25493ab7a6acdd2a685",
+        "message": "Add R4 GitHub upload instructions, file manifest, SHA validation and machine evidence"
+      },
+      {
+        "sha": "1b821a04abcdd80c42d018918f738f8f857ef80d",
+        "message": "Record successful remote verification for AIC-001 R4 23-file delivery"
+      }
+    ],
+    "personal_information_finding": "Initial commit exposes a personal mailbox. It was publicly readable during the public window. History was not rewritten; disclosed for founder decision.",
+    "current_file_secret_scan": "The 23 core R4 files and 29-file uploaded directory had no high-confidence credential, private key, password assignment, JWT, password-bearing URL or email at upload time. Local path references and the isolated environment encryption.key path/status were present as non-secret text."
+  },
+  "unauthenticated_access": {
+    "repository_api_status": 404,
+    "public_web_status": "404 observed after privatization",
+    "conclusion": "Anonymous repository access is closed."
+  },
+  "access_verification": {
+    "harness_private_repo_api": "PASS via founder PAT (HTTP 200)",
+    "harness_read_only_deploy_key": "PASS: private clone of delivery branch returned HEAD 1b821a04..., 29 target files, ZIP 144358 bytes with expected SHA256, 21/21 core manifest entries OK.",
+    "chatgpt_connector": "PENDING: not verified from Harness; requires founder/ChatGPT-side verification.",
+    "note": "Neither ChatGPT nor Harness is an identity that can bypass GitHub authorization."
+  },
+  "limitations": [
+    "GitHub App / ChatGPT connector installations cannot be enumerated with the available classic PAT.",
+    "Computer Use browser authorization timed out earlier and was not retried.",
+    "Server-side Secret Scanning, Push Protection and branch protection are unavailable on the current free private repository.",
+    "The founder classic PAT remains in local osxkeychain and has broad repo/workflow scopes; it must be rotated/replaced by the founder."
+  ]
+}

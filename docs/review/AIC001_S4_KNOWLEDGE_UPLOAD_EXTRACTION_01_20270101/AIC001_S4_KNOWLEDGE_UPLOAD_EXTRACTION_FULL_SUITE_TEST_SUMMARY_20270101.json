@@ -1,0 +1,1216 @@
+{
+  "tests_reported_by_junit": 264,
+  "reported_testcase_elements": 234,
+  "failures": 4,
+  "errors": 0,
+  "skipped": 0,
+  "time_seconds": 26.062,
+  "timestamp": "2027-01-01T10:39:48.987928+08:00",
+  "testcases": [
+    {
+      "classname": "tests.test_project_structure.ProjectStructureTests",
+      "name": "test_env_example_uses_placeholders_only",
+      "time_seconds": 0.001
+    },
+    {
+      "classname": "tests.test_project_structure.ProjectStructureTests",
+      "name": "test_existing_env_file_can_only_be_read_by_owner",
+      "time_seconds": 0.0
+    },
+    {
+      "classname": "tests.test_project_structure.ProjectStructureTests",
+      "name": "test_phase_one_helpers_are_present_and_executable",
+      "time_seconds": 0.0
+    },
+    {
+      "classname": "tests.test_project_structure.ProjectStructureTests",
+      "name": "test_project_root_is_inside_ai_automation_workspace",
+      "time_seconds": 0.0
+    },
+    {
+      "classname": "tests.test_project_structure.ProjectStructureTests",
+      "name": "test_real_env_files_are_ignored_but_example_is_kept",
+      "time_seconds": 0.079
+    },
+    {
+      "classname": "tests.test_project_structure.ProjectStructureTests",
+      "name": "test_required_documents_exist_and_are_not_empty",
+      "time_seconds": 0.001
+    },
+    {
+      "classname": "tests.test_project_structure.ProjectStructureTests",
+      "name": "test_required_phase_one_directories_exist",
+      "time_seconds": 0.001
+    },
+    {
+      "classname": "tests.test_set_deepseek_key.KeyHelperTests",
+      "name": "test_upsert_appends_missing_key_and_drops_duplicates",
+      "time_seconds": 0.0
+    },
+    {
+      "classname": "tests.test_set_deepseek_key.KeyHelperTests",
+      "name": "test_upsert_replaces_key_and_preserves_other_settings",
+      "time_seconds": 0.0
+    },
+    {
+      "classname": "tests.test_set_deepseek_key.KeyHelperTests",
+      "name": "test_validate_key_accepts_normal_looking_test_value",
+      "time_seconds": 0.0
+    },
+    {
+      "classname": "tests.test_set_deepseek_key.KeyHelperTests",
+      "name": "test_validate_key_rejects_empty_and_placeholder",
+      "time_seconds": 0.0
+    },
+    {
+      "classname": "backend.tests.test_a2_worker",
+      "name": "test_success_flow_status_and_tasklog",
+      "time_seconds": 0.148
+    },
+    {
+      "classname": "backend.tests.test_a2_worker",
+      "name": "test_failure_flow_status_and_tasklog",
+      "time_seconds": 0.082
+    },
+    {
+      "classname": "backend.tests.test_a2_worker",
+      "name": "test_worker_ignores_unmarked_and_not_ready_tasks",
+      "time_seconds": 0.078
+    },
+    {
+      "classname": "backend.tests.test_a2_worker",
+      "name": "test_concurrent_claim_same_task_only_one_wins",
+      "time_seconds": 0.1
+    },
+    {
+      "classname": "backend.tests.test_a2_worker",
+      "name": "test_claim_transaction_rollback_leaves_no_partial_state",
+      "time_seconds": 0.101
+    },
+    {
+      "classname": "backend.tests.test_a2_worker",
+      "name": "test_completion_transaction_rollback_leaves_running_not_completed",
+      "time_seconds": 0.086
+    },
+    {
+      "classname": "backend.tests.test_a2_worker",
+      "name": "test_task_and_tasklog_status_correspond_after_success",
+      "time_seconds": 0.09
+    },
+    {
+      "classname": "backend.tests.test_a3_text_workflow",
+      "name": "test_success_persists_awaiting_approval_and_preserves_input",
+      "time_seconds": 0.26
+    },
+    {
+      "classname": "backend.tests.test_a3_text_workflow",
+      "name": "test_idempotent_retries_do_not_duplicate_runs_versions_or_approvals",
+      "time_seconds": 0.166
+    },
+    {
+      "classname": "backend.tests.test_a3_text_workflow",
+      "name": "test_invalid_text_fails_without_awaiting_approval",
+      "time_seconds": 0.15
+    },
+    {
+      "classname": "backend.tests.test_a3_text_workflow",
+      "name": "test_execute_requires_running_and_correct_workflow",
+      "time_seconds": 0.232
+    },
+    {
+      "classname": "backend.tests.test_a3_text_workflow",
+      "name": "test_permissions_block_unauthenticated_and_nonowner",
+      "time_seconds": 0.242
+    },
+    {
+      "classname": "backend.tests.test_a3_text_workflow",
+      "name": "test_concurrent_execute_has_one_winner",
+      "time_seconds": 0.223
+    },
+    {
+      "classname": "backend.tests.test_a3_text_workflow",
+      "name": "test_execute_transaction_rollback_preserves_original_manifest",
+      "time_seconds": 0.148
+    },
+    {
+      "classname": "backend.tests.test_a3_text_workflow",
+      "name": "test_success_has_one_matching_task_and_success_log_for_run",
+      "time_seconds": 0.15
+    },
+    {
+      "classname": "backend.tests.test_a4_auth_permissions",
+      "name": "test_login_failure_lockout_unknown_same_and_recovery",
+      "time_seconds": 0.496
+    },
+    {
+      "classname": "backend.tests.test_a4_auth_permissions",
+      "name": "test_role_change_immediate_and_deactivation_invalidates_old_token",
+      "time_seconds": 0.222
+    },
+    {
+      "classname": "backend.tests.test_a4_auth_permissions",
+      "name": "test_admin_cannot_promote_or_use_founder_only_user_update",
+      "time_seconds": 0.233
+    },
+    {
+      "classname": "backend.tests.test_a4_auth_permissions",
+      "name": "test_two_founders_cannot_concurrently_demote_each_other",
+      "time_seconds": 0.214
+    },
+    {
+      "classname": "backend.tests.test_a4_auth_permissions",
+      "name": "test_create_task_rejects_foreign_parent_and_project",
+      "time_seconds": 0.26
+    },
+    {
+      "classname": "backend.tests.test_a4_model_budget",
+      "name": "test_reserve_math_token_limits_settlement_and_db_persistence",
+      "time_seconds": 0.102
+    },
+    {
+      "classname": "backend.tests.test_a4_model_budget",
+      "name": "test_exact_cap_boundary_and_denial_has_no_provider_call",
+      "time_seconds": 0.076
+    },
+    {
+      "classname": "backend.tests.test_a4_model_budget",
+      "name": "test_concurrent_reservations_never_oversubscribe",
+      "time_seconds": 0.137
+    },
+    {
+      "classname": "backend.tests.test_a4_model_budget",
+      "name": "test_provider_error_unreconciled_blocks_then_founder_releases",
+      "time_seconds": 0.101
+    },
+    {
+      "classname": "backend.tests.test_a4_model_budget",
+      "name": "test_stale_held_blocks_until_founder_reconciles",
+      "time_seconds": 0.088
+    },
+    {
+      "classname": "backend.tests.test_a4_model_budget",
+      "name": "test_midnight_boundary_and_late_settlement",
+      "time_seconds": 0.116
+    },
+    {
+      "classname": "backend.tests.test_a4_model_budget",
+      "name": "test_actual_over_reserve_and_invoice_adjustment_are_fail_closed",
+      "time_seconds": 0.126
+    },
+    {
+      "classname": "backend.tests.test_a4_model_budget",
+      "name": "test_founder_only_budget_report_api",
+      "time_seconds": 0.255
+    },
+    {
+      "classname": "backend.tests.test_a4_model_budget",
+      "name": "test_founder_only_reconcile_and_adjustment_http_endpoints",
+      "time_seconds": 0.145
+    },
+    {
+      "classname": "backend.tests.test_a4_model_budget",
+      "name": "test_only_model_budget_module_calls_model_provider_generate",
+      "time_seconds": 0.13
+    },
+    {
+      "classname": "backend.tests.test_a5_d5_7_readiness",
+      "name": "test_d5_7_close_success",
+      "time_seconds": 0.001
+    },
+    {
+      "classname": "backend.tests.test_a5_d5_7_readiness",
+      "name": "test_d5_7_close_exception_single_call_unavailable",
+      "time_seconds": 0.001
+    },
+    {
+      "classname": "backend.tests.test_a5_d5_7_readiness",
+      "name": "test_d5_7_close_exception_preserves_probe_error[timeout-error]",
+      "time_seconds": 0.001
+    },
+    {
+      "classname": "backend.tests.test_a5_d5_7_readiness",
+      "name": "test_d5_7_close_exception_preserves_probe_error[connection-timeout]",
+      "time_seconds": 0.001
+    },
+    {
+      "classname": "backend.tests.test_a5_d5_7_readiness",
+      "name": "test_d5_7_close_exception_preserves_probe_error[query-canceled]",
+      "time_seconds": 0.001
+    },
+    {
+      "classname": "backend.tests.test_a5_d5_7_readiness",
+      "name": "test_d5_7_close_exception_preserves_probe_error[operational-error]",
+      "time_seconds": 0.001
+    },
+    {
+      "classname": "backend.tests.test_a5_d5_7_readiness",
+      "name": "test_d5_7_connect_failure_no_close[connection-timeout]",
+      "time_seconds": 0.001
+    },
+    {
+      "classname": "backend.tests.test_a5_d5_7_readiness",
+      "name": "test_d5_7_connect_failure_no_close[oserror]",
+      "time_seconds": 0.001
+    },
+    {
+      "classname": "backend.tests.test_a5_d5_7_readiness",
+      "name": "test_d5_7_ready_http_close_failure_is_503",
+      "time_seconds": 0.019
+    },
+    {
+      "classname": "backend.tests.test_a5_d5_7_readiness",
+      "name": "test_d5_7_limit1_close_pending_blocks_second",
+      "time_seconds": 0.001
+    },
+    {
+      "classname": "backend.tests.test_a5_d5_7_readiness",
+      "name": "test_d5_7_close_failure_then_slot_reusable",
+      "time_seconds": 0.001
+    },
+    {
+      "classname": "backend.tests.test_a5_d5_7_readiness",
+      "name": "test_d5_7_external_cancel_during_query_closes_once",
+      "time_seconds": 0.001
+    },
+    {
+      "classname": "backend.tests.test_a5_d5_7_readiness",
+      "name": "test_d5_7_external_cancel_during_close",
+      "time_seconds": 0.001
+    },
+    {
+      "classname": "backend.tests.test_a5_d5_7_readiness",
+      "name": "test_d5_7_cancel_while_waiting_semaphore",
+      "time_seconds": 0.001
+    },
+    {
+      "classname": "backend.tests.test_a5_d5_7_readiness",
+      "name": "test_d5_7_slow_connect_timeout",
+      "time_seconds": 0.051
+    },
+    {
+      "classname": "backend.tests.test_a5_d5_7_readiness",
+      "name": "test_d5_7_slow_select_timeout_closes_once",
+      "time_seconds": 0.052
+    },
+    {
+      "classname": "backend.tests.test_a5_d5_7_readiness",
+      "name": "test_d5_7_slow_close_timeout_maps_timeout",
+      "time_seconds": 0.053
+    },
+    {
+      "classname": "backend.tests.test_a5_d5_7_readiness",
+      "name": "test_d5_7_semaphore_concurrency_cap_and_release",
+      "time_seconds": 0.002
+    },
+    {
+      "classname": "backend.tests.test_a5_d5_7_readiness",
+      "name": "test_d5_7_semaphore_wait_timeout",
+      "time_seconds": 0.053
+    },
+    {
+      "classname": "backend.tests.test_a5_d5_7_readiness",
+      "name": "test_d5_7_concurrency_setting_default_and_bounds",
+      "time_seconds": 0.005
+    },
+    {
+      "classname": "backend.tests.test_a5_d5_7_readiness",
+      "name": "test_d5_7_heartbeat_fd_cleanup_success_and_reject[success]",
+      "time_seconds": 0.007
+    },
+    {
+      "classname": "backend.tests.test_a5_d5_7_readiness",
+      "name": "test_d5_7_heartbeat_fd_cleanup_success_and_reject[permission-rejected]",
+      "time_seconds": 0.002
+    },
+    {
+      "classname": "backend.tests.test_a5_d5_7_readiness",
+      "name": "test_d5_7_ready_worker_error_state_http[corrupt]",
+      "time_seconds": 0.025
+    },
+    {
+      "classname": "backend.tests.test_a5_d5_7_readiness",
+      "name": "test_d5_7_ready_worker_error_state_http[stale]",
+      "time_seconds": 0.019
+    },
+    {
+      "classname": "backend.tests.test_a5_d5_7_readiness",
+      "name": "test_d5_7_ready_worker_error_state_http[stopped]",
+      "time_seconds": 0.017
+    },
+    {
+      "classname": "backend.tests.test_a5_d5_7_readiness",
+      "name": "test_d5_7_ready_worker_error_state_http[identity-mismatch]",
+      "time_seconds": 0.018
+    },
+    {
+      "classname": "backend.tests.test_a5_d5_7_readiness",
+      "name": "test_d5_7_ready_worker_reader_exception_503",
+      "time_seconds": 0.024
+    },
+    {
+      "classname": "backend.tests.test_a5_d5_7_readiness",
+      "name": "test_d5_7_legacy_health_db_failure_503",
+      "time_seconds": 0.024
+    },
+    {
+      "classname": "backend.tests.test_a5_d5_7_readiness",
+      "name": "test_d5_7_semaphore_loop_cache_isolation",
+      "time_seconds": 0.0
+    },
+    {
+      "classname": "backend.tests.test_a5_d5_7_readiness",
+      "name": "test_d5_7_semaphore_cache_released_after_loop_close",
+      "time_seconds": 0.04
+    },
+    {
+      "classname": "backend.tests.test_a5_d5_7_readiness",
+      "name": "test_d5_7_semaphore_limit_conflict_keeps_original",
+      "time_seconds": 0.0
+    },
+    {
+      "classname": "backend.tests.test_a5_d5_7_readiness",
+      "name": "test_d5_7_semaphore_conflict_preserves_inflight_request",
+      "time_seconds": 0.002
+    },
+    {
+      "classname": "backend.tests.test_a5_d5_7_readiness",
+      "name": "test_d5_7_semaphore_cache_multithread_stress",
+      "time_seconds": 0.001
+    },
+    {
+      "classname": "backend.tests.test_a5_d5_7_readiness",
+      "name": "test_d5_7_ready_limit_conflict_is_controlled_503",
+      "time_seconds": 0.018
+    },
+    {
+      "classname": "backend.tests.test_a5_d5_7_readiness",
+      "name": "test_d5_7_ready_timeout_unavailable_still_503[timeout]",
+      "time_seconds": 0.017
+    },
+    {
+      "classname": "backend.tests.test_a5_d5_7_readiness",
+      "name": "test_d5_7_ready_timeout_unavailable_still_503[unavailable]",
+      "time_seconds": 0.017
+    },
+    {
+      "classname": "backend.tests.test_a5_d5_7_readiness",
+      "name": "test_d5_7_semaphore_cache_same_loop_concurrent_init",
+      "time_seconds": 0.0
+    },
+    {
+      "classname": "backend.tests.test_a5_health",
+      "name": "test_a5_legacy_health_unchanged",
+      "time_seconds": 0.042
+    },
+    {
+      "classname": "backend.tests.test_a5_health",
+      "name": "test_a5_live_does_not_call_database_or_worker",
+      "time_seconds": 0.017
+    },
+    {
+      "classname": "backend.tests.test_a5_health",
+      "name": "test_a5_ready_worker_not_required_db_only",
+      "time_seconds": 0.017
+    },
+    {
+      "classname": "backend.tests.test_a5_health",
+      "name": "test_a5_ready_200_db_ok_worker_fresh",
+      "time_seconds": 0.018
+    },
+    {
+      "classname": "backend.tests.test_a5_health",
+      "name": "test_a5_ready_503_worker_missing",
+      "time_seconds": 0.018
+    },
+    {
+      "classname": "backend.tests.test_a5_health",
+      "name": "test_a5_ready_503_database_unavailable_distinct",
+      "time_seconds": 0.017
+    },
+    {
+      "classname": "backend.tests.test_a5_health",
+      "name": "test_a5_ready_db_timeout_returns_503_database_timeout",
+      "time_seconds": 0.017
+    },
+    {
+      "classname": "backend.tests.test_a5_health",
+      "name": "test_a5_ready_worker_unconfigured",
+      "time_seconds": 0.018
+    },
+    {
+      "classname": "backend.tests.test_a5_health",
+      "name": "test_a5_heartbeat_fresh_and_owner_checks",
+      "time_seconds": 0.002
+    },
+    {
+      "classname": "backend.tests.test_a5_health",
+      "name": "test_a5_heartbeat_directory_and_file_permissions",
+      "time_seconds": 0.001
+    },
+    {
+      "classname": "backend.tests.test_a5_health",
+      "name": "test_a5_heartbeat_rejects_parent_and_file_symlinks",
+      "time_seconds": 0.002
+    },
+    {
+      "classname": "backend.tests.test_a5_health",
+      "name": "test_a5_heartbeat_regular_size_and_nlink",
+      "time_seconds": 0.002
+    },
+    {
+      "classname": "backend.tests.test_a5_health",
+      "name": "test_a5_heartbeat_timezone_utc_and_future_skew",
+      "time_seconds": 0.002
+    },
+    {
+      "classname": "backend.tests.test_a5_health",
+      "name": "test_a5_heartbeat_stale_stopped_identity_and_naive",
+      "time_seconds": 0.002
+    },
+    {
+      "classname": "backend.tests.test_a5_health",
+      "name": "test_a5_database_timeout_classification_without_database",
+      "time_seconds": 0.012
+    },
+    {
+      "classname": "backend.tests.test_a5_health",
+      "name": "test_a5_heartbeat_fifo_is_rejected_without_blocking",
+      "time_seconds": 0.002
+    },
+    {
+      "classname": "backend.tests.test_api",
+      "name": "test_health_and_root_are_available",
+      "time_seconds": 0.134
+    },
+    {
+      "classname": "backend.tests.test_api",
+      "name": "test_bootstrap_login_me_and_password_hashing",
+      "time_seconds": 0.238
+    },
+    {
+      "classname": "backend.tests.test_api",
+      "name": "test_missing_invalid_wrongly_signed_and_expired_tokens_are_rejected",
+      "time_seconds": 0.163
+    },
+    {
+      "classname": "backend.tests.test_api",
+      "name": "test_founder_creates_users_and_member_cannot_manage_users",
+      "time_seconds": 0.279
+    },
+    {
+      "classname": "backend.tests.test_api",
+      "name": "test_agent_create_list_get_validation_and_permissions",
+      "time_seconds": 0.188
+    },
+    {
+      "classname": "backend.tests.test_api",
+      "name": "test_task_numbering_visibility_and_filtering",
+      "time_seconds": 0.298
+    },
+    {
+      "classname": "backend.tests.test_api",
+      "name": "test_task_patch_audit_logging_and_access_control",
+      "time_seconds": 0.275
+    },
+    {
+      "classname": "backend.tests.test_api",
+      "name": "test_weak_passwords_and_invalid_bootstrap_inputs_are_rejected",
+      "time_seconds": 0.072
+    },
+    {
+      "classname": "backend.tests.test_database_integration",
+      "name": "test_migrations_have_created_all_domain_tables_and_enums",
+      "time_seconds": 0.019
+    },
+    {
+      "classname": "backend.tests.test_database_integration",
+      "name": "test_data_access_roundtrip_across_all_domains",
+      "time_seconds": 0.05
+    },
+    {
+      "classname": "backend.tests.test_database_integration",
+      "name": "test_task_delete_cascades_outputs_logs_and_approvals",
+      "time_seconds": 0.012
+    },
+    {
+      "classname": "backend.tests.test_database_integration",
+      "name": "test_task_number_uniqueness_and_output_content_constraint",
+      "time_seconds": 0.007
+    },
+    {
+      "classname": "backend.tests.test_database_integration",
+      "name": "test_v3_media_graph_roundtrip_and_server_defaults",
+      "time_seconds": 0.036
+    },
+    {
+      "classname": "backend.tests.test_database_integration",
+      "name": "test_v3_one_current_version_per_project",
+      "time_seconds": 0.019
+    },
+    {
+      "classname": "backend.tests.test_database_integration",
+      "name": "test_v3_approval_uniqueness_and_decision_constraints",
+      "time_seconds": 0.025
+    },
+    {
+      "classname": "backend.tests.test_database_integration",
+      "name": "test_v3_publication_and_job_duplicate_guards",
+      "time_seconds": 0.025
+    },
+    {
+      "classname": "backend.tests.test_database_integration",
+      "name": "test_v3_budget_reservation_requires_exactly_one_payment_reference",
+      "time_seconds": 0.02
+    },
+    {
+      "classname": "backend.tests.test_database_integration",
+      "name": "test_v3_workflow_code_and_tool_execution_constraints",
+      "time_seconds": 0.022
+    },
+    {
+      "classname": "backend.tests.test_database_metadata",
+      "name": "test_metadata_contains_all_planned_tables",
+      "time_seconds": 0.0
+    },
+    {
+      "classname": "backend.tests.test_database_metadata",
+      "name": "test_every_table_has_id_created_at_and_updated_at",
+      "time_seconds": 0.0
+    },
+    {
+      "classname": "backend.tests.test_database_metadata",
+      "name": "test_task_status_uses_the_nine_required_database_values",
+      "time_seconds": 0.0
+    },
+    {
+      "classname": "backend.tests.test_database_metadata",
+      "name": "test_task_number_and_input_data_have_database_constraints",
+      "time_seconds": 0.0
+    },
+    {
+      "classname": "backend.tests.test_database_metadata",
+      "name": "test_task_foreign_keys_cover_workflow_agent_and_department",
+      "time_seconds": 0.0
+    },
+    {
+      "classname": "backend.tests.test_database_metadata",
+      "name": "test_media_version_status_uses_the_nine_required_database_values",
+      "time_seconds": 0.0
+    },
+    {
+      "classname": "backend.tests.test_database_metadata",
+      "name": "test_v3_version_and_approval_index_names_exist",
+      "time_seconds": 0.0
+    },
+    {
+      "classname": "backend.tests.test_database_metadata",
+      "name": "test_v3_approval_decision_fields_are_guarded_by_a_check_constraint",
+      "time_seconds": 0.0
+    },
+    {
+      "classname": "backend.tests.test_foundation",
+      "name": "test_package_can_be_imported",
+      "time_seconds": 0.0
+    },
+    {
+      "classname": "backend.tests.test_foundation",
+      "name": "test_package_metadata_matches_source",
+      "time_seconds": 0.003
+    },
+    {
+      "classname": "backend.tests.test_foundation",
+      "name": "test_backend_tests_use_python_3_13",
+      "time_seconds": 0.0
+    },
+    {
+      "classname": "backend.tests.test_knowledge_agent_api",
+      "name": "test_manager_plan_uses_only_task_owner_authorized_knowledge",
+      "time_seconds": 0.321
+    },
+    {
+      "classname": "backend.tests.test_knowledge_agent_api",
+      "name": "test_specialist_run_uses_authorized_knowledge_and_records_citations",
+      "time_seconds": 0.272
+    },
+    {
+      "classname": "backend.tests.test_knowledge_agent_api",
+      "name": "test_full_manager_summary_and_quality_flow_uses_authorized_knowledge",
+      "time_seconds": 0.335
+    },
+    {
+      "classname": "backend.tests.test_knowledge_agent_api",
+      "name": "test_manager_plan_rejects_unverifiable_model_citation",
+      "time_seconds": 0.427
+    },
+    {
+      "classname": "backend.tests.test_knowledge_agent_api",
+      "name": "test_specialist_run_rejects_unverifiable_model_citation",
+      "time_seconds": 0.295
+    },
+    {
+      "classname": "backend.tests.test_knowledge_agent_api",
+      "name": "test_manager_summary_rejects_unverifiable_model_citation",
+      "time_seconds": 0.409
+    },
+    {
+      "classname": "backend.tests.test_knowledge_agent_api",
+      "name": "test_quality_review_rejects_unverifiable_model_citation",
+      "time_seconds": 0.405
+    },
+    {
+      "classname": "backend.tests.test_knowledge_api",
+      "name": "test_founder_document_lifecycle_search_and_audit",
+      "time_seconds": 0.254
+    },
+    {
+      "classname": "backend.tests.test_knowledge_api",
+      "name": "test_project_scope_permissions_and_denials",
+      "time_seconds": 0.274
+    },
+    {
+      "classname": "backend.tests.test_knowledge_api",
+      "name": "test_validation_authentication_and_missing_project",
+      "time_seconds": 0.147
+    },
+    {
+      "classname": "backend.tests.test_knowledge_api",
+      "name": "test_search_default_top_five",
+      "time_seconds": 0.15
+    },
+    {
+      "classname": "backend.tests.test_knowledge_api",
+      "name": "test_audit_logger_emits_structured_redacted_lines",
+      "time_seconds": 0.128
+    },
+    {
+      "classname": "backend.tests.test_knowledge_api",
+      "name": "test_upload_extracts_text_pdf_and_docx_with_audit",
+      "time_seconds": 0.192
+    },
+    {
+      "classname": "backend.tests.test_knowledge_api",
+      "name": "test_upload_permissions_and_validation",
+      "time_seconds": 0.292
+    },
+    {
+      "classname": "backend.tests.test_knowledge_extraction",
+      "name": "test_extract_text_utf8_and_gb18030",
+      "time_seconds": 0.004
+    },
+    {
+      "classname": "backend.tests.test_knowledge_extraction",
+      "name": "test_extract_html_skips_script_and_style",
+      "time_seconds": 0.0
+    },
+    {
+      "classname": "backend.tests.test_knowledge_extraction",
+      "name": "test_extract_docx_paragraphs_and_tables",
+      "time_seconds": 0.011
+    },
+    {
+      "classname": "backend.tests.test_knowledge_extraction",
+      "name": "test_extract_pdf_text_and_page_count",
+      "time_seconds": 0.001
+    },
+    {
+      "classname": "backend.tests.test_knowledge_extraction",
+      "name": "test_rejects_unsupported_empty_binary_and_invalid_docx_files",
+      "time_seconds": 0.0
+    },
+    {
+      "classname": "backend.tests.test_knowledge_extraction",
+      "name": "test_upload_limits_are_enforced",
+      "time_seconds": 0.0
+    },
+    {
+      "classname": "backend.tests.test_knowledge_extraction",
+      "name": "test_docx_archive_safety_limit",
+      "time_seconds": 0.008
+    },
+    {
+      "classname": "backend.tests.test_knowledge_extraction",
+      "name": "test_filename_title_and_source_uri_helpers",
+      "time_seconds": 0.0
+    },
+    {
+      "classname": "backend.tests.test_knowledge_model_citations",
+      "name": "test_no_knowledge_context_accepts_no_citations",
+      "time_seconds": 0.0
+    },
+    {
+      "classname": "backend.tests.test_knowledge_model_citations",
+      "name": "test_no_knowledge_context_rejects_model_authored_citations",
+      "time_seconds": 0.0
+    },
+    {
+      "classname": "backend.tests.test_knowledge_model_citations",
+      "name": "test_supplied_context_requires_at_least_one_citation",
+      "time_seconds": 0.0
+    },
+    {
+      "classname": "backend.tests.test_knowledge_model_citations",
+      "name": "test_unknown_document_and_non_verbatim_quote_are_rejected",
+      "time_seconds": 0.0
+    },
+    {
+      "classname": "backend.tests.test_knowledge_model_citations",
+      "name": "test_verbatim_quote_is_verified_and_deduplicated",
+      "time_seconds": 0.0
+    },
+    {
+      "classname": "backend.tests.test_knowledge_model_citations",
+      "name": "test_schema_forbids_extra_fields_and_too_short_quotes",
+      "time_seconds": 0.0
+    },
+    {
+      "classname": "backend.tests.test_llm",
+      "name": "test_price_breakdown_matches_official_flash_peak_rates",
+      "time_seconds": 0.0
+    },
+    {
+      "classname": "backend.tests.test_llm",
+      "name": "test_cache_hit_tokens_use_the_cheaper_input_price",
+      "time_seconds": 0.0
+    },
+    {
+      "classname": "backend.tests.test_llm",
+      "name": "test_pricing_rejects_unknown_model_and_invalid_usage",
+      "time_seconds": 0.0
+    },
+    {
+      "classname": "backend.tests.test_llm",
+      "name": "test_cost_upper_bound_covers_protocol_and_output_tokens",
+      "time_seconds": 0.0
+    },
+    {
+      "classname": "backend.tests.test_llm",
+      "name": "test_provider_refuses_live_call_when_flag_is_disabled",
+      "time_seconds": 0.001
+    },
+    {
+      "classname": "backend.tests.test_llm",
+      "name": "test_provider_sends_json_request_and_parses_usage",
+      "time_seconds": 0.001
+    },
+    {
+      "classname": "backend.tests.test_llm",
+      "name": "test_provider_http_error_is_sanitized",
+      "time_seconds": 0.001
+    },
+    {
+      "classname": "backend.tests.test_llm",
+      "name": "test_provider_rejects_truncated_or_empty_output",
+      "time_seconds": 0.002
+    },
+    {
+      "classname": "backend.tests.test_manager_api",
+      "name": "test_organization_seed_is_idempotent",
+      "time_seconds": 0.091
+    },
+    {
+      "classname": "backend.tests.test_manager_api",
+      "name": "test_model_calls_are_blocked_by_default_and_zero_budget",
+      "time_seconds": 0.22
+    },
+    {
+      "classname": "backend.tests.test_manager_api",
+      "name": "test_plan_success_persists_subtasks_and_audit_usage",
+      "time_seconds": 0.216
+    },
+    {
+      "classname": "backend.tests.test_manager_api",
+      "name": "test_invalid_plan_fails_without_children_and_retry_counts_toward_quota",
+      "time_seconds": 0.321
+    },
+    {
+      "classname": "backend.tests.test_manager_api",
+      "name": "test_provider_failure_is_logged_without_fake_cost",
+      "time_seconds": 0.251
+    },
+    {
+      "classname": "backend.tests.test_manager_api",
+      "name": "test_manager_only_allows_task_owner_or_privileged",
+      "time_seconds": 0.277
+    },
+    {
+      "classname": "backend.tests.test_manager_api",
+      "name": "test_summary_requires_completed_children_and_persists_manager_summary",
+      "time_seconds": 0.221
+    },
+    {
+      "classname": "backend.tests.test_manager_api",
+      "name": "test_oversized_manager_input_is_rejected_without_model_call",
+      "time_seconds": 0.188
+    },
+    {
+      "classname": "backend.tests.test_manager_api",
+      "name": "test_missing_manager_agent_returns_configuration_error",
+      "time_seconds": 0.16
+    },
+    {
+      "classname": "backend.tests.test_manager_api",
+      "name": "test_daily_budget_denial_returns_429_without_provider_call",
+      "time_seconds": 0.173
+    },
+    {
+      "classname": "backend.tests.test_media_api",
+      "name": "test_create_project_list_and_access_control",
+      "time_seconds": 0.348
+    },
+    {
+      "classname": "backend.tests.test_media_api",
+      "name": "test_new_version_revokes_old_approvals_and_keeps_history",
+      "time_seconds": 0.153
+    },
+    {
+      "classname": "backend.tests.test_media_api",
+      "name": "test_manifest_hash_is_canonical_and_input_validation",
+      "time_seconds": 0.143
+    },
+    {
+      "classname": "backend.tests.test_media_api",
+      "name": "test_workflow_run_creation_is_idempotent_and_links_task",
+      "time_seconds": 0.212
+    },
+    {
+      "classname": "backend.tests.test_media_api",
+      "name": "test_workflow_run_success_lifecycle_and_task_sync",
+      "time_seconds": 0.157
+    },
+    {
+      "classname": "backend.tests.test_media_api",
+      "name": "test_workflow_run_failure_retry_limit_and_terminal_states",
+      "time_seconds": 0.204
+    },
+    {
+      "classname": "backend.tests.test_media_api",
+      "name": "test_workflow_run_rejects_wrong_version_and_invalid_transitions",
+      "time_seconds": 0.148
+    },
+    {
+      "classname": "backend.tests.test_media_api",
+      "name": "test_media_api_boundary_validation_and_invalid_json_numbers",
+      "time_seconds": 0.167
+    },
+    {
+      "classname": "backend.tests.test_media_api",
+      "name": "test_workflow_task_patch_rejects_status_and_protected_fields_atomically",
+      "time_seconds": 0.194
+    },
+    {
+      "classname": "backend.tests.test_media_api",
+      "name": "test_workflow_task_is_blocked_from_other_task_domain_services",
+      "time_seconds": 0.146
+    },
+    {
+      "classname": "backend.tests.test_media_api",
+      "name": "test_normal_task_patch_remains_fully_functional",
+      "time_seconds": 0.141
+    },
+    {
+      "classname": "backend.tests.test_media_api",
+      "name": "test_concurrent_new_versions_are_unique_and_have_one_current",
+      "time_seconds": 0.219
+    },
+    {
+      "classname": "backend.tests.test_media_api",
+      "name": "test_concurrent_project_numbers_are_unique",
+      "time_seconds": 0.198
+    },
+    {
+      "classname": "backend.tests.test_media_api",
+      "name": "test_concurrent_idempotent_workflow_creation_has_one_run",
+      "time_seconds": 0.293
+    },
+    {
+      "classname": "backend.tests.test_media_api",
+      "name": "test_concurrent_workflow_start_has_one_winner",
+      "time_seconds": 0.237
+    },
+    {
+      "classname": "backend.tests.test_media_api",
+      "name": "test_concurrent_workflow_complete_has_one_winner",
+      "time_seconds": 0.281
+    },
+    {
+      "classname": "backend.tests.test_media_api",
+      "name": "test_concurrent_task_patch_and_workflow_transition_keep_consistency",
+      "time_seconds": 0.229
+    },
+    {
+      "classname": "backend.tests.test_media_api",
+      "name": "test_workflow_lifecycle_keeps_task_and_tasklog_synchronized",
+      "time_seconds": 0.206
+    },
+    {
+      "classname": "backend.tests.test_media_api",
+      "name": "test_media_route_permission_matrix_blocks_unauth_and_cross_owner",
+      "time_seconds": 0.254
+    },
+    {
+      "classname": "backend.tests.test_media_units",
+      "name": "test_manifest_hash_is_canonical_and_order_independent",
+      "time_seconds": 0.0
+    },
+    {
+      "classname": "backend.tests.test_media_units",
+      "name": "test_manifest_validation_rejects_nan_and_oversize",
+      "time_seconds": 0.002
+    },
+    {
+      "classname": "backend.tests.test_media_units",
+      "name": "test_project_schema_boundaries",
+      "time_seconds": 0.0
+    },
+    {
+      "classname": "backend.tests.test_media_units",
+      "name": "test_workflow_schema_boundaries",
+      "time_seconds": 0.0
+    },
+    {
+      "classname": "backend.tests.test_schemas",
+      "name": "test_task_create_strips_title_and_applies_safe_defaults",
+      "time_seconds": 0.0
+    },
+    {
+      "classname": "backend.tests.test_schemas",
+      "name": "test_task_create_rejects_empty_title_and_unknown_fields",
+      "time_seconds": 0.0
+    },
+    {
+      "classname": "backend.tests.test_schemas",
+      "name": "test_priority_must_be_between_one_and_five[0]",
+      "time_seconds": 0.0
+    },
+    {
+      "classname": "backend.tests.test_schemas",
+      "name": "test_priority_must_be_between_one_and_five[6]",
+      "time_seconds": 0.0
+    },
+    {
+      "classname": "backend.tests.test_schemas",
+      "name": "test_task_input_must_be_an_object",
+      "time_seconds": 0.0
+    },
+    {
+      "classname": "backend.tests.test_schemas",
+      "name": "test_deadline_requires_a_timezone",
+      "time_seconds": 0.0
+    },
+    {
+      "classname": "backend.tests.test_schemas",
+      "name": "test_task_number_format_example_and_boundaries",
+      "time_seconds": 0.0
+    },
+    {
+      "classname": "backend.tests.test_schemas",
+      "name": "test_task_read_requires_valid_task_number_and_status",
+      "time_seconds": 0.0
+    },
+    {
+      "classname": "backend.tests.test_schemas",
+      "name": "test_task_update_accepts_partial_changes_and_rejects_empty_payload",
+      "time_seconds": 0.0
+    },
+    {
+      "classname": "backend.tests.test_security",
+      "name": "test_password_hash_never_stores_plaintext",
+      "time_seconds": 0.103
+    },
+    {
+      "classname": "backend.tests.test_security",
+      "name": "test_invalid_password_hash_is_rejected",
+      "time_seconds": 0.0
+    },
+    {
+      "classname": "backend.tests.test_security",
+      "name": "test_access_token_round_trip",
+      "time_seconds": 0.001
+    },
+    {
+      "classname": "backend.tests.test_security",
+      "name": "test_tampered_expired_or_wrongly_signed_token_is_rejected",
+      "time_seconds": 0.002
+    },
+    {
+      "classname": "backend.tests.test_security",
+      "name": "test_settings_reject_non_postgres_database_and_short_secret",
+      "time_seconds": 0.003
+    },
+    {
+      "classname": "backend.tests.test_specialists_api",
+      "name": "test_specialist_catalog_seed_has_professional_roles",
+      "time_seconds": 0.22
+    },
+    {
+      "classname": "backend.tests.test_specialists_api",
+      "name": "test_market_specialist_success_persists_output_usage_and_audit",
+      "time_seconds": 0.211
+    },
+    {
+      "classname": "backend.tests.test_specialists_api",
+      "name": "test_content_copy_and_media_specialists_validate_their_schemas",
+      "time_seconds": 0.295
+    },
+    {
+      "classname": "backend.tests.test_specialists_api",
+      "name": "test_technology_specialists_validate_plans_and_automation_design",
+      "time_seconds": 0.28
+    },
+    {
+      "classname": "backend.tests.test_specialists_api",
+      "name": "test_specialist_invalid_output_fails_and_retry_succeeds",
+      "time_seconds": 0.22
+    },
+    {
+      "classname": "backend.tests.test_specialists_api",
+      "name": "test_specialist_department_and_owner_guards",
+      "time_seconds": 0.302
+    },
+    {
+      "classname": "backend.tests.test_specialists_api",
+      "name": "test_specialist_requires_live_calls_and_budget",
+      "time_seconds": 0.272
+    },
+    {
+      "classname": "backend.tests.test_specialists_api",
+      "name": "test_oversized_specialist_input_and_unknown_slug_are_rejected",
+      "time_seconds": 0.173
+    },
+    {
+      "classname": "backend.tests.test_specialists_api",
+      "name": "test_full_specialist_summary_quality_flow_awaits_human_approval",
+      "time_seconds": 0.277
+    },
+    {
+      "classname": "backend.tests.test_specialists_api",
+      "name": "test_quality_review_can_fail_without_auto_approval",
+      "time_seconds": 0.194
+    },
+    {
+      "classname": "backend.tests.test_specialists_api",
+      "name": "test_daily_budget_denial_returns_429_without_specialist_provider_call",
+      "time_seconds": 0.186
+    },
+    {
+      "classname": "backend.tests.test_step03_v2_compat",
+      "name": "test_v2_inserts_task_id_on_workflow_run_insert_without_late_update",
+      "time_seconds": 0.187
+    },
+    {
+      "classname": "backend.tests.test_step03_v2_compat",
+      "name": "test_v2_idempotent_same_key_returns_existing_without_orphan_tasks",
+      "time_seconds": 0.141
+    },
+    {
+      "classname": "backend.tests.test_step03_v2_compat",
+      "name": "test_v2_concurrent_same_idempotency_has_one_run_and_one_task",
+      "time_seconds": 0.229
+    },
+    {
+      "classname": "backend.tests.test_step03_v2_compat",
+      "name": "test_v2_create_failure_rolls_back_inserted_task",
+      "time_seconds": 0.138
+    },
+    {
+      "classname": "backend.tests.test_tool_gateway_api",
+      "name": "test_catalog_and_grant_management_are_admin_gated",
+      "time_seconds": 0.355
+    },
+    {
+      "classname": "backend.tests.test_tool_gateway_api",
+      "name": "test_execute_is_disabled_without_explicit_tool_workspace",
+      "time_seconds": 0.27
+    },
+    {
+      "classname": "backend.tests.test_tool_gateway_api",
+      "name": "test_execution_denials_are_persisted",
+      "time_seconds": 0.36
+    },
+    {
+      "classname": "backend.tests.test_tool_gateway_api",
+      "name": "test_read_paths_symlinks_and_sensitive_files_are_enforced",
+      "time_seconds": 0.285
+    },
+    {
+      "classname": "backend.tests.test_tool_gateway_api",
+      "name": "test_repo_write_and_git_operations_need_allowed_branch",
+      "time_seconds": 0.778
+    },
+    {
+      "classname": "backend.tests.test_tool_gateway_api",
+      "name": "test_tests_run_real_subprocess_and_enforces_call_limit",
+      "time_seconds": 0.421
+    },
+    {
+      "classname": "backend.tests.test_tool_gateway_api",
+      "name": "test_execution_audit_visibility_and_filters",
+      "time_seconds": 0.367
+    },
+    {
+      "classname": "backend.tests.test_tooling",
+      "name": "test_secure_workspace_blocks_traversal_and_symlink_escape",
+      "time_seconds": 0.002
+    },
+    {
+      "classname": "backend.tests.test_tooling",
+      "name": "test_command_policy_rejects_shell_combinations_scripts_and_escape",
+      "time_seconds": 0.001
+    },
+    {
+      "classname": "backend.tests.test_tooling",
+      "name": "test_real_pytest_subprocess_gets_clean_environment_and_audit",
+      "time_seconds": 0.121
+    },
+    {
+      "classname": "backend.tests.test_tooling",
+      "name": "test_command_timeout_is_enforced_and_audited",
+      "time_seconds": 1.011
+    },
+    {
+      "classname": "backend.tests.test_tooling",
+      "name": "test_git_init_branch_commit_and_hooks_are_disabled",
+      "time_seconds": 0.162
+    },
+    {
+      "classname": "backend.tests.test_tooling",
+      "name": "test_git_rejects_secret_files_and_unsafe_branch_names",
+      "time_seconds": 0.031
+    }
+  ],
+  "failed_cases": [
+    {
+      "classname": "backend.tests.test_a5_health",
+      "name": "test_a5_ready_worker_not_required_db_only",
+      "kind": "failure",
+      "message": "TypeError: object DatabaseReadinessResult can't be used in 'await' expression"
+    },
+    {
+      "classname": "backend.tests.test_a5_health",
+      "name": "test_a5_ready_200_db_ok_worker_fresh",
+      "kind": "failure",
+      "message": "TypeError: object DatabaseReadinessResult can't be used in 'await' expression"
+    },
+    {
+      "classname": "backend.tests.test_a5_health",
+      "name": "test_a5_ready_503_worker_missing",
+      "kind": "failure",
+      "message": "TypeError: object DatabaseReadinessResult can't be used in 'await' expression"
+    },
+    {
+      "classname": "backend.tests.test_a5_health",
+      "name": "test_a5_ready_worker_unconfigured",
+      "kind": "failure",
+      "message": "TypeError: object DatabaseReadinessResult can't be used in 'await' expression"
+    }
+  ],
+  "command": "AI-Company/.venv/bin/python -m pytest -q -ra --junitxml=/tmp/aic001-s4-upload-full.xml",
+  "environment": "temporary isolated PostgreSQL container ai-company-pg-test-s4-upload-full on 127.0.0.1:55432, migrated to alembic head 20261229_0003; container removed by trap",
+  "exit_code": 1,
+  "pass_count": 260,
+  "subtest_or_unmaterialized_case_delta": 30,
+  "note": "264 tests reported by pytest/JUnit (includes 30 subtest units not materialized as individual testcase elements); 260 passed, 4 failed. The 4 failures are the previously known /health/ready await mismatch at backend/src/ai_company/api/routes/health.py:86; no new failures introduced by this upload/extraction increment.",
+  "alembic_current": "20261229_0003 (head)",
+  "alembic_check_exit_code": 0,
+  "alembic_check_result": "No new upgrade operations detected."
+}
