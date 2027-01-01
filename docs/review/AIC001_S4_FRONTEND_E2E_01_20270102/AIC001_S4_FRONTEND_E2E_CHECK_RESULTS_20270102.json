@@ -1,0 +1,74 @@
+{
+  "date": "2027-01-02",
+  "timezone": "Asia/Shanghai",
+  "status": "S4_FRONTEND_E2E_GAP_TESTS_COMPLETED — PENDING INDEPENDENT REVIEW",
+  "commands": {
+    "lint": {
+      "command": "npm run lint",
+      "exit_code": 0,
+      "errors": 0,
+      "advisory_warnings": 3,
+      "warning_topic": "react(set-state-in-effect) in KnowledgeWorkspace.tsx"
+    },
+    "typecheck": {
+      "command": "npm run typecheck",
+      "exit_code": 0
+    },
+    "frontend_default_tests": {
+      "command": "npm test -- --reporter=junit --outputFile=/tmp/aic001-s4-frontend-vitest-final.xml",
+      "exit_code": 0,
+      "summary": {
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 1
+      }
+    },
+    "frontend_api_e2e": {
+      "command": "npm test -- src/knowledge.e2e.test.ts --reporter=junit --outputFile=/tmp/aic001-s4-frontend-api-e2e.xml",
+      "exit_code": 0,
+      "environment": "temporary isolated PostgreSQL + temporary uvicorn backend on 127.0.0.1:18080; no production service touched",
+      "summary": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "testcases": [
+        {
+          "suite": "src/knowledge.e2e.test.ts",
+          "name": "S4 前端到知识 API 端到端 > 完成登录、创建、上传抽取、检索、详情、编辑、归档、错误与权限拒绝",
+          "time_seconds": 0.187207042
+        }
+      ]
+    },
+    "backend_e2e": {
+      "command": ".venv/bin/python -m pytest backend/tests/test_knowledge_agent_api.py::test_uploaded_file_flows_to_search_and_cited_agent_chain -q -ra --junitxml=/tmp/aic001-s4-upload-citation-e2e.xml",
+      "exit_code": 0,
+      "environment": "temporary isolated PostgreSQL on 55432",
+      "summary": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "testcases": [
+        {
+          "suite": "pytest",
+          "name": "test_uploaded_file_flows_to_search_and_cited_agent_chain",
+          "time_seconds": 0.657
+        }
+      ]
+    },
+    "build": {
+      "command": "npm run build",
+      "exit_code": 0,
+      "note": "tsc -b && vite build succeeded"
+    }
+  },
+  "browser_visual_e2e": {
+    "executed": false,
+    "reason": "No browser automation access in this environment; API-level E2E and production build passed."
+  },
+  "note": "No backend production code changes; backend test file gained one E2E test. Frontend gained one conditional E2E test file and one Vite env typing file. No new dependencies."
+}

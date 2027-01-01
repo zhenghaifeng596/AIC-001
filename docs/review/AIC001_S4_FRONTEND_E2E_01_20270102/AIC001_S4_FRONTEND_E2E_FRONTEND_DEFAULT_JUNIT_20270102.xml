@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="7" failures="0" errors="0" time="0.011023917">
+    <testsuite name="src/appStatus.test.ts" timestamp="2027-01-01T16:06:55.848Z" hostname="zhenghaifengdeMacBook-Air.local" tests="2" failures="0" errors="0" skipped="0" time="0.001478083">
+        <testcase classname="src/appStatus.test.ts" name="S4 知识库前端状态 &gt; 返回 AI-COMPANY 的身份和当前阶段" time="0.000663083">
+        </testcase>
+        <testcase classname="src/appStatus.test.ts" name="S4 知识库前端状态 &gt; 明确说明最小知识前端不代表阶段验收通过" time="0.000269542">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/knowledge.e2e.test.ts" timestamp="2027-01-01T16:06:55.849Z" hostname="zhenghaifengdeMacBook-Air.local" tests="1" failures="0" errors="0" skipped="1" time="0">
+        <testcase classname="src/knowledge.e2e.test.ts" name="S4 前端到知识 API 端到端 &gt; 完成登录、创建、上传抽取、检索、详情、编辑、归档、错误与权限拒绝" time="0">
+            <skipped/>
+        </testcase>
+    </testsuite>
+    <testsuite name="src/knowledge.test.ts" timestamp="2027-01-01T16:06:55.849Z" hostname="zhenghaifengdeMacBook-Air.local" tests="4" failures="0" errors="0" skipped="0" time="0.009545834">
+        <testcase classname="src/knowledge.test.ts" name="知识库前端辅助逻辑 &gt; 解析中英文逗号标签并去重" time="0.000823292">
+        </testcase>
+        <testcase classname="src/knowledge.test.ts" name="知识库前端辅助逻辑 &gt; 格式化 API 错误信息" time="0.000172166">
+        </testcase>
+        <testcase classname="src/knowledge.test.ts" name="知识库前端辅助逻辑 &gt; 格式化日期和短 ID" time="0.000104666">
+        </testcase>
+        <testcase classname="src/knowledge.test.ts" name="知识库前端辅助逻辑 &gt; 构造上传表单时不伪造来源 URI 或空字段" time="0.007899541">
+        </testcase>
+    </testsuite>
+</testsuites>

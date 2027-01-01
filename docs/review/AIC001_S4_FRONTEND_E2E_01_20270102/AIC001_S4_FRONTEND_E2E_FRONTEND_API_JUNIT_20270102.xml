@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="1" failures="0" errors="0" time="0.187783459">
+    <testsuite name="src/knowledge.e2e.test.ts" timestamp="2027-01-01T16:06:51.827Z" hostname="zhenghaifengdeMacBook-Air.local" tests="1" failures="0" errors="0" skipped="0" time="0.187783459">
+        <testcase classname="src/knowledge.e2e.test.ts" name="S4 前端到知识 API 端到端 &gt; 完成登录、创建、上传抽取、检索、详情、编辑、归档、错误与权限拒绝" time="0.187207042">
+        </testcase>
+    </testsuite>
+</testsuites>

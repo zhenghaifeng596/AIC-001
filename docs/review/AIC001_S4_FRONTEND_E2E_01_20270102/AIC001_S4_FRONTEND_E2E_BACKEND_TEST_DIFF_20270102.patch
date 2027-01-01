@@ -1,0 +1,120 @@
+--- a/backend/tests/test_knowledge_agent_api.py
++++ b/backend/tests/test_knowledge_agent_api.py
+@@ -1,5 +1,6 @@
+ from __future__ import annotations
+ 
++import hashlib
+ import json
+ import os
+ from collections.abc import Iterator
+@@ -896,3 +897,110 @@
+             assert len(errors) == 1
+             assert errors[0].error_type == "quality_review_output_invalid"
+             assert "知识引用" in errors[0].message
++
++
++def test_uploaded_file_flows_to_search_and_cited_agent_chain(api_engine: Engine) -> None:
++    marker = "S4-UPLOAD-TO-CITATION-E2E-20270102"
++    content = f"{marker} 上传文件正文，联合检索与模型引用验证。"
++    with _client([]) as (client, provider):
++        _seed(api_engine)
++        _founder, founder_headers = _bootstrap(client)
++        _member, member_headers = _create_member(client, founder_headers)
++        uploaded = client.post(
++            f"{API}/knowledge/docs/upload",
++            headers=founder_headers,
++            files={"file": ("s4-e2e.txt", content.encode("utf-8"), "text/plain")},
++            data={"title": "S4 E2E 上传知识", "tags": ["e2e", "upload"]},
++        )
++        assert uploaded.status_code == 201, uploaded.text
++        document = uploaded.json()
++        assert document["content"] == content
++        assert document["source_uri"] == (
++            "upload://sha256/" + hashlib.sha256(content.encode("utf-8")).hexdigest()
++        )
++        assert "s4-e2e.txt" not in document["source_uri"]
++
++        search = client.get(
++            f"{API}/knowledge/search",
++            headers=member_headers,
++            params={"q": marker},
++        )
++        assert search.status_code == 200, search.text
++        assert search.json()["total"] == 1
++        assert search.json()["items"][0]["id"] == document["id"]
++
++        provider.push(_result(_with_citations(PLAN_PAYLOAD, document["id"], quote=marker)))
++        provider.push(_result(_with_citations(MARKET_RESULT, document["id"], quote=marker)))
++        provider.push(_result(_with_citations(SUMMARY_PAYLOAD, document["id"], quote=marker)))
++        provider.push(_result(_with_citations(QUALITY_PASS, document["id"], quote=marker)))
++
++        created = client.post(
++            f"{API}/tasks",
++            headers=member_headers,
++            json={
++                "title": "上传文件经检索进入四阶段引用链路",
++                "description": "验证上传、检索、经理规划/汇总、专业执行和质量审核引用。",
++                "input_data": {"knowledge_query": marker, "knowledge_limit": 1},
++            },
++        )
++        assert created.status_code == 201, created.text
++        root = created.json()
++        planned = client.post(
++            f"{API}/manager/tasks/{root['id']}/plan",
++            headers=member_headers,
++        )
++        assert planned.status_code == 200, planned.text
++        child = planned.json()["subtasks"][0]
++        assert child["input_data"]["knowledge_doc_ids"] == [document["id"]]
++        budget = client.patch(
++            f"{API}/tasks/{child['id']}",
++            headers=member_headers,
++            json={"cost_limit_usd": "0.10"},
++        )
++        assert budget.status_code == 200, budget.text
++        specialist = client.post(
++            f"{API}/specialists/tasks/{child['id']}/run",
++            headers=member_headers,
++            json={"specialist_slug": "specialist-market-research"},
++        )
++        assert specialist.status_code == 200, specialist.text
++        summary = client.post(
++            f"{API}/manager/tasks/{root['id']}/summarize",
++            headers=member_headers,
++        )
++        assert summary.status_code == 200, summary.text
++        quality = client.post(
++            f"{API}/quality/tasks/{root['id']}/review",
++            headers=member_headers,
++        )
++        assert quality.status_code == 200, quality.text
++        quality_body = quality.json()
++        assert quality_body["task"]["status"] == "awaiting_approval"
++        for surface in ("manager_plan", "manager_summary", "quality_review"):
++            citations = quality_body["task"]["extra_data"][surface]["model_knowledge_citations"]
++            assert len(citations) == 1
++            assert citations[0]["document_id"] == document["id"]
++            assert citations[0]["quote"] == marker
++        child_row = client.get(f"{API}/tasks/{child['id']}", headers=member_headers)
++        assert child_row.status_code == 200, child_row.text
++        child_citations = child_row.json()["extra_data"]["specialist_run"][
++            "model_knowledge_citations"
++        ]
++        assert child_citations[0]["document_id"] == document["id"]
++        assert child_citations[0]["quote"] == marker
++        root_logs = client.get(f"{API}/tasks/{root['id']}/logs", headers=member_headers)
++        assert root_logs.status_code == 200, root_logs.text
++        root_surfaces = {
++            item["details"].get("surface")
++            for item in root_logs.json()["items"]
++            if item["event_type"] == "knowledge.model_citations_verified"
++        }
++        assert {"manager_plan", "manager_summary", "quality_review"} <= root_surfaces
++        child_logs = client.get(f"{API}/tasks/{child['id']}/logs", headers=member_headers)
++        assert child_logs.status_code == 200, child_logs.text
++        child_surfaces = {
++            item["details"].get("surface")
++            for item in child_logs.json()["items"]
++            if item["event_type"] == "knowledge.model_citations_verified"
++        }
++        assert "specialist_run" in child_surfaces

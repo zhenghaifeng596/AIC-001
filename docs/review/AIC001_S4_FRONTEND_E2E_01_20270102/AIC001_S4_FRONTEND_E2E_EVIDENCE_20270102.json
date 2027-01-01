@@ -1,0 +1,199 @@
+{
+  "schema_version": "aic001.s4.frontend_e2e.evidence/1.0",
+  "report_id": "AIC001-S4-FRONTEND-E2E-REPORT-20270102",
+  "date": "2027-01-02",
+  "timezone": "Asia/Shanghai",
+  "project_id": "AIC-001",
+  "stage": "S4",
+  "status": "S4_FRONTEND_E2E_GAP_TESTS_COMPLETED — PENDING INDEPENDENT REVIEW",
+  "acceptance_claimed": false,
+  "wbs_stage_status": "PARTIALLY_IMPLEMENTED_NOT_ACCEPTED",
+  "branch": "review-s4-frontend-20270101",
+  "prior_frontend_commit": "b82f9c9e7d2a1b8fb2012f0cb7ee3d3cb60f4e64",
+  "scope": "Minimal knowledge frontend UI (previous commit) plus frontend-to-API and upload-to-search-to-cited-agent-chain E2E gap tests.",
+  "added_tests": {
+    "backend": {
+      "path": "backend/tests/test_knowledge_agent_api.py",
+      "test": "test_uploaded_file_flows_to_search_and_cited_agent_chain",
+      "covers": [
+        "upload text file extraction",
+        "member search hits uploaded doc",
+        "manager plan",
+        "specialist run",
+        "manager summary",
+        "quality review",
+        "each stage model_knowledge_citations references document id and verbatim quote",
+        "TaskLog knowledge.model_citations_verified",
+        "child knowledge_doc_ids"
+      ],
+      "result": "1 passed"
+    },
+    "frontend_api": {
+      "path": "frontend/src/knowledge.e2e.test.ts",
+      "covers": [
+        "login/me",
+        "create text doc",
+        "upload file extraction",
+        "list/search/detail",
+        "edit version increment",
+        "archive removes from search",
+        "invalid file 415",
+        "credential source_uri 422",
+        "member can read global doc but cannot create global doc 403"
+      ],
+      "result": "1 passed"
+    },
+    "frontend_default": {
+      "tests": 7,
+      "passed": 6,
+      "skipped": 1,
+      "note": "conditional frontend API E2E skipped without server env"
+    }
+  },
+  "checks": {
+    "lint": {
+      "command": "npm run lint",
+      "exit_code": 0,
+      "errors": 0,
+      "advisory_warnings": 3,
+      "warning_topic": "react(set-state-in-effect) in KnowledgeWorkspace.tsx"
+    },
+    "typecheck": {
+      "command": "npm run typecheck",
+      "exit_code": 0
+    },
+    "frontend_default_tests": {
+      "command": "npm test -- --reporter=junit --outputFile=/tmp/aic001-s4-frontend-vitest-final.xml",
+      "exit_code": 0,
+      "summary": {
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 1
+      }
+    },
+    "frontend_api_e2e": {
+      "command": "npm test -- src/knowledge.e2e.test.ts --reporter=junit --outputFile=/tmp/aic001-s4-frontend-api-e2e.xml",
+      "exit_code": 0,
+      "environment": "temporary isolated PostgreSQL + temporary uvicorn backend on 127.0.0.1:18080; no production service touched",
+      "summary": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "testcases": [
+        {
+          "suite": "src/knowledge.e2e.test.ts",
+          "name": "S4 前端到知识 API 端到端 > 完成登录、创建、上传抽取、检索、详情、编辑、归档、错误与权限拒绝",
+          "time_seconds": 0.187207042
+        }
+      ]
+    },
+    "backend_e2e": {
+      "command": ".venv/bin/python -m pytest backend/tests/test_knowledge_agent_api.py::test_uploaded_file_flows_to_search_and_cited_agent_chain -q -ra --junitxml=/tmp/aic001-s4-upload-citation-e2e.xml",
+      "exit_code": 0,
+      "environment": "temporary isolated PostgreSQL on 55432",
+      "summary": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "testcases": [
+        {
+          "suite": "pytest",
+          "name": "test_uploaded_file_flows_to_search_and_cited_agent_chain",
+          "time_seconds": 0.657
+        }
+      ]
+    },
+    "build": {
+      "command": "npm run build",
+      "exit_code": 0,
+      "note": "tsc -b && vite build succeeded"
+    }
+  },
+  "browser_visual_e2e": {
+    "executed": false,
+    "reason": "No browser automation access in this environment; API-level E2E and production build passed."
+  },
+  "files": {
+    "backend/tests/test_knowledge_agent_api.py": "382f0af79068914b6bd17b064c0d7deec00a8a8e5e67e2d140cef83931df3653",
+    "frontend/src/knowledge.e2e.test.ts": "228fee1eb7a72cb754d71ec1a4829bc65f92dfd8a2e06534bf9763dda26a47af",
+    "frontend/src/vite-env.d.ts": "b5d36f039c9602a50ada1de0bc8a8df13d8a61900ac246e40c8c67644829acb1"
+  },
+  "no_production_code_changes": true,
+  "no_new_dependencies": true,
+  "temporary_services_cleaned": true,
+  "limitations": [
+    "No browser visual E2E due unavailable browser automation",
+    "Project UUID remains manual (no project list API)",
+    "S4 still pending formal acceptance evidence and founder/ChatGPT review",
+    "DB audit table/live deployment require special approval"
+  ],
+  "no_retest_of_previous_citation_39_and_22": true,
+  "evidence_artifacts": [
+    {
+      "path": "docs/review/AIC001_S4_FRONTEND_E2E_01_20270102/AIC001_S4_FRONTEND_E2E_REPORT_20270102.md",
+      "bytes": 5154,
+      "sha256": "0e96ba2e2c690f3df8a5752b2a9f7402136e7a96400aebe068c17275c8ad2677"
+    },
+    {
+      "path": "docs/review/AIC001_S4_FRONTEND_E2E_01_20270102/AIC001_S4_FRONTEND_E2E_REVIEW_INDEX_20270102.md",
+      "bytes": 3011,
+      "sha256": "89324b45cdbc5615aab1b185c2ffc0e0c5854bfc5f3737bf5d671c4a8301ac56"
+    },
+    {
+      "path": "docs/review/AIC001_S4_FRONTEND_E2E_01_20270102/AIC001_S4_FRONTEND_E2E_BACKEND_TEST_DIFF_20270102.patch",
+      "bytes": 5605,
+      "sha256": "5863193e70bb5aa29ead3921b1df8f8a39452da303feabfe41c6013172f8c90c"
+    },
+    {
+      "path": "docs/review/AIC001_S4_FRONTEND_E2E_01_20270102/AIC001_S4_FRONTEND_E2E_FRONTEND_TEST_DIFF_20270102.patch",
+      "bytes": 5228,
+      "sha256": "5862518005e4625103fd67d47e8340d9d07a48d032fa6c4a4996f9c7fb52d846"
+    },
+    {
+      "path": "docs/review/AIC001_S4_FRONTEND_E2E_01_20270102/AIC001_S4_FRONTEND_E2E_FRONTEND_API_JUNIT_20270102.xml",
+      "bytes": 589,
+      "sha256": "b9e85ea25ec3caa65376a040cad92e90ee7fa36bf153eab70f004c4a3069bd0e"
+    },
+    {
+      "path": "docs/review/AIC001_S4_FRONTEND_E2E_01_20270102/AIC001_S4_FRONTEND_E2E_BACKEND_RESULT_JUNIT_20270102.xml",
+      "bytes": 407,
+      "sha256": "2e7a0688ef097429a8bea1598de51bbe7210746a77e700b9b555fb989b1a859c"
+    },
+    {
+      "path": "docs/review/AIC001_S4_FRONTEND_E2E_01_20270102/AIC001_S4_FRONTEND_E2E_FRONTEND_DEFAULT_JUNIT_20270102.xml",
+      "bytes": 2036,
+      "sha256": "cd99e90157cae0d98f41c126fc88d6a5113389f4ca087fad1f98d99f5c6d9ea5"
+    },
+    {
+      "path": "docs/review/AIC001_S4_FRONTEND_E2E_01_20270102/AIC001_S4_FRONTEND_E2E_CHECK_RESULTS_20270102.json",
+      "bytes": 2527,
+      "sha256": "40db2abbc03030ec83f5a7c2728e2bd054807e83fc6e643f40c795466fb35788"
+    },
+    {
+      "path": "docs/review/AIC001_S4_FRONTEND_E2E_01_20270102/AIC001_S4_FRONTEND_E2E_CHECKS_20270102.log",
+      "bytes": 4364,
+      "sha256": "c2d903c1fc02f748e1464932255dfdd322406203f49b0305d91f6a456c3d7e60"
+    },
+    {
+      "path": "docs/review/AIC001_S4_FRONTEND_E2E_01_20270102/source_snapshot/backend/tests/test_knowledge_agent_api.py",
+      "bytes": 40318,
+      "sha256": "382f0af79068914b6bd17b064c0d7deec00a8a8e5e67e2d140cef83931df3653"
+    },
+    {
+      "path": "docs/review/AIC001_S4_FRONTEND_E2E_01_20270102/source_snapshot/frontend/src/knowledge.e2e.test.ts",
+      "bytes": 4674,
+      "sha256": "228fee1eb7a72cb754d71ec1a4829bc65f92dfd8a2e06534bf9763dda26a47af"
+    },
+    {
+      "path": "docs/review/AIC001_S4_FRONTEND_E2E_01_20270102/source_snapshot/frontend/src/vite-env.d.ts",
+      "bytes": 281,
+      "sha256": "b5d36f039c9602a50ada1de0bc8a8df13d8a61900ac246e40c8c67644829acb1"
+    }
+  ],
+  "collected_at_utc": "2027-01-01T16:07:53+00:00"
+}
