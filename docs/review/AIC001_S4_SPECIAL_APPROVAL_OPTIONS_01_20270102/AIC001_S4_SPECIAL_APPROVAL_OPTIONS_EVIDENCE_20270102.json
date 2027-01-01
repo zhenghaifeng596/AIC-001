@@ -1,0 +1,106 @@
+{
+  "schema_version": "aic001.s4.special_approval_options.evidence/1.0",
+  "package_id": "AIC001-S4-SPECIAL-APPROVAL-OPTIONS-20270102",
+  "date": "2027-01-02",
+  "timezone": "Asia/Shanghai",
+  "project_id": "AIC-001",
+  "stage": "S4",
+  "status": "DESIGN_AND_APPROVAL_OPTIONS_PREPARED — NO MIGRATION/DEPLOYMENT EXECUTED",
+  "acceptance_claimed": false,
+  "wbs_stage_status": "PARTIALLY_IMPLEMENTED_NOT_ACCEPTED",
+  "wbs_formally_accepted": false,
+  "wbs_modified": false,
+  "design_only": true,
+  "related_open_decisions": [
+    {
+      "id": "D-S4-01",
+      "topic": "persistent DB audit table and migration",
+      "approval_required": true,
+      "proposal": "AIC001_S4_PERSISTENT_AUDIT_DESIGN_PROPOSAL_20270102.md"
+    },
+    {
+      "id": "D-S4-02",
+      "topic": "live API deployment and controlled acceptance",
+      "approval_required": true,
+      "proposal": "AIC001_S4_LIVE_DEPLOYMENT_PLAN_20270102.md"
+    },
+    {
+      "id": "D-S4-03",
+      "topic": "S1 mapping founder gate",
+      "approval_required": false,
+      "note": "founder decision referenced; not resolved by this package"
+    },
+    {
+      "id": "D-S4-04",
+      "topic": "browser visual E2E requirement",
+      "approval_required": false
+    },
+    {
+      "id": "D-S4-05",
+      "topic": "existing /health/ready full-suite failures",
+      "approval_required": false
+    },
+    {
+      "id": "D-S4-06",
+      "topic": "S4 formal acceptance scope and final decision",
+      "approval_required": true
+    }
+  ],
+  "approval_status": {
+    "D-S4-01": "PENDING_FOUNDER_DECISION",
+    "D-S4-02": "PENDING_FOUNDER_DECISION"
+  },
+  "executed_actions": {
+    "db_migration_created": false,
+    "db_migration_executed": false,
+    "db_models_modified": false,
+    "db_roles_permissions_modified": false,
+    "auth_or_hba_modified": false,
+    "services_started_stopped_or_restarted": false,
+    "deployment_executed": false,
+    "production_config_modified": false,
+    "live_model_calls": false,
+    "budget_expanded": false,
+    "wbs_modified": false,
+    "s3_started": false
+  },
+  "proposed_but_not_implemented": {
+    "table": "knowledge_audit_events",
+    "proposed_migration": "20270102_0004_s4_knowledge_audit",
+    "proposed_down_revision": "20261229_0003",
+    "migration_file_created": false
+  },
+  "source_documents": [
+    {
+      "path": "docs/review/AIC001_S4_SPECIAL_APPROVAL_OPTIONS_01_20270102/AIC001_S4_PERSISTENT_AUDIT_DESIGN_PROPOSAL_20270102.md",
+      "role": "persistent_audit_db_migration_design_proposal",
+      "bytes": 4767,
+      "sha256": "e313c1c65d4fdcba4bb5c5b957efd2ef561a708cfc78503e24af17f54ebbe9d4"
+    },
+    {
+      "path": "docs/review/AIC001_S4_SPECIAL_APPROVAL_OPTIONS_01_20270102/AIC001_S4_LIVE_DEPLOYMENT_PLAN_20270102.md",
+      "role": "live_api_deployment_and_rollback_plan",
+      "bytes": 5215,
+      "sha256": "869210ef61ab65ead8f2ca81cc88a08b4e254526b6dc8f194b906b7d0f175260"
+    },
+    {
+      "path": "docs/review/AIC001_S4_SPECIAL_APPROVAL_OPTIONS_01_20270102/AIC001_S4_SPECIAL_APPROVAL_REQUEST_20270102.md",
+      "role": "special_approval_request",
+      "bytes": 1822,
+      "sha256": "54f2827734b42d17966515c467cb88ec619c57bb3ec0f70163fd4b0e556dfd10"
+    },
+    {
+      "path": "docs/review/AIC001_S4_SPECIAL_APPROVAL_OPTIONS_01_20270102/AIC001_S4_APPROVAL_OPTIONS_INDEX_20270102.md",
+      "role": "approval_options_index",
+      "bytes": 1754,
+      "sha256": "50e03ed9c4f3d8aa0851a4e75d7922eeefbbbb0e0bf9a2d35c2102cfe8aac1eb"
+    }
+  ],
+  "s4_acceptance_evidence": {
+    "branch": "review-s4-acceptance-20270102",
+    "commit": "537ddb8cc25720ca6f41f4002a4e68555118f03d",
+    "status": "S4_FORMAL_ACCEPTANCE_EVIDENCE_PREPARED — PENDING INDEPENDENT REVIEW AND FOUNDER FORMAL ACCEPTANCE",
+    "not_modified_by_this_package": true
+  },
+  "collected_at_utc": "2027-01-01T16:18:00+00:00"
+}
