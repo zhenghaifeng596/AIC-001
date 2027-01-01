@@ -1,0 +1,333 @@
+{
+  "schema_version": "aic001.s4.final_acceptance_evidence_index/1.0",
+  "report_id": "AIC001-S4-FORMAL-ACCEPTANCE-EVIDENCE-REPORT-20270102",
+  "date": "2027-01-02",
+  "timezone": "Asia/Shanghai",
+  "project_id": "AIC-001",
+  "stage": "S4",
+  "status": "S4_FORMAL_ACCEPTANCE_EVIDENCE_PREPARED — PENDING INDEPENDENT REVIEW, OPEN DECISIONS AND FOUNDER FORMAL ACCEPTANCE",
+  "wbs_stage_status": "PARTIALLY_IMPLEMENTED_NOT_ACCEPTED",
+  "formally_accepted": false,
+  "acceptance_claimed": false,
+  "wbs_modified": false,
+  "implementation_axes": {
+    "IMPLEMENTED": "LOCAL_IMPLEMENTATION_COMPLETE_FOR_LOCAL_SCOPE",
+    "TESTED": "TARGETED_AND_E2E_PASSED_WITH_KNOWN_EXISTING_HEALTH_TEST_FAILURES",
+    "DEPLOYED": "NO_LIVE_API_DEPLOYMENT",
+    "INDEPENDENTLY_REVIEWED": "PRIOR_INCREMENT_REVIEWS_RECORDED; S4_FORMAL_REVIEW_PENDING",
+    "FOUNDER_ACCEPTED": "NO"
+  },
+  "test_evidence": {
+    "backend_knowledge_api_initial": {
+      "tests": 5,
+      "failures": 0
+    },
+    "agent_integration_initial": {
+      "tests": 28,
+      "failures": 0
+    },
+    "full_flow": {
+      "tests": 29,
+      "failures": 0
+    },
+    "model_citations_targeted": {
+      "tests": 39,
+      "failures": 0,
+      "not_rerun": true
+    },
+    "upload_extraction_targeted": {
+      "tests": 22,
+      "failures": 0,
+      "not_rerun": true
+    },
+    "source_uri_fix_regression": {
+      "tests": 22,
+      "failures": 0
+    },
+    "backend_upload_to_citation_e2e": {
+      "tests": 1,
+      "failures": 0
+    },
+    "frontend_api_e2e": {
+      "tests": 1,
+      "failures": 0
+    },
+    "frontend_default_vitest": {
+      "tests": 7,
+      "passed": 6,
+      "skipped": 1,
+      "note": "conditional E2E skipped without server env"
+    },
+    "frontend_typecheck": "PASS",
+    "frontend_build": "PASS",
+    "frontend_lint": "exit 0, 0 errors, 3 advisory warnings",
+    "full_suite_last_recorded": {
+      "tests": 264,
+      "passed": 260,
+      "failures": 4,
+      "known_failure": "backend/tests/test_a5_health.py /health/ready async mock, health.py:86",
+      "rerun_after_later_changes": false
+    }
+  },
+  "open_decisions": [
+    {
+      "id": "D-S4-01",
+      "topic": "persistent DB audit table",
+      "requires": "founder decision; if required, separate DB migration/permission approval"
+    },
+    {
+      "id": "D-S4-02",
+      "topic": "live API deployment and controlled acceptance",
+      "requires": "founder decision; if included, separate deployment approval"
+    },
+    {
+      "id": "D-S4-03",
+      "topic": "S1 mapping founder gate",
+      "requires": "founder confirmation or explicit acceptance path decision"
+    },
+    {
+      "id": "D-S4-04",
+      "topic": "browser visual E2E requirement",
+      "requires": "ChatGPT/founder decision"
+    },
+    {
+      "id": "D-S4-05",
+      "topic": "four pre-existing /health/ready full-suite failures",
+      "requires": "founder/reviewer decision whether to block S4 acceptance"
+    },
+    {
+      "id": "D-S4-06",
+      "topic": "S4 formal acceptance scope and final decision",
+      "requires": "ChatGPT independent review + founder formal acceptance"
+    }
+  ],
+  "recommended_scope_options": {
+    "A": "local/isolated S4 implementation and test evidence; exclude persistent DB audit, live deployment, browser visual E2E, and existing health failures as separately handled/open items",
+    "B": "complete DB audit, live deployment/controlled acceptance, S1 mapping confirmation, and visual E2E first; S4 remains partial until then"
+  },
+  "evidence_artifacts": [
+    {
+      "path": "docs/review/AIC001_S4_FINAL_ACCEPTANCE_EVIDENCE_01_20270102/AIC001_S4_FORMAL_ACCEPTANCE_EVIDENCE_REPORT_20270102.md",
+      "role": "formal_acceptance_evidence_report",
+      "bytes": 7220,
+      "sha256": "51c00f1bd12778d182f6fe932c823885c3ffd07ab750be8c665ff80d0fface3c"
+    },
+    {
+      "path": "docs/review/AIC001_S4_FINAL_ACCEPTANCE_EVIDENCE_01_20270102/AIC001_S4_REQUIREMENT_TRACEABILITY_MATRIX_20270102.md",
+      "role": "requirement_traceability_matrix",
+      "bytes": 2081,
+      "sha256": "40fcf854e2ef9cf9b875bf52ba322d3637b587f931b071d53ec59f00cb9c6086"
+    },
+    {
+      "path": "docs/review/AIC001_S4_FINAL_ACCEPTANCE_EVIDENCE_01_20270102/AIC001_S4_OPEN_DECISIONS_20270102.md",
+      "role": "open_decisions_and_authorization",
+      "bytes": 1707,
+      "sha256": "87ce067cfc7ebd4295277e3e4ac41de21829395543ef373dff0eaeb76f2d6480"
+    },
+    {
+      "path": "docs/review/AIC001_S4_FINAL_ACCEPTANCE_EVIDENCE_01_20270102/AIC001_S4_FORMAL_ACCEPTANCE_REQUEST_20270102.md",
+      "role": "formal_acceptance_request",
+      "bytes": 2054,
+      "sha256": "b9e88a60e539bac4c65620371351df48fdab69bdfc64297ef5d18ae8a6f133b3"
+    },
+    {
+      "path": "docs/review/AIC001_S4_KNOWLEDGE_BACKEND_INCREMENT_01_20261231/AIC001_S4_KNOWLEDGE_BACKEND_INCREMENT_REPORT_20261231.md",
+      "role": "backend_increment_report",
+      "bytes": 13982,
+      "sha256": "88985923672f9420ee6ac6ec85aab05c48b17fb45def5df6de31da805a9681a6"
+    },
+    {
+      "path": "docs/review/AIC001_S4_KNOWLEDGE_BACKEND_INCREMENT_01_20261231/AIC001_S4_KNOWLEDGE_BACKEND_INCREMENT_TARGETED_TEST_SUMMARY_20261231.json",
+      "role": "backend_increment_test_summary",
+      "bytes": 1010,
+      "sha256": "95c29e23b7589d6bc6a4c4be8e3fec8aec8ba07724e5469f9aa0749ba9a291e8"
+    },
+    {
+      "path": "docs/review/AIC001_S4_KNOWLEDGE_BACKEND_INCREMENT_01_20261231/AIC001_S4_KNOWLEDGE_BACKEND_INCREMENT_EVIDENCE_20261231.json",
+      "role": "backend_increment_evidence",
+      "bytes": 13949,
+      "sha256": "0e54970e733cc564b602ce05a58859546243ab1d9d220d21bdeb0db86d2f01af"
+    },
+    {
+      "path": "docs/review/AIC001_S4_KNOWLEDGE_AGENT_INTEGRATION_01_20261231/AIC001_S4_KNOWLEDGE_AGENT_INTEGRATION_REPORT_20261231.md",
+      "role": "agent_integration_report",
+      "bytes": 14197,
+      "sha256": "d6b38b7f3d6a1598d6dac83adeb3550aec06385d8cb0770d7828a8976a66816c"
+    },
+    {
+      "path": "docs/review/AIC001_S4_KNOWLEDGE_AGENT_INTEGRATION_01_20261231/AIC001_S4_KNOWLEDGE_AGENT_INTEGRATION_TARGETED_TEST_SUMMARY_20261231.json",
+      "role": "agent_integration_test_summary",
+      "bytes": 5632,
+      "sha256": "770be1b92b0913338f45f592775c80a36ba0dd05c78c0f9fd2ae7fc49a9c0a0b"
+    },
+    {
+      "path": "docs/review/AIC001_S4_KNOWLEDGE_AGENT_INTEGRATION_01_20261231/AIC001_S4_KNOWLEDGE_AGENT_INTEGRATION_EVIDENCE_20261231.json",
+      "role": "agent_integration_evidence",
+      "bytes": 19671,
+      "sha256": "3c796d95558d5f68023f6c9a68bb00486f69a37d962c7bf721a673b5667af007"
+    },
+    {
+      "path": "docs/review/AIC001_S4_KNOWLEDGE_FULL_FLOW_INTEGRATION_01_20261231/AIC001_S4_KNOWLEDGE_FULL_FLOW_INTEGRATION_REPORT_20261231.md",
+      "role": "full_flow_report",
+      "bytes": 17103,
+      "sha256": "575a94c2ff01de95858280ab4176801e89bbe62ffe8e730bea85b78de93ffc67"
+    },
+    {
+      "path": "docs/review/AIC001_S4_KNOWLEDGE_FULL_FLOW_INTEGRATION_01_20261231/AIC001_S4_KNOWLEDGE_FULL_FLOW_INTEGRATION_TARGETED_TEST_SUMMARY_20261231.json",
+      "role": "full_flow_test_summary",
+      "bytes": 5713,
+      "sha256": "38150238e9b506cb9b0eff2909d0083d16e431c78eddf7294268b40438bc8df3"
+    },
+    {
+      "path": "docs/review/AIC001_S4_KNOWLEDGE_FULL_FLOW_INTEGRATION_01_20261231/AIC001_S4_KNOWLEDGE_FULL_FLOW_INTEGRATION_EVIDENCE_20261231.json",
+      "role": "full_flow_evidence",
+      "bytes": 19643,
+      "sha256": "8f021ad07b45110075e84e99ca3830f8d872538f800ffa2daee708f6b7df6b7b"
+    },
+    {
+      "path": "docs/review/AIC001_S4_MODEL_CITATIONS_VERIFICATION_01_20270101/AIC001_S4_MODEL_CITATIONS_VERIFICATION_REPORT_20270101.md",
+      "role": "model_citations_report",
+      "bytes": 8969,
+      "sha256": "025b216380884406ce63b09ca37528fc466fc3b581713c25ce555f6984050228"
+    },
+    {
+      "path": "docs/review/AIC001_S4_MODEL_CITATIONS_VERIFICATION_01_20270101/AIC001_S4_MODEL_CITATIONS_TARGETED_TEST_SUMMARY_20270101.json",
+      "role": "model_citations_targeted_summary",
+      "bytes": 7618,
+      "sha256": "4730c32f308d935c47f524deb3fa811b53a2ab318fea95767af73cc3237acce2"
+    },
+    {
+      "path": "docs/review/AIC001_S4_MODEL_CITATIONS_VERIFICATION_01_20270101/AIC001_S4_MODEL_CITATIONS_TARGETED_JUNIT_20270101.xml",
+      "role": "model_citations_targeted_junit",
+      "bytes": 5546,
+      "sha256": "3eb4c78d96d15205b8405be301f05af57bc720e2ec0fabafc6882cba18acc368"
+    },
+    {
+      "path": "docs/review/AIC001_S4_MODEL_CITATIONS_VERIFICATION_01_20270101/AIC001_S4_MODEL_CITATIONS_FULL_SUITE_TEST_SUMMARY_20270101.json",
+      "role": "model_citations_full_suite_summary",
+      "bytes": 38951,
+      "sha256": "2d2604fa5fa63e1012e54987da1b50893ac0a041e318073e0ce5cad2ad4cb5c3"
+    },
+    {
+      "path": "docs/review/AIC001_S4_MODEL_CITATIONS_VERIFICATION_01_20270101/AIC001_S4_MODEL_CITATIONS_EVIDENCE_20270101.json",
+      "role": "model_citations_evidence",
+      "bytes": 8662,
+      "sha256": "71b15f32e12ed5aa17d6b2f375566d9a53bd7e30b4a98ed10ccffb2c5fda9567"
+    },
+    {
+      "path": "docs/review/AIC001_S4_KNOWLEDGE_UPLOAD_EXTRACTION_01_20270101/AIC001_S4_KNOWLEDGE_UPLOAD_EXTRACTION_REPORT_20270101.md",
+      "role": "upload_extraction_report",
+      "bytes": 9409,
+      "sha256": "6eaf329086c1c36cf12d8bdc7d9801f29227341d25058471c84b9d54c5b3f2a8"
+    },
+    {
+      "path": "docs/review/AIC001_S4_KNOWLEDGE_UPLOAD_EXTRACTION_01_20270101/AIC001_S4_KNOWLEDGE_UPLOAD_EXTRACTION_TARGETED_TEST_SUMMARY_20270101.json",
+      "role": "upload_extraction_targeted_summary",
+      "bytes": 4464,
+      "sha256": "85992876464b9eb66320d80d6cfc1dcb32a20b0d59500a18d14b3dbc93f7a18e"
+    },
+    {
+      "path": "docs/review/AIC001_S4_KNOWLEDGE_UPLOAD_EXTRACTION_01_20270101/AIC001_S4_KNOWLEDGE_UPLOAD_EXTRACTION_TARGETED_JUNIT_20270101.xml",
+      "role": "upload_extraction_targeted_junit",
+      "bytes": 3111,
+      "sha256": "158cee198ca56f95fb3ac35f2bc8f2f76f23fc1ecf280f870b428da57acb2908"
+    },
+    {
+      "path": "docs/review/AIC001_S4_KNOWLEDGE_UPLOAD_EXTRACTION_01_20270101/AIC001_S4_KNOWLEDGE_UPLOAD_EXTRACTION_FULL_SUITE_TEST_SUMMARY_20270101.json",
+      "role": "upload_extraction_full_suite_summary",
+      "bytes": 40582,
+      "sha256": "e9f0d74dc824a7d4a3fcbef32225bfd2d395efc47e5a516b2e1796e9d633a30c"
+    },
+    {
+      "path": "docs/review/AIC001_S4_KNOWLEDGE_UPLOAD_EXTRACTION_01_20270101/AIC001_S4_KNOWLEDGE_UPLOAD_EXTRACTION_EVIDENCE_20270101.json",
+      "role": "upload_extraction_evidence",
+      "bytes": 8976,
+      "sha256": "6470e55957bcfea10b9790394bc7b33e92767fc5962bc466783f60ae8075bb23"
+    },
+    {
+      "path": "docs/review/AIC001_FOLLOWUP_REMEDIATION_20270101/AIC001_S4_CITATIONS_AND_UPLOAD_FINAL_STATUS_20270101.md",
+      "role": "followup_s4_status_report",
+      "bytes": 5159,
+      "sha256": "2d165381b58eed08015bdd87c4e6c7cdce10f1a0762cba82c53b7687cb44d7ea"
+    },
+    {
+      "path": "docs/review/AIC001_FOLLOWUP_REMEDIATION_20270101/AIC001_FOLLOWUP_TARGETED_TEST_SUMMARY_20270101.json",
+      "role": "followup_targeted_summary",
+      "bytes": 4516,
+      "sha256": "05aa60f029360a8be47f4a9b3333f72f47861b68e5d2faa7aca01725da183e8e"
+    },
+    {
+      "path": "docs/review/AIC001_FOLLOWUP_REMEDIATION_20270101/AIC001_FOLLOWUP_TARGETED_JUNIT_20270101.xml",
+      "role": "followup_targeted_junit",
+      "bytes": 3111,
+      "sha256": "9e2fa3326379c1a97aaef9e57feaf056fc75693f5411f90f888fb758a8ff74b8"
+    },
+    {
+      "path": "docs/review/AIC001_FOLLOWUP_REMEDIATION_20270101/AIC001_FOLLOWUP_EVIDENCE_20270101.json",
+      "role": "followup_evidence",
+      "bytes": 11213,
+      "sha256": "9fee53e63306ab63f6c6c9d8bf8705b73d58b5e8b490c5251c96f15e9662dbd9"
+    },
+    {
+      "path": "docs/review/AIC001_S4_KNOWLEDGE_FRONTEND_01_20270101/AIC001_S4_KNOWLEDGE_FRONTEND_REPORT_20270101.md",
+      "role": "frontend_report",
+      "bytes": 7076,
+      "sha256": "c6e5fc79cacbcb1788279ca797f9813874e5916830ee16aeb032eb7c5aa23e15"
+    },
+    {
+      "path": "docs/review/AIC001_S4_KNOWLEDGE_FRONTEND_01_20270101/AIC001_S4_KNOWLEDGE_FRONTEND_CHECK_RESULTS_20270101.json",
+      "role": "frontend_check_results",
+      "bytes": 2719,
+      "sha256": "ca6b31b163043f01961dcfd3806718ca190f4083f119eca541b20dfe540fd926"
+    },
+    {
+      "path": "docs/review/AIC001_S4_KNOWLEDGE_FRONTEND_01_20270101/AIC001_S4_KNOWLEDGE_FRONTEND_VITEST_JUNIT_20270101.xml",
+      "role": "frontend_original_junit",
+      "bytes": 1583,
+      "sha256": "33074035473042849aa33d36fe5791272b3308bc7d927d1818992288c8e58056"
+    },
+    {
+      "path": "docs/review/AIC001_S4_KNOWLEDGE_FRONTEND_01_20270101/AIC001_S4_KNOWLEDGE_FRONTEND_EVIDENCE_20270101.json",
+      "role": "frontend_evidence",
+      "bytes": 9910,
+      "sha256": "78369fbb03d3383d263f15795c7f58936db1fd567925a4e6469270fd7eb54284"
+    },
+    {
+      "path": "docs/review/AIC001_S4_FRONTEND_E2E_01_20270102/AIC001_S4_FRONTEND_E2E_REPORT_20270102.md",
+      "role": "frontend_e2e_report",
+      "bytes": 5154,
+      "sha256": "0e96ba2e2c690f3df8a5752b2a9f7402136e7a96400aebe068c17275c8ad2677"
+    },
+    {
+      "path": "docs/review/AIC001_S4_FRONTEND_E2E_01_20270102/AIC001_S4_FRONTEND_E2E_CHECK_RESULTS_20270102.json",
+      "role": "frontend_e2e_check_results",
+      "bytes": 2527,
+      "sha256": "40db2abbc03030ec83f5a7c2728e2bd054807e83fc6e643f40c795466fb35788"
+    },
+    {
+      "path": "docs/review/AIC001_S4_FRONTEND_E2E_01_20270102/AIC001_S4_FRONTEND_E2E_BACKEND_RESULT_JUNIT_20270102.xml",
+      "role": "backend_upload_citation_e2e_junit",
+      "bytes": 407,
+      "sha256": "2e7a0688ef097429a8bea1598de51bbe7210746a77e700b9b555fb989b1a859c"
+    },
+    {
+      "path": "docs/review/AIC001_S4_FRONTEND_E2E_01_20270102/AIC001_S4_FRONTEND_E2E_FRONTEND_API_JUNIT_20270102.xml",
+      "role": "frontend_api_e2e_junit",
+      "bytes": 589,
+      "sha256": "b9e85ea25ec3caa65376a040cad92e90ee7fa36bf153eab70f004c4a3069bd0e"
+    },
+    {
+      "path": "docs/review/AIC001_S4_FRONTEND_E2E_01_20270102/AIC001_S4_FRONTEND_E2E_FRONTEND_DEFAULT_JUNIT_20270102.xml",
+      "role": "frontend_default_junit",
+      "bytes": 2036,
+      "sha256": "cd99e90157cae0d98f41c126fc88d6a5113389f4ca087fad1f98d99f5c6d9ea5"
+    },
+    {
+      "path": "docs/review/AIC001_S4_FRONTEND_E2E_01_20270102/AIC001_S4_FRONTEND_E2E_EVIDENCE_20270102.json",
+      "role": "frontend_e2e_evidence",
+      "bytes": 7719,
+      "sha256": "663d8b1d18ef89de8e9b5cc7e3898ee2803e8f4cb30a66ffd4c6309ab0cdbba6"
+    }
+  ],
+  "collected_at_utc": "2027-01-01T16:14:06+00:00"
+}
