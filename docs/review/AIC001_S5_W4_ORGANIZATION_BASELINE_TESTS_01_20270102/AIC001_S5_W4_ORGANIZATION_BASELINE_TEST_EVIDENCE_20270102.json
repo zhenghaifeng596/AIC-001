@@ -1,0 +1,217 @@
+{
+  "schema_version": "aic001.s5.w4.organization_baseline_test_evidence/1.0",
+  "evidence_id": "AIC001-S5-W4-ORGANIZATION-BASELINE-TESTS-20270102",
+  "date": "2027-01-02",
+  "timezone": "Asia/Shanghai",
+  "project_id": "AIC-001",
+  "status": "S5_W4_ORGANIZATION_BASELINE_TESTS_EXECUTED — S5_NOT_ACCEPTED",
+  "nature": "S5_6_BASELINE_TEST_EVIDENCE",
+  "s5_formal_acceptance_claimed": false,
+  "s5_mapping_confirmed": false,
+  "covered_requirements": [
+    "S5-1 eight business departments exist and are enumerable",
+    "S5-W4 default seed roster completeness and idempotency baseline",
+    "S5-1 professional role catalog baseline"
+  ],
+  "not_covered_requirements": [
+    "S5-2 eight-department responsibility mapping 8/8 and founder confirmation",
+    "S5-3 task allocation/execution runtime",
+    "S5-4 summary/quality review runtime",
+    "S5-5 permission/authorization tests",
+    "S5-6 independent review and founder acceptance"
+  ],
+  "test_environment": {
+    "python": "3.13.18",
+    "pytest": "9.2.0",
+    "database": "temporary isolated PostgreSQL container",
+    "container_name": "ai-company-pg-test-s5-baseline",
+    "database_listen": "127.0.0.1:55442",
+    "database_name": "ai_company_test",
+    "image": "public.ecr.aws/docker/library/postgres@sha256:8b91ad9fee480dd9c050dd82285299bd6922db2a7cf19afb00fdb936ec561ce5",
+    "migrations": "alembic upgrade head -> 20261229_0003 (head)",
+    "api_service_started": false,
+    "n8n_started": false,
+    "in_process_testclient_used": true,
+    "real_model_calls": 0,
+    "existing_services_or_databases_modified": false
+  },
+  "test_command": "AI_COMPANY_TEST_DATABASE_URL=<isolated test URL> .venv/bin/python -m pytest backend/tests/test_s5_organization_baseline.py backend/tests/test_manager_api.py::test_organization_seed_is_idempotent backend/tests/test_specialists_api.py::test_specialist_catalog_seed_has_professional_roles -q -ra --junitxml=<junit.xml>",
+  "results": {
+    "totals": {
+      "tests": 4,
+      "passed": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "suite_time_seconds": 1.115,
+    "tests": [
+      {
+        "classname": "backend.tests.test_s5_organization_baseline",
+        "name": "test_eight_business_departments_exist_and_are_enumerable",
+        "time_seconds": 0.183,
+        "result": "PASS",
+        "covers": "S5-1"
+      },
+      {
+        "classname": "backend.tests.test_s5_organization_baseline",
+        "name": "test_default_seed_roster_is_complete_and_idempotent",
+        "time_seconds": 0.104,
+        "result": "PASS",
+        "covers": "S5-1 / S5-W4 baseline"
+      },
+      {
+        "classname": "backend.tests.test_manager_api",
+        "name": "test_organization_seed_is_idempotent",
+        "time_seconds": 0.109,
+        "result": "PASS",
+        "covers": "S5-W4 seed idempotency baseline (existing)"
+      },
+      {
+        "classname": "backend.tests.test_specialists_api",
+        "name": "test_specialist_catalog_seed_has_professional_roles",
+        "time_seconds": 0.227,
+        "result": "PASS",
+        "covers": "S5-1 professional role catalog baseline (existing)"
+      }
+    ]
+  },
+  "assertions": [
+    "Departments after seed: exactly 11; eight business department codes/names, non-empty descriptions and is_active=true asserted; three support centers also present; department set equals DEFAULT_DEPARTMENTS.",
+    "Agents after seed: exactly 11; composition 1 executive (ai-general-manager), 3 department_head, 6 specialist, 1 reviewer (specialist-quality-review). Seven professional role definitions = six specialist-type + one reviewer-type.",
+    "No extra S5 mapping roles created by default.",
+    "Seed twice: first creates 11 departments/11 agents; second creates 0/0; department IDs and agent slug set stable.",
+    "Existing catalog test: all seven professional role slugs/kinds present with output types."
+  ],
+  "iteration_note": "The first draft of the author-written test expected all seven professional roles to have agent_type=specialist. The source defines six specialist-type roles plus one reviewer-type quality-review role. The test assertion was corrected to assert the exact role types; the final run passed 4/4. This was a test assertion error, not a product-code defect; the intermediate failure is not hidden here.",
+  "source_integrity": {
+    "product_code_modified": false,
+    "test_file_added": "backend/tests/test_s5_organization_baseline.py",
+    "test_file_sha256": "893170a682b10018683d870ac445142fb3e98162aa2d2e1a6f904500fc875835",
+    "organization_py": {
+      "path": "backend/src/ai_company/services/organization.py",
+      "sha256": "9e6ecd02be3f48d6ab36ca0d6b313f6bf210103e4c0355f5e27c195b88178249",
+      "matches_s5_decision_request": true
+    },
+    "specialist_catalog_py": {
+      "path": "backend/src/ai_company/services/specialist_catalog.py",
+      "sha256": "dc82e787aa45c71b0d0fdc8f1ae8e2d0a110d174788bea2ec7da08f9606605a9",
+      "matches_s5_decision_request": true
+    },
+    "manager_py": {
+      "path": "backend/src/ai_company/services/manager.py",
+      "sha256": "d4aa9dd916f2ef0e43bf7e8623cc22a47c175d818232d6d871d9d423c7bcedc1",
+      "matches_s5_decision_request": true
+    }
+  },
+  "junit": {
+    "path": "docs/review/AIC001_S5_W4_ORGANIZATION_BASELINE_TESTS_01_20270102/AIC001_S5_W4_ORGANIZATION_BASELINE_TESTS_JUNIT_20270102.xml",
+    "hostname_redacted": true,
+    "redaction": "hostname attribute replaced with redacted-local-host; no other result data changed",
+    "present": true
+  },
+  "cleanup_verification": {
+    "temporary_container_removed": true,
+    "port_55442_listening_after": false,
+    "existing_api_8000_modified": false,
+    "existing_n8n_modified": false,
+    "existing_database_modified": false,
+    "temporary_test_database_used_only": true
+  },
+  "files": [
+    {
+      "path": "docs/review/AIC001_S5_W4_ORGANIZATION_BASELINE_TESTS_01_20270102/AIC001_S5_W4_ORGANIZATION_BASELINE_TEST_REPORT_20270102.md",
+      "sha256": "43ff193ba3ca425ddb34321d23494b9e351ad771fbb5353798514e1902b98d9a",
+      "bytes": 8699,
+      "role": "test report"
+    },
+    {
+      "path": "docs/review/AIC001_S5_W4_ORGANIZATION_BASELINE_TESTS_01_20270102/AIC001_S5_W4_ORGANIZATION_BASELINE_TESTS_JUNIT_20270102.xml",
+      "sha256": "79702dbcf240a1311c64827cde317ce0520cbca5419d1de462cc2d2f195c028e",
+      "bytes": 812,
+      "role": "sanitized JUnit evidence"
+    },
+    {
+      "path": "docs/review/AIC001_S5_W4_ORGANIZATION_BASELINE_TESTS_01_20270102/AIC001_S5_W4_ORGANIZATION_BASELINE_TEST_LOG_20270102.txt",
+      "sha256": "c4b808d34f4db00b333696dec1f3a43a2887d8bfe0cb7af07a3cb98ff43a7830",
+      "bytes": 80,
+      "role": "pytest log"
+    },
+    {
+      "path": "docs/review/AIC001_S5_W4_ORGANIZATION_BASELINE_TESTS_01_20270102/source_snapshot/tests/test_s5_organization_baseline.py",
+      "sha256": "893170a682b10018683d870ac445142fb3e98162aa2d2e1a6f904500fc875835",
+      "bytes": 5945,
+      "role": "new test source snapshot"
+    },
+    {
+      "path": "docs/review/AIC001_S5_W4_ORGANIZATION_BASELINE_TESTS_01_20270102/source_snapshot/services/organization.py",
+      "sha256": "9e6ecd02be3f48d6ab36ca0d6b313f6bf210103e4c0355f5e27c195b88178249",
+      "bytes": 5168,
+      "role": "organization seed source snapshot (unchanged)"
+    },
+    {
+      "path": "docs/review/AIC001_S5_W4_ORGANIZATION_BASELINE_TESTS_01_20270102/source_snapshot/services/specialist_catalog.py",
+      "sha256": "dc82e787aa45c71b0d0fdc8f1ae8e2d0a110d174788bea2ec7da08f9606605a9",
+      "bytes": 7134,
+      "role": "specialist catalog source snapshot (unchanged)"
+    }
+  ],
+  "existing_test_references": [
+    {
+      "path": "backend/tests/test_manager_api.py",
+      "function": "test_organization_seed_is_idempotent",
+      "sha256": "e54dd2b806d7fb647c8390a337d57f3cfb6addd29aee2deb699d3940c6475aea"
+    },
+    {
+      "path": "backend/tests/test_specialists_api.py",
+      "function": "test_specialist_catalog_seed_has_professional_roles",
+      "sha256": "2bdf6d82ff38df89d970eeb32342d1dc909f8d614cc92ef5f3eeaac02746eb7c"
+    }
+  ],
+  "boundaries": [
+    "Only an isolated temporary PostgreSQL container and in-process TestClient were used; no existing API, n8n, existing database or production service was started/modified.",
+    "No real model call, no paid service, no key access or credential printing.",
+    "No WBS, product code, roles, task routing, database schema/permissions or acceptance status changed.",
+    "Only four targeted tests were run; no full-suite regression or S5 acceptance is claimed."
+  ],
+  "pending": [
+    "D-S5-01 S1 dependency applicability",
+    "D-S5-02 eight-department responsibility mapping",
+    "D-S5-03 runtime scope",
+    "D-S5-04 preparation authorization",
+    "S5-2 mapping, S5-3/4/5 tests, S5-6 independent review and founder acceptance"
+  ],
+  "referenced_evidence": [
+    {
+      "path": "docs/review/AIC001_S5_ENTRY_DECISION_REQUEST_01_20270102/AIC001_S5_ENTRY_AND_RESPONSIBILITY_MAPPING_DECISION_REQUEST_20270102.md",
+      "sha256": "428e0ce1f4eac69c07c8def686a4529326743eac5a6207f8c49c499baa7cd745",
+      "bytes": 10311
+    },
+    {
+      "path": "docs/review/AIC001_S5_ENTRY_DECISION_REQUEST_01_20270102/AIC001_S5_EIGHT_DEPARTMENT_MAPPING_DRAFT_20270102.json",
+      "sha256": "7c8917c957a48df5b2a7b8098eea7d6f5e40ee6300fcb0ed15b067d93f5df746",
+      "bytes": 13700
+    },
+    {
+      "path": "docs/review/AIC001_S5_W4_READINESS_AND_TEST_DESIGN_01_20270102/AIC001_S5_W4_READINESS_AND_TEST_DESIGN_20270102.md",
+      "sha256": "a0bee959ef732c6fa828904844bb14a29d8f36f49cdc90aefe4b49c5e1259304",
+      "bytes": 11802
+    },
+    {
+      "path": "docs/review/AIC001_S5_W4_READINESS_AND_TEST_DESIGN_01_20270102/AIC001_S5_W4_TEST_MATRIX_DRAFT_20270102.json",
+      "sha256": "e6816b8173ba03a3190be9fe0983a1418640c041aac4c6b485e04ce724c0009b",
+      "bytes": 14680
+    },
+    {
+      "path": "docs/review/AIC001_FINAL_PLANNING_02_REMEDIATION_01_20261231/AIC001_FINAL_UNIFIED_WBS.json",
+      "sha256": "a90717cd8c9f266c645518fa306aeb1500b197e4379e31e78df4478430e7a4ab",
+      "bytes": 164733
+    },
+    {
+      "path": "docs/review/AIC001_FINAL_PLANNING_02_REMEDIATION_01_20261231/AIC001_ACCEPTANCE_CRITERIA.md",
+      "sha256": "2029d34780488f5f315eff7a7270234ec575ff39891a22a3e951d8b0f45e6a0e",
+      "bytes": 29661
+    }
+  ],
+  "collected_at_utc": "2027-01-02T02:39:46+00:00"
+}
