@@ -1,0 +1,921 @@
+{
+  "schema_version": "aic001.s5.mapping_runtime_proposal/1.0",
+  "proposal_id": "AIC001-S5-MAPPING-AND-RUNTIME-PROPOSAL-20270102",
+  "date": "2027-01-02",
+  "timezone": "Asia/Shanghai",
+  "project_id": "AIC-001",
+  "status": "S5_FOUNDER_DECISIONS_RECORDED — FIVE-DEPARTMENT MAPPING/RUNTIME PROPOSAL SUBMITTED — SPECIAL APPROVALS PENDING — S5_NOT_ACCEPTED",
+  "nature": "S5_DECISION_RECORD_AND_ASSESSMENT_MAPPING_RUNTIME_PROPOSAL_WITH_PENDING_SPECIAL_APPROVALS",
+  "s5_formal_acceptance_claimed": false,
+  "founder_decisions": {
+    "D-S5-01": {
+      "decision": "A",
+      "text": "允许 S1 历史映射问题作为 S5 正式验收的非阻断事项；须确认不影响 S5 运行、安全、权限及数据完整性；不代表 S1 正式验收；如实际影响 S5 则暂停受影响部分并报告。"
+    },
+    "D-S5-02": {
+      "decision": "PARTIAL_CONFIRMATION_AND_PROPOSAL_REQUIRED",
+      "confirmed_responsibility_subjects": [
+        {
+          "department_id": "strategy",
+          "agent": "ai-general-manager"
+        },
+        {
+          "department_id": "market_research",
+          "agent": "head-market-research"
+        },
+        {
+          "department_id": "content_marketing",
+          "agent": "head-content-marketing"
+        }
+      ],
+      "scope_note": "Confirmation covers responsibility-subject identity only; no automatic permission expansion or execution capability.",
+      "pending_departments": [
+        "sales_customer_service",
+        "product_rd",
+        "operations",
+        "finance",
+        "hr_admin"
+      ],
+      "new_roles_rule": "Separate approval required for new roles with count, duties, permissions, cost and implementation impact; proposed mapping not to be written as confirmed."
+    },
+    "D-S5-03": {
+      "decision": "B",
+      "target": "All eight business departments can be identified, planned, assigned and execute real business tasks through the full chain: task receipt → manager plan → responsibility subject receives → professional executor → persistence → TaskLog → summary/quality review → awaiting human approval.",
+      "requirements": [
+        "success and failure paths",
+        "real business execution; no simulation/fixed text/health check substitute"
+      ],
+      "not_authorized": "Does not authorize new roles, database permission changes or other special matters."
+    },
+    "D-S5-04": {
+      "decision": "APPROVED",
+      "text": "Harness retains technical lead autonomy within approved scope for planning, implementation, testing, repair and optimization."
+    },
+    "other_requirements": [
+      "First submit five-department assessment, complete eight-department mapping and runtime implementation plan; separate special applications for new roles/DB or permission changes/production/service/key/paid service/major architecture.",
+      "Baseline reuse: round-19 mapping checker, round-21 organization baseline 4/4, round-22 chain/permission baseline 7/7; rerun only when related code/roles/routing/mapping/environment changes or actual problems found; do not reopen WF10/S3/S4 accepted work.",
+      "Final deliverables: confirmed mapping record; responsibility/professional executor mapping; per-department real task plan/assign/execute evidence; Task/Output/TaskLog persistence; quality/approval boundary/failure; permission/authorization tests; S5 test set/report/evidence; budget/resource/risk/cleanup; traceability/WBS/acceptance request.",
+      "Authorization boundaries: daily normal budget ≤100 CNY; no bypass of S1/S2 gates; no unauthorized roles/permissions/DB schema/permissions/production config; no existing service start/stop; no key read/delete/rotate; no new unapproved paid services; no claiming founder acceptance from implementation/tests/ChatGPT review."
+    ]
+  },
+  "s1_gate_impact_confirmation": {
+    "decision": "D-S5-01 A applied to S5 formal acceptance",
+    "s1_formal_acceptance": false,
+    "reviewed_evidence_limitations": [
+      "historical acceptance/provenance records",
+      "stage 1-3 report vs JSON acceptance field inconsistency",
+      "independent confirmation originals not found"
+    ],
+    "s5_runtime_security_permission_data_integrity_defect_identified": false,
+    "statement": "In the S1 evidence reviewed, the S1 gate limitations are historical acceptance/provenance issues; no confirmed defect affecting S5 runtime, security, permissions or data integrity was identified. Existing S5 baselines 4/4 and 7/7 passed. S5 implementation will continue verification and will pause affected work and report if any S1 issue actually affects S5. This does not make S1 formally accepted."
+  },
+  "baseline_evidence_reused": [
+    {
+      "baseline": "round-21 S5 organization baseline",
+      "result": "4 tests / 4 passed / 0 failed",
+      "rerun_this_round": false
+    },
+    {
+      "baseline": "round-22 S5 existing task-chain and permission baseline",
+      "result": "7 tests / 7 passed / 0 failed",
+      "rerun_this_round": false
+    },
+    {
+      "baseline": "round-19 offline eight-department mapping checker",
+      "status": "self-test 7/7; current mapping draft NOT_READY (3 candidates/5 uncovered/8 pending)",
+      "rerun_this_round": false
+    }
+  ],
+  "current_state": {
+    "wbs": {
+      "S5": "PARTIALLY_IMPLEMENTED_NOT_ACCEPTED",
+      "S5-W4": "PARTIALLY_IMPLEMENTED",
+      "formally_accepted": false,
+      "S1": "MAPPING_PENDING_FOUNDER_CONFIRMATION",
+      "S1_formally_accepted": false,
+      "S3_W2": "NOT_IN_SCOPE",
+      "S2": "INDEPENDENT_PENDING"
+    },
+    "counts": {
+      "departments_total": 11,
+      "business_departments": 8,
+      "support_centers": 3,
+      "agents_total": 11,
+      "executive": 1,
+      "department_heads": 3,
+      "specialist_type": 6,
+      "reviewer": 1,
+      "professional_definitions_total": 7,
+      "task_executor_department_codes": [
+        "market_research",
+        "content_marketing",
+        "technology_automation"
+      ],
+      "business_departments_plan_routable": [
+        "market_research",
+        "content_marketing"
+      ],
+      "business_departments_with_qualified_professional_executor": [
+        "market_research",
+        "content_marketing"
+      ]
+    },
+    "existing_agents": [
+      {
+        "slug": "ai-general-manager",
+        "type": "executive",
+        "department": "strategy",
+        "capability": "manager plan/summary only; no domain professional deliverable"
+      },
+      {
+        "slug": "head-market-research",
+        "type": "department_head",
+        "department": "market_research",
+        "capability": "market research department management"
+      },
+      {
+        "slug": "head-content-marketing",
+        "type": "department_head",
+        "department": "content_marketing",
+        "capability": "content marketing department management"
+      },
+      {
+        "slug": "head-technology-automation",
+        "type": "department_head",
+        "department": "technology_automation",
+        "capability": "technology/automation support center management; not product_rd by default"
+      },
+      {
+        "slug": "specialist-market-research",
+        "type": "specialist",
+        "department": "market_research",
+        "capability": "market research report"
+      },
+      {
+        "slug": "specialist-content-planning",
+        "type": "specialist",
+        "department": "content_marketing",
+        "capability": "content plan"
+      },
+      {
+        "slug": "specialist-copywriting",
+        "type": "specialist",
+        "department": "content_marketing",
+        "capability": "copywriting draft; not sales/customer-service process execution"
+      },
+      {
+        "slug": "specialist-image-video",
+        "type": "specialist",
+        "department": "content_marketing",
+        "capability": "text-only media production pack"
+      },
+      {
+        "slug": "specialist-technology-planning",
+        "type": "specialist",
+        "department": "technology_automation",
+        "capability": "technical plan; not product requirements/R&D"
+      },
+      {
+        "slug": "specialist-automation-engineering",
+        "type": "specialist",
+        "department": "technology_automation",
+        "capability": "automation design only; not operations management"
+      },
+      {
+        "slug": "specialist-quality-review",
+        "type": "reviewer",
+        "department": "security_quality",
+        "capability": "quality review only; not a task executor"
+      }
+    ]
+  },
+  "five_department_assessment": [
+    {
+      "department_id": "sales_customer_service",
+      "department_name": "销售与客服部",
+      "current_direct_responsible": null,
+      "current_qualified_professional_executor": null,
+      "adjacent_reuse_considered": [
+        "specialist-copywriting: sales copy only, not sales/CS process",
+        "specialist-content-planning: content planning only"
+      ],
+      "gap": "no sales/customer-service professional execution capability",
+      "proposed_new_role": "specialist-sales-customer-service",
+      "proposed_output_type": "sales_service_playbook",
+      "boundaries": [
+        "no customer contact",
+        "no price/discount promises",
+        "no personal data processing",
+        "no CRM/external writes",
+        "human approval for real outreach"
+      ],
+      "status": "PENDING_FOUNDER_APPROVAL"
+    },
+    {
+      "department_id": "product_rd",
+      "department_name": "产品研发部",
+      "current_direct_responsible": null,
+      "current_qualified_professional_executor": null,
+      "adjacent_reuse_considered": [
+        "specialist-technology-planning: technical plan only, support center, not product requirements",
+        "specialist-automation-engineering: automation design only"
+      ],
+      "gap": "no product planning/requirements professional execution",
+      "proposed_new_role": "specialist-product-planning",
+      "proposed_output_type": "product_requirement_brief",
+      "boundaries": [
+        "no actual coding/deployment/procurement",
+        "no fabricated user data",
+        "human approval for real development"
+      ],
+      "status": "PENDING_FOUNDER_APPROVAL"
+    },
+    {
+      "department_id": "operations",
+      "department_name": "运营管理部",
+      "current_direct_responsible": null,
+      "current_qualified_professional_executor": null,
+      "adjacent_reuse_considered": [
+        "specialist-automation-engineering: automation design only, not operations management"
+      ],
+      "gap": "no operations management/SOP professional execution",
+      "proposed_new_role": "specialist-operations-management",
+      "proposed_output_type": "operations_plan",
+      "boundaries": [
+        "no actual process operation or external system change",
+        "human approval for real operations"
+      ],
+      "status": "PENDING_FOUNDER_APPROVAL"
+    },
+    {
+      "department_id": "finance",
+      "department_name": "财务分析部",
+      "current_direct_responsible": null,
+      "current_qualified_professional_executor": null,
+      "adjacent_reuse_considered": [
+        "AI general manager model budget/usage tracking is not finance analysis"
+      ],
+      "gap": "no finance analysis professional execution",
+      "proposed_new_role": "specialist-finance-analysis",
+      "proposed_output_type": "finance_analysis",
+      "boundaries": [
+        "no fabricated actuals",
+        "no payments/contracts/accounting entries",
+        "not a final investment/tax/legal opinion",
+        "human approval for real financial decisions"
+      ],
+      "status": "PENDING_FOUNDER_APPROVAL"
+    },
+    {
+      "department_id": "hr_admin",
+      "department_name": "行政人事部",
+      "current_direct_responsible": null,
+      "current_qualified_professional_executor": null,
+      "adjacent_reuse_considered": [],
+      "gap": "no HR/admin professional execution",
+      "proposed_new_role": "specialist-hr-admin",
+      "proposed_output_type": "hr_admin_plan",
+      "boundaries": [
+        "no personal data processing",
+        "no hiring/firing decisions",
+        "no legal conclusions",
+        "human approval for real HR/admin actions"
+      ],
+      "status": "PENDING_FOUNDER_APPROVAL"
+    },
+    {
+      "department_id": "strategy",
+      "department_name": "战略与管理部",
+      "current_direct_responsible": "ai-general-manager (founder-confirmed identity only)",
+      "current_qualified_professional_executor": null,
+      "adjacent_reuse_considered": [
+        "AI GM manager plan/summary is not a strategy professional deliverable"
+      ],
+      "gap": "no strategy professional execution",
+      "proposed_new_role": "specialist-strategy",
+      "proposed_output_type": "strategy_brief",
+      "boundaries": [
+        "no internet/fabricated external data",
+        "no execution/commitment; human approval for major decisions"
+      ],
+      "status": "PENDING_FOUNDER_APPROVAL"
+    }
+  ],
+  "eight_department_mapping_proposal": [
+    {
+      "department_id": "strategy",
+      "department_name": "战略与管理部",
+      "responsibility_subject": {
+        "slug": "ai-general-manager",
+        "name": "AI总经理",
+        "agent_type": "executive",
+        "status": "FOUNDER_CONFIRMED_IDENTITY_ONLY"
+      },
+      "professional_executor": {
+        "slugs": [
+          "specialist-strategy"
+        ],
+        "status": "NEW_ROLE_PENDING_APPROVAL"
+      },
+      "responsibility_boundary": "Management coordination/task reception/summary only; not domain execution; no external decisions",
+      "planning_and_assignment": "Manager plan assigns to mapped responsibility subject AI GM (requires routing/permission approval); specialist-strategy executes",
+      "capability_gap": "No qualified strategy professional executor",
+      "required_new_roles_or_permission_change": "New specialist-strategy; narrow responsibility routing/permission change",
+      "budget_architecture_test_impact": "New model calls only when executed; 1 schema; routing/permission code change; tests update; no DB schema"
+    },
+    {
+      "department_id": "market_research",
+      "department_name": "市场研究部",
+      "responsibility_subject": {
+        "slug": "head-market-research",
+        "name": "市场研究部主管",
+        "agent_type": "department_head",
+        "status": "FOUNDER_CONFIRMED_IDENTITY_ONLY"
+      },
+      "professional_executor": {
+        "slugs": [
+          "specialist-market-research"
+        ],
+        "status": "EXISTING"
+      },
+      "responsibility_boundary": "Existing department management; existing market research specialist executes",
+      "planning_and_assignment": "Existing manager plan to local head; specialist executes; unchanged",
+      "capability_gap": "None",
+      "required_new_roles_or_permission_change": "None",
+      "budget_architecture_test_impact": "No new role/permission; baseline count tests may need update if catalog changes; targeted regression only"
+    },
+    {
+      "department_id": "content_marketing",
+      "department_name": "内容营销部",
+      "responsibility_subject": {
+        "slug": "head-content-marketing",
+        "name": "内容营销部主管",
+        "agent_type": "department_head",
+        "status": "FOUNDER_CONFIRMED_IDENTITY_ONLY"
+      },
+      "professional_executor": {
+        "slugs": [
+          "specialist-content-planning",
+          "specialist-copywriting",
+          "specialist-image-video"
+        ],
+        "status": "EXISTING"
+      },
+      "responsibility_boundary": "Existing department management; existing specialists execute; no auto publish",
+      "planning_and_assignment": "Existing manager plan to local head; choose specialist per task; unchanged",
+      "capability_gap": "None",
+      "required_new_roles_or_permission_change": "None",
+      "budget_architecture_test_impact": "No new role/permission; S3 WF01-WF04 not reopened; targeted regression only"
+    },
+    {
+      "department_id": "sales_customer_service",
+      "department_name": "销售与客服部",
+      "responsibility_subject": {
+        "slug": "ai-general-manager",
+        "name": "AI总经理",
+        "agent_type": "executive",
+        "status": "PROPOSED_INTERIM_PENDING_FOUNDER_CONFIRMATION"
+      },
+      "professional_executor": {
+        "slugs": [
+          "specialist-sales-customer-service"
+        ],
+        "status": "NEW_ROLE_PENDING_APPROVAL"
+      },
+      "responsibility_boundary": "AI GM manages/coordinates only; specialist drafts sales/customer-service playbook; no customer contact/pricing promises/personal data/CRM writes",
+      "planning_and_assignment": "Manager plan assigns to AI GM (proposed mapped responsibility) after narrow permission/routing approval; new specialist executes",
+      "capability_gap": "No sales/customer-service professional execution; copywriter cannot be equated to domain executor",
+      "required_new_roles_or_permission_change": "New specialist; AI GM management identity confirmation; narrow routing/permission change",
+      "budget_architecture_test_impact": "New model calls when executed; one new schema; routing/permission code change; new/updated tests; no DB schema"
+    },
+    {
+      "department_id": "product_rd",
+      "department_name": "产品研发部",
+      "responsibility_subject": {
+        "slug": "ai-general-manager",
+        "name": "AI总经理",
+        "agent_type": "executive",
+        "status": "PROPOSED_INTERIM_PENDING_FOUNDER_CONFIRMATION"
+      },
+      "professional_executor": {
+        "slugs": [
+          "specialist-product-planning"
+        ],
+        "status": "NEW_ROLE_PENDING_APPROVAL"
+      },
+      "responsibility_boundary": "AI GM manages/coordinates only; specialist drafts product requirements/acceptance; no actual development/deployment/procurement",
+      "planning_and_assignment": "Manager plan assigns to AI GM (proposed mapped responsibility) after narrow permission/routing approval; new specialist executes",
+      "capability_gap": "No product planning/requirements execution; tech planning not product R&D",
+      "required_new_roles_or_permission_change": "New specialist; AI GM management identity confirmation; narrow routing/permission change",
+      "budget_architecture_test_impact": "New model calls when executed; one new schema; routing/permission code change; new/updated tests; no DB schema"
+    },
+    {
+      "department_id": "operations",
+      "department_name": "运营管理部",
+      "responsibility_subject": {
+        "slug": "ai-general-manager",
+        "name": "AI总经理",
+        "agent_type": "executive",
+        "status": "PROPOSED_INTERIM_PENDING_FOUNDER_CONFIRMATION"
+      },
+      "professional_executor": {
+        "slugs": [
+          "specialist-operations-management"
+        ],
+        "status": "NEW_ROLE_PENDING_APPROVAL"
+      },
+      "responsibility_boundary": "AI GM manages/coordinates only; specialist drafts SOP/monitoring; no actual operation/external system change",
+      "planning_and_assignment": "Manager plan assigns to AI GM (proposed mapped responsibility) after narrow permission/routing approval; new specialist executes",
+      "capability_gap": "No operations management execution; automation design not operations management",
+      "required_new_roles_or_permission_change": "New specialist; AI GM management identity confirmation; narrow routing/permission change",
+      "budget_architecture_test_impact": "New model calls when executed; one new schema; routing/permission code change; new/updated tests; no DB schema"
+    },
+    {
+      "department_id": "finance",
+      "department_name": "财务分析部",
+      "responsibility_subject": {
+        "slug": "ai-general-manager",
+        "name": "AI总经理",
+        "agent_type": "executive",
+        "status": "PROPOSED_INTERIM_PENDING_FOUNDER_CONFIRMATION"
+      },
+      "professional_executor": {
+        "slugs": [
+          "specialist-finance-analysis"
+        ],
+        "status": "NEW_ROLE_PENDING_APPROVAL"
+      },
+      "responsibility_boundary": "AI GM manages/coordinates only; specialist drafts finance analysis; no actual financial transactions/contracts; assumptions required",
+      "planning_and_assignment": "Manager plan assigns to AI GM (proposed mapped responsibility) after narrow permission/routing approval; new specialist executes",
+      "capability_gap": "No finance analysis execution; AI GM budget tracking not finance analysis",
+      "required_new_roles_or_permission_change": "New specialist; AI GM management identity confirmation; narrow routing/permission change",
+      "budget_architecture_test_impact": "New model calls when executed; one new schema; routing/permission code change; new/updated tests; no DB schema"
+    },
+    {
+      "department_id": "hr_admin",
+      "department_name": "行政人事部",
+      "responsibility_subject": {
+        "slug": "ai-general-manager",
+        "name": "AI总经理",
+        "agent_type": "executive",
+        "status": "PROPOSED_INTERIM_PENDING_FOUNDER_CONFIRMATION"
+      },
+      "professional_executor": {
+        "slugs": [
+          "specialist-hr-admin"
+        ],
+        "status": "NEW_ROLE_PENDING_APPROVAL"
+      },
+      "responsibility_boundary": "AI GM manages/coordinates only; specialist drafts HR/admin plan; no personal data/hiring/firing/legal decisions",
+      "planning_and_assignment": "Manager plan assigns to AI GM (proposed mapped responsibility) after narrow permission/routing approval; new specialist executes",
+      "capability_gap": "No HR/admin professional execution",
+      "required_new_roles_or_permission_change": "New specialist; AI GM management identity confirmation; narrow routing/permission change",
+      "budget_architecture_test_impact": "New model calls when executed; one new schema; routing/permission code change; new/updated tests; no DB schema"
+    }
+  ],
+  "mapping_status_summary": {
+    "responsibility_subjects_confirmed": [
+      "strategy",
+      "market_research",
+      "content_marketing"
+    ],
+    "responsibility_subjects_proposed_pending": [
+      "sales_customer_service",
+      "product_rd",
+      "operations",
+      "finance",
+      "hr_admin"
+    ],
+    "professional_executors_existing": [
+      "market_research",
+      "content_marketing"
+    ],
+    "professional_executors_new_pending": [
+      "strategy",
+      "sales_customer_service",
+      "product_rd",
+      "operations",
+      "finance",
+      "hr_admin"
+    ],
+    "proposed_new_role_count": 6,
+    "proposed_new_head_count_recommended": 0,
+    "suggested_mapping_not_confirmed": true
+  },
+  "proposed_new_specialist_roles": [
+    {
+      "slug": "specialist-strategy",
+      "name": "战略规划智能体",
+      "department": "strategy",
+      "output_type": "strategy_brief",
+      "primary_capability": "strategy options, tradeoffs, recommendation, KPIs, risks, validation",
+      "permissions": "existing specialist permissions only; no external tools/writes/approval/publish",
+      "status": "PENDING"
+    },
+    {
+      "slug": "specialist-sales-customer-service",
+      "name": "销售与客服智能体",
+      "department": "sales_customer_service",
+      "output_type": "sales_service_playbook",
+      "primary_capability": "sales/customer-service scenarios, process and script framework, objections/escalation, metrics",
+      "permissions": "existing specialist permissions only; no customer contact/pricing promises/CRM/personal data",
+      "status": "PENDING"
+    },
+    {
+      "slug": "specialist-product-planning",
+      "name": "产品规划智能体",
+      "department": "product_rd",
+      "output_type": "product_requirement_brief",
+      "primary_capability": "problem, users, scope/non-scope, requirements, acceptance criteria, dependencies, validation",
+      "permissions": "existing specialist permissions only; no code/deployment/procurement",
+      "status": "PENDING"
+    },
+    {
+      "slug": "specialist-operations-management",
+      "name": "运营管理智能体",
+      "department": "operations",
+      "output_type": "operations_plan",
+      "primary_capability": "process/SOP, roles, capacity assumptions, metrics, risks, approvals",
+      "permissions": "existing specialist permissions only; no actual operation/external system writes",
+      "status": "PENDING"
+    },
+    {
+      "slug": "specialist-finance-analysis",
+      "name": "财务分析智能体",
+      "department": "finance",
+      "output_type": "finance_analysis",
+      "primary_capability": "assumptions, cost/revenue breakdown, scenarios, sensitivities, risks, approval items",
+      "permissions": "existing specialist permissions only; no payments/accounting/contracts; no fabricated actuals",
+      "status": "PENDING"
+    },
+    {
+      "slug": "specialist-hr-admin",
+      "name": "行政人事智能体",
+      "department": "hr_admin",
+      "output_type": "hr_admin_plan",
+      "primary_capability": "role profiles, onboarding/admin process, policy considerations, risks, approvals",
+      "permissions": "existing specialist permissions only; no personal data/hiring/firing/legal decisions",
+      "status": "PENDING"
+    }
+  ],
+  "runtime_gaps": {
+    "manager_planning_requirement": "department must have a local department_head and be in TASK_EXECUTOR_DEPARTMENT_CODES",
+    "professional_run_requirement": "task assigned agent must belong to task department and type in {department_head, specialist, reviewer}; specialist agent must belong to task department",
+    "task_executor_department_codes": "derived from specialist definitions with is_task_executor",
+    "ai_general_manager_type": "executive; currently excluded as manager-plan assignee and professional-run responsible agent",
+    "generic_task_human_approval_api": "not present; quality pass only sets awaiting_approval; Approval model/status exists",
+    "manager_max_subtasks_default": 6,
+    "budget_defaults": {
+      "model_live_calls_enabled": false,
+      "model_task_budget_usd": "0.00",
+      "model_daily_budget_cny": "100.00"
+    }
+  },
+  "runtime_implementation_plan_summary": {
+    "responsibility_mapping_layer": "founder-confirmed immutable application-level mapping for 8 business departments; no new DB table/schema",
+    "manager_plan_change": "use mapping + existing technology_automation support; assign child tasks to mapped responsibility subjects",
+    "professional_guard_change": "narrow allowlist: only mapped responsibility subject for task department may pass assigned-agent check; all other rules preserved",
+    "orchestration": "S5 chain runner script using existing Task/Manager/Specialist APIs; no new external service; no reopening S3 accepted workflows",
+    "specialist_selection": "department-to-approved-specialist mapping; content_marketing retains three existing specialists",
+    "human_approval_boundary": "quality pass only to awaiting_approval; no auto-approve/publish; no generic task approval API currently; actual approval UI/API separate scope",
+    "real_task_plan": "8 business departments x 1 real task; real model outputs, success/failure, persistence/TaskLog, summary/quality, await approval; budget caps",
+    "test_impact": [
+      {
+        "path": "backend/tests/test_manager_api.py",
+        "function": "test_organization_seed_is_idempotent",
+        "current_assumption": "11 departments/11 agents/7 specialist slugs",
+        "needed_change": "recommended plan: 11 departments/17 agents/13 professional definitions; update assertions and add mapping/role assertions"
+      },
+      {
+        "path": "backend/tests/test_specialists_api.py",
+        "function": "test_specialist_catalog_seed_has_professional_roles",
+        "current_assumption": "len(items)==7 and existing kind set",
+        "needed_change": "13 definitions; add six kinds; update assertions"
+      },
+      {
+        "path": "backend/tests/test_manager_api.py",
+        "function": "test_invalid_plan_fails_without_children_and_retry_counts_toward_quota",
+        "current_assumption": "finance is invalid/unavailable department",
+        "needed_change": "finance will be available; use a non-executor department such as data_knowledge"
+      },
+      {
+        "path": "backend/tests/test_s5_organization_baseline.py",
+        "function": "test_default_seed_roster_is_complete_and_idempotent",
+        "current_assumption": "11 agents/6 specialist/1 reviewer/7 definitions",
+        "needed_change": "update for 17 agents/12 specialist/1 reviewer/13 definitions if recommended plan approved; rerun after changes"
+      },
+      {
+        "path": "backend/tests/test_manager_api.py",
+        "function": "test_plan_success_persists_subtasks_and_audit_usage",
+        "current_assumption": "all subtasks assigned to department_head (market/content payload)",
+        "needed_change": "existing payload remains heads; add S5 tests for AI GM mapped responsibility; do not generalize all departments to heads"
+      },
+      {
+        "path": "baseline tests (round 21 org 4/4, round 22 chain/permission 7/7)",
+        "function": "multiple",
+        "current_assumption": "current 11-agent/3-plan-routable baseline",
+        "needed_change": "retain as baseline; rerun/update after role/routing change; no rerun without related change"
+      }
+    ],
+    "implementation_stages": [
+      "0 founder confirmation and special approvals",
+      "1 schemas/catalog/seed",
+      "2 mapping and narrow route/permission changes",
+      "3 orchestration and deterministic tests",
+      "4 controlled real tasks",
+      "5 formal S5 test set/report/traceability/WBS/acceptance request; independent review and founder acceptance"
+    ],
+    "no_implementation_before_approval": true
+  },
+  "special_approval_requests": [
+    {
+      "approval_id": "APP-S5-NEW-SPECIALIST-ROLES-01",
+      "document": "docs/review/AIC001_S5_MAPPING_AND_RUNTIME_PROPOSAL_01_20270102/AIC001_S5_SPECIAL_APPROVAL_REQUEST_NEW_SPECIALIST_ROLES_20270102.md",
+      "status": "PENDING_FOUNDER_SPECIAL_APPROVAL",
+      "request": "approve 6 new specialist roles",
+      "not_granted": true
+    },
+    {
+      "approval_id": "APP-S5-RESPONSIBILITY-ROUTING-01",
+      "document": "docs/review/AIC001_S5_MAPPING_AND_RUNTIME_PROPOSAL_01_20270102/AIC001_S5_SPECIAL_APPROVAL_REQUEST_RESPONSIBILITY_ROUTING_20270102.md",
+      "status": "PENDING_FOUNDER_SPECIAL_APPROVAL",
+      "request": "approve narrow application-level responsibility routing/assignment permission change",
+      "not_granted": true
+    },
+    {
+      "approval_id": "CONFIRM-S5-MAPPING-01",
+      "document": "docs/review/AIC001_S5_MAPPING_AND_RUNTIME_PROPOSAL_01_20270102/AIC001_S5_EIGHT_DEPARTMENT_MAPPING_PROPOSAL_20270102.md",
+      "status": "PENDING_FOUNDER_CONFIRMATION",
+      "request": "confirm five-department responsibility subjects and the complete eight-department mapping (recommended AI GM interim management or alternative)"
+    }
+  ],
+  "affected_existing_tests": [
+    {
+      "path": "backend/tests/test_manager_api.py",
+      "function": "test_organization_seed_is_idempotent",
+      "current_assumption": "11 departments/11 agents/7 specialist slugs",
+      "needed_change": "recommended plan: 11 departments/17 agents/13 professional definitions; update assertions and add mapping/role assertions"
+    },
+    {
+      "path": "backend/tests/test_specialists_api.py",
+      "function": "test_specialist_catalog_seed_has_professional_roles",
+      "current_assumption": "len(items)==7 and existing kind set",
+      "needed_change": "13 definitions; add six kinds; update assertions"
+    },
+    {
+      "path": "backend/tests/test_manager_api.py",
+      "function": "test_invalid_plan_fails_without_children_and_retry_counts_toward_quota",
+      "current_assumption": "finance is invalid/unavailable department",
+      "needed_change": "finance will be available; use a non-executor department such as data_knowledge"
+    },
+    {
+      "path": "backend/tests/test_s5_organization_baseline.py",
+      "function": "test_default_seed_roster_is_complete_and_idempotent",
+      "current_assumption": "11 agents/6 specialist/1 reviewer/7 definitions",
+      "needed_change": "update for 17 agents/12 specialist/1 reviewer/13 definitions if recommended plan approved; rerun after changes"
+    },
+    {
+      "path": "backend/tests/test_manager_api.py",
+      "function": "test_plan_success_persists_subtasks_and_audit_usage",
+      "current_assumption": "all subtasks assigned to department_head (market/content payload)",
+      "needed_change": "existing payload remains heads; add S5 tests for AI GM mapped responsibility; do not generalize all departments to heads"
+    },
+    {
+      "path": "baseline tests (round 21 org 4/4, round 22 chain/permission 7/7)",
+      "function": "multiple",
+      "current_assumption": "current 11-agent/3-plan-routable baseline",
+      "needed_change": "retain as baseline; rerun/update after role/routing change; no rerun without related change"
+    }
+  ],
+  "budget_estimate": {
+    "new_paid_services": false,
+    "existing_provider": "DeepSeek (existing configuration; no key value recorded)",
+    "s3_empirical_call": {
+      "tokens": 1763,
+      "cost_usd": "0.001199"
+    },
+    "s5_primary_calls_estimate": "up to 8 departments x 4 calls = 32 primary calls; plus small failure/retry/permission margin",
+    "s5_cost_estimate_usd": "about 0.11 for 32 primary calls at conservative 5000 tokens/call and S3 empirical rate; actual ledger governs",
+    "proposed_task_cap_usd": "0.10",
+    "proposed_s5_test_daily_cap_cny": "10.00",
+    "normal_daily_cap_cny": "100.00",
+    "no_budget_expansion_claimed": true
+  },
+  "not_implemented": {
+    "new_roles_created": false,
+    "product_or_test_code_modified": false,
+    "organization_seed_modified": false,
+    "responsibility_mapping_implemented": false,
+    "routing_or_permission_changed": false,
+    "db_schema_or_permissions_changed": false,
+    "tests_run_this_round": false,
+    "real_model_calls": 0,
+    "database_queried": false,
+    "services_started_or_modified": false,
+    "wbs_modified": false,
+    "acceptance_status_changed": false,
+    "founder_acceptance_claimed": false
+  },
+  "risk_summary": [
+    "AI GM management span 6/8 business departments (recommended plan); alternative new heads or product_rd cross-center option",
+    "cross-department/executive assignment could weaken permission isolation unless narrow allowlist and negative tests",
+    "new domain specialist output quality/hallucination risk; strict schemas and human approval required",
+    "real model cost/latency/provider failure; caps and no fake success",
+    "existing tests/counts impacted; update and targeted regression after role/routing changes",
+    "no generic human approval API; S5 verifies waiting boundary only",
+    "S1 historical gate conditions; no confirmed S5 runtime/security/permission/data integrity defect identified; monitor and pause if affected"
+  ],
+  "technical_source_hashes": [
+    {
+      "path": "backend/src/ai_company/services/organization.py",
+      "sha256": "9e6ecd02be3f48d6ab36ca0d6b313f6bf210103e4c0355f5e27c195b88178249",
+      "bytes": 5168,
+      "role": "organization seed and existing agent roster"
+    },
+    {
+      "path": "backend/src/ai_company/services/specialist_catalog.py",
+      "sha256": "dc82e787aa45c71b0d0fdc8f1ae8e2d0a110d174788bea2ec7da08f9606605a9",
+      "bytes": 7134,
+      "role": "specialist definitions and TASK_EXECUTOR_DEPARTMENT_CODES"
+    },
+    {
+      "path": "backend/src/ai_company/services/manager.py",
+      "sha256": "d4aa9dd916f2ef0e43bf7e8623cc22a47c175d818232d6d871d9d423c7bcedc1",
+      "bytes": 37841,
+      "role": "manager plan available departments and child assignment"
+    },
+    {
+      "path": "backend/src/ai_company/services/professional.py",
+      "sha256": "b7d1d92471dfb8be6d3d25b0838c83c3d971c678b6b55dfb593725c0d0118459",
+      "bytes": 43914,
+      "role": "professional execution and assignment guards"
+    },
+    {
+      "path": "backend/src/ai_company/schemas/specialists.py",
+      "sha256": "a446e5775f56684477a900788ef4af7bfbdf74014fcbda6c99ad7780b8652c64",
+      "bytes": 14596,
+      "role": "strict specialist result schemas and quality/approval boundary"
+    },
+    {
+      "path": "backend/src/ai_company/schemas/manager.py",
+      "sha256": "11f20b03852bb3ea389dab6d3d6f8f22945b24a6501df49ba5b46e3ed0716030",
+      "bytes": 3795,
+      "role": "manager plan/summary schemas"
+    },
+    {
+      "path": "backend/src/ai_company/db/models.py",
+      "sha256": "bbb43c94ee18c293ef0d690d370cdb31c6560acbc005da0314980ecbeb4986e5",
+      "bytes": 73641,
+      "role": "Agent/Department/Task/Approval models"
+    },
+    {
+      "path": "backend/src/ai_company/config.py",
+      "sha256": "db122247892cac699cb947ac500d3b058440e386f2ada5f372a5473fbef7c95a",
+      "bytes": 5984,
+      "role": "budget and subtask limits"
+    },
+    {
+      "path": "backend/tests/test_manager_api.py",
+      "sha256": "e54dd2b806d7fb647c8390a337d57f3cfb6addd29aee2deb699d3940c6475aea",
+      "bytes": 23037,
+      "role": "existing seed/plan/guard tests"
+    },
+    {
+      "path": "backend/tests/test_specialists_api.py",
+      "sha256": "2bdf6d82ff38df89d970eeb32342d1dc909f8d614cc92ef5f3eeaac02746eb7c",
+      "bytes": 39131,
+      "role": "existing catalog/execution/quality tests"
+    },
+    {
+      "path": "backend/tests/test_s5_organization_baseline.py",
+      "sha256": "893170a682b10018683d870ac445142fb3e98162aa2d2e1a6f904500fc875835",
+      "bytes": 5945,
+      "role": "new S5 organization baseline test file"
+    }
+  ],
+  "documents": [
+    {
+      "path": "docs/review/AIC001_S5_MAPPING_AND_RUNTIME_PROPOSAL_01_20270102/AIC001_S5_FOUNDER_DECISION_AND_STATUS_RECORD_20270102.md",
+      "sha256": "63e5af974048da41545de638b1d19ed23f703259973a7ddf0fdb421d63ae1b55",
+      "bytes": 8124,
+      "role": "proposal document"
+    },
+    {
+      "path": "docs/review/AIC001_S5_MAPPING_AND_RUNTIME_PROPOSAL_01_20270102/AIC001_S5_FIVE_DEPARTMENT_CAPABILITY_ASSESSMENT_20270102.md",
+      "sha256": "0c8bb5da3c3fe5c9d1430f2e08411325a333648d9a769d8f6d4532eab787dd11",
+      "bytes": 13250,
+      "role": "proposal document"
+    },
+    {
+      "path": "docs/review/AIC001_S5_MAPPING_AND_RUNTIME_PROPOSAL_01_20270102/AIC001_S5_EIGHT_DEPARTMENT_MAPPING_PROPOSAL_20270102.md",
+      "sha256": "b2f3f6677bb72fe20e42084e4a1a438958fe312df707442c8eb0ade7e335a1d3",
+      "bytes": 11192,
+      "role": "proposal document"
+    },
+    {
+      "path": "docs/review/AIC001_S5_MAPPING_AND_RUNTIME_PROPOSAL_01_20270102/AIC001_S5_RUNTIME_IMPLEMENTATION_PLAN_20270102.md",
+      "sha256": "b4f42796a8fd3e78a7e90a20ffa6b2ce508e9a88867a22c35e39978cdf6b006e",
+      "bytes": 20992,
+      "role": "proposal document"
+    },
+    {
+      "path": "docs/review/AIC001_S5_MAPPING_AND_RUNTIME_PROPOSAL_01_20270102/AIC001_S5_SPECIAL_APPROVAL_REQUEST_NEW_SPECIALIST_ROLES_20270102.md",
+      "sha256": "5e63c646f8655976931e089cd07c5e922a2811c96f7b738b12d79ac6b2ea5000",
+      "bytes": 7109,
+      "role": "proposal document"
+    },
+    {
+      "path": "docs/review/AIC001_S5_MAPPING_AND_RUNTIME_PROPOSAL_01_20270102/AIC001_S5_SPECIAL_APPROVAL_REQUEST_RESPONSIBILITY_ROUTING_20270102.md",
+      "sha256": "765e075f0cd2e587036fcdc73bfc084f6d54a19ebd0cc30217f5c0d7f3942c06",
+      "bytes": 7720,
+      "role": "proposal document"
+    }
+  ],
+  "referenced_evidence": [
+    {
+      "path": "docs/review/AIC001_S5_W4_ORGANIZATION_BASELINE_TESTS_01_20270102/AIC001_S5_W4_ORGANIZATION_BASELINE_TEST_REPORT_20270102.md",
+      "sha256": "43ff193ba3ca425ddb34321d23494b9e351ad771fbb5353798514e1902b98d9a",
+      "bytes": 8699,
+      "role": "round-21 organization baseline report (4/4; reused, not rerun)"
+    },
+    {
+      "path": "docs/review/AIC001_S5_W4_ORGANIZATION_BASELINE_TESTS_01_20270102/AIC001_S5_W4_ORGANIZATION_BASELINE_TEST_EVIDENCE_20270102.json",
+      "sha256": "84f7ede722873fe9ef2ef79927f475202a10d062e140dd5c23e50edf68bf03d7",
+      "bytes": 10346,
+      "role": "round-21 organization baseline evidence"
+    },
+    {
+      "path": "docs/review/AIC001_S5_EXISTING_TASK_CHAIN_BASELINE_TESTS_01_20270102/AIC001_S5_EXISTING_TASK_CHAIN_BASELINE_TEST_REPORT_20270102.md",
+      "sha256": "3a371850b7d9797b3bcbdb66b9a473127a1950aa56d526c89ae689f9aa7dfc4b",
+      "bytes": 9504,
+      "role": "round-22 task-chain/permission baseline report (7/7; reused, not rerun)"
+    },
+    {
+      "path": "docs/review/AIC001_S5_EXISTING_TASK_CHAIN_BASELINE_TESTS_01_20270102/AIC001_S5_EXISTING_TASK_CHAIN_BASELINE_TEST_EVIDENCE_20270102.json",
+      "sha256": "e5e38ab8c3063360367a8754b9c09bd39734f38a87265c25130b4903c6a987e1",
+      "bytes": 12579,
+      "role": "round-22 chain/permission baseline evidence"
+    },
+    {
+      "path": "docs/review/AIC001_S5_W4_MAPPING_CHECK_TOOL_01_20270102/AIC001_S5_W4_MAPPING_CHECK_TOOL_README_20270102.md",
+      "sha256": "77eb2cd77635752855a502a74d7add1b1413d3acdffd647f01707a89d1ad5ad3",
+      "bytes": 5535,
+      "role": "round-19 offline mapping checker README"
+    },
+    {
+      "path": "docs/review/AIC001_S5_ENTRY_DECISION_REQUEST_01_20270102/AIC001_S5_ENTRY_AND_RESPONSIBILITY_MAPPING_DECISION_REQUEST_20270102.md",
+      "sha256": "428e0ce1f4eac69c07c8def686a4529326743eac5a6207f8c49c499baa7cd745",
+      "bytes": 10311,
+      "role": "prior S5 entry/mapping decision request (historical)"
+    },
+    {
+      "path": "docs/review/AIC001_S5_ENTRY_DECISION_REQUEST_01_20270102/AIC001_S5_EIGHT_DEPARTMENT_MAPPING_DRAFT_20270102.json",
+      "sha256": "7c8917c957a48df5b2a7b8098eea7d6f5e40ee6300fcb0ed15b067d93f5df746",
+      "bytes": 13700,
+      "role": "prior mapping draft (historical; 3 candidates/5 uncovered)"
+    },
+    {
+      "path": "docs/review/AIC001_S5_W4_READINESS_AND_TEST_DESIGN_01_20270102/AIC001_S5_W4_READINESS_AND_TEST_DESIGN_20270102.md",
+      "sha256": "a0bee959ef732c6fa828904844bb14a29d8f36f49cdc90aefe4b49c5e1259304",
+      "bytes": 11802,
+      "role": "prior S5 readiness/test design"
+    },
+    {
+      "path": "docs/review/AIC001_S5_W4_READINESS_AND_TEST_DESIGN_01_20270102/AIC001_S5_W4_TEST_MATRIX_DRAFT_20270102.json",
+      "sha256": "e6816b8173ba03a3190be9fe0983a1418640c041aac4c6b485e04ce724c0009b",
+      "bytes": 14680,
+      "role": "prior S5 test matrix draft"
+    },
+    {
+      "path": "docs/review/AIC001_S3_FORMAL_ACCEPTANCE_AND_S5_ENTRY_01_20270102/AIC001_S3_FORMAL_ACCEPTANCE_AND_S5_ENTRY_RECORD_20270102.md",
+      "sha256": "f83c6dde9bd3a4d8137201a47ea0a89917e171ba8e0193829843c88c23dcfbb3",
+      "bytes": 13093,
+      "role": "S3 formal acceptance and S5 entry record"
+    },
+    {
+      "path": "docs/review/AIC001_FINAL_PLANNING_02_REMEDIATION_01_20261231/AIC001_FINAL_UNIFIED_WBS.json",
+      "sha256": "a90717cd8c9f266c645518fa306aeb1500b197e4379e31e78df4478430e7a4ab",
+      "bytes": 164733,
+      "role": "R4 WBS baseline (unmodified)"
+    },
+    {
+      "path": "docs/review/AIC001_FINAL_PLANNING_02_REMEDIATION_01_20261231/AIC001_ACCEPTANCE_CRITERIA.md",
+      "sha256": "2029d34780488f5f315eff7a7270234ec575ff39891a22a3e951d8b0f45e6a0e",
+      "bytes": 29661,
+      "role": "S5 acceptance criteria"
+    },
+    {
+      "path": "docs/review/AIC001_S0_S1_S2_EVIDENCE_PREPARATION_20270101/AIC001_S1_OLD_V1_STAGES_1_4_MAPPING_EVIDENCE_20270101.md",
+      "sha256": "f3bec497aa62c6f4f96e4d99c46b5fc156c6a48e31dd26cb8e81d67a016a7bf9",
+      "bytes": 14721,
+      "role": "S1 mapping evidence (for D-S5-01 impact review)"
+    },
+    {
+      "path": "docs/review/AIC001_S0_S1_S2_EVIDENCE_PREPARATION_20270101/AIC001_S0_S1_S2_EVIDENCE_PREPARATION_REPORT_20270101.md",
+      "sha256": "cf2b63dec4fad29117eca497f5c216d40f863383d822fedf6758d66e4096a35a",
+      "bytes": 8200,
+      "role": "S0/S1/S2 evidence preparation report"
+    }
+  ],
+  "collected_at_utc": "2027-01-02T02:59:33+00:00"
+}
