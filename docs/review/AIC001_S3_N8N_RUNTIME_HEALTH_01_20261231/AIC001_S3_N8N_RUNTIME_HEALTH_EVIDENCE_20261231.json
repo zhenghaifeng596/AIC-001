@@ -1,0 +1,525 @@
+{
+  "report_id": "AIC001-S3-N8N-RUNTIME-HEALTH-01-20261231",
+  "date": "2026-12-31",
+  "timezone": "Asia/Shanghai",
+  "stage": "S3 / WBS S3-W2 (partial technical increment, not stage acceptance)",
+  "status": "S3_N8N_MINIMAL_RUNTIME_HEALTH_VERIFIED — S3_NOT_ACCEPTED",
+  "scope": {
+    "workflow_name": "AIC-001 WF10 Runtime Health Report",
+    "workflow_id_in_isolated_test_instance": "1ZPFo8NWELY8Q8CL",
+    "workflow_template": "workflows/n8n/WF10_RUNTIME_HEALTH_REPORT.json",
+    "workflow_template_sha256": "b65f027445f72b006fdf3454a54bb5cd3fb129dc761fc28796e5c5e098d4f1df",
+    "workflow_published": true,
+    "webhook_method": "GET",
+    "webhook_path": "/webhook/aic001-wf10-health",
+    "api_target": "http://127.0.0.1:8000/api/v1/health",
+    "read_only_health_only": true,
+    "isolated_n8n_runtime": "/tmp/aic001-n8n-runtime",
+    "isolated_n8n_user_folder": "/tmp/aic001-n8n-run/user",
+    "n8n_bind": "127.0.0.1:5678",
+    "n8n_bind_scope": "loopback only; no public exposure",
+    "n8n_version": "2.50.22",
+    "node_version": "v26.15.1",
+    "npm_version": "11.21.3",
+    "install_mode": "isolated /tmp runtime; npm install --ignore-scripts + local sqlite3 rebuild",
+    "optional_kafka_native_built": false,
+    "optional_kafka_note": "Unrelated optional Kafka native build attempted GitHub download and timed out; WF10 does not use Kafka. Core n8n CLI/JS Task Runner/SQLite ran successfully.",
+    "project_database_used": false,
+    "project_database_operation": "none; workflow called only GET /api/v1/health (health endpoint performs its normal read-only DB check)"
+  },
+  "workflow": {
+    "nodes": [
+      "Webhook - WF10 trigger",
+      "HTTP - AIC-001 API health",
+      "Code - build WF10 report"
+    ],
+    "connections": {
+      "Webhook - WF10 trigger": {
+        "main": [
+          [
+            {
+              "node": "HTTP - AIC-001 API health",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "HTTP - AIC-001 API health": {
+        "main": [
+          [
+            {
+              "node": "Code - build WF10 report",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    },
+    "http_node_retry": {
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 500
+    },
+    "webhook_auth": "none; local-only test, not production-ready",
+    "published_export_json": "docs/review/AIC001_S3_N8N_RUNTIME_HEALTH_01_20261231/AIC001_S3_N8N_WF10_PUBLISHED_EXPORT_20261231.json",
+    "published_export_sha256": "cdbc71a2c4a2487d496d40045dd1643951d7a21f3b589d9248fb2618acf124e5"
+  },
+  "n8n_health": {
+    "url": "http://127.0.0.1:5678/healthz",
+    "http_status": 200,
+    "body": {
+      "status": "ok"
+    }
+  },
+  "check_script": {
+    "path": "scripts/check_n8n_runtime_health.py",
+    "sha256": "1056c6f9b145636db48e1ab47bc746b772847bc6f6759d2e415e3259cebb619d",
+    "result": {
+      "n8n_base": "http://127.0.0.1:5678",
+      "webhook_url": "http://127.0.0.1:5678/webhook/aic001-wf10-health",
+      "api_url": "http://127.0.0.1:8000/api/v1/health",
+      "n8n_health_http_status": 200,
+      "n8n_health": {
+        "status": "ok"
+      },
+      "webhook_http_status": 200,
+      "wf10_report": {
+        "workflow_code": "WF10",
+        "workflow_variant": "runtime_health_minimal_v1",
+        "checked_at": "2026-12-31T07:37:03.528Z",
+        "service": "AI-COMPANY",
+        "api_version": "0.1.0",
+        "environment": "production",
+        "api_status": "ok",
+        "database_status": "ok",
+        "healthy": true,
+        "result": "ok"
+      },
+      "direct_api_health": {
+        "status": "ok",
+        "service": "AI-COMPANY",
+        "version": "0.1.0",
+        "environment": "production",
+        "database": "ok"
+      },
+      "passed": true
+    },
+    "first_attempt": {
+      "passed": false,
+      "error": "WF10 field version differs from direct API read",
+      "classification": "test-harness field-name bug: report field is api_version; corrected to compare it with API version; no workflow/API change required",
+      "workflow_execution_id_for_this_attempt": 4
+    }
+  },
+  "executions": [
+    {
+      "execution_id": 1,
+      "workflow_id": "1ZPFo8NWELY8Q8CL",
+      "status": "success",
+      "mode": "webhook",
+      "startedAt": "2026-12-31 07:34:51.099",
+      "stoppedAt": "2026-12-31 07:34:51.169",
+      "finished": true,
+      "lastNodeExecuted": "Code - build WF10 report",
+      "nodeOrder": [
+        "Webhook - WF10 trigger",
+        "HTTP - AIC-001 API health",
+        "Code - build WF10 report"
+      ],
+      "nodes": {
+        "Webhook - WF10 trigger": [
+          {
+            "executionStatus": "success",
+            "executionTime": 0,
+            "output": {
+              "headers": {
+                "host": "127.0.0.1:5678",
+                "user-agent": "curl/8.7.1",
+                "accept": "*/*"
+              },
+              "params": {},
+              "query": {},
+              "body": {},
+              "webhookUrl": "http://127.0.0.1:5678/webhook/aic001-wf10-health",
+              "executionMode": "production"
+            }
+          }
+        ],
+        "HTTP - AIC-001 API health": [
+          {
+            "executionStatus": "success",
+            "executionTime": 42,
+            "output": {
+              "status": "ok",
+              "service": "AI-COMPANY",
+              "version": "0.1.0",
+              "environment": "production",
+              "database": "ok"
+            }
+          }
+        ],
+        "Code - build WF10 report": [
+          {
+            "executionStatus": "success",
+            "executionTime": 24,
+            "output": {
+              "workflow_code": "WF10",
+              "workflow_variant": "runtime_health_minimal_v1",
+              "checked_at": "2026-12-31T07:34:51.168Z",
+              "service": "AI-COMPANY",
+              "api_version": "0.1.0",
+              "environment": "production",
+              "api_status": "ok",
+              "database_status": "ok",
+              "healthy": true,
+              "result": "ok"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "execution_id": 2,
+      "workflow_id": "1ZPFo8NWELY8Q8CL",
+      "status": "success",
+      "mode": "webhook",
+      "startedAt": "2026-12-31 07:35:38.070",
+      "stoppedAt": "2026-12-31 07:35:38.104",
+      "finished": true,
+      "lastNodeExecuted": "Code - build WF10 report",
+      "nodeOrder": [
+        "Webhook - WF10 trigger",
+        "HTTP - AIC-001 API health",
+        "Code - build WF10 report"
+      ],
+      "nodes": {
+        "Webhook - WF10 trigger": [
+          {
+            "executionStatus": "success",
+            "executionTime": 0,
+            "output": {
+              "headers": {
+                "host": "127.0.0.1:5678",
+                "user-agent": "curl/8.7.1",
+                "accept": "*/*"
+              },
+              "params": {},
+              "query": {},
+              "body": {},
+              "webhookUrl": "http://127.0.0.1:5678/webhook/aic001-wf10-health",
+              "executionMode": "production"
+            }
+          }
+        ],
+        "HTTP - AIC-001 API health": [
+          {
+            "executionStatus": "success",
+            "executionTime": 14,
+            "output": {
+              "status": "ok",
+              "service": "AI-COMPANY",
+              "version": "0.1.0",
+              "environment": "production",
+              "database": "ok"
+            }
+          }
+        ],
+        "Code - build WF10 report": [
+          {
+            "executionStatus": "success",
+            "executionTime": 15,
+            "output": {
+              "workflow_code": "WF10",
+              "workflow_variant": "runtime_health_minimal_v1",
+              "checked_at": "2026-12-31T07:35:38.103Z",
+              "service": "AI-COMPANY",
+              "api_version": "0.1.0",
+              "environment": "production",
+              "api_status": "ok",
+              "database_status": "ok",
+              "healthy": true,
+              "result": "ok"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "execution_id": 3,
+      "workflow_id": "RCav2Z0cqTWwbx2Z",
+      "status": "error",
+      "mode": "webhook",
+      "startedAt": "2026-12-31 07:35:38.124",
+      "stoppedAt": "2026-12-31 07:35:38.652",
+      "finished": false,
+      "lastNodeExecuted": "HTTP - AIC-001 API health",
+      "nodeOrder": [
+        "Webhook - WF10 trigger",
+        "HTTP - AIC-001 API health"
+      ],
+      "nodes": {
+        "Webhook - WF10 trigger": [
+          {
+            "executionStatus": "success",
+            "executionTime": 0,
+            "output": {
+              "headers": {
+                "host": "127.0.0.1:5678",
+                "user-agent": "curl/8.7.1",
+                "accept": "*/*"
+              },
+              "params": {},
+              "query": {},
+              "body": {},
+              "webhookUrl": "http://127.0.0.1:5678/webhook/aic001-wf10-health-failure",
+              "executionMode": "production"
+            }
+          }
+        ],
+        "HTTP - AIC-001 API health": [
+          {
+            "executionStatus": "error",
+            "executionTime": 524,
+            "error": {
+              "name": "NodeApiError",
+              "description": "Not Found",
+              "httpCode": "404",
+              "message": "The resource you are requesting could not be found"
+            }
+          }
+        ]
+      },
+      "error": {
+        "name": "NodeApiError",
+        "description": "Not Found",
+        "httpCode": "404",
+        "message": "The resource you are requesting could not be found"
+      }
+    },
+    {
+      "execution_id": 4,
+      "workflow_id": "1ZPFo8NWELY8Q8CL",
+      "status": "success",
+      "mode": "webhook",
+      "startedAt": "2026-12-31 07:36:59.110",
+      "stoppedAt": "2026-12-31 07:36:59.141",
+      "finished": true,
+      "lastNodeExecuted": "Code - build WF10 report",
+      "nodeOrder": [
+        "Webhook - WF10 trigger",
+        "HTTP - AIC-001 API health",
+        "Code - build WF10 report"
+      ],
+      "nodes": {
+        "Webhook - WF10 trigger": [
+          {
+            "executionStatus": "success",
+            "executionTime": 0,
+            "output": {
+              "headers": {
+                "accept-encoding": "identity",
+                "host": "127.0.0.1:5678",
+                "accept": "application/json",
+                "user-agent": "aic001-s3-wf10-check/1.0",
+                "connection": "close"
+              },
+              "params": {},
+              "query": {},
+              "body": {},
+              "webhookUrl": "http://127.0.0.1:5678/webhook/aic001-wf10-health",
+              "executionMode": "production"
+            }
+          }
+        ],
+        "HTTP - AIC-001 API health": [
+          {
+            "executionStatus": "success",
+            "executionTime": 12,
+            "output": {
+              "status": "ok",
+              "service": "AI-COMPANY",
+              "version": "0.1.0",
+              "environment": "production",
+              "database": "ok"
+            }
+          }
+        ],
+        "Code - build WF10 report": [
+          {
+            "executionStatus": "success",
+            "executionTime": 15,
+            "output": {
+              "workflow_code": "WF10",
+              "workflow_variant": "runtime_health_minimal_v1",
+              "checked_at": "2026-12-31T07:36:59.140Z",
+              "service": "AI-COMPANY",
+              "api_version": "0.1.0",
+              "environment": "production",
+              "api_status": "ok",
+              "database_status": "ok",
+              "healthy": true,
+              "result": "ok"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "execution_id": 5,
+      "workflow_id": "1ZPFo8NWELY8Q8CL",
+      "status": "success",
+      "mode": "webhook",
+      "startedAt": "2026-12-31 07:37:03.519",
+      "stoppedAt": "2026-12-31 07:37:03.528",
+      "finished": true,
+      "lastNodeExecuted": "Code - build WF10 report",
+      "nodeOrder": [
+        "Webhook - WF10 trigger",
+        "HTTP - AIC-001 API health",
+        "Code - build WF10 report"
+      ],
+      "nodes": {
+        "Webhook - WF10 trigger": [
+          {
+            "executionStatus": "success",
+            "executionTime": 0,
+            "output": {
+              "headers": {
+                "accept-encoding": "identity",
+                "host": "127.0.0.1:5678",
+                "accept": "application/json",
+                "user-agent": "aic001-s3-wf10-check/1.0",
+                "connection": "close"
+              },
+              "params": {},
+              "query": {},
+              "body": {},
+              "webhookUrl": "http://127.0.0.1:5678/webhook/aic001-wf10-health",
+              "executionMode": "production"
+            }
+          }
+        ],
+        "HTTP - AIC-001 API health": [
+          {
+            "executionStatus": "success",
+            "executionTime": 6,
+            "output": {
+              "status": "ok",
+              "service": "AI-COMPANY",
+              "version": "0.1.0",
+              "environment": "production",
+              "database": "ok"
+            }
+          }
+        ],
+        "Code - build WF10 report": [
+          {
+            "executionStatus": "success",
+            "executionTime": 2,
+            "output": {
+              "workflow_code": "WF10",
+              "workflow_variant": "runtime_health_minimal_v1",
+              "checked_at": "2026-12-31T07:37:03.528Z",
+              "service": "AI-COMPANY",
+              "api_version": "0.1.0",
+              "environment": "production",
+              "api_status": "ok",
+              "database_status": "ok",
+              "healthy": true,
+              "result": "ok"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "success_verification": {
+    "representative_execution_id": 5,
+    "execution_status": "success",
+    "last_node": "Code - build WF10 report",
+    "node_statuses": {
+      "Webhook - WF10 trigger": [
+        "success"
+      ],
+      "HTTP - AIC-001 API health": [
+        "success"
+      ],
+      "Code - build WF10 report": [
+        "success"
+      ]
+    },
+    "webhook_http_status": 200,
+    "wf10_report": {
+      "workflow_code": "WF10",
+      "workflow_variant": "runtime_health_minimal_v1",
+      "checked_at": "2026-12-31T07:37:03.528Z",
+      "service": "AI-COMPANY",
+      "api_version": "0.1.0",
+      "environment": "production",
+      "api_status": "ok",
+      "database_status": "ok",
+      "healthy": true,
+      "result": "ok"
+    },
+    "direct_api_health": {
+      "status": "ok",
+      "service": "AI-COMPANY",
+      "version": "0.1.0",
+      "environment": "production",
+      "database": "ok"
+    },
+    "passed": true
+  },
+  "failure_verification": {
+    "temporary_workflow_name": "AIC-001 WF10 Runtime Health Report FAILURE TEST",
+    "temporary_workflow_id": "RCav2Z0cqTWwbx2Z",
+    "temporary_workflow_published_after_test": false,
+    "deliberate_target": "http://127.0.0.1:8000/api/v1/aic001-health-deliberate-404",
+    "webhook_http_status": 500,
+    "webhook_body": {
+      "message": "Error in workflow"
+    },
+    "execution_id": 3,
+    "execution_status": "error",
+    "failed_node": "HTTP - AIC-001 API health",
+    "error": {
+      "name": "NodeApiError",
+      "description": "Not Found",
+      "httpCode": "404",
+      "message": "The resource you are requesting could not be found"
+    },
+    "note": "Temporary failure workflow was unpublished after test; the published-at-end check returns only the main WF10 workflow."
+  },
+  "published_at_end": [
+    {
+      "id": "1ZPFo8NWELY8Q8CL",
+      "name": "AIC-001 WF10 Runtime Health Report",
+      "active": true
+    }
+  ],
+  "assertions": {
+    "n8n_version_executable": true,
+    "n8n_healthz_200": true,
+    "workflow_imported": true,
+    "workflow_published": true,
+    "successful_webhook_200": true,
+    "successful_n8n_execution": true,
+    "api_connection_observed": true,
+    "failure_returns_500": true,
+    "failure_execution_error": true,
+    "check_script_passed": true,
+    "temporary_failure_workflow_unpublished": true,
+    "api_called_read_only": true
+  },
+  "not_done_or_limits": [
+    "No full S3 acceptance: only one minimal WF10 runtime-health report workflow is implemented.",
+    "No Webhook authentication or rate limiting in this local-only slice.",
+    "No n8n service kept running after verification; no production/cloud deployment.",
+    "No changes to project backend code, database schema/data, migrations, permissions, roles, OAuth/HBA, services, budgets, or historical acceptance records.",
+    "No full n8n node ecosystem validation: optional Kafka native build was skipped due GitHub download timeout; only tested nodes are Webhook/HTTP Request/Code.",
+    "n8n 2.x npm package prints deprecation warning for v3; production deployment must use supported packaging/security review before S3 acceptance.",
+    "No stage S3 formal acceptance status change; no WBS/historical document update."
+  ]
+}

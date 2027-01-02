@@ -1,0 +1,68 @@
+{
+  "n8n_base": "http://127.0.0.1:5678",
+  "webhook_url": "http://127.0.0.1:5678/webhook/aic001-wf10-health-v2-auditable",
+  "api_url": "http://127.0.0.1:8000/api/v1/health",
+  "n8n_health_http_status": 200,
+  "n8n_health": {
+    "status": "ok"
+  },
+  "direct_api_health_http_status": 200,
+  "direct_api_health": {
+    "status": "ok",
+    "service": "AI-COMPANY",
+    "version": "0.1.0",
+    "environment": "production",
+    "database": "ok"
+  },
+  "auth_checks": {
+    "header_name": "X-AIC001-WF10-Token",
+    "no_auth": {
+      "http_status": 403,
+      "body": "Authorization data is wrong!"
+    },
+    "wrong_token": {
+      "http_status": 403,
+      "body": "Authorization data is wrong!"
+    },
+    "correct_token": {
+      "http_status": 200,
+      "wf10_report": {
+        "workflow_code": "WF10",
+        "workflow_variant": "runtime_health_authenticated_v2",
+        "workflow_revision": "v2.2-auditable",
+        "execution_id": "17",
+        "checked_at": "2026-12-31T07:55:02.255Z",
+        "service": "AI-COMPANY",
+        "api_version": "0.1.0",
+        "environment": "production",
+        "api_status": "ok",
+        "database_status": "ok",
+        "healthy": true,
+        "result": "ok"
+      },
+      "token_echoed_in_response": false
+    }
+  },
+  "failure_path": {
+    "webhook_url": "http://127.0.0.1:5678/webhook/aic001-wf10-health-v2-auditable-failure",
+    "no_auth_http_status": 403,
+    "correct_token_http_status": 503,
+    "failure_report": {
+      "workflow_code": "WF10",
+      "workflow_variant": "runtime_health_authenticated_v2",
+      "workflow_revision": "v2.2-auditable",
+      "execution_id": "18",
+      "checked_at": "2026-12-31T07:55:02.781Z",
+      "healthy": false,
+      "result": "error",
+      "error_name": "AxiosError",
+      "error_description": "404 - \"{\\\"detail\\\":\\\"Not Found\\\"}\"",
+      "error_http_code": 404,
+      "message": "AIC-001 health API check failed; no healthy report was produced."
+    },
+    "error_http_code_checked": true
+  },
+  "expected_workflow_revision": "v2.2-auditable",
+  "warnings": [],
+  "passed": true
+}

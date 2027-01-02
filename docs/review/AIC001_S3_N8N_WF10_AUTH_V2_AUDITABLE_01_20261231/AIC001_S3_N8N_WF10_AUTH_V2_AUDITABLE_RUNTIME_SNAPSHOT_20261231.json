@@ -1,0 +1,60 @@
+{
+  "captured_at_utc": "2026-12-31T07:55:12Z",
+  "os": "macOS arm64 local host (isolated test runtime)",
+  "node_version": "v26.15.1",
+  "npm_version": "11.21.3",
+  "n8n_version": "2.50.22",
+  "n8n_runtime_path": "/tmp/aic001-n8n-runtime",
+  "n8n_user_folder": "/tmp/aic001-n8n-run/user",
+  "n8n_listen_address": "127.0.0.1",
+  "n8n_port": 5678,
+  "execution_prune_env_override_present": false,
+  "execution_prune_default": "true",
+  "listeners": [
+    "COMMAND   PID         USER   FD   TYPE             DEVICE SIZE/OFF NODE NAME",
+    "node    84805 zhenghaifeng   17u  IPv4 0xac6eaa517ee5dedd      0t0  TCP 127.0.0.1:5678 (LISTEN)",
+    "node    84805 zhenghaifeng   20u  IPv4 0x344ceda9e82bb577      0t0  TCP 127.0.0.1:5679 (LISTEN)"
+  ],
+  "n8n_processes": [
+    "84805       01:19 n8n start"
+  ],
+  "n8n_healthz_http_status": 200,
+  "n8n_healthz": {
+    "status": "ok"
+  },
+  "api_health_http_status": 200,
+  "api_health": {
+    "status": "ok",
+    "service": "AI-COMPANY",
+    "version": "0.1.0",
+    "environment": "production",
+    "database": "ok"
+  },
+  "approval_scope_note": "Local loopback isolated S3 implementation/verification only; no production deployment.",
+  "runtime_config": {
+    "captured_at_utc": "2026-12-31T07:55:12Z (runtime process snapshot)",
+    "environment": {
+      "N8N_USER_FOLDER": "/tmp/aic001-n8n-run/user",
+      "N8N_ENCRYPTION_KEY": "<supplied to process from /tmp/aic001-n8n-run/encryption.key; value not recorded>",
+      "N8N_DIAGNOSTICS_ENABLED": "false",
+      "N8N_VERSION_NOTIFICATIONS_ENABLED": "false",
+      "N8N_TEMPLATES_ENABLED": "false",
+      "N8N_PUBLIC_API_ENABLED": "false",
+      "N8N_SECURE_COOKIE": "false",
+      "N8N_LISTEN_ADDRESS": "127.0.0.1",
+      "N8N_HOST": "127.0.0.1",
+      "N8N_PORT": "5678",
+      "N8N_PROTOCOL": "http",
+      "N8N_WEBHOOK_URL": "http://127.0.0.1:5678"
+    },
+    "execution_prune_env_override_present": false,
+    "execution_prune_default": "true",
+    "retention_settings": {
+      "workflow_success_save": "all",
+      "workflow_error_save": "all",
+      "manual_executions_save": true,
+      "execution_progress_save": false
+    },
+    "n8n_log_output": "default (process output; not a repository file)"
+  }
+}

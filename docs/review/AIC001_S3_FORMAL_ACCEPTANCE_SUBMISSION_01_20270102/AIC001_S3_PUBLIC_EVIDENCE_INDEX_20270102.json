@@ -1,0 +1,519 @@
+{
+  "schema_version": "aic001.s3.public_evidence_index/1.0",
+  "submission_id": "AIC001-S3-FORMAL-ACCEPTANCE-SUBMISSION-20270102",
+  "date": "2027-01-02",
+  "timezone": "Asia/Shanghai",
+  "project_id": "AIC-001",
+  "stage": "S3",
+  "status": "S3_FORMAL_ACCEPTANCE_SUBMISSION_PREPARED — PENDING CHATGPT INDEPENDENT REVIEW AND FOUNDER FINAL DECISION",
+  "formal_stage_acceptance_claimed": false,
+  "wbs_status": {
+    "S3": "PARTIALLY_IMPLEMENTED_NOT_ACCEPTED",
+    "S3-W2": "NOT_IMPLEMENTED",
+    "formally_accepted": false
+  },
+  "founder_s4_acceptance_record": "docs/review/AIC001_S4_FORMAL_ACCEPTANCE_AND_S3_ENTRY_01_20270102/AIC001_S4_FORMAL_ACCEPTANCE_AND_S3_ENTRY_RECORD_20270102.md",
+  "source_review_report": {
+    "path": "docs/review/AIC001_S3_FINAL_ACCEPTANCE_REVIEW_01_20261231/AIC001_S3_FINAL_ACCEPTANCE_REVIEW_REPORT_20261231.md",
+    "sha256": "397969a4034743a7966ba3e10c5f401bea94cc5c48179516846a531435c8f806"
+  },
+  "source_original_evidence_index": {
+    "path": "docs/review/AIC001_S3_FINAL_ACCEPTANCE_REVIEW_01_20261231/AIC001_S3_FINAL_ACCEPTANCE_EVIDENCE_INDEX_20261231.json",
+    "sha256": "469caf815cef9b2ee99e25f9d8de4d84f9b6d6a19b5d7e7d13a9abcda744f86d",
+    "original_index_entries": 40
+  },
+  "evidence_file_count": 42,
+  "public_copy_integrity": {
+    "byte_identical_to_original": 36,
+    "redacted_only_for_user_specific_local_paths": 6,
+    "total_redacted_path_occurrences": 14,
+    "redacted_files": [
+      "docs/governance/AIC-001_TARGETED_GAP_REMEDIATION_REGISTER_V1.0.md",
+      "docs/review/AIC001_S3_N8N_RUNTIME_HEALTH_01_20261231/AIC001_S3_N8N_RUNTIME_HEALTH_REPORT_20261231.md",
+      "workflows/n8n/README.md",
+      "workflows/n8n/README_AUTH_V2.md",
+      "workflows/n8n/README_AUTH_V2_AUDITABLE.md",
+      "workflows/n8n/README_AUTH_V2_HARDENED.md"
+    ],
+    "redaction_description": "User-specific local absolute paths replaced with <project-root> or <local-home> placeholders; no other content changed. Original local evidence files remain unmodified; original and public SHA256 values are both recorded.",
+    "original_files_unmodified_locally": true
+  },
+  "secret_scan": {
+    "scanned_public_files": 42,
+    "findings": 0,
+    "result": "PASS",
+    "note": "Secret scan was run on the 42 staged public copies; no email-like strings or user-specific local absolute paths remain in the public copies."
+  },
+  "excluded_or_deferred_from_candidate_scope": [
+    "S3-6 formal test-set completion, ChatGPT review and founder final acceptance (review requested by this submission)",
+    "S3-W2 remaining work; WBS S3-W2 remains NOT_IMPLEMENTED",
+    "persistent / supported n8n deployment, backup/restore, rate limiting, external log access management",
+    "WF01-WF09 and complete WF10 business runtime report",
+    "production/cloud deployment, paid resources, budget increases",
+    "cleanup/read of residual isolated n8n encryption.key/temp runtime data"
+  ],
+  "files": [
+    {
+      "path": "docs/governance/AIC-001_TARGETED_GAP_REMEDIATION_REGISTER_V1.0.md",
+      "role": "Governance gap register context (unchanged)",
+      "original_sha256": "9a936854d3359ddd3fb6a6ab79f52ceee7629f30955181acfbca139a179e7ddb",
+      "original_bytes": 116904,
+      "public_sha256": "e5cd76bed2b1537998c08e50ab4c974710756e5e3bcdcac293bb2832e7747c77",
+      "public_bytes": 116868,
+      "redacted": true,
+      "redaction_counts": {
+        "user_specific_project_absolute_path": 1,
+        "user_specific_home_absolute_path": 0
+      }
+    },
+    {
+      "path": "docs/review/AIC001_FINAL_PLANNING_02_REVISION_02_20261231/AIC001_FINAL_UNIFIED_WBS.json",
+      "role": "S3/S3-W2 scope, statuses, acceptance criteria and founder gate",
+      "original_sha256": "ed33382596ce109cb665eacf7ac6d58803869894181b12987f90f35a7de6d5fe",
+      "original_bytes": 110292,
+      "public_sha256": "ed33382596ce109cb665eacf7ac6d58803869894181b12987f90f35a7de6d5fe",
+      "public_bytes": 110292,
+      "redacted": false,
+      "redaction_counts": null
+    },
+    {
+      "path": "docs/review/AIC001_S2_FINAL_ACCEPTANCE_REVIEW_01_20261231/AIC001_S2_FINAL_ACCEPTANCE_REVIEW_REPORT_20261231.md",
+      "role": "S2 final acceptance review material; founder decision pending",
+      "original_sha256": "1b925046f398a40e480f002fa6f395bc3c3807fd99907fccb9c107d2cf6e44e4",
+      "original_bytes": 15006,
+      "public_sha256": "1b925046f398a40e480f002fa6f395bc3c3807fd99907fccb9c107d2cf6e44e4",
+      "public_bytes": 15006,
+      "redacted": false,
+      "redaction_counts": null
+    },
+    {
+      "path": "docs/review/AIC001_S3_FINAL_ACCEPTANCE_REVIEW_01_20261231/AIC001_S3_FINAL_ACCEPTANCE_EVIDENCE_INDEX_20261231.json",
+      "role": "s3_original_local_evidence_index_original_hashes",
+      "original_sha256": "469caf815cef9b2ee99e25f9d8de4d84f9b6d6a19b5d7e7d13a9abcda744f86d",
+      "original_bytes": 19216,
+      "public_sha256": "469caf815cef9b2ee99e25f9d8de4d84f9b6d6a19b5d7e7d13a9abcda744f86d",
+      "public_bytes": 19216,
+      "redacted": false,
+      "redaction_counts": null
+    },
+    {
+      "path": "docs/review/AIC001_S3_FINAL_ACCEPTANCE_REVIEW_01_20261231/AIC001_S3_FINAL_ACCEPTANCE_REVIEW_REPORT_20261231.md",
+      "role": "s3_final_acceptance_review_report",
+      "original_sha256": "397969a4034743a7966ba3e10c5f401bea94cc5c48179516846a531435c8f806",
+      "original_bytes": 13856,
+      "public_sha256": "397969a4034743a7966ba3e10c5f401bea94cc5c48179516846a531435c8f806",
+      "public_bytes": 13856,
+      "redacted": false,
+      "redaction_counts": null
+    },
+    {
+      "path": "docs/review/AIC001_S3_N8N_RUNTIME_HEALTH_01_20261231/AIC001_S3_N8N_RUNTIME_HEALTH_EVIDENCE_20261231.json",
+      "role": "V1 machine-readable evidence",
+      "original_sha256": "1756926948b1ba3166569b649b443ba0761fddb2c9e2f7942fa76a64485ec2af",
+      "original_bytes": 17067,
+      "public_sha256": "1756926948b1ba3166569b649b443ba0761fddb2c9e2f7942fa76a64485ec2af",
+      "public_bytes": 17067,
+      "redacted": false,
+      "redaction_counts": null
+    },
+    {
+      "path": "docs/review/AIC001_S3_N8N_RUNTIME_HEALTH_01_20261231/AIC001_S3_N8N_RUNTIME_HEALTH_REPORT_20261231.md",
+      "role": "V1: n8n installation/health/WF10 minimal success and failure evidence",
+      "original_sha256": "b06aaeec143c583d1acd2ad1e5ea0247fdd8f770e76a6afa08ae0270243847d2",
+      "original_bytes": 12194,
+      "public_sha256": "ee0ba278256d84c7a211b5c92cf76b1860fab56959c1a180f85676ea841a2afd",
+      "public_bytes": 12187,
+      "redacted": true,
+      "redaction_counts": {
+        "user_specific_project_absolute_path": 0,
+        "user_specific_home_absolute_path": 1
+      }
+    },
+    {
+      "path": "docs/review/AIC001_S3_N8N_RUNTIME_HEALTH_01_20261231/AIC001_S3_N8N_WF10_PUBLISHED_EXPORT_20261231.json",
+      "role": "V1 published workflow export",
+      "original_sha256": "cdbc71a2c4a2487d496d40045dd1643951d7a21f3b589d9248fb2618acf124e5",
+      "original_bytes": 2572,
+      "public_sha256": "cdbc71a2c4a2487d496d40045dd1643951d7a21f3b589d9248fb2618acf124e5",
+      "public_bytes": 2572,
+      "redacted": false,
+      "redaction_counts": null
+    },
+    {
+      "path": "docs/review/AIC001_S3_N8N_WF10_AUTH_V2_01_20261231/AIC001_S3_N8N_WF10_AUTH_V2_CHECK_RESULT_20261231.json",
+      "role": "V2 HTTP check result",
+      "original_sha256": "e868b90c8c25df3235c886809296445abe5a33a05a42efb70b66572c75e634d2",
+      "original_bytes": 1928,
+      "public_sha256": "e868b90c8c25df3235c886809296445abe5a33a05a42efb70b66572c75e634d2",
+      "public_bytes": 1928,
+      "redacted": false,
+      "redaction_counts": null
+    },
+    {
+      "path": "docs/review/AIC001_S3_N8N_WF10_AUTH_V2_01_20261231/AIC001_S3_N8N_WF10_AUTH_V2_EVIDENCE_20261231.json",
+      "role": "V2 machine-readable evidence",
+      "original_sha256": "77464c62bc7fee9752376d6732094b6d40da8af1f493846c92ed5fe65b369478",
+      "original_bytes": 14907,
+      "public_sha256": "77464c62bc7fee9752376d6732094b6d40da8af1f493846c92ed5fe65b369478",
+      "public_bytes": 14907,
+      "redacted": false,
+      "redaction_counts": null
+    },
+    {
+      "path": "docs/review/AIC001_S3_N8N_WF10_AUTH_V2_01_20261231/AIC001_S3_N8N_WF10_AUTH_V2_EXECUTIONS_SANITIZED_20261231.json",
+      "role": "V2 sanitized executions",
+      "original_sha256": "03766f350dd2406f77ec2b0d901eea1e17402aa03a3f01611c15d3b3916ad0a7",
+      "original_bytes": 10710,
+      "public_sha256": "03766f350dd2406f77ec2b0d901eea1e17402aa03a3f01611c15d3b3916ad0a7",
+      "public_bytes": 10710,
+      "redacted": false,
+      "redaction_counts": null
+    },
+    {
+      "path": "docs/review/AIC001_S3_N8N_WF10_AUTH_V2_01_20261231/AIC001_S3_N8N_WF10_AUTH_V2_PUBLISHED_EXPORT_20261231.json",
+      "role": "V2 published export",
+      "original_sha256": "96d60171cf49d4f8ff965a7c7c06c3d9eef00f73d579184f9d54593e99402684",
+      "original_bytes": 4307,
+      "public_sha256": "96d60171cf49d4f8ff965a7c7c06c3d9eef00f73d579184f9d54593e99402684",
+      "public_bytes": 4307,
+      "redacted": false,
+      "redaction_counts": null
+    },
+    {
+      "path": "docs/review/AIC001_S3_N8N_WF10_AUTH_V2_01_20261231/AIC001_S3_N8N_WF10_AUTH_V2_REPORT_20261231.md",
+      "role": "V2: authenticated webhook and explicit 503 branch",
+      "original_sha256": "328de36ad3417fefd87d837ad4bf1c357e3e6e6f1394120bbc1b2a4473d29e36",
+      "original_bytes": 14132,
+      "public_sha256": "328de36ad3417fefd87d837ad4bf1c357e3e6e6f1394120bbc1b2a4473d29e36",
+      "public_bytes": 14132,
+      "redacted": false,
+      "redaction_counts": null
+    },
+    {
+      "path": "docs/review/AIC001_S3_N8N_WF10_AUTH_V2_AUDITABLE_01_20261231/AIC001_S3_N8N_WF10_AUTH_V2_AUDITABLE_CHECK_RESULT_20261231.json",
+      "role": "V2.2 HTTP check result",
+      "original_sha256": "225426e00725e2639e22cfa21ed00fb8534a58f6ca69f846861247ff0d4c858b",
+      "original_bytes": 2094,
+      "public_sha256": "225426e00725e2639e22cfa21ed00fb8534a58f6ca69f846861247ff0d4c858b",
+      "public_bytes": 2094,
+      "redacted": false,
+      "redaction_counts": null
+    },
+    {
+      "path": "docs/review/AIC001_S3_N8N_WF10_AUTH_V2_AUDITABLE_01_20261231/AIC001_S3_N8N_WF10_AUTH_V2_AUDITABLE_EVIDENCE_20261231.json",
+      "role": "V2.2 machine-readable evidence",
+      "original_sha256": "1e0de7604865cadebc90c7261704c2c36f68724255de732acd40ad21d53eb9fc",
+      "original_bytes": 20799,
+      "public_sha256": "1e0de7604865cadebc90c7261704c2c36f68724255de732acd40ad21d53eb9fc",
+      "public_bytes": 20799,
+      "redacted": false,
+      "redaction_counts": null
+    },
+    {
+      "path": "docs/review/AIC001_S3_N8N_WF10_AUTH_V2_AUDITABLE_01_20261231/AIC001_S3_N8N_WF10_AUTH_V2_AUDITABLE_EXECUTIONS_SANITIZED_20261231.json",
+      "role": "V2.2 sanitized execution summaries 15-19",
+      "original_sha256": "ac8a74f987f05393267a5186193f5ebe0cf670ea94b820886abc8e347f8080f2",
+      "original_bytes": 14795,
+      "public_sha256": "ac8a74f987f05393267a5186193f5ebe0cf670ea94b820886abc8e347f8080f2",
+      "public_bytes": 14795,
+      "redacted": false,
+      "redaction_counts": null
+    },
+    {
+      "path": "docs/review/AIC001_S3_N8N_WF10_AUTH_V2_AUDITABLE_01_20261231/AIC001_S3_N8N_WF10_AUTH_V2_AUDITABLE_LOGGING_CHECKS_20261231.json",
+      "role": "V2.2 SQLite log checks",
+      "original_sha256": "00074a094a13a5bc55a3785411c0a120e5357d84e21700df230e2bfb1e1f6be1",
+      "original_bytes": 3820,
+      "public_sha256": "00074a094a13a5bc55a3785411c0a120e5357d84e21700df230e2bfb1e1f6be1",
+      "public_bytes": 3820,
+      "redacted": false,
+      "redaction_counts": null
+    },
+    {
+      "path": "docs/review/AIC001_S3_N8N_WF10_AUTH_V2_AUDITABLE_01_20261231/AIC001_S3_N8N_WF10_AUTH_V2_AUDITABLE_PUBLISHED_EXPORT_20261231.json",
+      "role": "V2.2 published export",
+      "original_sha256": "299ea52e71bff98feee99bd42e9854b10332b50de450f166a34c92d234172a3a",
+      "original_bytes": 4857,
+      "public_sha256": "299ea52e71bff98feee99bd42e9854b10332b50de450f166a34c92d234172a3a",
+      "public_bytes": 4857,
+      "redacted": false,
+      "redaction_counts": null
+    },
+    {
+      "path": "docs/review/AIC001_S3_N8N_WF10_AUTH_V2_AUDITABLE_01_20261231/AIC001_S3_N8N_WF10_AUTH_V2_AUDITABLE_REPORT_20261231.md",
+      "role": "V2.2: Webhook 2.3 auth-header hiding and restored execution logs",
+      "original_sha256": "b78fc35c7c71dd021827e6c328e0514a8cac309dc95f4b2df2af517c57453ff2",
+      "original_bytes": 13570,
+      "public_sha256": "b78fc35c7c71dd021827e6c328e0514a8cac309dc95f4b2df2af517c57453ff2",
+      "public_bytes": 13570,
+      "redacted": false,
+      "redaction_counts": null
+    },
+    {
+      "path": "docs/review/AIC001_S3_N8N_WF10_AUTH_V2_AUDITABLE_01_20261231/AIC001_S3_N8N_WF10_AUTH_V2_AUDITABLE_RUNTIME_SNAPSHOT_20261231.json",
+      "role": "V2.2 runtime/config snapshot",
+      "original_sha256": "cf457c2f930039cc6def8e0df4eb77266ccc641ddd4c0d2098981242d2dc2f57",
+      "original_bytes": 2210,
+      "public_sha256": "cf457c2f930039cc6def8e0df4eb77266ccc641ddd4c0d2098981242d2dc2f57",
+      "public_bytes": 2210,
+      "redacted": false,
+      "redaction_counts": null
+    },
+    {
+      "path": "docs/review/AIC001_S3_N8N_WF10_AUTH_V2_HARDENED_01_20261231/AIC001_S3_N8N_WF10_AUTH_V2_HARDENED_CHECK_RESULT_20261231.json",
+      "role": "V2.1 HTTP check result",
+      "original_sha256": "9b67f4f8d286fea1c8ecc5e5b0c1b2a4e059ab8c7b150e80c0f0039af7e4aaa7",
+      "original_bytes": 2031,
+      "public_sha256": "9b67f4f8d286fea1c8ecc5e5b0c1b2a4e059ab8c7b150e80c0f0039af7e4aaa7",
+      "public_bytes": 2031,
+      "redacted": false,
+      "redaction_counts": null
+    },
+    {
+      "path": "docs/review/AIC001_S3_N8N_WF10_AUTH_V2_HARDENED_01_20261231/AIC001_S3_N8N_WF10_AUTH_V2_HARDENED_EVIDENCE_20261231.json",
+      "role": "V2.1 machine-readable evidence",
+      "original_sha256": "e060959c3e33bcbd658e0feae8718dfda0e2cea53879460e6a60f612f941527a",
+      "original_bytes": 17070,
+      "public_sha256": "e060959c3e33bcbd658e0feae8718dfda0e2cea53879460e6a60f612f941527a",
+      "public_bytes": 17070,
+      "redacted": false,
+      "redaction_counts": null
+    },
+    {
+      "path": "docs/review/AIC001_S3_N8N_WF10_AUTH_V2_HARDENED_01_20261231/AIC001_S3_N8N_WF10_AUTH_V2_HARDENED_PUBLISHED_EXPORT_20261231.json",
+      "role": "V2.1 published export",
+      "original_sha256": "55f4a0f45ce64f89b897a88818132feff5987bbabace99dfdd8622a4de4a9752",
+      "original_bytes": 4752,
+      "public_sha256": "55f4a0f45ce64f89b897a88818132feff5987bbabace99dfdd8622a4de4a9752",
+      "public_bytes": 4752,
+      "redacted": false,
+      "redaction_counts": null
+    },
+    {
+      "path": "docs/review/AIC001_S3_N8N_WF10_AUTH_V2_HARDENED_01_20261231/AIC001_S3_N8N_WF10_AUTH_V2_HARDENED_REPORT_20261231.md",
+      "role": "V2.1: error_http_code fix and execution-retention hardening",
+      "original_sha256": "fd4a68b54f5d9d85e22f92dc5782a6dca714982fc2b55673c4c53d321f0e6698",
+      "original_bytes": 13516,
+      "public_sha256": "fd4a68b54f5d9d85e22f92dc5782a6dca714982fc2b55673c4c53d321f0e6698",
+      "public_bytes": 13516,
+      "redacted": false,
+      "redaction_counts": null
+    },
+    {
+      "path": "docs/review/AIC001_S3_N8N_WF10_AUTH_V2_HARDENED_01_20261231/AIC001_S3_N8N_WF10_AUTH_V2_HARDENED_RETENTION_OBSERVATION_20261231.json",
+      "role": "V2.1 retention observation",
+      "original_sha256": "bd022b95267d198e19bfc92a8551cc3a6633193c9c8b202bfa28a0519fc78653",
+      "original_bytes": 3821,
+      "public_sha256": "bd022b95267d198e19bfc92a8551cc3a6633193c9c8b202bfa28a0519fc78653",
+      "public_bytes": 3821,
+      "redacted": false,
+      "redaction_counts": null
+    },
+    {
+      "path": "scripts/check_n8n_execution_logging_v22.py",
+      "role": "V2.2 SQLite log verification",
+      "original_sha256": "f0592a5a2c1801f804ee08dc9e0c37580c76087f7dd61f643057f2bf10d4774c",
+      "original_bytes": 8751,
+      "public_sha256": "f0592a5a2c1801f804ee08dc9e0c37580c76087f7dd61f643057f2bf10d4774c",
+      "public_bytes": 8751,
+      "redacted": false,
+      "redaction_counts": null
+    },
+    {
+      "path": "scripts/check_n8n_execution_retention_v21.py",
+      "role": "V2.1 SQLite retention verification",
+      "original_sha256": "8c63d0eb5e101ee28d7a14e4b32409c0ea4db56884a8a5e3fecf87988fb7f34c",
+      "original_bytes": 6761,
+      "public_sha256": "8c63d0eb5e101ee28d7a14e4b32409c0ea4db56884a8a5e3fecf87988fb7f34c",
+      "public_bytes": 6761,
+      "redacted": false,
+      "redaction_counts": null
+    },
+    {
+      "path": "scripts/check_n8n_runtime_health.py",
+      "role": "V1 read-only health check script",
+      "original_sha256": "1056c6f9b145636db48e1ab47bc746b772847bc6f6759d2e415e3259cebb619d",
+      "original_bytes": 4628,
+      "public_sha256": "1056c6f9b145636db48e1ab47bc746b772847bc6f6759d2e415e3259cebb619d",
+      "public_bytes": 4628,
+      "redacted": false,
+      "redaction_counts": null
+    },
+    {
+      "path": "scripts/check_n8n_runtime_health_v2.py",
+      "role": "V2 HTTP check script",
+      "original_sha256": "51224880d6eadb2ff6ff617513c16b7c24d3689a04fb268f369dc05ba891be14",
+      "original_bytes": 10397,
+      "public_sha256": "51224880d6eadb2ff6ff617513c16b7c24d3689a04fb268f369dc05ba891be14",
+      "public_bytes": 10397,
+      "redacted": false,
+      "redaction_counts": null
+    },
+    {
+      "path": "scripts/check_n8n_runtime_health_v2_auditable.py",
+      "role": "V2.2 HTTP check script",
+      "original_sha256": "30694f7df0060e1b9a0c8e2faf7edd081fbd23627437074b90d94a75d3d5d0bf",
+      "original_bytes": 11773,
+      "public_sha256": "30694f7df0060e1b9a0c8e2faf7edd081fbd23627437074b90d94a75d3d5d0bf",
+      "public_bytes": 11773,
+      "redacted": false,
+      "redaction_counts": null
+    },
+    {
+      "path": "scripts/check_n8n_runtime_health_v2_hardened.py",
+      "role": "V2.1 HTTP check script",
+      "original_sha256": "11023a5fc7e9300130a482647663df63270ddf42f184e15f088dc2d0e7c2e76d",
+      "original_bytes": 11219,
+      "public_sha256": "11023a5fc7e9300130a482647663df63270ddf42f184e15f088dc2d0e7c2e76d",
+      "public_bytes": 11219,
+      "redacted": false,
+      "redaction_counts": null
+    },
+    {
+      "path": "workflows/n8n/README.md",
+      "role": "V1 runbook",
+      "original_sha256": "368edbc5b54168458218676ced7d3ec8f91be3087a7822b7f550da6e9052a510",
+      "original_bytes": 6229,
+      "public_sha256": "7f239a73143b5026b909856f67a73b7a5e7d084c2a84d6865b02a561d989862d",
+      "public_bytes": 6121,
+      "redacted": true,
+      "redaction_counts": {
+        "user_specific_project_absolute_path": 3,
+        "user_specific_home_absolute_path": 0
+      }
+    },
+    {
+      "path": "workflows/n8n/README_AUTH_V2.md",
+      "role": "V2 runbook",
+      "original_sha256": "34f74f201025040520d9c6a8a3399c02650996353e21f0eb6e83f24953cb51c1",
+      "original_bytes": 8922,
+      "public_sha256": "b721afbc3f97a3438050016f0400636a1b7fba1dd51b69c5baa38c9d92b8b300",
+      "public_bytes": 8850,
+      "redacted": true,
+      "redaction_counts": {
+        "user_specific_project_absolute_path": 2,
+        "user_specific_home_absolute_path": 0
+      }
+    },
+    {
+      "path": "workflows/n8n/README_AUTH_V2_AUDITABLE.md",
+      "role": "V2.2 runbook",
+      "original_sha256": "b1ddf63d24d69d28906faec2e953792394cb8974d807c8a17802241666d95721",
+      "original_bytes": 9009,
+      "public_sha256": "023ca366ca32683f599cbbe89c7addd44862b6cc2456780979a0c2bf9bbe2dfd",
+      "public_bytes": 8937,
+      "redacted": true,
+      "redaction_counts": {
+        "user_specific_project_absolute_path": 2,
+        "user_specific_home_absolute_path": 0
+      }
+    },
+    {
+      "path": "workflows/n8n/README_AUTH_V2_HARDENED.md",
+      "role": "V2.1 runbook",
+      "original_sha256": "8d87bd1dae7c97b637bd2b8b1bab41d35ac7fa58811af360a4d4412aca3124cc",
+      "original_bytes": 9112,
+      "public_sha256": "5a92c5edde27fb602a5bbafdae8b4802054f77327616e03c9fa5ee0e680bab6f",
+      "public_bytes": 8932,
+      "redacted": true,
+      "redaction_counts": {
+        "user_specific_project_absolute_path": 5,
+        "user_specific_home_absolute_path": 0
+      }
+    },
+    {
+      "path": "workflows/n8n/WF10_HEADER_AUTH.credential.example.json",
+      "role": "V2 credential example with placeholder",
+      "original_sha256": "420ba165da920801eb0d1d6842b15550ecc0ed9b62c02ad90f12831bfcba265e",
+      "original_bytes": 244,
+      "public_sha256": "420ba165da920801eb0d1d6842b15550ecc0ed9b62c02ad90f12831bfcba265e",
+      "public_bytes": 244,
+      "redacted": false,
+      "redaction_counts": null
+    },
+    {
+      "path": "workflows/n8n/WF10_RUNTIME_HEALTH_REPORT.json",
+      "role": "V1 minimal WF10 workflow",
+      "original_sha256": "b65f027445f72b006fdf3454a54bb5cd3fb129dc761fc28796e5c5e098d4f1df",
+      "original_bytes": 2394,
+      "public_sha256": "b65f027445f72b006fdf3454a54bb5cd3fb129dc761fc28796e5c5e098d4f1df",
+      "public_bytes": 2394,
+      "redacted": false,
+      "redaction_counts": null
+    },
+    {
+      "path": "workflows/n8n/WF10_RUNTIME_HEALTH_REPORT_SECURE_V2.json",
+      "role": "V2 workflow",
+      "original_sha256": "5638f93a4ad028c464c974d0c3abcad6edd4d9d1f1b60a5e719c3cb8e89b409b",
+      "original_bytes": 4895,
+      "public_sha256": "5638f93a4ad028c464c974d0c3abcad6edd4d9d1f1b60a5e719c3cb8e89b409b",
+      "public_bytes": 4895,
+      "redacted": false,
+      "redaction_counts": null
+    },
+    {
+      "path": "workflows/n8n/WF10_RUNTIME_HEALTH_REPORT_SECURE_V2_AUDITABLE.json",
+      "role": "V2.2 workflow",
+      "original_sha256": "a2a47fe6a92ec1e616e4a30c2e13f1ea1c63e77f7a534bcf7109667e825bcd53",
+      "original_bytes": 5492,
+      "public_sha256": "a2a47fe6a92ec1e616e4a30c2e13f1ea1c63e77f7a534bcf7109667e825bcd53",
+      "public_bytes": 5492,
+      "redacted": false,
+      "redaction_counts": null
+    },
+    {
+      "path": "workflows/n8n/WF10_RUNTIME_HEALTH_REPORT_SECURE_V2_HARDENED.json",
+      "role": "V2.1 workflow",
+      "original_sha256": "edffad5b9dfbd4a1a7fee7f5ad7dc3346eedfb7509c4f0b4f8fb991c3cad3439",
+      "original_bytes": 5387,
+      "public_sha256": "edffad5b9dfbd4a1a7fee7f5ad7dc3346eedfb7509c4f0b4f8fb991c3cad3439",
+      "public_bytes": 5387,
+      "redacted": false,
+      "redaction_counts": null
+    },
+    {
+      "path": "workflows/n8n/package.json",
+      "role": "Pinned n8n runtime declaration",
+      "original_sha256": "d3b0607f75a563fcd6dc9f6c1abbd5e71af2907de5345fc56f71367f4991bdee",
+      "original_bytes": 304,
+      "public_sha256": "d3b0607f75a563fcd6dc9f6c1abbd5e71af2907de5345fc56f71367f4991bdee",
+      "public_bytes": 304,
+      "redacted": false,
+      "redaction_counts": null
+    },
+    {
+      "path": "workflows/n8n/wf10_v21_execution_hardening.env.example",
+      "role": "V2.1 historical hardening env fragment",
+      "original_sha256": "0953a620500757a8ebbffaa08f7e67e304e4bb4c52b387cccfd98db0540ca51c",
+      "original_bytes": 793,
+      "public_sha256": "0953a620500757a8ebbffaa08f7e67e304e4bb4c52b387cccfd98db0540ca51c",
+      "public_bytes": 793,
+      "redacted": false,
+      "redaction_counts": null
+    }
+  ],
+  "submission_documents": [
+    {
+      "path": "docs/review/AIC001_S4_FORMAL_ACCEPTANCE_AND_S3_ENTRY_01_20270102/AIC001_S4_FORMAL_ACCEPTANCE_AND_S3_ENTRY_RECORD_20270102.md",
+      "bytes": 3479,
+      "sha256": "96db42309de6a830d4bb70e9fe2f3a610d20d790be737fdb1f0efe5b15a8dc74"
+    },
+    {
+      "path": "docs/review/AIC001_S4_FORMAL_ACCEPTANCE_AND_S3_ENTRY_01_20270102/AIC001_S4_FORMAL_ACCEPTANCE_AND_S3_ENTRY_EVIDENCE_20270102.json",
+      "bytes": 2381,
+      "sha256": "c1996cd6e49a01a3aa7862b5135d01a229b560ffe190eb5e8e3f9b8c1d749625"
+    },
+    {
+      "path": "docs/review/AIC001_S3_FORMAL_ACCEPTANCE_SUBMISSION_01_20270102/AIC001_S3_FORMAL_ACCEPTANCE_SUBMISSION_REPORT_20270102.md",
+      "bytes": 8569,
+      "sha256": "a22c85eac61c8f934855450226b22061e03fa61eb76be3e38170780261a8083d"
+    },
+    {
+      "path": "docs/review/AIC001_S3_FORMAL_ACCEPTANCE_SUBMISSION_01_20270102/AIC001_S3_FORMAL_ACCEPTANCE_REQUEST_20270102.md",
+      "bytes": 3203,
+      "sha256": "808b6b21789f4aceacfbd4445bd1221aefea7b17245b30abd6a106d1c232b147"
+    }
+  ],
+  "this_index_self_hashed": false,
+  "collected_at_utc": "2027-01-02T01:04:00+00:00"
+}

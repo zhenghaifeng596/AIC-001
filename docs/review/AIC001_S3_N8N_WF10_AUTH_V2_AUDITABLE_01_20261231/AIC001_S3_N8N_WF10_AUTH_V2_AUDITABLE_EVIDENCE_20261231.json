@@ -1,0 +1,513 @@
+{
+  "evidence_schema": "aic001-s3-wf10-auth-v2.2-auditable-evidence/1.0",
+  "report_id": "AIC001-S3-N8N-WF10-AUTH-V2-AUDITABLE-01-20261231",
+  "date": "2026-12-31",
+  "generated_at_utc": "2026-12-31T07:56:50Z",
+  "stage": "S3",
+  "status": "S3_N8N_AUTH_V2_AUDITABLE_VERIFIED — S3_NOT_ACCEPTED",
+  "formal_stage_acceptance": false,
+  "s3_wbs_status_unchanged": "PARTIALLY_IMPLEMENTED_NOT_ACCEPTED",
+  "authorization": {
+    "basis": "founder restoration of autonomous Harness development authority for subsequent stages, within existing safety boundaries",
+    "scope": "local isolated n8n S3 implementation/testing only",
+    "production_deployment": false,
+    "business_database_schema_or_data_changes": false,
+    "paid_services_or_budget": false,
+    "license_or_paid_feature_enabled": false,
+    "git_commit_or_staging": false,
+    "historical_evidence_or_wbs_changes": false,
+    "s2_formal_acceptance_changed": false
+  },
+  "runtime": {
+    "captured_at_utc": "2026-12-31T07:55:12Z",
+    "os": "macOS arm64 local host (isolated test runtime)",
+    "node_version": "v26.15.1",
+    "npm_version": "11.21.3",
+    "n8n_version": "2.50.22",
+    "n8n_runtime_path": "/tmp/aic001-n8n-runtime",
+    "n8n_user_folder": "/tmp/aic001-n8n-run/user",
+    "n8n_listen_address": "127.0.0.1",
+    "n8n_port": 5678,
+    "execution_prune_env_override_present": false,
+    "execution_prune_default": "true",
+    "listeners": [
+      "COMMAND   PID         USER   FD   TYPE             DEVICE SIZE/OFF NODE NAME",
+      "node    84805 zhenghaifeng   17u  IPv4 0xac6eaa517ee5dedd      0t0  TCP 127.0.0.1:5678 (LISTEN)",
+      "node    84805 zhenghaifeng   20u  IPv4 0x344ceda9e82bb577      0t0  TCP 127.0.0.1:5679 (LISTEN)"
+    ],
+    "n8n_processes": [
+      "84805       01:19 n8n start"
+    ],
+    "n8n_healthz_http_status": 200,
+    "n8n_healthz": {
+      "status": "ok"
+    },
+    "api_health_http_status": 200,
+    "api_health": {
+      "status": "ok",
+      "service": "AI-COMPANY",
+      "version": "0.1.0",
+      "environment": "production",
+      "database": "ok"
+    },
+    "approval_scope_note": "Local loopback isolated S3 implementation/verification only; no production deployment.",
+    "runtime_config": {
+      "captured_at_utc": "2026-12-31T07:55:12Z (runtime process snapshot)",
+      "environment": {
+        "N8N_USER_FOLDER": "/tmp/aic001-n8n-run/user",
+        "N8N_ENCRYPTION_KEY": "<supplied to process from /tmp/aic001-n8n-run/encryption.key; value not recorded>",
+        "N8N_DIAGNOSTICS_ENABLED": "false",
+        "N8N_VERSION_NOTIFICATIONS_ENABLED": "false",
+        "N8N_TEMPLATES_ENABLED": "false",
+        "N8N_PUBLIC_API_ENABLED": "false",
+        "N8N_SECURE_COOKIE": "false",
+        "N8N_LISTEN_ADDRESS": "127.0.0.1",
+        "N8N_HOST": "127.0.0.1",
+        "N8N_PORT": "5678",
+        "N8N_PROTOCOL": "http",
+        "N8N_WEBHOOK_URL": "http://127.0.0.1:5678"
+      },
+      "execution_prune_env_override_present": false,
+      "execution_prune_default": "true",
+      "retention_settings": {
+        "workflow_success_save": "all",
+        "workflow_error_save": "all",
+        "manual_executions_save": true,
+        "execution_progress_save": false
+      },
+      "n8n_log_output": "default (process output; not a repository file)"
+    }
+  },
+  "workflow": {
+    "id": "LfV5zOWsLdNG9tZl",
+    "name": "AIC-001 WF10 Runtime Health Report (Authenticated V2.2 Auditable)",
+    "active": true,
+    "versionId": "35cec0a7-d881-46cb-957b-b648f898e68e",
+    "entry_path": "/webhook/aic001-wf10-health-v2-auditable",
+    "auth_type": "httpHeaderAuth",
+    "auth_header_name": "X-AIC001-WF10-Token",
+    "credential_reference_only": {
+      "id": "wf10HeaderAuth01",
+      "name": "AIC001 WF10 Header Auth"
+    },
+    "webhook_node_type_version": 2.3,
+    "nodes": [
+      "Webhook - WF10 secure trigger",
+      "HTTP - AIC-001 health API",
+      "Code - build WF10 success report",
+      "Code - build WF10 failure report",
+      "Respond - WF10 success",
+      "Respond - WF10 failure"
+    ],
+    "node_count": 6,
+    "settings": {
+      "executionOrder": "v1",
+      "saveDataSuccessExecution": "all",
+      "saveDataErrorExecution": "all",
+      "saveManualExecutions": true,
+      "saveExecutionProgress": false
+    },
+    "response_variant": "runtime_health_authenticated_v2",
+    "response_revision": "v2.2-auditable",
+    "execution_id_in_report": true,
+    "error_http_code_implementation": "err.httpCode ?? err.status ?? null",
+    "template_file": "workflows/n8n/WF10_RUNTIME_HEALTH_REPORT_SECURE_V2_AUDITABLE.json",
+    "template_sha256": "a2a47fe6a92ec1e616e4a30c2e13f1ea1c63e77f7a534bcf7109667e825bcd53",
+    "supersedes": "V2.1 Hardened (files unchanged); V2.2 replaces the active entry"
+  },
+  "header_redaction_mechanism": {
+    "n8n_webhook_node_type_version": 2.3,
+    "native_behavior": "From Webhook node typeVersion 2.3, n8n hides request headers consumed by its built-in authentication in node output; observed marker **hidden**",
+    "custom_header_consumed_by_headerAuth": true,
+    "observed_in_webhook_output": true,
+    "observed_in_http_error_branch": true,
+    "license_feature_required": false,
+    "note": "This is distinct from the general workflow data-redaction feature; it is the native consumed-auth-header hiding behavior in Webhook node 2.3."
+  },
+  "test_matrix": [
+    {
+      "case": "n8n runtime health",
+      "request": "GET /healthz",
+      "expected_http_status": 200,
+      "observed_http_status": 200,
+      "passed": true
+    },
+    {
+      "case": "direct API health",
+      "request": "GET http://127.0.0.1:8000/api/v1/health",
+      "expected_http_status": 200,
+      "observed_http_status": 200,
+      "passed": true
+    },
+    {
+      "case": "V2.2 main entry without auth",
+      "request": "GET /webhook/aic001-wf10-health-v2-auditable",
+      "expected_http_status": 403,
+      "observed_http_status": 403,
+      "passed": true
+    },
+    {
+      "case": "V2.2 main entry with wrong token",
+      "request": "GET /webhook/aic001-wf10-health-v2-auditable",
+      "expected_http_status": 403,
+      "observed_http_status": 403,
+      "passed": true
+    },
+    {
+      "case": "V2.2 main entry with correct temporary token",
+      "request": "GET /webhook/aic001-wf10-health-v2-auditable",
+      "expected_http_status": 200,
+      "observed_http_status": 200,
+      "observed_execution_id": "17",
+      "observed_revision": "v2.2-auditable",
+      "observed_healthy": true,
+      "observed_result": "ok",
+      "passed": true
+    },
+    {
+      "case": "V2.2 temporary handled-failure entry without auth",
+      "request": "GET /webhook/aic001-wf10-health-v2-auditable-failure",
+      "expected_http_status": 403,
+      "observed_http_status": 403,
+      "passed": true
+    },
+    {
+      "case": "V2.2 temporary handled-failure entry with correct token and upstream 404",
+      "request": "GET /webhook/aic001-wf10-health-v2-auditable-failure",
+      "expected_http_status": 503,
+      "observed_http_status": 503,
+      "observed_execution_id": "18",
+      "observed_error_http_code": 404,
+      "observed_result": "error",
+      "passed": true
+    },
+    {
+      "case": "V2.2 temporary uncaught-error entry with correct token and upstream 404",
+      "request": "GET /webhook/aic001-wf10-health-v2-auditable-uncaught-error",
+      "expected_http_status": 500,
+      "observed_http_status": 500,
+      "observed_execution_id": "19",
+      "observed_execution_status": "error",
+      "passed": true
+    },
+    {
+      "case": "retired V2.1 entry",
+      "request": "GET /webhook/aic001-wf10-health-v2-hardened",
+      "expected_http_status": 404,
+      "observed_http_status": 404,
+      "passed": true
+    }
+  ],
+  "execution_logging": {
+    "main_workflow": {
+      "database": "/tmp/aic001-n8n-run/user/.n8n/database.sqlite",
+      "workflow": {
+        "id": "LfV5zOWsLdNG9tZl",
+        "name": "AIC-001 WF10 Runtime Health Report (Authenticated V2.2 Auditable)",
+        "active": true,
+        "webhook_type_version": 2.3,
+        "webhook_authentication": "headerAuth",
+        "settings": {
+          "executionOrder": "v1",
+          "saveDataSuccessExecution": "all",
+          "saveDataErrorExecution": "all",
+          "saveManualExecutions": true,
+          "saveExecutionProgress": false
+        }
+      },
+      "execution_count": 2,
+      "execution_data_rows": 2,
+      "execution_data_rows_with_hidden_auth_marker": 2,
+      "expected_status": "success",
+      "executions": [
+        {
+          "id": 17,
+          "workflowId": "LfV5zOWsLdNG9tZl",
+          "status": "success",
+          "mode": "webhook",
+          "startedAt": "2026-12-31 07:55:02.243",
+          "stoppedAt": "2026-12-31 07:55:02.256",
+          "finished": 1
+        },
+        {
+          "id": 15,
+          "workflowId": "LfV5zOWsLdNG9tZl",
+          "status": "success",
+          "mode": "webhook",
+          "startedAt": "2026-12-31 07:54:11.734",
+          "stoppedAt": "2026-12-31 07:54:11.768",
+          "finished": 1
+        }
+      ],
+      "plaintext_token_text_locations": [],
+      "hidden_auth_marker": "**hidden**",
+      "warnings": [],
+      "passed": true
+    },
+    "handled_failure_workflow": {
+      "database": "/tmp/aic001-n8n-run/user/.n8n/database.sqlite",
+      "workflow": {
+        "id": "7zWN8j2sYAu7lQ8i",
+        "name": "AIC-001 WF10 V2.2 AUTH AUDIT FAILURE TEST",
+        "active": true,
+        "webhook_type_version": 2.3,
+        "webhook_authentication": "headerAuth",
+        "settings": {
+          "executionOrder": "v1",
+          "saveDataSuccessExecution": "all",
+          "saveDataErrorExecution": "all",
+          "saveManualExecutions": true,
+          "saveExecutionProgress": false
+        }
+      },
+      "execution_count": 2,
+      "execution_data_rows": 2,
+      "execution_data_rows_with_hidden_auth_marker": 2,
+      "expected_status": "success",
+      "executions": [
+        {
+          "id": 18,
+          "workflowId": "7zWN8j2sYAu7lQ8i",
+          "status": "success",
+          "mode": "webhook",
+          "startedAt": "2026-12-31 07:55:02.264",
+          "stoppedAt": "2026-12-31 07:55:02.782",
+          "finished": 1
+        },
+        {
+          "id": 16,
+          "workflowId": "7zWN8j2sYAu7lQ8i",
+          "status": "success",
+          "mode": "webhook",
+          "startedAt": "2026-12-31 07:54:11.793",
+          "stoppedAt": "2026-12-31 07:54:12.312",
+          "finished": 1
+        }
+      ],
+      "plaintext_token_text_locations": [],
+      "hidden_auth_marker": "**hidden**",
+      "warnings": [],
+      "passed": true
+    },
+    "uncaught_error_workflow": {
+      "database": "/tmp/aic001-n8n-run/user/.n8n/database.sqlite",
+      "workflow": {
+        "id": "Z4mXbBjF2C8iE3Eo",
+        "name": "AIC-001 WF10 V2.2 AUDIT UNCAUGHT ERROR TEST",
+        "active": true,
+        "webhook_type_version": 2.3,
+        "webhook_authentication": "headerAuth",
+        "settings": {
+          "executionOrder": "v1",
+          "saveDataSuccessExecution": "all",
+          "saveDataErrorExecution": "all",
+          "saveManualExecutions": true,
+          "saveExecutionProgress": false
+        }
+      },
+      "execution_count": 1,
+      "execution_data_rows": 1,
+      "execution_data_rows_with_hidden_auth_marker": 1,
+      "expected_status": "error",
+      "executions": [
+        {
+          "id": 19,
+          "workflowId": "Z4mXbBjF2C8iE3Eo",
+          "status": "error",
+          "mode": "webhook",
+          "startedAt": "2026-12-31 07:55:41.233",
+          "stoppedAt": "2026-12-31 07:55:41.778",
+          "finished": 0
+        }
+      ],
+      "plaintext_token_text_locations": [],
+      "hidden_auth_marker": "**hidden**",
+      "warnings": [],
+      "passed": true
+    },
+    "all_executions_summary": [
+      {
+        "execution_id": 15,
+        "workflow_name": "AIC-001 WF10 Runtime Health Report (Authenticated V2.2 Auditable)",
+        "status": "success",
+        "startedAt": "2026-12-31 07:54:11.734",
+        "stoppedAt": "2026-12-31 07:54:11.768",
+        "finished": 1,
+        "lastNodeExecuted": "Respond - WF10 success"
+      },
+      {
+        "execution_id": 16,
+        "workflow_name": "AIC-001 WF10 V2.2 AUTH AUDIT FAILURE TEST",
+        "status": "success",
+        "startedAt": "2026-12-31 07:54:11.793",
+        "stoppedAt": "2026-12-31 07:54:12.312",
+        "finished": 1,
+        "lastNodeExecuted": "Respond - WF10 failure"
+      },
+      {
+        "execution_id": 17,
+        "workflow_name": "AIC-001 WF10 Runtime Health Report (Authenticated V2.2 Auditable)",
+        "status": "success",
+        "startedAt": "2026-12-31 07:55:02.243",
+        "stoppedAt": "2026-12-31 07:55:02.256",
+        "finished": 1,
+        "lastNodeExecuted": "Respond - WF10 success"
+      },
+      {
+        "execution_id": 18,
+        "workflow_name": "AIC-001 WF10 V2.2 AUTH AUDIT FAILURE TEST",
+        "status": "success",
+        "startedAt": "2026-12-31 07:55:02.264",
+        "stoppedAt": "2026-12-31 07:55:02.782",
+        "finished": 1,
+        "lastNodeExecuted": "Respond - WF10 failure"
+      },
+      {
+        "execution_id": 19,
+        "workflow_name": "AIC-001 WF10 V2.2 AUDIT UNCAUGHT ERROR TEST",
+        "status": "error",
+        "startedAt": "2026-12-31 07:55:41.233",
+        "stoppedAt": "2026-12-31 07:55:41.778",
+        "finished": 0,
+        "lastNodeExecuted": "HTTP - AIC-001 health API"
+      }
+    ],
+    "auth_header_value_in_execution_data": "**hidden**",
+    "plaintext_token_anywhere_in_sqlite": false,
+    "execution_history_restored": true,
+    "note": "Execution 18 is n8n status success because the handled 404 was caught and returned as explicit HTTP 503; execution 19 is n8n status error for the uncaught-error injection."
+  },
+  "s3_acceptance_matrix_local_evidence": [
+    {
+      "criterion": "S3-1",
+      "status": "locally_verified",
+      "evidence": "n8n 2.50.22 started on 127.0.0.1:5678; /healthz 200; 5678/5679 listeners; runtime process/config snapshot; direct API health 200"
+    },
+    {
+      "criterion": "S3-2",
+      "status": "locally_verified",
+      "evidence": "WF10 V2.2 imported and published; actual webhook triggers produced execution 15/17 success; published export; execution ID/time/status and node logs"
+    },
+    {
+      "criterion": "S3-3",
+      "status": "locally_verified",
+      "evidence": "HTTP node called the real /api/v1/health and response is in execution logs; execution 15-19 summaries; consumed auth header hidden; no plaintext token in SQLite"
+    },
+    {
+      "criterion": "S3-4",
+      "status": "locally_verified",
+      "evidence": "handled upstream 404 returned 503/result=error in execution 18; uncaught-error test produced HTTP 500 and execution 19 status=error; errors locatable in logs"
+    },
+    {
+      "criterion": "S3-5",
+      "status": "locally_verified",
+      "evidence": "n8n health and execution logs queryable by execution ID/time/status; logging checks for main, handled-failure and error test passed; 15-19 sanitized summaries"
+    },
+    {
+      "criterion": "S3-6",
+      "status": "pending_independent_review_and_founder_acceptance",
+      "evidence": "local test set and evidence collected; independent review and founder formal acceptance not yet performed"
+    }
+  ],
+  "cleanup_and_final_state": {
+    "final_active_workflows": [
+      {
+        "id": "LfV5zOWsLdNG9tZl",
+        "name": "AIC-001 WF10 Runtime Health Report (Authenticated V2.2 Auditable)"
+      }
+    ],
+    "temporary_failure_workflow": {
+      "id": "7zWN8j2sYAu7lQ8i",
+      "name": "AIC-001 WF10 V2.2 AUTH AUDIT FAILURE TEST",
+      "active": false
+    },
+    "temporary_uncaught_error_workflow": {
+      "id": "Z4mXbBjF2C8iE3Eo",
+      "name": "AIC-001 WF10 V2.2 AUDIT UNCAUGHT ERROR TEST",
+      "active": false
+    },
+    "old_v21_workflow": {
+      "id": "i5Q0wtVA1DBSqtio",
+      "name": "AIC-001 WF10 Runtime Health Report (Authenticated V2.1 Hardened)",
+      "active": false
+    },
+    "temporary_token_files_deleted": true,
+    "temporary_token_file_directories_removed": [
+      "/tmp/aic001-wf10-v22-secrets",
+      "/tmp/aic001-wf10-v21-secrets",
+      "/tmp/aic001-wf10-v2-secrets"
+    ],
+    "temporary_token_values_recorded_in_repo_or_report": false,
+    "execution_prune_env_override_present": false,
+    "execution_prune_default": "true",
+    "n8n_server_stopped": true,
+    "listeners_after_cleanup": [],
+    "execution_logs_retained_without_plaintext_token": true,
+    "note": "Successful/error execution logs 15-19 are retained for S3 audit; no temporary token value is present."
+  },
+  "limitations": [
+    "This is a local isolated S3 implementation/verification increment, not production deployment or formal stage acceptance.",
+    "Only auth headers consumed by built-in Webhook authentication are hidden; other request headers, query strings and bodies may still be recorded in execution data.",
+    "Execution history access must be restricted and raw logs must not be exported to shared reports.",
+    "Rate limiting is not implemented; it is not required by the S3 minimum acceptance table but should be added before external production exposure.",
+    "n8n npm distribution deprecation warning remains; evaluate a supported distribution before production.",
+    "Independent review and founder formal acceptance (S3-6) are still pending."
+  ],
+  "next_steps": [
+    "Prepare formal S3 acceptance review package for ChatGPT independent review and founder decision.",
+    "Consider rate limiting and supported-distribution/persistent deployment hardening for production exposure.",
+    "Continue to S4 under dependency rules after S3 review/founder decisions; do not self-accept S3."
+  ],
+  "files": [
+    {
+      "path": "workflows/n8n/WF10_RUNTIME_HEALTH_REPORT_SECURE_V2_AUDITABLE.json",
+      "sha256": "a2a47fe6a92ec1e616e4a30c2e13f1ea1c63e77f7a534bcf7109667e825bcd53",
+      "purpose": "V2.2 auditable workflow template; Webhook 2.3, logs enabled, execution_id, credential reference only"
+    },
+    {
+      "path": "workflows/n8n/README_AUTH_V2_AUDITABLE.md",
+      "sha256": "b1ddf63d24d69d28906faec2e953792394cb8974d807c8a17802241666d95721",
+      "purpose": "V2.2 runbook: Webhook 2.3 auth-header hiding, log restoration, verification and residual risks"
+    },
+    {
+      "path": "scripts/check_n8n_runtime_health_v2_auditable.py",
+      "sha256": "30694f7df0060e1b9a0c8e2faf7edd081fbd23627437074b90d94a75d3d5d0bf",
+      "purpose": "read-only HTTP auth, revision, execution_id, handled failure and error_http_code check"
+    },
+    {
+      "path": "scripts/check_n8n_execution_logging_v22.py",
+      "sha256": "f0592a5a2c1801f804ee08dc9e0c37580c76087f7dd61f643057f2bf10d4774c",
+      "purpose": "read-only SQLite check for execution logs, Webhook 2.3, hidden auth marker and no plaintext token"
+    },
+    {
+      "path": "docs/review/AIC001_S3_N8N_WF10_AUTH_V2_AUDITABLE_01_20261231/AIC001_S3_N8N_WF10_AUTH_V2_AUDITABLE_CHECK_RESULT_20261231.json",
+      "sha256": "225426e00725e2639e22cfa21ed00fb8534a58f6ca69f846861247ff0d4c858b",
+      "purpose": "final HTTP check result (execution 17 success, execution 18 handled 503)"
+    },
+    {
+      "path": "docs/review/AIC001_S3_N8N_WF10_AUTH_V2_AUDITABLE_01_20261231/AIC001_S3_N8N_WF10_AUTH_V2_AUDITABLE_LOGGING_CHECKS_20261231.json",
+      "sha256": "00074a094a13a5bc55a3785411c0a120e5357d84e21700df230e2bfb1e1f6be1",
+      "purpose": "SQLite log checks for main, handled-failure and uncaught-error workflows"
+    },
+    {
+      "path": "docs/review/AIC001_S3_N8N_WF10_AUTH_V2_AUDITABLE_01_20261231/AIC001_S3_N8N_WF10_AUTH_V2_AUDITABLE_EXECUTIONS_SANITIZED_20261231.json",
+      "sha256": "ac8a74f987f05393267a5186193f5ebe0cf670ea94b820886abc8e347f8080f2",
+      "purpose": "sanitized execution log summaries 15-19, with **hidden** auth-header values"
+    },
+    {
+      "path": "docs/review/AIC001_S3_N8N_WF10_AUTH_V2_AUDITABLE_01_20261231/AIC001_S3_N8N_WF10_AUTH_V2_AUDITABLE_RUNTIME_SNAPSHOT_20261231.json",
+      "sha256": "cf457c2f930039cc6def8e0df4eb77266ccc641ddd4c0d2098981242d2dc2f57",
+      "purpose": "n8n runtime, process, port, health, version and config snapshot"
+    },
+    {
+      "path": "docs/review/AIC001_S3_N8N_WF10_AUTH_V2_AUDITABLE_01_20261231/AIC001_S3_N8N_WF10_AUTH_V2_AUDITABLE_PUBLISHED_EXPORT_20261231.json",
+      "sha256": "299ea52e71bff98feee99bd42e9854b10332b50de450f166a34c92d234172a3a",
+      "purpose": "final active-only V2.2 published export"
+    }
+  ],
+  "notes": [
+    "V1, V2.0 and V2.1 files including their workflows, scripts, reports, evidence and published exports remain untouched.",
+    "No WBS, S1/S2, governance, historical acceptance, or business database records were changed.",
+    "Token values and raw authenticated execution data are excluded from this repository and evidence manifest."
+  ]
+}

@@ -1,0 +1,403 @@
+{
+  "index_schema": "aic001-s3-final-acceptance-evidence-index/1.0",
+  "report_id": "AIC001-S3-FINAL-ACCEPTANCE-REVIEW-01-20261231",
+  "date": "2026-12-31",
+  "generated_at_utc": "2026-12-31T07:58:53Z",
+  "stage": "S3",
+  "review_package_status": "S3_ACCEPTANCE_REVIEW_PACKAGE_PREPARED — PENDING CHATGPT INDEPENDENT REVIEW AND FOUNDER FINAL DECISION",
+  "formal_stage_acceptance": false,
+  "wbs_unchanged": {
+    "S3": {
+      "current_status": "PARTIALLY_IMPLEMENTED_NOT_ACCEPTED",
+      "formally_accepted": false,
+      "dependencies": [
+        "S1",
+        "S2"
+      ],
+      "founder_gate": "S1 mapping founder confirmation REQUIRED; S2 final acceptance REQUIRED; currently pending"
+    },
+    "S3-W2": {
+      "current_status": "NOT_IMPLEMENTED",
+      "formally_accepted": false,
+      "in_current_denominator": false,
+      "founder_gate": "S1 mapping founder confirmation REQUIRED; S2 final acceptance REQUIRED; currently pending"
+    },
+    "S1_mapping_founder_confirmation": "pending according to WBS",
+    "S2_final_acceptance": "pending according to WBS and S2 review material"
+  },
+  "increments": [
+    {
+      "id": "V1",
+      "purpose": "n8n installation/startup and minimal WF10 runtime-health success/failure evidence",
+      "status": "historical incremental evidence; later superseded",
+      "report_path": "docs/review/AIC001_S3_N8N_RUNTIME_HEALTH_01_20261231/AIC001_S3_N8N_RUNTIME_HEALTH_REPORT_20261231.md",
+      "evidence_path": "docs/review/AIC001_S3_N8N_RUNTIME_HEALTH_01_20261231/AIC001_S3_N8N_RUNTIME_HEALTH_EVIDENCE_20261231.json"
+    },
+    {
+      "id": "V2",
+      "purpose": "Header Auth and explicit 503 failure branch; discovery of auth-header logging issue",
+      "status": "historical incremental evidence; later superseded",
+      "report_path": "docs/review/AIC001_S3_N8N_WF10_AUTH_V2_01_20261231/AIC001_S3_N8N_WF10_AUTH_V2_REPORT_20261231.md",
+      "evidence_path": "docs/review/AIC001_S3_N8N_WF10_AUTH_V2_01_20261231/AIC001_S3_N8N_WF10_AUTH_V2_EVIDENCE_20261231.json"
+    },
+    {
+      "id": "V2.1",
+      "purpose": "error_http_code fix and execution-history-disabled hardening; identified tradeoff",
+      "status": "historical incremental evidence; later superseded",
+      "report_path": "docs/review/AIC001_S3_N8N_WF10_AUTH_V2_HARDENED_01_20261231/AIC001_S3_N8N_WF10_AUTH_V2_HARDENED_REPORT_20261231.md",
+      "evidence_path": "docs/review/AIC001_S3_N8N_WF10_AUTH_V2_HARDENED_01_20261231/AIC001_S3_N8N_WF10_AUTH_V2_HARDENED_EVIDENCE_20261231.json"
+    },
+    {
+      "id": "V2.2",
+      "purpose": "Webhook 2.3 hides consumed auth header; execution logs restored; execution_id; fixed handled-error status; local S3-1 to S3-5 evidence",
+      "status": "current technical evidence candidate; still not formally accepted",
+      "report_path": "docs/review/AIC001_S3_N8N_WF10_AUTH_V2_AUDITABLE_01_20261231/AIC001_S3_N8N_WF10_AUTH_V2_AUDITABLE_REPORT_20261231.md",
+      "evidence_path": "docs/review/AIC001_S3_N8N_WF10_AUTH_V2_AUDITABLE_01_20261231/AIC001_S3_N8N_WF10_AUTH_V2_AUDITABLE_EVIDENCE_20261231.json"
+    }
+  ],
+  "s3_acceptance_matrix_local_evidence": [
+    {
+      "criterion": "S3-1",
+      "status": "locally_verified",
+      "evidence": "v2.2 runtime snapshot + n8n /healthz 200 + 5678/5679 loopback listeners + version/config snapshot"
+    },
+    {
+      "criterion": "S3-2",
+      "status": "locally_verified",
+      "evidence": "V2.2 published/active; actual triggers execution 15/17 success; published export and execution logs"
+    },
+    {
+      "criterion": "S3-3",
+      "status": "locally_verified",
+      "evidence": "HTTP node called real /api/v1/health; execution logs present; consumed auth header hidden; full-text SQLite scan showed no plaintext token at test time"
+    },
+    {
+      "criterion": "S3-4",
+      "status": "locally_verified",
+      "evidence": "handled 404 produced HTTP 503/result=error (execution 18); uncaught-error injection produced HTTP 500 and execution 19 status=error"
+    },
+    {
+      "criterion": "S3-5",
+      "status": "locally_verified",
+      "evidence": "executions 15-19 queryable by id/time/status; main, handled-failure, and uncaught-error log checks passed; health checks 200"
+    },
+    {
+      "criterion": "S3-6",
+      "status": "pending",
+      "evidence": "formal stage test set sign-off, ChatGPT independent review, and founder formal acceptance are not complete"
+    }
+  ],
+  "current_runtime_state": {
+    "checked_read_only": true,
+    "n8n_server_running": false,
+    "active_workflows": [
+      {
+        "id": "LfV5zOWsLdNG9tZl",
+        "name": "AIC-001 WF10 Runtime Health Report (Authenticated V2.2 Auditable)"
+      }
+    ],
+    "execution_logs_15_19": [
+      {
+        "id": 15,
+        "workflowId": "LfV5zOWsLdNG9tZl",
+        "status": "success",
+        "mode": "webhook",
+        "startedAt": "2026-12-31 07:54:11.734",
+        "stoppedAt": "2026-12-31 07:54:11.768",
+        "finished": 1
+      },
+      {
+        "id": 16,
+        "workflowId": "7zWN8j2sYAu7lQ8i",
+        "status": "success",
+        "mode": "webhook",
+        "startedAt": "2026-12-31 07:54:11.793",
+        "stoppedAt": "2026-12-31 07:54:12.312",
+        "finished": 1
+      },
+      {
+        "id": 17,
+        "workflowId": "LfV5zOWsLdNG9tZl",
+        "status": "success",
+        "mode": "webhook",
+        "startedAt": "2026-12-31 07:55:02.243",
+        "stoppedAt": "2026-12-31 07:55:02.256",
+        "finished": 1
+      },
+      {
+        "id": 18,
+        "workflowId": "7zWN8j2sYAu7lQ8i",
+        "status": "success",
+        "mode": "webhook",
+        "startedAt": "2026-12-31 07:55:02.264",
+        "stoppedAt": "2026-12-31 07:55:02.782",
+        "finished": 1
+      },
+      {
+        "id": 19,
+        "workflowId": "Z4mXbBjF2C8iE3Eo",
+        "status": "error",
+        "mode": "webhook",
+        "startedAt": "2026-12-31 07:55:41.233",
+        "stoppedAt": "2026-12-31 07:55:41.778",
+        "finished": 0
+      }
+    ],
+    "isolated_database_note": "Raw n8n SQLite remains in /tmp for controlled development use; repository evidence contains sanitized execution summaries and verification outputs."
+  },
+  "open_review_questions": [
+    "Does the founder accept the local, isolated n8n runtime and WF10 V2.2 runtime-health scope as satisfying the S3 minimum acceptance criterion of at least one core workflow?",
+    "Are the local S3-1 to S3-5 evidence and the sanitized execution summaries sufficient, or is additional independent re-execution or raw-log access required?",
+    "How should the pending S1 mapping confirmation and S2 final acceptance prerequisites be resolved before S3 formal acceptance?",
+    "How should WBS S3/S3-W2 current statuses be reconciled with the implemented S3 technical increments without self-acceptance?",
+    "Are rate limiting, durable deployment/backup, and supported n8n distribution required before S3 acceptance or deferred to production hardening?"
+  ],
+  "recommendation": "Route the S3 technical evidence and this review package to ChatGPT independent review; after review, the founder should decide S3 scope/acceptance and resolve prerequisite gates explicitly. Harness does not self-accept S3.",
+  "files": [
+    {
+      "category": "prerequisite",
+      "path": "docs/review/AIC001_FINAL_PLANNING_02_REVISION_02_20261231/AIC001_FINAL_UNIFIED_WBS.json",
+      "sha256": "ed33382596ce109cb665eacf7ac6d58803869894181b12987f90f35a7de6d5fe",
+      "purpose": "S3/S3-W2 scope, statuses, acceptance criteria and founder gate"
+    },
+    {
+      "category": "prerequisite",
+      "path": "docs/governance/AIC-001_TARGETED_GAP_REMEDIATION_REGISTER_V1.0.md",
+      "sha256": "9a936854d3359ddd3fb6a6ab79f52ceee7629f30955181acfbca139a179e7ddb",
+      "purpose": "Governance gap register context (unchanged)"
+    },
+    {
+      "category": "prerequisite",
+      "path": "docs/review/AIC001_S2_FINAL_ACCEPTANCE_REVIEW_01_20261231/AIC001_S2_FINAL_ACCEPTANCE_REVIEW_REPORT_20261231.md",
+      "sha256": "1b925046f398a40e480f002fa6f395bc3c3807fd99907fccb9c107d2cf6e44e4",
+      "purpose": "S2 final acceptance review material; founder decision pending"
+    },
+    {
+      "category": "S3 incremental report",
+      "path": "docs/review/AIC001_S3_N8N_RUNTIME_HEALTH_01_20261231/AIC001_S3_N8N_RUNTIME_HEALTH_REPORT_20261231.md",
+      "sha256": "b06aaeec143c583d1acd2ad1e5ea0247fdd8f770e76a6afa08ae0270243847d2",
+      "purpose": "V1: n8n installation/health/WF10 minimal success and failure evidence"
+    },
+    {
+      "category": "S3 incremental evidence",
+      "path": "docs/review/AIC001_S3_N8N_RUNTIME_HEALTH_01_20261231/AIC001_S3_N8N_RUNTIME_HEALTH_EVIDENCE_20261231.json",
+      "sha256": "1756926948b1ba3166569b649b443ba0761fddb2c9e2f7942fa76a64485ec2af",
+      "purpose": "V1 machine-readable evidence"
+    },
+    {
+      "category": "S3 incremental evidence",
+      "path": "docs/review/AIC001_S3_N8N_RUNTIME_HEALTH_01_20261231/AIC001_S3_N8N_WF10_PUBLISHED_EXPORT_20261231.json",
+      "sha256": "cdbc71a2c4a2487d496d40045dd1643951d7a21f3b589d9248fb2618acf124e5",
+      "purpose": "V1 published workflow export"
+    },
+    {
+      "category": "S3 incremental artifact",
+      "path": "workflows/n8n/README.md",
+      "sha256": "368edbc5b54168458218676ced7d3ec8f91be3087a7822b7f550da6e9052a510",
+      "purpose": "V1 runbook"
+    },
+    {
+      "category": "S3 incremental artifact",
+      "path": "workflows/n8n/WF10_RUNTIME_HEALTH_REPORT.json",
+      "sha256": "b65f027445f72b006fdf3454a54bb5cd3fb129dc761fc28796e5c5e098d4f1df",
+      "purpose": "V1 minimal WF10 workflow"
+    },
+    {
+      "category": "S3 incremental artifact",
+      "path": "workflows/n8n/package.json",
+      "sha256": "d3b0607f75a563fcd6dc9f6c1abbd5e71af2907de5345fc56f71367f4991bdee",
+      "purpose": "Pinned n8n runtime declaration"
+    },
+    {
+      "category": "S3 incremental artifact",
+      "path": "scripts/check_n8n_runtime_health.py",
+      "sha256": "1056c6f9b145636db48e1ab47bc746b772847bc6f6759d2e415e3259cebb619d",
+      "purpose": "V1 read-only health check script"
+    },
+    {
+      "category": "S3 incremental artifact",
+      "path": "docs/review/AIC001_S3_N8N_WF10_AUTH_V2_01_20261231/AIC001_S3_N8N_WF10_AUTH_V2_REPORT_20261231.md",
+      "sha256": "328de36ad3417fefd87d837ad4bf1c357e3e6e6f1394120bbc1b2a4473d29e36",
+      "purpose": "V2: authenticated webhook and explicit 503 branch"
+    },
+    {
+      "category": "S3 incremental artifact",
+      "path": "docs/review/AIC001_S3_N8N_WF10_AUTH_V2_01_20261231/AIC001_S3_N8N_WF10_AUTH_V2_EVIDENCE_20261231.json",
+      "sha256": "77464c62bc7fee9752376d6732094b6d40da8af1f493846c92ed5fe65b369478",
+      "purpose": "V2 machine-readable evidence"
+    },
+    {
+      "category": "S3 incremental artifact",
+      "path": "docs/review/AIC001_S3_N8N_WF10_AUTH_V2_01_20261231/AIC001_S3_N8N_WF10_AUTH_V2_CHECK_RESULT_20261231.json",
+      "sha256": "e868b90c8c25df3235c886809296445abe5a33a05a42efb70b66572c75e634d2",
+      "purpose": "V2 HTTP check result"
+    },
+    {
+      "category": "S3 incremental artifact",
+      "path": "docs/review/AIC001_S3_N8N_WF10_AUTH_V2_01_20261231/AIC001_S3_N8N_WF10_AUTH_V2_EXECUTIONS_SANITIZED_20261231.json",
+      "sha256": "03766f350dd2406f77ec2b0d901eea1e17402aa03a3f01611c15d3b3916ad0a7",
+      "purpose": "V2 sanitized executions"
+    },
+    {
+      "category": "S3 incremental artifact",
+      "path": "docs/review/AIC001_S3_N8N_WF10_AUTH_V2_01_20261231/AIC001_S3_N8N_WF10_AUTH_V2_PUBLISHED_EXPORT_20261231.json",
+      "sha256": "96d60171cf49d4f8ff965a7c7c06c3d9eef00f73d579184f9d54593e99402684",
+      "purpose": "V2 published export"
+    },
+    {
+      "category": "S3 incremental artifact",
+      "path": "workflows/n8n/README_AUTH_V2.md",
+      "sha256": "34f74f201025040520d9c6a8a3399c02650996353e21f0eb6e83f24953cb51c1",
+      "purpose": "V2 runbook"
+    },
+    {
+      "category": "S3 incremental artifact",
+      "path": "workflows/n8n/WF10_HEADER_AUTH.credential.example.json",
+      "sha256": "420ba165da920801eb0d1d6842b15550ecc0ed9b62c02ad90f12831bfcba265e",
+      "purpose": "V2 credential example with placeholder"
+    },
+    {
+      "category": "S3 incremental artifact",
+      "path": "workflows/n8n/WF10_RUNTIME_HEALTH_REPORT_SECURE_V2.json",
+      "sha256": "5638f93a4ad028c464c974d0c3abcad6edd4d9d1f1b60a5e719c3cb8e89b409b",
+      "purpose": "V2 workflow"
+    },
+    {
+      "category": "S3 incremental artifact",
+      "path": "scripts/check_n8n_runtime_health_v2.py",
+      "sha256": "51224880d6eadb2ff6ff617513c16b7c24d3689a04fb268f369dc05ba891be14",
+      "purpose": "V2 HTTP check script"
+    },
+    {
+      "category": "S3 incremental artifact",
+      "path": "docs/review/AIC001_S3_N8N_WF10_AUTH_V2_HARDENED_01_20261231/AIC001_S3_N8N_WF10_AUTH_V2_HARDENED_REPORT_20261231.md",
+      "sha256": "fd4a68b54f5d9d85e22f92dc5782a6dca714982fc2b55673c4c53d321f0e6698",
+      "purpose": "V2.1: error_http_code fix and execution-retention hardening"
+    },
+    {
+      "category": "S3 incremental artifact",
+      "path": "docs/review/AIC001_S3_N8N_WF10_AUTH_V2_HARDENED_01_20261231/AIC001_S3_N8N_WF10_AUTH_V2_HARDENED_EVIDENCE_20261231.json",
+      "sha256": "e060959c3e33bcbd658e0feae8718dfda0e2cea53879460e6a60f612f941527a",
+      "purpose": "V2.1 machine-readable evidence"
+    },
+    {
+      "category": "S3 incremental artifact",
+      "path": "docs/review/AIC001_S3_N8N_WF10_AUTH_V2_HARDENED_01_20261231/AIC001_S3_N8N_WF10_AUTH_V2_HARDENED_CHECK_RESULT_20261231.json",
+      "sha256": "9b67f4f8d286fea1c8ecc5e5b0c1b2a4e059ab8c7b150e80c0f0039af7e4aaa7",
+      "purpose": "V2.1 HTTP check result"
+    },
+    {
+      "category": "S3 incremental artifact",
+      "path": "docs/review/AIC001_S3_N8N_WF10_AUTH_V2_HARDENED_01_20261231/AIC001_S3_N8N_WF10_AUTH_V2_HARDENED_RETENTION_OBSERVATION_20261231.json",
+      "sha256": "bd022b95267d198e19bfc92a8551cc3a6633193c9c8b202bfa28a0519fc78653",
+      "purpose": "V2.1 retention observation"
+    },
+    {
+      "category": "S3 incremental artifact",
+      "path": "docs/review/AIC001_S3_N8N_WF10_AUTH_V2_HARDENED_01_20261231/AIC001_S3_N8N_WF10_AUTH_V2_HARDENED_PUBLISHED_EXPORT_20261231.json",
+      "sha256": "55f4a0f45ce64f89b897a88818132feff5987bbabace99dfdd8622a4de4a9752",
+      "purpose": "V2.1 published export"
+    },
+    {
+      "category": "S3 incremental artifact",
+      "path": "workflows/n8n/README_AUTH_V2_HARDENED.md",
+      "sha256": "8d87bd1dae7c97b637bd2b8b1bab41d35ac7fa58811af360a4d4412aca3124cc",
+      "purpose": "V2.1 runbook"
+    },
+    {
+      "category": "S3 incremental artifact",
+      "path": "workflows/n8n/wf10_v21_execution_hardening.env.example",
+      "sha256": "0953a620500757a8ebbffaa08f7e67e304e4bb4c52b387cccfd98db0540ca51c",
+      "purpose": "V2.1 historical hardening env fragment"
+    },
+    {
+      "category": "S3 incremental artifact",
+      "path": "workflows/n8n/WF10_RUNTIME_HEALTH_REPORT_SECURE_V2_HARDENED.json",
+      "sha256": "edffad5b9dfbd4a1a7fee7f5ad7dc3346eedfb7509c4f0b4f8fb991c3cad3439",
+      "purpose": "V2.1 workflow"
+    },
+    {
+      "category": "S3 incremental artifact",
+      "path": "scripts/check_n8n_runtime_health_v2_hardened.py",
+      "sha256": "11023a5fc7e9300130a482647663df63270ddf42f184e15f088dc2d0e7c2e76d",
+      "purpose": "V2.1 HTTP check script"
+    },
+    {
+      "category": "S3 incremental artifact",
+      "path": "scripts/check_n8n_execution_retention_v21.py",
+      "sha256": "8c63d0eb5e101ee28d7a14e4b32409c0ea4db56884a8a5e3fecf87988fb7f34c",
+      "purpose": "V2.1 SQLite retention verification"
+    },
+    {
+      "category": "S3 incremental artifact",
+      "path": "docs/review/AIC001_S3_N8N_WF10_AUTH_V2_AUDITABLE_01_20261231/AIC001_S3_N8N_WF10_AUTH_V2_AUDITABLE_REPORT_20261231.md",
+      "sha256": "b78fc35c7c71dd021827e6c328e0514a8cac309dc95f4b2df2af517c57453ff2",
+      "purpose": "V2.2: Webhook 2.3 auth-header hiding and restored execution logs"
+    },
+    {
+      "category": "S3 incremental artifact",
+      "path": "docs/review/AIC001_S3_N8N_WF10_AUTH_V2_AUDITABLE_01_20261231/AIC001_S3_N8N_WF10_AUTH_V2_AUDITABLE_EVIDENCE_20261231.json",
+      "sha256": "1e0de7604865cadebc90c7261704c2c36f68724255de732acd40ad21d53eb9fc",
+      "purpose": "V2.2 machine-readable evidence"
+    },
+    {
+      "category": "S3 incremental artifact",
+      "path": "docs/review/AIC001_S3_N8N_WF10_AUTH_V2_AUDITABLE_01_20261231/AIC001_S3_N8N_WF10_AUTH_V2_AUDITABLE_CHECK_RESULT_20261231.json",
+      "sha256": "225426e00725e2639e22cfa21ed00fb8534a58f6ca69f846861247ff0d4c858b",
+      "purpose": "V2.2 HTTP check result"
+    },
+    {
+      "category": "S3 incremental artifact",
+      "path": "docs/review/AIC001_S3_N8N_WF10_AUTH_V2_AUDITABLE_01_20261231/AIC001_S3_N8N_WF10_AUTH_V2_AUDITABLE_LOGGING_CHECKS_20261231.json",
+      "sha256": "00074a094a13a5bc55a3785411c0a120e5357d84e21700df230e2bfb1e1f6be1",
+      "purpose": "V2.2 SQLite log checks"
+    },
+    {
+      "category": "S3 incremental artifact",
+      "path": "docs/review/AIC001_S3_N8N_WF10_AUTH_V2_AUDITABLE_01_20261231/AIC001_S3_N8N_WF10_AUTH_V2_AUDITABLE_EXECUTIONS_SANITIZED_20261231.json",
+      "sha256": "ac8a74f987f05393267a5186193f5ebe0cf670ea94b820886abc8e347f8080f2",
+      "purpose": "V2.2 sanitized execution summaries 15-19"
+    },
+    {
+      "category": "S3 incremental artifact",
+      "path": "docs/review/AIC001_S3_N8N_WF10_AUTH_V2_AUDITABLE_01_20261231/AIC001_S3_N8N_WF10_AUTH_V2_AUDITABLE_RUNTIME_SNAPSHOT_20261231.json",
+      "sha256": "cf457c2f930039cc6def8e0df4eb77266ccc641ddd4c0d2098981242d2dc2f57",
+      "purpose": "V2.2 runtime/config snapshot"
+    },
+    {
+      "category": "S3 incremental artifact",
+      "path": "docs/review/AIC001_S3_N8N_WF10_AUTH_V2_AUDITABLE_01_20261231/AIC001_S3_N8N_WF10_AUTH_V2_AUDITABLE_PUBLISHED_EXPORT_20261231.json",
+      "sha256": "299ea52e71bff98feee99bd42e9854b10332b50de450f166a34c92d234172a3a",
+      "purpose": "V2.2 published export"
+    },
+    {
+      "category": "S3 incremental artifact",
+      "path": "workflows/n8n/README_AUTH_V2_AUDITABLE.md",
+      "sha256": "b1ddf63d24d69d28906faec2e953792394cb8974d807c8a17802241666d95721",
+      "purpose": "V2.2 runbook"
+    },
+    {
+      "category": "S3 incremental artifact",
+      "path": "workflows/n8n/WF10_RUNTIME_HEALTH_REPORT_SECURE_V2_AUDITABLE.json",
+      "sha256": "a2a47fe6a92ec1e616e4a30c2e13f1ea1c63e77f7a534bcf7109667e825bcd53",
+      "purpose": "V2.2 workflow"
+    },
+    {
+      "category": "S3 incremental artifact",
+      "path": "scripts/check_n8n_runtime_health_v2_auditable.py",
+      "sha256": "30694f7df0060e1b9a0c8e2faf7edd081fbd23627437074b90d94a75d3d5d0bf",
+      "purpose": "V2.2 HTTP check script"
+    },
+    {
+      "category": "S3 incremental artifact",
+      "path": "scripts/check_n8n_execution_logging_v22.py",
+      "sha256": "f0592a5a2c1801f804ee08dc9e0c37580c76087f7dd61f643057f2bf10d4774c",
+      "purpose": "V2.2 SQLite log verification"
+    }
+  ],
+  "notes": [
+    "This index is a read-only synthesis of existing S3 evidence; it does not rerun V2.2 tests or claim independent review.",
+    "No WBS, S1/S2, governance, historical acceptance, business database, or service state was modified for this index.",
+    "All listed hashes were computed from the current files at generation time."
+  ]
+}

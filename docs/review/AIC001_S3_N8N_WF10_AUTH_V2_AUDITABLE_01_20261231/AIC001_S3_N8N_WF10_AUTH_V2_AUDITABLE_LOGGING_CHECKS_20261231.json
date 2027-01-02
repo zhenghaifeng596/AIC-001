@@ -1,0 +1,129 @@
+{
+  "schema": "aic001-s3-wf10-v22-logging-checks/1.0",
+  "main_workflow": {
+    "database": "/tmp/aic001-n8n-run/user/.n8n/database.sqlite",
+    "workflow": {
+      "id": "LfV5zOWsLdNG9tZl",
+      "name": "AIC-001 WF10 Runtime Health Report (Authenticated V2.2 Auditable)",
+      "active": true,
+      "webhook_type_version": 2.3,
+      "webhook_authentication": "headerAuth",
+      "settings": {
+        "executionOrder": "v1",
+        "saveDataSuccessExecution": "all",
+        "saveDataErrorExecution": "all",
+        "saveManualExecutions": true,
+        "saveExecutionProgress": false
+      }
+    },
+    "execution_count": 2,
+    "execution_data_rows": 2,
+    "execution_data_rows_with_hidden_auth_marker": 2,
+    "expected_status": "success",
+    "executions": [
+      {
+        "id": 17,
+        "workflowId": "LfV5zOWsLdNG9tZl",
+        "status": "success",
+        "mode": "webhook",
+        "startedAt": "2026-12-31 07:55:02.243",
+        "stoppedAt": "2026-12-31 07:55:02.256",
+        "finished": 1
+      },
+      {
+        "id": 15,
+        "workflowId": "LfV5zOWsLdNG9tZl",
+        "status": "success",
+        "mode": "webhook",
+        "startedAt": "2026-12-31 07:54:11.734",
+        "stoppedAt": "2026-12-31 07:54:11.768",
+        "finished": 1
+      }
+    ],
+    "plaintext_token_text_locations": [],
+    "hidden_auth_marker": "**hidden**",
+    "warnings": [],
+    "passed": true
+  },
+  "handled_failure_workflow": {
+    "database": "/tmp/aic001-n8n-run/user/.n8n/database.sqlite",
+    "workflow": {
+      "id": "7zWN8j2sYAu7lQ8i",
+      "name": "AIC-001 WF10 V2.2 AUTH AUDIT FAILURE TEST",
+      "active": true,
+      "webhook_type_version": 2.3,
+      "webhook_authentication": "headerAuth",
+      "settings": {
+        "executionOrder": "v1",
+        "saveDataSuccessExecution": "all",
+        "saveDataErrorExecution": "all",
+        "saveManualExecutions": true,
+        "saveExecutionProgress": false
+      }
+    },
+    "execution_count": 2,
+    "execution_data_rows": 2,
+    "execution_data_rows_with_hidden_auth_marker": 2,
+    "expected_status": "success",
+    "executions": [
+      {
+        "id": 18,
+        "workflowId": "7zWN8j2sYAu7lQ8i",
+        "status": "success",
+        "mode": "webhook",
+        "startedAt": "2026-12-31 07:55:02.264",
+        "stoppedAt": "2026-12-31 07:55:02.782",
+        "finished": 1
+      },
+      {
+        "id": 16,
+        "workflowId": "7zWN8j2sYAu7lQ8i",
+        "status": "success",
+        "mode": "webhook",
+        "startedAt": "2026-12-31 07:54:11.793",
+        "stoppedAt": "2026-12-31 07:54:12.312",
+        "finished": 1
+      }
+    ],
+    "plaintext_token_text_locations": [],
+    "hidden_auth_marker": "**hidden**",
+    "warnings": [],
+    "passed": true
+  },
+  "uncaught_error_workflow": {
+    "database": "/tmp/aic001-n8n-run/user/.n8n/database.sqlite",
+    "workflow": {
+      "id": "Z4mXbBjF2C8iE3Eo",
+      "name": "AIC-001 WF10 V2.2 AUDIT UNCAUGHT ERROR TEST",
+      "active": true,
+      "webhook_type_version": 2.3,
+      "webhook_authentication": "headerAuth",
+      "settings": {
+        "executionOrder": "v1",
+        "saveDataSuccessExecution": "all",
+        "saveDataErrorExecution": "all",
+        "saveManualExecutions": true,
+        "saveExecutionProgress": false
+      }
+    },
+    "execution_count": 1,
+    "execution_data_rows": 1,
+    "execution_data_rows_with_hidden_auth_marker": 1,
+    "expected_status": "error",
+    "executions": [
+      {
+        "id": 19,
+        "workflowId": "Z4mXbBjF2C8iE3Eo",
+        "status": "error",
+        "mode": "webhook",
+        "startedAt": "2026-12-31 07:55:41.233",
+        "stoppedAt": "2026-12-31 07:55:41.778",
+        "finished": 0
+      }
+    ],
+    "plaintext_token_text_locations": [],
+    "hidden_auth_marker": "**hidden**",
+    "warnings": [],
+    "passed": true
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "schema": "aic001-s3-wf10-v21-retention-observation/1.0",
+  "workflow_id": "i5Q0wtVA1DBSqtio",
+  "workflow_name": "AIC-001 WF10 Runtime Health Report (Authenticated V2.1 Hardened)",
+  "phases": {
+    "workflow_settings_only_with_default_pruning": {
+      "phase": "workflow_settings_only_with_default_pruning",
+      "workflow_settings": {
+        "saveDataSuccessExecution": "none",
+        "saveDataErrorExecution": "none",
+        "saveManualExecutions": false,
+        "saveExecutionProgress": false
+      },
+      "n8n_defaults": "EXECUTIONS_DATA_PRUNE=true, EXECUTIONS_DATA_HARD_DELETE_BUFFER=1 hour; handled execution rows are soft-deleted and data remains until hard-deletion cycle",
+      "execution_entity_rows_for_v21_workflows": [
+        {
+          "id": 10,
+          "workflowId": "i5Q0wtVA1DBSqtio",
+          "status": "success",
+          "deletedAt": "2026-12-31 06:48:05.835"
+        },
+        {
+          "id": 11,
+          "workflowId": "WCNz22fCplkvVHK1",
+          "status": "success",
+          "deletedAt": "2026-12-31 06:48:06.361"
+        }
+      ],
+      "execution_data_rows_for_v21_workflows": 2,
+      "token_still_present_in_execution_data": true,
+      "conclusion": "Workflow-level save settings alone are insufficient to prevent temporary token persistence because pruning soft-deletes and retains data for the hard-delete buffer. Not treated as a fix."
+    },
+    "prune_disabled_handled_paths": {
+      "check_result_default_prune_available": true,
+      "check_result_after_prune_disabled_passed": true,
+      "source": "check_result_default_prune.json and check_result.json; no new execution rows were created for the V2.1 workflows after the restart with EXECUTIONS_DATA_PRUNE=false",
+      "new_execution_entity_rows_after_prune_disabled": 0,
+      "new_execution_data_rows_after_prune_disabled": 0,
+      "note": "The only plaintext token copies found after prune was disabled were in the pre-hardening soft-deleted executions 10 and 11; those rows were removed during cleanup."
+    },
+    "uncaught_error_path_with_prune_disabled": {
+      "workflow_id": "ma9zjv2OutHIDyn4",
+      "workflow_name": "AIC-001 WF10 V2.1 UNCAUGHT ERROR TEST",
+      "purpose": "Verify that an uncaught failure under saveDataErrorExecution=none and EXECUTIONS_DATA_PRUNE=false is not persisted.",
+      "no_auth_http_status": 403,
+      "correct_token_http_status": 500,
+      "correct_token_response_body": "{\"message\":\"Error in workflow\"}",
+      "execution_entity_rows_for_workflow": 0,
+      "execution_data_rows_for_workflow": 0,
+      "passed": true
+    }
+  },
+  "cleanup": {
+    "phase": "after_prune_disabled_tests",
+    "pre_hardening_execution_rows_removed": [
+      10,
+      11
+    ],
+    "pre_hardening_workflow_ids": [
+      "i5Q0wtVA1DBSqtio",
+      "WCNz22fCplkvVHK1"
+    ],
+    "reason": "These rows were produced before EXECUTIONS_DATA_PRUNE=false; default pruning had soft-deleted them while retaining execution_data.",
+    "sqlite_vacuum_and_wal_checkpoint_performed": true,
+    "cleanup_scope": "isolated local n8n test database only"
+  },
+  "final_database_state": {
+    "database": "/tmp/aic001-n8n-run/user/.n8n/database.sqlite",
+    "workflow": {
+      "id": "i5Q0wtVA1DBSqtio",
+      "name": "AIC-001 WF10 Runtime Health Report (Authenticated V2.1 Hardened)",
+      "active": true,
+      "settings": {
+        "executionOrder": "v1",
+        "saveDataSuccessExecution": "none",
+        "saveDataErrorExecution": "none",
+        "saveManualExecutions": false,
+        "saveExecutionProgress": false
+      },
+      "hardened_settings_ok": true
+    },
+    "execution_entity_rows_for_workflow": 0,
+    "execution_data_rows_for_workflow": 0,
+    "plaintext_token_text_locations": [],
+    "EXECUTIONS_DATA_PRUNE": "false",
+    "warnings": [],
+    "passed": true
+  }
+}

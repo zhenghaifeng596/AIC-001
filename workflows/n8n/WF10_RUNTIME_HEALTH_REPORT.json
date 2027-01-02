@@ -1,0 +1,87 @@
+{
+  "name": "AIC-001 WF10 Runtime Health Report",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "GET",
+        "path": "aic001-wf10-health",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "id": "8ab8583b-e4ad-471d-82d5-247869ddfab6",
+      "name": "Webhook - WF10 trigger",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        -260,
+        0
+      ],
+      "webhookId": "58b2eb4d-8e47-4773-bb06-889d784b2510"
+    },
+    {
+      "parameters": {
+        "url": "http://127.0.0.1:8000/api/v1/health",
+        "options": {
+          "timeout": 5000
+        }
+      },
+      "id": "96c31a09-d454-4d56-916b-38a9c63cea69",
+      "name": "HTTP - AIC-001 API health",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        20,
+        0
+      ],
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 500
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const upstream = $input.first().json;\nconst healthy = upstream.status === 'ok' && upstream.database === 'ok';\nreturn [{\n  json: {\n    workflow_code: 'WF10',\n    workflow_variant: 'runtime_health_minimal_v1',\n    checked_at: new Date().toISOString(),\n    service: upstream.service || null,\n    api_version: upstream.version || null,\n    environment: upstream.environment || null,\n    api_status: upstream.status || 'missing',\n    database_status: upstream.database || 'missing',\n    healthy,\n    result: healthy ? 'ok' : 'degraded',\n  },\n}];"
+      },
+      "id": "385f31be-0e49-4a20-97b7-8112b667287d",
+      "name": "Code - build WF10 report",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        320,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Webhook - WF10 trigger": {
+      "main": [
+        [
+          {
+            "node": "HTTP - AIC-001 API health",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP - AIC-001 API health": {
+      "main": [
+        [
+          {
+            "node": "Code - build WF10 report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "tags": []
+}

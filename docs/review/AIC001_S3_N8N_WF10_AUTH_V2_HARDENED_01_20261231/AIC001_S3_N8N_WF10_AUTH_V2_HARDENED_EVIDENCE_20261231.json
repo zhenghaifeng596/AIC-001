@@ -1,0 +1,368 @@
+{
+  "evidence_schema": "aic001-s3-wf10-auth-v2.1-hardened-evidence/1.0",
+  "report_id": "AIC001-S3-N8N-WF10-AUTH-V2-HARDENED-01-20261231",
+  "date": "2026-12-31",
+  "generated_at_utc": "2026-12-31T07:51:21Z",
+  "stage": "S3",
+  "status": "S3_N8N_AUTH_V2_HARDENED_VERIFIED — S3_NOT_ACCEPTED",
+  "formal_stage_acceptance": false,
+  "s3_wbs_status_unchanged": "PARTIALLY_IMPLEMENTED_NOT_ACCEPTED",
+  "authorization": {
+    "basis": "founder restoration of autonomous Harness development authority for subsequent stages, within existing safety boundaries",
+    "scope": "local isolated n8n S3 hardening and testing only",
+    "production_deployment": false,
+    "business_database_schema_or_data_changes": false,
+    "paid_services_or_budget": false,
+    "license_or_paid_feature_enabled": false,
+    "git_commit_or_staging": false,
+    "historical_evidence_or_wbs_changes": false,
+    "s2_formal_acceptance_changed": false
+  },
+  "runtime": {
+    "host": "local macOS arm64 isolated runtime",
+    "n8n_version": "2.50.22",
+    "node_version": "v26.15.1",
+    "npm_version": "11.21.3",
+    "listener": "127.0.0.1:5678",
+    "task_broker": "127.0.0.1:5679",
+    "n8n_install_outside_repo": "/tmp/aic001-n8n-runtime",
+    "isolated_user_folder": "/tmp/aic001-n8n-run/user",
+    "license_cert_initialized": false,
+    "execution_environment": {
+      "EXECUTIONS_DATA_PRUNE": "false"
+    },
+    "execution_environment_effect": "instance-wide; disables automatic pruning for all workflows on this isolated instance",
+    "api_under_test": "http://127.0.0.1:8000/api/v1/health",
+    "api_health_precheck": {
+      "status": "ok",
+      "service": "AI-COMPANY",
+      "version": "0.1.0",
+      "environment": "production",
+      "database": "ok"
+    }
+  },
+  "workflow": {
+    "id": "i5Q0wtVA1DBSqtio",
+    "name": "AIC-001 WF10 Runtime Health Report (Authenticated V2.1 Hardened)",
+    "active": true,
+    "versionId": "d7383f2d-74c0-49df-b91e-1aeadfb8b1d9",
+    "entry_path": "/webhook/aic001-wf10-health-v2-hardened",
+    "auth_type": "httpHeaderAuth",
+    "auth_header_name": "X-AIC001-WF10-Token",
+    "credential_reference_only": {
+      "id": "wf10HeaderAuth01",
+      "name": "AIC001 WF10 Header Auth"
+    },
+    "nodes": [
+      "Webhook - WF10 secure trigger",
+      "HTTP - AIC-001 health API",
+      "Code - build WF10 success report",
+      "Code - build WF10 failure report",
+      "Respond - WF10 success",
+      "Respond - WF10 failure"
+    ],
+    "node_count": 6,
+    "settings": {
+      "executionOrder": "v1",
+      "saveDataSuccessExecution": "none",
+      "saveDataErrorExecution": "none",
+      "saveManualExecutions": false,
+      "saveExecutionProgress": false
+    },
+    "response_variant": "runtime_health_authenticated_v2",
+    "response_revision": "v2.1-hardened",
+    "success_path": "Webhook -> HTTP health GET -> Code success -> Respond 200",
+    "failure_path": "HTTP error output -> Code failure -> Respond 503",
+    "error_http_code_implementation": "err.httpCode ?? err.status ?? null",
+    "template_file": "workflows/n8n/WF10_RUNTIME_HEALTH_REPORT_SECURE_V2_HARDENED.json",
+    "template_sha256": "edffad5b9dfbd4a1a7fee7f5ad7dc3346eedfb7509c4f0b4f8fb991c3cad3439"
+  },
+  "hardening_design": {
+    "workflow_level": {
+      "executionOrder": "v1",
+      "saveDataSuccessExecution": "none",
+      "saveDataErrorExecution": "none",
+      "saveManualExecutions": false,
+      "saveExecutionProgress": false
+    },
+    "instance_level": {
+      "EXECUTIONS_DATA_PRUNE": "false"
+    },
+    "why_both_are_required": "With default pruning, n8n soft-deletes handled executions but retains execution_data for EXECUTIONS_DATA_HARD_DELETE_BUFFER (default 1 hour). Disabling pruning makes deleteInFlightExecution hard-delete immediately.",
+    "workflow_preexisting_note": "saveDataSuccessExecution=none, saveDataErrorExecution=none, saveManualExecutions=false, saveExecutionProgress=false were added in this V2.1 template relative to V2.0."
+  },
+  "published_state_at_test_end": {
+    "only_active_workflow": {
+      "id": "i5Q0wtVA1DBSqtio",
+      "name": "AIC-001 WF10 Runtime Health Report (Authenticated V2.1 Hardened)"
+    },
+    "old_v2_workflow": {
+      "id": "xCjgDCMTMgIhtGOV",
+      "name": "AIC-001 WF10 Runtime Health Report (Authenticated V2)",
+      "active": false
+    },
+    "old_v2_entry_http_status": 404,
+    "temporary_failure_workflow": {
+      "id": "WCNz22fCplkvVHK1",
+      "name": "AIC-001 WF10 Authenticated FAILURE TEST V2.1 Hardened",
+      "active": false
+    },
+    "temporary_uncaught_error_workflow": {
+      "id": "ma9zjv2OutHIDyn4",
+      "name": "AIC-001 WF10 V2.1 UNCAUGHT ERROR TEST",
+      "active": false
+    },
+    "n8n_server_stopped": true,
+    "listeners_after_cleanup": []
+  },
+  "http_test_matrix": [
+    {
+      "case": "n8n runtime health",
+      "request": "GET /healthz",
+      "expected_http_status": 200,
+      "observed_http_status": 200,
+      "passed": true
+    },
+    {
+      "case": "direct API health",
+      "request": "GET http://127.0.0.1:8000/api/v1/health",
+      "expected_http_status": 200,
+      "observed_http_status": 200,
+      "passed": true
+    },
+    {
+      "case": "V2.1 entry without auth",
+      "request": "GET /webhook/aic001-wf10-health-v2-hardened",
+      "expected_http_status": 403,
+      "observed_http_status": 403,
+      "passed": true
+    },
+    {
+      "case": "V2.1 entry with wrong token",
+      "request": "GET /webhook/aic001-wf10-health-v2-hardened",
+      "expected_http_status": 403,
+      "observed_http_status": 403,
+      "passed": true
+    },
+    {
+      "case": "V2.1 entry with correct temporary token",
+      "request": "GET /webhook/aic001-wf10-health-v2-hardened",
+      "expected_http_status": 200,
+      "observed_http_status": 200,
+      "observed_revision": "v2.1-hardened",
+      "observed_healthy": true,
+      "observed_result": "ok",
+      "passed": true
+    },
+    {
+      "case": "temporary V2.1 failure entry without auth",
+      "request": "GET /webhook/aic001-wf10-health-v2-hardened-failure",
+      "expected_http_status": 403,
+      "observed_http_status": 403,
+      "passed": true
+    },
+    {
+      "case": "temporary V2.1 failure entry with correct token and upstream deliberate 404",
+      "request": "GET /webhook/aic001-wf10-health-v2-hardened-failure",
+      "expected_http_status": 503,
+      "observed_http_status": 503,
+      "observed_error_http_code": 404,
+      "observed_result": "error",
+      "passed": true
+    },
+    {
+      "case": "temporary V2.1 uncaught-error entry with correct token",
+      "request": "GET /webhook/aic001-wf10-health-v2-hardened-uncaught-error",
+      "expected_http_status": 500,
+      "observed_http_status": 500,
+      "passed": true
+    },
+    {
+      "case": "retired unhardened V2 entry",
+      "request": "GET /webhook/aic001-wf10-health-v2",
+      "expected_http_status": 404,
+      "observed_http_status": 404,
+      "passed": true
+    }
+  ],
+  "execution_retention_verification": {
+    "http_check_result_passed": true,
+    "http_check_result_file": "docs/review/AIC001_S3_N8N_WF10_AUTH_V2_HARDENED_01_20261231/AIC001_S3_N8N_WF10_AUTH_V2_HARDENED_CHECK_RESULT_20261231.json",
+    "http_check_result_sha256": "9b67f4f8d286fea1c8ecc5e5b0c1b2a4e059ab8c7b150e80c0f0039af7e4aaa7",
+    "workflow_settings_only_with_default_pruning": {
+      "phase": "workflow_settings_only_with_default_pruning",
+      "workflow_settings": {
+        "saveDataSuccessExecution": "none",
+        "saveDataErrorExecution": "none",
+        "saveManualExecutions": false,
+        "saveExecutionProgress": false
+      },
+      "n8n_defaults": "EXECUTIONS_DATA_PRUNE=true, EXECUTIONS_DATA_HARD_DELETE_BUFFER=1 hour; handled execution rows are soft-deleted and data remains until hard-deletion cycle",
+      "execution_entity_rows_for_v21_workflows": [
+        {
+          "id": 10,
+          "workflowId": "i5Q0wtVA1DBSqtio",
+          "status": "success",
+          "deletedAt": "2026-12-31 06:48:05.835"
+        },
+        {
+          "id": 11,
+          "workflowId": "WCNz22fCplkvVHK1",
+          "status": "success",
+          "deletedAt": "2026-12-31 06:48:06.361"
+        }
+      ],
+      "execution_data_rows_for_v21_workflows": 2,
+      "token_still_present_in_execution_data": true,
+      "conclusion": "Workflow-level save settings alone are insufficient to prevent temporary token persistence because pruning soft-deletes and retains data for the hard-delete buffer. Not treated as a fix."
+    },
+    "settings_only_verdict": "REJECTED_AS_FIX: handled executions were soft-deleted but execution_data still contained the plaintext temporary token during the default one-hour hard-delete buffer.",
+    "prune_disabled_handled_paths": {
+      "check_result_default_prune_available": true,
+      "check_result_after_prune_disabled_passed": true,
+      "source": "check_result_default_prune.json and check_result.json; no new execution rows were created for the V2.1 workflows after the restart with EXECUTIONS_DATA_PRUNE=false",
+      "new_execution_entity_rows_after_prune_disabled": 0,
+      "new_execution_data_rows_after_prune_disabled": 0,
+      "note": "The only plaintext token copies found after prune was disabled were in the pre-hardening soft-deleted executions 10 and 11; those rows were removed during cleanup."
+    },
+    "uncaught_error_path_with_prune_disabled": {
+      "workflow_id": "ma9zjv2OutHIDyn4",
+      "workflow_name": "AIC-001 WF10 V2.1 UNCAUGHT ERROR TEST",
+      "purpose": "Verify that an uncaught failure under saveDataErrorExecution=none and EXECUTIONS_DATA_PRUNE=false is not persisted.",
+      "no_auth_http_status": 403,
+      "correct_token_http_status": 500,
+      "correct_token_response_body": "{\"message\":\"Error in workflow\"}",
+      "execution_entity_rows_for_workflow": 0,
+      "execution_data_rows_for_workflow": 0,
+      "passed": true
+    },
+    "cleanup": {
+      "phase": "after_prune_disabled_tests",
+      "pre_hardening_execution_rows_removed": [
+        10,
+        11
+      ],
+      "pre_hardening_workflow_ids": [
+        "i5Q0wtVA1DBSqtio",
+        "WCNz22fCplkvVHK1"
+      ],
+      "reason": "These rows were produced before EXECUTIONS_DATA_PRUNE=false; default pruning had soft-deleted them while retaining execution_data.",
+      "sqlite_vacuum_and_wal_checkpoint_performed": true,
+      "cleanup_scope": "isolated local n8n test database only"
+    },
+    "final_database_state": {
+      "database": "/tmp/aic001-n8n-run/user/.n8n/database.sqlite",
+      "workflow": {
+        "id": "i5Q0wtVA1DBSqtio",
+        "name": "AIC-001 WF10 Runtime Health Report (Authenticated V2.1 Hardened)",
+        "active": true,
+        "settings": {
+          "executionOrder": "v1",
+          "saveDataSuccessExecution": "none",
+          "saveDataErrorExecution": "none",
+          "saveManualExecutions": false,
+          "saveExecutionProgress": false
+        },
+        "hardened_settings_ok": true
+      },
+      "execution_entity_rows_for_workflow": 0,
+      "execution_data_rows_for_workflow": 0,
+      "plaintext_token_text_locations": [],
+      "EXECUTIONS_DATA_PRUNE": "false",
+      "warnings": [],
+      "passed": true
+    },
+    "observation_file": "docs/review/AIC001_S3_N8N_WF10_AUTH_V2_HARDENED_01_20261231/AIC001_S3_N8N_WF10_AUTH_V2_HARDENED_RETENTION_OBSERVATION_20261231.json",
+    "observation_file_sha256": "bd022b95267d198e19bfc92a8551cc3a6633193c9c8b202bfa28a0519fc78653"
+  },
+  "security_assessment": {
+    "authentication_denial_paths_verified": true,
+    "error_http_code_fix_verified": true,
+    "temporary_auth_header_persistence_mitigated_for_tested_webhook_paths": true,
+    "platform_builtin_redaction_enabled": false,
+    "residual_risks": [
+      "A crash or interruption while an execution is in flight could leave data outside normal completion cleanup; not tested.",
+      "EXECUTIONS_DATA_PRUNE=false is instance-wide and disables automatic pruning for every workflow on the instance.",
+      "No per-request/client rate limiting is implemented.",
+      "Execution history/observability for WF10 V2.1 is intentionally disabled; external sanitized audit logging is still required for S3 logging requirements.",
+      "Manual execution retention was not part of the tested webhook-only paths.",
+      "No production or supported-distribution deployment has been performed."
+    ]
+  },
+  "cleanup_and_secret_handling": {
+    "temporary_token_values_recorded_in_repo_or_report": false,
+    "temporary_token_values_printed_in_tests": false,
+    "temporary_token_files_mode_600": true,
+    "temporary_token_files_deleted": true,
+    "temporary_secret_directory_deleted": true,
+    "temporary_failure_workflow_unpublished": true,
+    "temporary_uncaught_error_workflow_unpublished": true,
+    "sqlite_vacuum_and_wal_checkpoint_performed": true,
+    "plaintext_token_locations_after_final_cleanup": [],
+    "temp_evidence_token_scan_after_cleanup": 0,
+    "n8n_server_stopped": true,
+    "temporary_runtime_retained_for_development": true,
+    "pre_hardening_execution_rows_10_11_removed_after_observation": true
+  },
+  "limitations": [
+    "This is a local isolated S3 hardening increment, not production deployment or complete S3 delivery.",
+    "n8n may still capture authenticated request headers when execution history is enabled; the platform-level risk remains and is mitigated here only by disabling history for this workflow under the tested instance profile.",
+    "Execution observability/audit logging must be replaced with a sanitized external design before S3 acceptance.",
+    "Rate limiting, alerting, full core business workflows, persistent deployment, backup/restore, external task runner and upgrade policy remain unimplemented.",
+    "No independent review or founder formal stage acceptance has occurred for this increment."
+  ],
+  "next_steps": [
+    "Design and test a rate-limiting mechanism for the authenticated webhook.",
+    "Design sanitized operational/audit logging that does not rely on n8n execution history for this workflow.",
+    "Select and implement a more complete core workflow increment; WF10 runtime health remains a narrow slice.",
+    "Prepare persistent deployment, backup/restore, supported distribution and a reviewed retention architecture for shared-instance workflows.",
+    "Submit S3 deliverables for independent review and founder formal acceptance after remaining scope is complete."
+  ],
+  "files": [
+    {
+      "path": "workflows/n8n/WF10_RUNTIME_HEALTH_REPORT_SECURE_V2_HARDENED.json",
+      "sha256": "edffad5b9dfbd4a1a7fee7f5ad7dc3346eedfb7509c4f0b4f8fb991c3cad3439",
+      "purpose": "V2.1 hardened workflow template; credential reference only, no secret value"
+    },
+    {
+      "path": "workflows/n8n/README_AUTH_V2_HARDENED.md",
+      "sha256": "8d87bd1dae7c97b637bd2b8b1bab41d35ac7fa58811af360a4d4412aca3124cc",
+      "purpose": "V2.1 runbook, verified results, residual risk and logging tradeoff"
+    },
+    {
+      "path": "workflows/n8n/wf10_v21_execution_hardening.env.example",
+      "sha256": "0953a620500757a8ebbffaa08f7e67e304e4bb4c52b387cccfd98db0540ca51c",
+      "purpose": "instance-level execution retention hardening fragment with warnings"
+    },
+    {
+      "path": "scripts/check_n8n_runtime_health_v2_hardened.py",
+      "sha256": "11023a5fc7e9300130a482647663df63270ddf42f184e15f088dc2d0e7c2e76d",
+      "purpose": "read-only HTTP auth, revision, 503 failure branch and error_http_code check"
+    },
+    {
+      "path": "scripts/check_n8n_execution_retention_v21.py",
+      "sha256": "8c63d0eb5e101ee28d7a14e4b32409c0ea4db56884a8a5e3fecf87988fb7f34c",
+      "purpose": "read-only SQLite check for workflow settings, zero target executions and no plaintext token"
+    },
+    {
+      "path": "docs/review/AIC001_S3_N8N_WF10_AUTH_V2_HARDENED_01_20261231/AIC001_S3_N8N_WF10_AUTH_V2_HARDENED_CHECK_RESULT_20261231.json",
+      "sha256": "9b67f4f8d286fea1c8ecc5e5b0c1b2a4e059ab8c7b150e80c0f0039af7e4aaa7",
+      "purpose": "token-free result of final HTTP check with prune disabled"
+    },
+    {
+      "path": "docs/review/AIC001_S3_N8N_WF10_AUTH_V2_HARDENED_01_20261231/AIC001_S3_N8N_WF10_AUTH_V2_HARDENED_RETENTION_OBSERVATION_20261231.json",
+      "sha256": "bd022b95267d198e19bfc92a8551cc3a6633193c9c8b202bfa28a0519fc78653",
+      "purpose": "retention observations: failed settings-only attempt, prune-disabled success, uncaught-error test, cleanup and final DB state"
+    },
+    {
+      "path": "docs/review/AIC001_S3_N8N_WF10_AUTH_V2_HARDENED_01_20261231/AIC001_S3_N8N_WF10_AUTH_V2_HARDENED_PUBLISHED_EXPORT_20261231.json",
+      "sha256": "55f4a0f45ce64f89b897a88818132feff5987bbabace99dfdd8622a4de4a9752",
+      "purpose": "final active-only published V2.1 export"
+    }
+  ],
+  "notes": [
+    "V1 and V2.0 files including their workflows, scripts, reports, evidence and published exports remain untouched.",
+    "No WBS, S1/S2, governance, historical acceptance, or business database records were changed.",
+    "Token values and raw authenticated execution data are deliberately excluded from this repository and evidence manifest."
+  ]
+}

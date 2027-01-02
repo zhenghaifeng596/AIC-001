@@ -1,0 +1,324 @@
+{
+  "executions": [
+    {
+      "execution_id": 6,
+      "workflow_id": "xCjgDCMTMgIhtGOV",
+      "status": "success",
+      "mode": "webhook",
+      "startedAt": "2026-12-31 07:40:51.341",
+      "stoppedAt": "2026-12-31 07:40:51.376",
+      "finished": 1,
+      "lastNodeExecuted": "Respond - WF10 success",
+      "nodeNames": [
+        "Webhook - WF10 secure trigger",
+        "HTTP - AIC-001 health API",
+        "Code - build WF10 success report",
+        "Respond - WF10 success"
+      ],
+      "nodes": {
+        "Webhook - WF10 secure trigger": [
+          {
+            "executionStatus": "success",
+            "executionTime": 1,
+            "output": {
+              "executionMode": "production",
+              "webhookUrl": "http://127.0.0.1:5678/webhook/aic001-wf10-health-v2",
+              "params": {},
+              "query": {},
+              "body": {},
+              "headers_redacted": true
+            }
+          }
+        ],
+        "HTTP - AIC-001 health API": [
+          {
+            "executionStatus": "success",
+            "executionTime": 13,
+            "output": {
+              "status": "ok",
+              "service": "AI-COMPANY",
+              "version": "0.1.0",
+              "environment": "production",
+              "database": "ok"
+            }
+          }
+        ],
+        "Code - build WF10 success report": [
+          {
+            "executionStatus": "success",
+            "executionTime": 15,
+            "output": {
+              "workflow_code": "WF10",
+              "workflow_variant": "runtime_health_authenticated_v2",
+              "checked_at": "2026-12-31T07:40:51.372Z",
+              "service": "AI-COMPANY",
+              "api_version": "0.1.0",
+              "environment": "production",
+              "api_status": "ok",
+              "database_status": "ok",
+              "healthy": true,
+              "result": "ok"
+            }
+          }
+        ],
+        "Respond - WF10 success": [
+          {
+            "executionStatus": "success",
+            "executionTime": 3,
+            "output": {
+              "workflow_code": "WF10",
+              "workflow_variant": "runtime_health_authenticated_v2",
+              "checked_at": "2026-12-31T07:40:51.372Z",
+              "service": "AI-COMPANY",
+              "api_version": "0.1.0",
+              "environment": "production",
+              "api_status": "ok",
+              "database_status": "ok",
+              "healthy": true,
+              "result": "ok"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "execution_id": 7,
+      "workflow_id": "MWSmJaFyTmUIP7Ib",
+      "status": "success",
+      "mode": "webhook",
+      "startedAt": "2026-12-31 07:41:17.217",
+      "stoppedAt": "2026-12-31 07:41:17.759",
+      "finished": 1,
+      "lastNodeExecuted": "Respond - WF10 failure",
+      "nodeNames": [
+        "Webhook - WF10 secure trigger FAILURE TEST",
+        "HTTP - AIC-001 health API",
+        "Code - build WF10 failure report",
+        "Respond - WF10 failure"
+      ],
+      "nodes": {
+        "Webhook - WF10 secure trigger FAILURE TEST": [
+          {
+            "executionStatus": "success",
+            "executionTime": 1,
+            "output": {
+              "executionMode": "production",
+              "webhookUrl": "http://127.0.0.1:5678/webhook/aic001-wf10-health-v2-failure",
+              "params": {},
+              "query": {},
+              "body": {},
+              "headers_redacted": true
+            }
+          }
+        ],
+        "HTTP - AIC-001 health API": [
+          {
+            "executionStatus": "success",
+            "executionTime": 515,
+            "error_branch": {
+              "name": "AxiosError",
+              "message": "404 - \"{\\\"detail\\\":\\\"Not Found\\\"}\"",
+              "status": 404,
+              "code": "ERR_BAD_REQUEST",
+              "note": "error status is available as error.status; workflow error_http_code currently reads error.httpCode only"
+            }
+          }
+        ],
+        "Code - build WF10 failure report": [
+          {
+            "executionStatus": "success",
+            "executionTime": 19,
+            "output": {
+              "workflow_code": "WF10",
+              "workflow_variant": "runtime_health_authenticated_v2",
+              "checked_at": "2026-12-31T07:41:17.755Z",
+              "healthy": false,
+              "result": "error",
+              "error_name": "AxiosError",
+              "error_description": "404 - \"{\\\"detail\\\":\\\"Not Found\\\"}\"",
+              "error_http_code": null,
+              "message": "AIC-001 health API check failed; no healthy report was produced."
+            }
+          }
+        ],
+        "Respond - WF10 failure": [
+          {
+            "executionStatus": "success",
+            "executionTime": 3,
+            "output": {
+              "workflow_code": "WF10",
+              "workflow_variant": "runtime_health_authenticated_v2",
+              "checked_at": "2026-12-31T07:41:17.755Z",
+              "healthy": false,
+              "result": "error",
+              "error_name": "AxiosError",
+              "error_description": "404 - \"{\\\"detail\\\":\\\"Not Found\\\"}\"",
+              "error_http_code": null,
+              "message": "AIC-001 health API check failed; no healthy report was produced."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "execution_id": 8,
+      "workflow_id": "xCjgDCMTMgIhtGOV",
+      "status": "success",
+      "mode": "webhook",
+      "startedAt": "2026-12-31 07:43:53.773",
+      "stoppedAt": "2026-12-31 07:43:53.836",
+      "finished": 1,
+      "lastNodeExecuted": "Respond - WF10 success",
+      "nodeNames": [
+        "Webhook - WF10 secure trigger",
+        "HTTP - AIC-001 health API",
+        "Code - build WF10 success report",
+        "Respond - WF10 success"
+      ],
+      "nodes": {
+        "Webhook - WF10 secure trigger": [
+          {
+            "executionStatus": "success",
+            "executionTime": 0,
+            "output": {
+              "executionMode": "production",
+              "webhookUrl": "http://127.0.0.1:5678/webhook/aic001-wf10-health-v2",
+              "params": {},
+              "query": {},
+              "body": {},
+              "headers_redacted": true
+            }
+          }
+        ],
+        "HTTP - AIC-001 health API": [
+          {
+            "executionStatus": "success",
+            "executionTime": 41,
+            "output": {
+              "status": "ok",
+              "service": "AI-COMPANY",
+              "version": "0.1.0",
+              "environment": "production",
+              "database": "ok"
+            }
+          }
+        ],
+        "Code - build WF10 success report": [
+          {
+            "executionStatus": "success",
+            "executionTime": 16,
+            "output": {
+              "workflow_code": "WF10",
+              "workflow_variant": "runtime_health_authenticated_v2",
+              "checked_at": "2026-12-31T07:43:53.833Z",
+              "service": "AI-COMPANY",
+              "api_version": "0.1.0",
+              "environment": "production",
+              "api_status": "ok",
+              "database_status": "ok",
+              "healthy": true,
+              "result": "ok"
+            }
+          }
+        ],
+        "Respond - WF10 success": [
+          {
+            "executionStatus": "success",
+            "executionTime": 2,
+            "output": {
+              "workflow_code": "WF10",
+              "workflow_variant": "runtime_health_authenticated_v2",
+              "checked_at": "2026-12-31T07:43:53.833Z",
+              "service": "AI-COMPANY",
+              "api_version": "0.1.0",
+              "environment": "production",
+              "api_status": "ok",
+              "database_status": "ok",
+              "healthy": true,
+              "result": "ok"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "execution_id": 9,
+      "workflow_id": "MWSmJaFyTmUIP7Ib",
+      "status": "success",
+      "mode": "webhook",
+      "startedAt": "2026-12-31 07:43:53.844",
+      "stoppedAt": "2026-12-31 07:43:54.363",
+      "finished": 1,
+      "lastNodeExecuted": "Respond - WF10 failure",
+      "nodeNames": [
+        "Webhook - WF10 secure trigger FAILURE TEST",
+        "HTTP - AIC-001 health API",
+        "Code - build WF10 failure report",
+        "Respond - WF10 failure"
+      ],
+      "nodes": {
+        "Webhook - WF10 secure trigger FAILURE TEST": [
+          {
+            "executionStatus": "success",
+            "executionTime": 0,
+            "output": {
+              "executionMode": "production",
+              "webhookUrl": "http://127.0.0.1:5678/webhook/aic001-wf10-health-v2-failure",
+              "params": {},
+              "query": {},
+              "body": {},
+              "headers_redacted": true
+            }
+          }
+        ],
+        "HTTP - AIC-001 health API": [
+          {
+            "executionStatus": "success",
+            "executionTime": 511,
+            "error_branch": {
+              "name": "AxiosError",
+              "message": "404 - \"{\\\"detail\\\":\\\"Not Found\\\"}\"",
+              "status": 404,
+              "code": "ERR_BAD_REQUEST",
+              "note": "error status is available as error.status; workflow error_http_code currently reads error.httpCode only"
+            }
+          }
+        ],
+        "Code - build WF10 failure report": [
+          {
+            "executionStatus": "success",
+            "executionTime": 4,
+            "output": {
+              "workflow_code": "WF10",
+              "workflow_variant": "runtime_health_authenticated_v2",
+              "checked_at": "2026-12-31T07:43:54.361Z",
+              "healthy": false,
+              "result": "error",
+              "error_name": "AxiosError",
+              "error_description": "404 - \"{\\\"detail\\\":\\\"Not Found\\\"}\"",
+              "error_http_code": null,
+              "message": "AIC-001 health API check failed; no healthy report was produced."
+            }
+          }
+        ],
+        "Respond - WF10 failure": [
+          {
+            "executionStatus": "success",
+            "executionTime": 2,
+            "output": {
+              "workflow_code": "WF10",
+              "workflow_variant": "runtime_health_authenticated_v2",
+              "checked_at": "2026-12-31T07:43:54.361Z",
+              "healthy": false,
+              "result": "error",
+              "error_name": "AxiosError",
+              "error_description": "404 - \"{\\\"detail\\\":\\\"Not Found\\\"}\"",
+              "error_http_code": null,
+              "message": "AIC-001 health API check failed; no healthy report was produced."
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

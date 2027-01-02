@@ -1,0 +1,12 @@
+{
+  "name": "aic001-n8n-local-runtime-pin",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Pinned local n8n runtime for the AIC-001 S3 WF10 runtime-health workflow slice. Install outside the source tree.",
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "n8n": "2.50.22"
+  }
+}

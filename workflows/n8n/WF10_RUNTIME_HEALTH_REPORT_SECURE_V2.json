@@ -1,0 +1,172 @@
+{
+  "name": "AIC-001 WF10 Runtime Health Report (Authenticated V2)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "GET",
+        "path": "aic001-wf10-health-v2",
+        "responseMode": "responseNode",
+        "authentication": "headerAuth",
+        "options": {}
+      },
+      "id": "e92c27ce-5f30-4a3b-9f40-eff80f5e1dd8",
+      "name": "Webhook - WF10 secure trigger",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        -360,
+        0
+      ],
+      "webhookId": "317b8e51-3a89-45f0-bed4-da13389e3dbb",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "wf10HeaderAuth01",
+          "name": "AIC001 WF10 Header Auth"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "http://127.0.0.1:8000/api/v1/health",
+        "options": {
+          "timeout": 5000
+        }
+      },
+      "id": "6b2578b7-e4cb-40dd-ac0f-351c4888eb64",
+      "name": "HTTP - AIC-001 health API",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        20,
+        0
+      ],
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 500,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const upstream = $input.first().json;\nconst healthy = upstream.status === 'ok' && upstream.database === 'ok';\nreturn [{\n  json: {\n    workflow_code: 'WF10',\n    workflow_variant: 'runtime_health_authenticated_v2',\n    checked_at: new Date().toISOString(),\n    service: upstream.service || null,\n    api_version: upstream.version || null,\n    environment: upstream.environment || null,\n    api_status: upstream.status || 'missing',\n    database_status: upstream.database || 'missing',\n    healthy,\n    result: healthy ? 'ok' : 'degraded',\n  },\n}];"
+      },
+      "id": "f4e3eeef-b442-45a2-bf3f-7f17c44aefdb",
+      "name": "Code - build WF10 success report",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        360,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const incoming = $input.first().json;\nconst err = incoming.error || incoming;\nreturn [{\n  json: {\n    workflow_code: 'WF10',\n    workflow_variant: 'runtime_health_authenticated_v2',\n    checked_at: new Date().toISOString(),\n    healthy: false,\n    result: 'error',\n    error_name: err.name || 'NodeError',\n    error_description: err.description || err.message || 'unknown',\n    error_http_code: err.httpCode ?? null,\n    message: 'AIC-001 health API check failed; no healthy report was produced.',\n  },\n}];"
+      },
+      "id": "a6fdc7ac-a70e-4ccf-ab94-c1bec087f4f0",
+      "name": "Code - build WF10 failure report",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        360,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "id": "46f088da-ba89-4e87-bcc5-cc11a694b080",
+      "name": "Respond - WF10 success",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        700,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}",
+        "options": {
+          "responseCode": 503
+        }
+      },
+      "id": "4a2712f1-2ffc-47a9-92c6-f34d36e3abeb",
+      "name": "Respond - WF10 failure",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        700,
+        200
+      ]
+    }
+  ],
+  "connections": {
+    "Webhook - WF10 secure trigger": {
+      "main": [
+        [
+          {
+            "node": "HTTP - AIC-001 health API",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP - AIC-001 health API": {
+      "main": [
+        [
+          {
+            "node": "Code - build WF10 success report",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Code - build WF10 failure report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code - build WF10 success report": {
+      "main": [
+        [
+          {
+            "node": "Respond - WF10 success",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code - build WF10 failure report": {
+      "main": [
+        [
+          {
+            "node": "Respond - WF10 failure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "tags": []
+}

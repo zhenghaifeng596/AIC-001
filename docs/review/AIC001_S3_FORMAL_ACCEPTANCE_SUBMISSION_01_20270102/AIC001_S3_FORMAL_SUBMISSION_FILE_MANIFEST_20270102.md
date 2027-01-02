@@ -1,0 +1,19 @@
+# AIC-001｜S3 正式阶段验收提交文件清单（2027-01-02）
+
+- 仓库：`zhenghaifeng596/AIC-001`（Public）
+- 审核分支：`review-s3-acceptance-20270102`
+- 分支父提交：`plan-s3-readiness-20270102` 的 `84895ad08a2f476d1aed918340c127323814aa39`
+- 当前状态：`S3_FORMAL_ACCEPTANCE_SUBMISSION_PREPARED — PENDING CHATGPT INDEPENDENT REVIEW AND FOUNDER FINAL DECISION`；S3 尚未验收。
+- 关联记录：`docs/review/AIC001_S4_FORMAL_ACCEPTANCE_AND_S3_ENTRY_01_20270102/AIC001_S4_FORMAL_ACCEPTANCE_AND_S3_ENTRY_RECORD_20270102.md`（创始人确认 S4 正式完成并指示转向 S3）。
+- 公开证据：S3 原复核 40 个索引文件 + 复核报告 + 原证据索引，共 42 个文件，全部在本分支对应路径；索引见 `AIC001_S3_PUBLIC_EVIDENCE_INDEX_20270102.json`。
+- 本清单由实际文件内容生成；不包含本清单自身、SHA256 清单和校验记录。
+- ZIP 仅包含提交报告、验收请求和公开证据索引；42 个 S3 证据/复核文件与本包文档均在审核分支上。
+
+列出文件数：4
+
+| 分类 | 仓库路径 | 字节 |
+|---|---|---:|
+| `s3_submission_package` | `docs/review/AIC001_S3_FORMAL_ACCEPTANCE_SUBMISSION_01_20270102/AIC001_S3_FORMAL_ACCEPTANCE_REQUEST_20270102.md` | 3203 |
+| `s3_submission_package` | `docs/review/AIC001_S3_FORMAL_ACCEPTANCE_SUBMISSION_01_20270102/AIC001_S3_FORMAL_ACCEPTANCE_SUBMISSION_REPORT_20270102.md` | 8569 |
+| `s3_submission_package` | `docs/review/AIC001_S3_FORMAL_ACCEPTANCE_SUBMISSION_01_20270102/AIC001_S3_FORMAL_SUBMISSION_ALL_20270102.zip` | 12146 |
+| `s3_submission_package` | `docs/review/AIC001_S3_FORMAL_ACCEPTANCE_SUBMISSION_01_20270102/AIC001_S3_PUBLIC_EVIDENCE_INDEX_20270102.json` | 24090 |
