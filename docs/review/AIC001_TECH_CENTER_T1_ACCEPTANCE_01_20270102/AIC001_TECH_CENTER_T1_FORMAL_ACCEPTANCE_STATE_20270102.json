@@ -1,0 +1,92 @@
+{
+  "schema_version": "aic001.tech_center_t1_founder_acceptance/1.0",
+  "acceptance_id": "AIC001-TECH-CENTER-T1-FORMAL-ACCEPTANCE-20270102",
+  "date": "2027-01-02",
+  "timezone": "Asia/Shanghai",
+  "acceptor": "AIC-001 项目创始人",
+  "project": "AIC-001",
+  "status": "T1_FOUNDER_FORMAL_ACCEPTANCE_RECORDED",
+  "nature": "FOUNDER_FORMAL_ACCEPTANCE_OF_T1_ONLY; not technology-center overall acceptance; not T2 authorization; not S5/automatic-task resumption",
+  "recorded_at_utc": "2027-01-02T09:07:36Z",
+  "founder_decisions": [
+    "正式验收通过技术与自动化中心 T1 阶段。",
+    "接受T1组织章程、六大技术职责×八大业务部门服务矩阵、RACI责任矩阵、服务目录、任务绑定实现、工具权限治理设计及T2人工审批机制设计。",
+    "接受T1核心49项测试全部通过的结果；13项既有工具网关/工具库测试作为隔离测试环境中的补充回归证据归档，不视为产品工具执行授权。",
+    "确认T1-SCOPE-02公开仓库源码披露事项已知悉；不阻断T1验收，不代表批准修改仓库可见性、访问权限或分支保护。",
+    "T1验收不代表T2获得授权；新增技术执行角色、工具工作区、AgentTool授权、LLM工具执行、OS/容器隔离、真实模型调用及人工审批API均须另行专项批准。",
+    "T2尚未开始；T1正式验收后可提交T2实施方案与专项授权申请，但不得在创始人明确批准前执行T2专项操作。",
+    "S5继续保持暂停；原持续自动任务继续保持paused/disarmed，不关闭、不删除、不恢复。",
+    "技术中心整体建设尚未完成，不得将T1阶段验收表述为技术中心整体验收完成。",
+    "本决定仅针对T1阶段，不改变其他项目阶段的历史验收状态。"
+  ],
+  "accepted_t1_version": {
+    "branch": "tech-center-t1-20270102",
+    "code_commit": "335098ced6a9e3037b8184865ef0aef6e06b69bc",
+    "delivery_commit": "1addfb7a743acb8786b0bb15a697333bec7a5314",
+    "baseline_branch": "tech-center-t1-baseline-20270102",
+    "baseline_source_commit": "c300bb022bcbfa0b8d86ff5c93c0516226c82cb6",
+    "baseline_record_commit": "27a8c88c60d4b811a416b0f0de3c804a40272e14",
+    "t1_acceptance_application": "docs/review/AIC001_TECH_CENTER_T1_IMPLEMENTATION_01_20270102/AIC001_TECH_CENTER_T1_ACCEPTANCE_APPLICATION_20270102.md",
+    "t1_implementation_test_report": "docs/review/AIC001_TECH_CENTER_T1_IMPLEMENTATION_01_20270102/AIC001_TECH_CENTER_T1_IMPLEMENTATION_AND_TEST_REPORT_20270102.md",
+    "t1_evidence": "docs/review/AIC001_TECH_CENTER_T1_IMPLEMENTATION_01_20270102/AIC001_TECH_CENTER_T1_IMPLEMENTATION_EVIDENCE_20270102.json"
+  },
+  "test_acceptance_scope": {
+    "core_tests_accepted": 49,
+    "supplementary_tool_tests_archived": 13,
+    "supplementary_not_product_tool_authorization": true,
+    "total_reported_tests": 62,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "provider": "FakeProvider",
+    "real_model_calls_in_t1": 0,
+    "isolated_test_db_removed": true
+  },
+  "scope_acknowledgements": {
+    "T1-SCOPE-01": {
+      "decision": "49 core tests accepted; 13 tool tests archived as supplementary isolated-environment regression evidence; not product tool execution authorization.",
+      "resolved": true
+    },
+    "T1-SCOPE-02": {
+      "decision": "Acknowledged; does not block T1 acceptance; does not approve changing repository visibility, access permissions or branch protection.",
+      "resolved_for_t1": true
+    }
+  },
+  "independent_review": {
+    "chatgpt_independent_review_recorded_in_founder_decision": false,
+    "note": "The founder decision does not record a ChatGPT independent-review result; this state does not mark such review as completed. T1 acceptance is based on the founder formal decision. T2 still requires its own approval process."
+  },
+  "stage_state": {
+    "T1": "FOUNDER_ACCEPTED",
+    "T2": "NOT_STARTED_NOT_AUTHORIZED",
+    "technology_center_overall": "NOT_COMPLETED_NOT_ACCEPTED",
+    "S5": "S5_PAUSED_PENDING_TECH_CENTER_CORE_ACCEPTANCE",
+    "automatic_task": "PAUSED_PENDING_TECH_CENTER_CORE_ACCEPTANCE; goal paused/disarmed; not closed/deleted/resumed",
+    "scheduled_tasks": 0,
+    "repository_visibility_change_authorized": false,
+    "access_permission_or_branch_protection_change_authorized": false
+  },
+  "t1_boundaries_confirmed": {
+    "new_t2_roles_created": false,
+    "tool_workspace_enabled": false,
+    "agent_tool_grants_created": 0,
+    "llm_tool_execution_enabled": false,
+    "os_container_isolation_enabled": false,
+    "real_model_calls_in_t1": 0,
+    "human_approval_api_implemented": false,
+    "database_schema_permission_auth_hba_changed": false,
+    "production_service_or_deploy_changed": false,
+    "keys_read_deleted_rotated_transferred": false,
+    "paid_services_added": false,
+    "repository_visibility_access_protection_changed": false,
+    "s5_resumed": false,
+    "automatic_task_resumed": false
+  },
+  "next_allowed_work": "Prepare and submit T2 implementation plan and special approval applications only; no T2 operation before explicit founder approval.",
+  "record": {
+    "path": "docs/review/AIC001_TECH_CENTER_T1_ACCEPTANCE_01_20270102/AIC001_TECH_CENTER_T1_FORMAL_ACCEPTANCE_RECORD_20270102.md",
+    "bytes": 6821,
+    "sha256": "9ee94051264d812f2ce750a3f9e5de332d66de28817cd061c2d19f2417e954a3"
+  },
+  "sha256_rule": "SHA256SUMS covers this record and state JSON; checksum file itself is excluded."
+}
