@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites name="pytest tests">
+  <testsuite name="pytest" errors="0" failures="0" skipped="0" tests="7" time="2.723" timestamp="2027-01-02T10:41:14.349133+08:00" hostname="redacted-local-host">
+    <testcase classname="backend.tests.test_manager_api" name="test_plan_success_persists_subtasks_and_audit_usage" time="0.410" />
+    <testcase classname="backend.tests.test_manager_api" name="test_summary_requires_completed_children_and_persists_manager_summary" time="0.292" />
+    <testcase classname="backend.tests.test_manager_api" name="test_manager_only_allows_task_owner_or_privileged" time="0.311" />
+    <testcase classname="backend.tests.test_specialists_api" name="test_market_specialist_success_persists_output_usage_and_audit" time="0.260" />
+    <testcase classname="backend.tests.test_specialists_api" name="test_full_specialist_summary_quality_flow_awaits_human_approval" time="0.471" />
+    <testcase classname="backend.tests.test_specialists_api" name="test_quality_review_can_fail_without_auto_approval" time="0.279" />
+    <testcase classname="backend.tests.test_specialists_api" name="test_specialist_department_and_owner_guards" time="0.242" />
+  </testsuite>
+</testsuites>

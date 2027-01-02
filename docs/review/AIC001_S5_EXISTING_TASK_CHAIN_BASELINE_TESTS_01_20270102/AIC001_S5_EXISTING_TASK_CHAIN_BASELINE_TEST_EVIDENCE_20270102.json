@@ -1,0 +1,246 @@
+{
+  "schema_version": "aic001.s5.existing_task_chain_baseline_test_evidence/1.0",
+  "evidence_id": "AIC001-S5-EXISTING-TASK-CHAIN-BASELINE-TESTS-20270102",
+  "date": "2027-01-02",
+  "timezone": "Asia/Shanghai",
+  "project_id": "AIC-001",
+  "status": "S5_EXISTING_TASK_CHAIN_BASELINE_TESTS_EXECUTED — S5_NOT_ACCEPTED",
+  "nature": "S5_6_EXISTING_TASK_CHAIN_AND_PERMISSION_GUARD_BASELINE_TEST_EVIDENCE",
+  "s5_formal_acceptance_claimed": false,
+  "s5_mapping_confirmed": false,
+  "covered_requirements": [
+    "S5-3 existing chain baseline: manager plan/assignment and specialist execution/output/audit",
+    "S5-4 existing chain baseline: summary and quality review with awaiting_approval boundary",
+    "S5-5 existing chain baseline: manager/specialist ownership, authentication and cross-department guards"
+  ],
+  "not_covered_requirements": [
+    "S5-2 eight-department responsibility mapping 8/8 and founder confirmation",
+    "task planning/execution for strategy and the five other business departments not currently plan-routable",
+    "human approval interface",
+    "S5-6 formal test set, ChatGPT independent review and founder acceptance",
+    "real model calls, production deployment or full-suite regression"
+  ],
+  "test_environment": {
+    "python": "3.13.18",
+    "pytest": "9.2.0",
+    "database": "temporary isolated PostgreSQL container",
+    "container_name": "ai-company-pg-test-s5-chain",
+    "database_listen": "127.0.0.1:55443",
+    "database_name": "ai_company_test",
+    "image": "public.ecr.aws/docker/library/postgres@sha256:8b91ad9fee480dd9c050dd82285299bd6922db2a7cf19afb00fdb936ec561ce5",
+    "migrations": "alembic upgrade head -> 20261229_0003 (head)",
+    "model_provider": "FakeProvider or no provider calls; no real model calls",
+    "api_service_started": false,
+    "n8n_started": false,
+    "in_process_testclient_used": true,
+    "real_model_calls": 0,
+    "existing_services_or_databases_modified": false
+  },
+  "test_command": "AI_COMPANY_TEST_DATABASE_URL=<isolated test URL> .venv/bin/python -m pytest backend/tests/test_manager_api.py::test_plan_success_persists_subtasks_and_audit_usage backend/tests/test_manager_api.py::test_summary_requires_completed_children_and_persists_manager_summary backend/tests/test_manager_api.py::test_manager_only_allows_task_owner_or_privileged backend/tests/test_specialists_api.py::test_market_specialist_success_persists_output_usage_and_audit backend/tests/test_specialists_api.py::test_full_specialist_summary_quality_flow_awaits_human_approval backend/tests/test_specialists_api.py::test_quality_review_can_fail_without_auto_approval backend/tests/test_specialists_api.py::test_specialist_department_and_owner_guards -q -ra --junitxml=<junit.xml>",
+  "results": {
+    "totals": {
+      "tests": 7,
+      "passed": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "suite_time_seconds": 2.723,
+    "tests": [
+      {
+        "classname": "backend.tests.test_manager_api",
+        "name": "test_plan_success_persists_subtasks_and_audit_usage",
+        "time_seconds": 0.41,
+        "result": "PASS",
+        "covers": "S5-3 manager plan/assignment baseline"
+      },
+      {
+        "classname": "backend.tests.test_manager_api",
+        "name": "test_summary_requires_completed_children_and_persists_manager_summary",
+        "time_seconds": 0.292,
+        "result": "PASS",
+        "covers": "S5-4 summary baseline"
+      },
+      {
+        "classname": "backend.tests.test_manager_api",
+        "name": "test_manager_only_allows_task_owner_or_privileged",
+        "time_seconds": 0.311,
+        "result": "PASS",
+        "covers": "S5-5 manager permission guard baseline"
+      },
+      {
+        "classname": "backend.tests.test_specialists_api",
+        "name": "test_market_specialist_success_persists_output_usage_and_audit",
+        "time_seconds": 0.26,
+        "result": "PASS",
+        "covers": "S5-3 specialist execution/output baseline"
+      },
+      {
+        "classname": "backend.tests.test_specialists_api",
+        "name": "test_full_specialist_summary_quality_flow_awaits_human_approval",
+        "time_seconds": 0.471,
+        "result": "PASS",
+        "covers": "S5-4 full chain/awaiting_approval baseline"
+      },
+      {
+        "classname": "backend.tests.test_specialists_api",
+        "name": "test_quality_review_can_fail_without_auto_approval",
+        "time_seconds": 0.279,
+        "result": "PASS",
+        "covers": "S5-4 quality failure boundary baseline"
+      },
+      {
+        "classname": "backend.tests.test_specialists_api",
+        "name": "test_specialist_department_and_owner_guards",
+        "time_seconds": 0.242,
+        "result": "PASS",
+        "covers": "S5-5 cross-department/owner guard baseline"
+      }
+    ]
+  },
+  "coverage_notes": [
+    "The seven tests exercise only the current plan-routable business departments market_research and content_marketing; technology_automation is a support center, not one of the eight business departments.",
+    "The full-chain test plans two subtasks (market_research and content_marketing), runs specialist-market-research and specialist-content-planning, summarizes, then quality-reviews with pass; root task finishes at awaiting_approval and is not auto-approved/published.",
+    "Quality needs_revision path makes the root task failed and records an error; no Output is written.",
+    "Cross-department specialist execution is rejected with 409; non-owner member is rejected with 403; denied paths make no provider call."
+  ],
+  "source_integrity": {
+    "product_code_modified": false,
+    "test_code_modified": false,
+    "test_manager_api_matches_prior_s5_org_baseline": true,
+    "test_specialists_api_matches_prior_s5_org_baseline": true,
+    "manager_py_matches_prior_s5_decision_request": true,
+    "hashes": {
+      "backend/tests/test_manager_api.py": "e54dd2b806d7fb647c8390a337d57f3cfb6addd29aee2deb699d3940c6475aea",
+      "backend/tests/test_specialists_api.py": "2bdf6d82ff38df89d970eeb32342d1dc909f8d614cc92ef5f3eeaac02746eb7c",
+      "backend/src/ai_company/services/manager.py": "d4aa9dd916f2ef0e43bf7e8623cc22a47c175d818232d6d871d9d423c7bcedc1",
+      "backend/src/ai_company/services/professional.py": "b7d1d92471dfb8be6d3d25b0838c83c3d971c678b6b55dfb593725c0d0118459",
+      "backend/src/ai_company/api/routes/manager.py": "4a102f1d9d48204af5fad182316f5fe9bc9a373ca9d3c422b09fa1332ca22866",
+      "backend/src/ai_company/api/routes/professional.py": "49e942959d72e93599a43c954e1c88a6793376f4e1334aced7b5923bf7543f76"
+    }
+  },
+  "junit": {
+    "hostname_redacted": true,
+    "redaction": "hostname attribute replaced with redacted-local-host; no other result data changed"
+  },
+  "cleanup_verification": {
+    "temporary_container_removed": true,
+    "port_55443_listening_after": false,
+    "existing_api_8000_modified": false,
+    "existing_n8n_modified": false,
+    "existing_database_modified": false,
+    "temporary_test_database_used_only": true
+  },
+  "files": [
+    {
+      "path": "docs/review/AIC001_S5_EXISTING_TASK_CHAIN_BASELINE_TESTS_01_20270102/AIC001_S5_EXISTING_TASK_CHAIN_BASELINE_TEST_REPORT_20270102.md",
+      "sha256": "3a371850b7d9797b3bcbdb66b9a473127a1950aa56d526c89ae689f9aa7dfc4b",
+      "bytes": 9504,
+      "role": "test report"
+    },
+    {
+      "path": "docs/review/AIC001_S5_EXISTING_TASK_CHAIN_BASELINE_TESTS_01_20270102/AIC001_S5_EXISTING_TASK_CHAIN_BASELINE_TESTS_JUNIT_20270102.xml",
+      "sha256": "47915f26fef0689bd44f4104f59bd01f58ff32230e45ccf3ebd6dc02a78a39d0",
+      "bytes": 1234,
+      "role": "sanitized JUnit evidence"
+    },
+    {
+      "path": "docs/review/AIC001_S5_EXISTING_TASK_CHAIN_BASELINE_TESTS_01_20270102/AIC001_S5_EXISTING_TASK_CHAIN_BASELINE_TEST_LOG_20270102.txt",
+      "sha256": "83a1593c5b5783693fe3006d1f6597bcb4f3a5968f23b59481ee09a0477f910a",
+      "bytes": 80,
+      "role": "pytest log"
+    },
+    {
+      "path": "docs/review/AIC001_S5_EXISTING_TASK_CHAIN_BASELINE_TESTS_01_20270102/source_snapshot/tests/test_manager_api.py",
+      "sha256": "e54dd2b806d7fb647c8390a337d57f3cfb6addd29aee2deb699d3940c6475aea",
+      "bytes": 23037,
+      "role": "existing manager/organization tests snapshot (unchanged)"
+    },
+    {
+      "path": "docs/review/AIC001_S5_EXISTING_TASK_CHAIN_BASELINE_TESTS_01_20270102/source_snapshot/tests/test_specialists_api.py",
+      "sha256": "2bdf6d82ff38df89d970eeb32342d1dc909f8d614cc92ef5f3eeaac02746eb7c",
+      "bytes": 39131,
+      "role": "existing specialist/quality tests snapshot (unchanged)"
+    },
+    {
+      "path": "docs/review/AIC001_S5_EXISTING_TASK_CHAIN_BASELINE_TESTS_01_20270102/source_snapshot/services/manager.py",
+      "sha256": "d4aa9dd916f2ef0e43bf7e8623cc22a47c175d818232d6d871d9d423c7bcedc1",
+      "bytes": 37841,
+      "role": "manager service source snapshot (unchanged)"
+    },
+    {
+      "path": "docs/review/AIC001_S5_EXISTING_TASK_CHAIN_BASELINE_TESTS_01_20270102/source_snapshot/services/professional.py",
+      "sha256": "b7d1d92471dfb8be6d3d25b0838c83c3d971c678b6b55dfb593725c0d0118459",
+      "bytes": 43914,
+      "role": "professional service source snapshot (unchanged)"
+    },
+    {
+      "path": "docs/review/AIC001_S5_EXISTING_TASK_CHAIN_BASELINE_TESTS_01_20270102/source_snapshot/api/routes/manager.py",
+      "sha256": "4a102f1d9d48204af5fad182316f5fe9bc9a373ca9d3c422b09fa1332ca22866",
+      "bytes": 1619,
+      "role": "manager routes snapshot (unchanged)"
+    },
+    {
+      "path": "docs/review/AIC001_S5_EXISTING_TASK_CHAIN_BASELINE_TESTS_01_20270102/source_snapshot/api/routes/professional.py",
+      "sha256": "49e942959d72e93599a43c954e1c88a6793376f4e1334aced7b5923bf7543f76",
+      "bytes": 2267,
+      "role": "professional routes snapshot (unchanged)"
+    }
+  ],
+  "boundaries": [
+    "Only an isolated temporary PostgreSQL container and in-process TestClient were used; no existing API, n8n, existing database or production service was started/modified.",
+    "No real model call, paid service, key access or credential printing.",
+    "No WBS, product code, test code, roles, task routing, database schema/permissions or acceptance status changed.",
+    "Only seven targeted existing tests were executed; no full regression or S5 acceptance is claimed."
+  ],
+  "pending": [
+    "D-S5-01 S1 dependency applicability",
+    "D-S5-02 eight-department responsibility mapping",
+    "D-S5-03 runtime scope",
+    "D-S5-04 preparation authorization",
+    "S5-2 mapping, remaining S5 tests, S5-6 independent review and founder acceptance"
+  ],
+  "referenced_evidence": [
+    {
+      "path": "docs/review/AIC001_S3_FORMAL_ACCEPTANCE_AND_S5_ENTRY_01_20270102/AIC001_S3_FORMAL_ACCEPTANCE_AND_S5_ENTRY_RECORD_20270102.md",
+      "sha256": "f83c6dde9bd3a4d8137201a47ea0a89917e171ba8e0193829843c88c23dcfbb3",
+      "bytes": 13093
+    },
+    {
+      "path": "docs/review/AIC001_S5_ENTRY_DECISION_REQUEST_01_20270102/AIC001_S5_ENTRY_AND_RESPONSIBILITY_MAPPING_DECISION_REQUEST_20270102.md",
+      "sha256": "428e0ce1f4eac69c07c8def686a4529326743eac5a6207f8c49c499baa7cd745",
+      "bytes": 10311
+    },
+    {
+      "path": "docs/review/AIC001_S5_ENTRY_DECISION_REQUEST_01_20270102/AIC001_S5_EIGHT_DEPARTMENT_MAPPING_DRAFT_20270102.json",
+      "sha256": "7c8917c957a48df5b2a7b8098eea7d6f5e40ee6300fcb0ed15b067d93f5df746",
+      "bytes": 13700
+    },
+    {
+      "path": "docs/review/AIC001_S5_W4_READINESS_AND_TEST_DESIGN_01_20270102/AIC001_S5_W4_READINESS_AND_TEST_DESIGN_20270102.md",
+      "sha256": "a0bee959ef732c6fa828904844bb14a29d8f36f49cdc90aefe4b49c5e1259304",
+      "bytes": 11802
+    },
+    {
+      "path": "docs/review/AIC001_S5_W4_READINESS_AND_TEST_DESIGN_01_20270102/AIC001_S5_W4_TEST_MATRIX_DRAFT_20270102.json",
+      "sha256": "e6816b8173ba03a3190be9fe0983a1418640c041aac4c6b485e04ce724c0009b",
+      "bytes": 14680
+    },
+    {
+      "path": "docs/review/AIC001_FINAL_PLANNING_02_REMEDIATION_01_20261231/AIC001_FINAL_UNIFIED_WBS.json",
+      "sha256": "a90717cd8c9f266c645518fa306aeb1500b197e4379e31e78df4478430e7a4ab",
+      "bytes": 164733
+    },
+    {
+      "path": "docs/review/AIC001_FINAL_PLANNING_02_REMEDIATION_01_20261231/AIC001_ACCEPTANCE_CRITERIA.md",
+      "sha256": "2029d34780488f5f315eff7a7270234ec575ff39891a22a3e951d8b0f45e6a0e",
+      "bytes": 29661
+    },
+    {
+      "path": "docs/review/AIC001_S5_W4_ORGANIZATION_BASELINE_TESTS_01_20270102/AIC001_S5_W4_ORGANIZATION_BASELINE_TEST_EVIDENCE_20270102.json",
+      "sha256": "84f7ede722873fe9ef2ef79927f475202a10d062e140dd5c23e50edf68bf03d7",
+      "bytes": 10346
+    }
+  ],
+  "collected_at_utc": "2027-01-02T02:42:12+00:00"
+}
