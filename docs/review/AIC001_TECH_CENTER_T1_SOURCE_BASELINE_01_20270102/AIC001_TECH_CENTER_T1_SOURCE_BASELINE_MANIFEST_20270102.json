@@ -1,0 +1,990 @@
+{
+  "schema_version": "aic001.tech_center_t1_source_baseline/1.0",
+  "baseline_id": "AIC001-TECH-CENTER-T1-SOURCE-BASELINE-20270102",
+  "date": "2027-01-02",
+  "timezone": "Asia/Shanghai",
+  "collected_at_utc": "2027-01-02T03:50:16Z",
+  "project": "AIC-001",
+  "status": "T1_SOURCE_BASELINE_ESTABLISHED",
+  "nature": "EXPLICIT_SOURCE_BASELINE_BRANCH_AND_VERIFICATION_RECORD; not T1 acceptance, not T2 approval, not S5 recovery",
+  "authority": "founder T1 implementation instruction: establish an independent verifiable source baseline before T1 implementation; only explicitly listed files may enter new commits.",
+  "remote": {
+    "owner": "zhenghaifeng596",
+    "repo": "AIC-001",
+    "visibility": "public",
+    "default_main_note": "remote main contains only README; application source was not previously published on main",
+    "base_branch": "tech-center-t0-20270102",
+    "base_commit": "01ac768b9468b61b2dace3df8dc1a13d8385bf35",
+    "source_baseline_branch": "tech-center-t1-baseline-20270102",
+    "source_commit": "c300bb022bcbfa0b8d86ff5c93c0516226c82cb6",
+    "tree_sha": "74856b0d91d13e91df18ffee7e74415a96a9729a",
+    "source_commit_parent": "01ac768b9468b61b2dace3df8dc1a13d8385bf35",
+    "branch_count_before_source_commit": 23,
+    "branch_count_after_source_commit": 24,
+    "record_commit_note": "This record is committed as the child of source_commit; the branch head becomes the record commit. source_commit remains immutable and is the exact baseline for source diff."
+  },
+  "local_worktree": {
+    "outer_repo_branch": "main",
+    "outer_repo_head": "c5babc514b0ad7b02c3e7bb6315f3913da36d859",
+    "outer_repo_head_parent": "54e2f736316af9679ae2159bbbc4aa2357e3ae8d",
+    "tracked_modified_entries": 32,
+    "untracked_entries": 347,
+    "staged_entries": 0,
+    "note": "Counts are git status porcelain entries (untracked directories may be collapsed). Local staged area remains empty. Baseline used explicit file paths and remote Git Data API; no git add/commit, no checkout/reset/clean/rebase or history rewrite was performed. Local worktree remains unchanged and dirty."
+  },
+  "selection": {
+    "scope": "Runtime application source, backend tests, database migrations/configuration, frontend source/tests/configuration/lockfile, deployment templates, root project configuration needed for T1.",
+    "included_file_count": 128,
+    "included_total_bytes": 1161314,
+    "only_additions_to_parent": true,
+    "no_parent_paths_overwritten": true,
+    "categories": {
+      "backend_src": {
+        "files": 64,
+        "bytes": 458556
+      },
+      "backend_tests": {
+        "files": 25,
+        "bytes": 442096
+      },
+      "database_migrations_config": {
+        "files": 8,
+        "bytes": 131709
+      },
+      "deployment_templates": {
+        "files": 5,
+        "bytes": 3010
+      },
+      "frontend_config_and_lock": {
+        "files": 9,
+        "bytes": 69049
+      },
+      "frontend_src": {
+        "files": 9,
+        "bytes": 45581
+      },
+      "frontend_tests": {
+        "files": 3,
+        "bytes": 7250
+      },
+      "root_config": {
+        "files": 5,
+        "bytes": 4063
+      }
+    },
+    "explicit_rule": "Only the 128 paths enumerated in included_files are added. All other paths are excluded; no wildcard staging was used."
+  },
+  "included_files": [
+    {
+      "path": ".editorconfig",
+      "category": "root_config",
+      "bytes": 212,
+      "sha256": "8e1c9a78d4dedcde12bb3cd6279ce83942819d1cd178f1d9d731ef3a62606ac7"
+    },
+    {
+      "path": ".env.example",
+      "category": "root_config",
+      "bytes": 1610,
+      "sha256": "3618ae884e762471f04dca3e12bd3ddc9fac95f0dda83b803b85913f5da16a92"
+    },
+    {
+      "path": ".gitattributes",
+      "category": "root_config",
+      "bytes": 41,
+      "sha256": "8bcbeddd5b59c218c1ffb70efd00a261a7af1ce1226b87a84a357eebdde5925c"
+    },
+    {
+      "path": ".gitignore",
+      "category": "root_config",
+      "bytes": 917,
+      "sha256": "6a2a42e8556d05ab37b28a18ed9ffa5cb257a097f64b7a903408a48b0cece03c"
+    },
+    {
+      "path": "backend/src/ai_company/__init__.py",
+      "category": "backend_src",
+      "bytes": 95,
+      "sha256": "a9918c6e5560be8f87123c9230c8a102ec95f9cadace495fc8ae8d7957b19603"
+    },
+    {
+      "path": "backend/src/ai_company/api/__init__.py",
+      "category": "backend_src",
+      "bytes": 33,
+      "sha256": "11b675078079f207161f17295777b3fdae0a4b455372415b70cebc98ad0ecb61"
+    },
+    {
+      "path": "backend/src/ai_company/api/deps.py",
+      "category": "backend_src",
+      "bytes": 2873,
+      "sha256": "02da0b3dc454ca4a3fd33293ee3c0a1e5965afd71b2e5d1a6b5bb68646f360a3"
+    },
+    {
+      "path": "backend/src/ai_company/api/router.py",
+      "category": "backend_src",
+      "bytes": 785,
+      "sha256": "9376c80957e74dcf6306806f2aba675c25d7a156be347c0afc6268c400c41c34"
+    },
+    {
+      "path": "backend/src/ai_company/api/routes/__init__.py",
+      "category": "backend_src",
+      "bytes": 26,
+      "sha256": "c729e988c5b507e6bddafeb35a364854b22eb631268bdb61478d777a224dccfd"
+    },
+    {
+      "path": "backend/src/ai_company/api/routes/agents.py",
+      "category": "backend_src",
+      "bytes": 2232,
+      "sha256": "8b507af9da15751d0022a80eee769af94a69837a8f1d0bf5c0ba28905fad03ac"
+    },
+    {
+      "path": "backend/src/ai_company/api/routes/auth.py",
+      "category": "backend_src",
+      "bytes": 5189,
+      "sha256": "fb67c513c98fdbe832a9c4a000de78e7d13bdc55981f8e0c038ed3114eb4ac41"
+    },
+    {
+      "path": "backend/src/ai_company/api/routes/health.py",
+      "category": "backend_src",
+      "bytes": 4244,
+      "sha256": "665b709775851c2f75bdd9446f6e019fb66cb87259d0994185e09f358a04a4f7"
+    },
+    {
+      "path": "backend/src/ai_company/api/routes/knowledge.py",
+      "category": "backend_src",
+      "bytes": 4214,
+      "sha256": "dbdb6ae0b7ca832410903c848b4630246aa457b206e19bc0cf507ef8b17b1218"
+    },
+    {
+      "path": "backend/src/ai_company/api/routes/logs.py",
+      "category": "backend_src",
+      "bytes": 2113,
+      "sha256": "dc2d2adc0ddfab7d241b50e92ebd5f9b467c34c88e78a244e1424bbea4be0fd0"
+    },
+    {
+      "path": "backend/src/ai_company/api/routes/manager.py",
+      "category": "backend_src",
+      "bytes": 1619,
+      "sha256": "4a102f1d9d48204af5fad182316f5fe9bc9a373ca9d3c422b09fa1332ca22866"
+    },
+    {
+      "path": "backend/src/ai_company/api/routes/media.py",
+      "category": "backend_src",
+      "bytes": 16293,
+      "sha256": "a6bc76a3d51e755244cee0bd2c63c6213565fdeeb6d2c568c4cedbd47921d41e"
+    },
+    {
+      "path": "backend/src/ai_company/api/routes/model_budget.py",
+      "category": "backend_src",
+      "bytes": 3300,
+      "sha256": "300641c11f2ec2eef6452c5222574a0bb382488c2acdf5d074a724aa4fa4f0e9"
+    },
+    {
+      "path": "backend/src/ai_company/api/routes/professional.py",
+      "category": "backend_src",
+      "bytes": 2267,
+      "sha256": "49e942959d72e93599a43c954e1c88a6793376f4e1334aced7b5923bf7543f76"
+    },
+    {
+      "path": "backend/src/ai_company/api/routes/tasks.py",
+      "category": "backend_src",
+      "bytes": 8586,
+      "sha256": "e9a987224c193025f8264fe239923e64cc08698a1376e7556f06562d9b010ee4"
+    },
+    {
+      "path": "backend/src/ai_company/api/routes/text_workflow.py",
+      "category": "backend_src",
+      "bytes": 1765,
+      "sha256": "9423c7c597f4cab9fcc341bf4cfe2efbbbd86096906375471026d632a037eb50"
+    },
+    {
+      "path": "backend/src/ai_company/api/routes/tools.py",
+      "category": "backend_src",
+      "bytes": 7152,
+      "sha256": "6bae7469344fd09fa8c116cf65880c178a0c16f70c644ce99dc3fc15fc0d0136"
+    },
+    {
+      "path": "backend/src/ai_company/api/routes/users.py",
+      "category": "backend_src",
+      "bytes": 3834,
+      "sha256": "353f58ffa0d8299a88a78ab630ecd4fbfd8a6aa07d64c841802e330eb1e6ebf5"
+    },
+    {
+      "path": "backend/src/ai_company/config.py",
+      "category": "backend_src",
+      "bytes": 5984,
+      "sha256": "db122247892cac699cb947ac500d3b058440e386f2ada5f372a5473fbef7c95a"
+    },
+    {
+      "path": "backend/src/ai_company/db/__init__.py",
+      "category": "backend_src",
+      "bytes": 103,
+      "sha256": "3b99eda5c1f77c2a47591123b345334010559537d264f84d3a20743b82df1469"
+    },
+    {
+      "path": "backend/src/ai_company/db/base.py",
+      "category": "backend_src",
+      "bytes": 1146,
+      "sha256": "25967b27ea473fd7da1a6d93a421f8916698dc84dd2bb4ae4a7088ddc7a10ce5"
+    },
+    {
+      "path": "backend/src/ai_company/db/enums.py",
+      "category": "backend_src",
+      "bytes": 799,
+      "sha256": "94d92717bb7e5107eae2bb4ef33573e7ba360fa8ea7d411b92bf2d9d047937db"
+    },
+    {
+      "path": "backend/src/ai_company/db/models.py",
+      "category": "backend_src",
+      "bytes": 73641,
+      "sha256": "bbb43c94ee18c293ef0d690d370cdb31c6560acbc005da0314980ecbeb4986e5"
+    },
+    {
+      "path": "backend/src/ai_company/db/session.py",
+      "category": "backend_src",
+      "bytes": 929,
+      "sha256": "bbae163ebfeffd27e280b5e004b4a8838ddae8c4e4bae0126d9c408e1c9963a7"
+    },
+    {
+      "path": "backend/src/ai_company/llm/__init__.py",
+      "category": "backend_src",
+      "bytes": 43,
+      "sha256": "c3eda175ed308d5cf6f3a89c3960e2416aed8d0da3b6c9574e257dc8f2281889"
+    },
+    {
+      "path": "backend/src/ai_company/llm/base.py",
+      "category": "backend_src",
+      "bytes": 1371,
+      "sha256": "a35f5b7c17819cf9f191619b2f073e0e48cc2362296457626ced260c5ac9208a"
+    },
+    {
+      "path": "backend/src/ai_company/llm/deepseek.py",
+      "category": "backend_src",
+      "bytes": 5031,
+      "sha256": "490b29c94c8d6803988d6714e4ff231a1f627328cf2fdc1551812059216802a7"
+    },
+    {
+      "path": "backend/src/ai_company/llm/pricing.py",
+      "category": "backend_src",
+      "bytes": 3207,
+      "sha256": "7e5b5d69ba66db3dd3f054077b1440ebb94e9e006ccfb9ffb067bb4eb8149887"
+    },
+    {
+      "path": "backend/src/ai_company/main.py",
+      "category": "backend_src",
+      "bytes": 2935,
+      "sha256": "025a93f77f37f45ff1eab0aa7cda97a837a23827af7f311be6131e7855a44f7c"
+    },
+    {
+      "path": "backend/src/ai_company/schemas/__init__.py",
+      "category": "backend_src",
+      "bytes": 38,
+      "sha256": "1a8f3e733faf9c68cff8f6ee739c552d7527457a1693d0d741be2917485fbfcb"
+    },
+    {
+      "path": "backend/src/ai_company/schemas/agents.py",
+      "category": "backend_src",
+      "bytes": 1236,
+      "sha256": "3ead72f94eb0fb2bf150e99c0c694994104dcb97ecd0e454c64879c0fc52cfa8"
+    },
+    {
+      "path": "backend/src/ai_company/schemas/auth.py",
+      "category": "backend_src",
+      "bytes": 2265,
+      "sha256": "6d0450f7bbd260501871d32c38ab31330f39ca59616510564043d5add8bd8043"
+    },
+    {
+      "path": "backend/src/ai_company/schemas/knowledge.py",
+      "category": "backend_src",
+      "bytes": 5212,
+      "sha256": "9c1c7593c5f049f82e9571c30ac79e5e59e2c5d9fe2d78a7acd667c3dafd7293"
+    },
+    {
+      "path": "backend/src/ai_company/schemas/knowledge_citations.py",
+      "category": "backend_src",
+      "bytes": 574,
+      "sha256": "20c221135151ddd2cfe9910725ecb64ef127e02560efa3b596552e5109fb7c0a"
+    },
+    {
+      "path": "backend/src/ai_company/schemas/logs.py",
+      "category": "backend_src",
+      "bytes": 2257,
+      "sha256": "d7a1db5e15c3e1b0c220f035d30570fcf458c87f898dd63eebeaac9fdc5b599e"
+    },
+    {
+      "path": "backend/src/ai_company/schemas/manager.py",
+      "category": "backend_src",
+      "bytes": 3795,
+      "sha256": "11f20b03852bb3ea389dab6d3d6f8f22945b24a6501df49ba5b46e3ed0716030"
+    },
+    {
+      "path": "backend/src/ai_company/schemas/media.py",
+      "category": "backend_src",
+      "bytes": 6374,
+      "sha256": "fdca7c0f29168c5f03921fa160aacbd41fc45e4777a256cc11c5f576f93572f2"
+    },
+    {
+      "path": "backend/src/ai_company/schemas/model_budget.py",
+      "category": "backend_src",
+      "bytes": 2292,
+      "sha256": "490a1517216ee08cf01b20b562b83c7a4ddfc6b10aca51520ca97f7fb101cd6c"
+    },
+    {
+      "path": "backend/src/ai_company/schemas/specialists.py",
+      "category": "backend_src",
+      "bytes": 14596,
+      "sha256": "a446e5775f56684477a900788ef4af7bfbdf74014fcbda6c99ad7780b8652c64"
+    },
+    {
+      "path": "backend/src/ai_company/schemas/tasks.py",
+      "category": "backend_src",
+      "bytes": 3887,
+      "sha256": "58348c8d4516eb310c1c343e03de6a982c35366f44e43505bf782434491a8f4a"
+    },
+    {
+      "path": "backend/src/ai_company/schemas/tools.py",
+      "category": "backend_src",
+      "bytes": 4585,
+      "sha256": "41dacb7e6ab4b50f3c123e12c2f98ba51e065553ed2ad2ff30ff6b91de5287e4"
+    },
+    {
+      "path": "backend/src/ai_company/security.py",
+      "category": "backend_src",
+      "bytes": 1596,
+      "sha256": "4575e13907b858642cb7f4e5ab698c004db4c4fa8bcb6eddddf5253d3a4b531a"
+    },
+    {
+      "path": "backend/src/ai_company/services/__init__.py",
+      "category": "backend_src",
+      "bytes": 22,
+      "sha256": "ac66331d1aacf8e322797422fb23fcf835b5006c32b4f20f0745d6cf308bc8b0"
+    },
+    {
+      "path": "backend/src/ai_company/services/health_probes.py",
+      "category": "backend_src",
+      "bytes": 14009,
+      "sha256": "99b64bb78aa4e1d8a3f58150f59c738e5bdeb5a7dd33df71092dadafa7b5155c"
+    },
+    {
+      "path": "backend/src/ai_company/services/knowledge.py",
+      "category": "backend_src",
+      "bytes": 20652,
+      "sha256": "55f72aeab294a1f76209a4d6de8c3cde31b73f095fa7d4c74094fca6d69a4529"
+    },
+    {
+      "path": "backend/src/ai_company/services/knowledge_extraction.py",
+      "category": "backend_src",
+      "bytes": 10491,
+      "sha256": "08c825bffd2413d0e84a4cf18c24a2f90f69738d63a1110d02832889ebd5e74e"
+    },
+    {
+      "path": "backend/src/ai_company/services/knowledge_model_citations.py",
+      "category": "backend_src",
+      "bytes": 3468,
+      "sha256": "31f40d524d82442ea334b69ea8ee0ec549226b63c633f9b58c4577102091001c"
+    },
+    {
+      "path": "backend/src/ai_company/services/knowledge_task_context.py",
+      "category": "backend_src",
+      "bytes": 5225,
+      "sha256": "a12016558081af79d58946d7bb01b74f44c203956c64eee593030994161c7147"
+    },
+    {
+      "path": "backend/src/ai_company/services/manager.py",
+      "category": "backend_src",
+      "bytes": 37841,
+      "sha256": "d4aa9dd916f2ef0e43bf7e8623cc22a47c175d818232d6d871d9d423c7bcedc1"
+    },
+    {
+      "path": "backend/src/ai_company/services/media.py",
+      "category": "backend_src",
+      "bytes": 14151,
+      "sha256": "f7ed92d1a160dd2e4933864727fa393b52b414b25fbc5c652f1b648ac2744f4e"
+    },
+    {
+      "path": "backend/src/ai_company/services/model_budget.py",
+      "category": "backend_src",
+      "bytes": 20777,
+      "sha256": "1917148c51d04de2ffc45206ed9bb19c2f4a002c70fac2f13b2b7d6242b1f4fc"
+    },
+    {
+      "path": "backend/src/ai_company/services/organization.py",
+      "category": "backend_src",
+      "bytes": 5168,
+      "sha256": "9e6ecd02be3f48d6ab36ca0d6b313f6bf210103e4c0355f5e27c195b88178249"
+    },
+    {
+      "path": "backend/src/ai_company/services/professional.py",
+      "category": "backend_src",
+      "bytes": 43914,
+      "sha256": "b7d1d92471dfb8be6d3d25b0838c83c3d971c678b6b55dfb593725c0d0118459"
+    },
+    {
+      "path": "backend/src/ai_company/services/specialist_catalog.py",
+      "category": "backend_src",
+      "bytes": 7134,
+      "sha256": "dc82e787aa45c71b0d0fdc8f1ae8e2d0a110d174788bea2ec7da08f9606605a9"
+    },
+    {
+      "path": "backend/src/ai_company/services/tasks.py",
+      "category": "backend_src",
+      "bytes": 2330,
+      "sha256": "55f88c084b571adf49419da5dc91ee5b4228d88b473ee0f2eef40fc5a7a23c06"
+    },
+    {
+      "path": "backend/src/ai_company/services/text_workflow.py",
+      "category": "backend_src",
+      "bytes": 11689,
+      "sha256": "3a70e2e191047ca8c932f2725f84f855bae418bec8d8be04c18719ba51f58682"
+    },
+    {
+      "path": "backend/src/ai_company/services/tool_gateway.py",
+      "category": "backend_src",
+      "bytes": 21477,
+      "sha256": "879316fe543b136a09cb270f5a354a4df93ef8414e3a0f19034c4d1e1c362ee5"
+    },
+    {
+      "path": "backend/src/ai_company/task_numbers.py",
+      "category": "backend_src",
+      "bytes": 296,
+      "sha256": "9d64cbac8625f0373749a1ae5d41672d113c949a504367bdcdd6d66daaf3da54"
+    },
+    {
+      "path": "backend/src/ai_company/tooling/__init__.py",
+      "category": "backend_src",
+      "bytes": 588,
+      "sha256": "b7cb926ac4467bbce6713adef121e9a55256145b1506acf5833ad3943cb1a946"
+    },
+    {
+      "path": "backend/src/ai_company/tooling/commands.py",
+      "category": "backend_src",
+      "bytes": 9072,
+      "sha256": "a1941d394515c33f4466a469eb7e5d541038fa254dbb12d74e7e91f8f48da866"
+    },
+    {
+      "path": "backend/src/ai_company/tooling/gitops.py",
+      "category": "backend_src",
+      "bytes": 1592,
+      "sha256": "247c6d5c79047047350378bc880ed48e82025d14fb35b0d6bcc707c74130cdee"
+    },
+    {
+      "path": "backend/src/ai_company/tooling/toolkit.py",
+      "category": "backend_src",
+      "bytes": 3112,
+      "sha256": "ccd0c79df0f02f573064d03144b88a4cf7672c89ca2b81baa04b35fe4a130eaa"
+    },
+    {
+      "path": "backend/src/ai_company/tooling/workspace.py",
+      "category": "backend_src",
+      "bytes": 2279,
+      "sha256": "88bd2a276479bf121364ff72613029b35d27c8bc03e4f67454fc4cb645d843fb"
+    },
+    {
+      "path": "backend/src/ai_company/worker.py",
+      "category": "backend_src",
+      "bytes": 12753,
+      "sha256": "ff99819cdc0a4e03520eaf6a82d75e7bae41a0d1b76b88e437936c93391c7ed7"
+    },
+    {
+      "path": "backend/tests/test_a2_worker.py",
+      "category": "backend_tests",
+      "bytes": 10850,
+      "sha256": "2c46545e63ecb158f9053d67ccf38283f878603099762c7f009f8688259f5ae7"
+    },
+    {
+      "path": "backend/tests/test_a3_text_workflow.py",
+      "category": "backend_tests",
+      "bytes": 18063,
+      "sha256": "0de5940280080e956aeec63b2ed11bc8b182843dcb6247d633f372ddf361bc9a"
+    },
+    {
+      "path": "backend/tests/test_a4_auth_permissions.py",
+      "category": "backend_tests",
+      "bytes": 12051,
+      "sha256": "01ece8910db2ee73b9eb29e341617618407711aefa59d7d48a88a175e42f28ee"
+    },
+    {
+      "path": "backend/tests/test_a4_model_budget.py",
+      "category": "backend_tests",
+      "bytes": 27512,
+      "sha256": "4507cae23c3ffbe2ce129b7ddd6365fc4e63493b0917aecede9dea5e9d21e41c"
+    },
+    {
+      "path": "backend/tests/test_a5_d5_7_readiness.py",
+      "category": "backend_tests",
+      "bytes": 55453,
+      "sha256": "d53bf987e7cff5a5c9ee3ba7a703a458fbdb537b466c80f04f135896db68aff4"
+    },
+    {
+      "path": "backend/tests/test_a5_health.py",
+      "category": "backend_tests",
+      "bytes": 16985,
+      "sha256": "a61bdd07720c663a033aa0c5eaf5fb0440cc799a41e6e0cfe3d0ab5473c27f95"
+    },
+    {
+      "path": "backend/tests/test_api.py",
+      "category": "backend_tests",
+      "bytes": 16631,
+      "sha256": "5f8ebe497cd98d1fdc8880f97b7493b312dbf005e3902ca3ad5c6f0d22055e2b"
+    },
+    {
+      "path": "backend/tests/test_database_integration.py",
+      "category": "backend_tests",
+      "bytes": 25831,
+      "sha256": "275700269ec371609d2d6e2a1f8a8281bc685a990da12f3d0a1993f2adb4577f"
+    },
+    {
+      "path": "backend/tests/test_database_metadata.py",
+      "category": "backend_tests",
+      "bytes": 4829,
+      "sha256": "076049e4a2502c240e29e0f5d430ac9c52e0fbdd2593644deff6ffcbe8db5c6a"
+    },
+    {
+      "path": "backend/tests/test_foundation.py",
+      "category": "backend_tests",
+      "bytes": 368,
+      "sha256": "23ace9bca43b164fff3703711079374b8011fbfcb27f0db3398d865800fd3977"
+    },
+    {
+      "path": "backend/tests/test_knowledge_agent_api.py",
+      "category": "backend_tests",
+      "bytes": 40318,
+      "sha256": "382f0af79068914b6bd17b064c0d7deec00a8a8e5e67e2d140cef83931df3653"
+    },
+    {
+      "path": "backend/tests/test_knowledge_api.py",
+      "category": "backend_tests",
+      "bytes": 30105,
+      "sha256": "5ccdc1cb6e1050de8a37fb93a6d5f28dc2ec8a9ab5533e4e55e90e6f358adca8"
+    },
+    {
+      "path": "backend/tests/test_knowledge_extraction.py",
+      "category": "backend_tests",
+      "bytes": 5476,
+      "sha256": "0b7f45f8257953628d57e058484bd7a69ce2b7e18f2881d6d6d212c1027338b9"
+    },
+    {
+      "path": "backend/tests/test_knowledge_model_citations.py",
+      "category": "backend_tests",
+      "bytes": 3160,
+      "sha256": "b6b07a56b41602d2345ab6d238cf967ef152f276c1b4ddc5599a95c31afa1ad3"
+    },
+    {
+      "path": "backend/tests/test_llm.py",
+      "category": "backend_tests",
+      "bytes": 6606,
+      "sha256": "c4ac6c1e0add6d1c3ecea1d8146287c07c16f779db0684a1b96f2cfa5392b619"
+    },
+    {
+      "path": "backend/tests/test_manager_api.py",
+      "category": "backend_tests",
+      "bytes": 23037,
+      "sha256": "e54dd2b806d7fb647c8390a337d57f3cfb6addd29aee2deb699d3940c6475aea"
+    },
+    {
+      "path": "backend/tests/test_media_api.py",
+      "category": "backend_tests",
+      "bytes": 48500,
+      "sha256": "7daaf416d47fecda5900e8224b38af69494f0696402d611235fd150aa7943824"
+    },
+    {
+      "path": "backend/tests/test_media_units.py",
+      "category": "backend_tests",
+      "bytes": 3764,
+      "sha256": "5521fe6b66bcf7b9c7cdf365d4510bed8dff9d539e56afcabb0502c98c913765"
+    },
+    {
+      "path": "backend/tests/test_s5_organization_baseline.py",
+      "category": "backend_tests",
+      "bytes": 5945,
+      "sha256": "893170a682b10018683d870ac445142fb3e98162aa2d2e1a6f904500fc875835"
+    },
+    {
+      "path": "backend/tests/test_schemas.py",
+      "category": "backend_tests",
+      "bytes": 3859,
+      "sha256": "62635ace22a2624fa39d67f5ae503f261fa89ec6d30741001f3d3ad1a9bda967"
+    },
+    {
+      "path": "backend/tests/test_security.py",
+      "category": "backend_tests",
+      "bytes": 2645,
+      "sha256": "4ede67e8c9c2d340b1c0554b6fa5ae596a45476e281cfbc906af377f639df55b"
+    },
+    {
+      "path": "backend/tests/test_specialists_api.py",
+      "category": "backend_tests",
+      "bytes": 39131,
+      "sha256": "2bdf6d82ff38df89d970eeb32342d1dc909f8d614cc92ef5f3eeaac02746eb7c"
+    },
+    {
+      "path": "backend/tests/test_step03_v2_compat.py",
+      "category": "backend_tests",
+      "bytes": 9256,
+      "sha256": "37c2bc12ae6412cc31f3e74396f898512b2f1da85264aa86937b17a00a08747e"
+    },
+    {
+      "path": "backend/tests/test_tool_gateway_api.py",
+      "category": "backend_tests",
+      "bytes": 26039,
+      "sha256": "99c09d3d93a21520007ecb8f260b60006b34f037223af4a94d06f97e27b98c76"
+    },
+    {
+      "path": "backend/tests/test_tooling.py",
+      "category": "backend_tests",
+      "bytes": 5682,
+      "sha256": "d55a4624baf05f963ef3c252997a8af77d9bb1ce4a782888e565a9d68d3e06c3"
+    },
+    {
+      "path": "database/.gitkeep",
+      "category": "database_migrations_config",
+      "bytes": 1,
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "path": "database/alembic.ini",
+      "category": "database_migrations_config",
+      "bytes": 5077,
+      "sha256": "6d309043b36c8c61b84225f5ed9376f8440775f4abf82fcd85966d28f6446476"
+    },
+    {
+      "path": "database/migrations/README",
+      "category": "database_migrations_config",
+      "bytes": 38,
+      "sha256": "31595cf53626af9ed16e15c44fa43183209cc163fbc3ebcb904b22ac436a8884"
+    },
+    {
+      "path": "database/migrations/env.py",
+      "category": "database_migrations_config",
+      "bytes": 2000,
+      "sha256": "6adc737ed083fb2de267c9e5299f4e2f1b94fb2439e67eba8422a125b5ccb2bc"
+    },
+    {
+      "path": "database/migrations/script.py.mako",
+      "category": "database_migrations_config",
+      "bytes": 704,
+      "sha256": "d38920781b4d31ae1c0a71bc09f41c2ade8feab9e5a087e3f30cb4bbf0c1c9d3"
+    },
+    {
+      "path": "database/migrations/versions/20261223_0001_initial_schema.py",
+      "category": "database_migrations_config",
+      "bytes": 40919,
+      "sha256": "99d34ac54a211893058eb20c7c6ccb8b6e561f6ec6e3bf060f3712af167f7d08"
+    },
+    {
+      "path": "database/migrations/versions/20261223_0002_v3_media_and_tooling_schema.py",
+      "category": "database_migrations_config",
+      "bytes": 71910,
+      "sha256": "e627d1228634bdcc13e3f78f680012aa4f273fcbc74a0ef5c7627dc261329a3c"
+    },
+    {
+      "path": "database/migrations/versions/20261229_0003_a4_auth_model_budget.py",
+      "category": "database_migrations_config",
+      "bytes": 11060,
+      "sha256": "c23859ba6dac2bf5bc91dc35b71f8e8475efa29a5b0ef6c8f1924caf83d5e38d"
+    },
+    {
+      "path": "deploy/.gitkeep",
+      "category": "deployment_templates",
+      "bytes": 1,
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "path": "deploy/minimal/.env.example",
+      "category": "deployment_templates",
+      "bytes": 533,
+      "sha256": "eb9c7b2ad0a4323a19556a5522215d824558e53a08f694f4a553d9db4955c1b4"
+    },
+    {
+      "path": "deploy/minimal/api.Dockerfile",
+      "category": "deployment_templates",
+      "bytes": 546,
+      "sha256": "f5bae40a546f79421ae833eb66b04ee57a87f114b008910a2b1d35ef600335fb"
+    },
+    {
+      "path": "deploy/minimal/api.Dockerfile.dockerignore",
+      "category": "deployment_templates",
+      "bytes": 249,
+      "sha256": "5e9a2f427f317a72360de2a2d6bac9f3b41acab35dcdb492450bc67386c8a6e0"
+    },
+    {
+      "path": "deploy/minimal/compose.yaml",
+      "category": "deployment_templates",
+      "bytes": 1681,
+      "sha256": "b51d0c3e3517bd0358d309389467737f763eb82d8bffacf7241f393b73696277"
+    },
+    {
+      "path": "frontend/.gitignore",
+      "category": "frontend_config_and_lock",
+      "bytes": 253,
+      "sha256": "fe718e7babb14f3cbad2d97f08889b9ce5215ed3fe0e43b2b8cfbfb3b9b844e8"
+    },
+    {
+      "path": "frontend/.oxlintrc.json",
+      "category": "frontend_config_and_lock",
+      "bytes": 245,
+      "sha256": "b4d344818a1e1bf43997e4744a9153c8eef770c98b58229cd86363dabb85ded4"
+    },
+    {
+      "path": "frontend/index.html",
+      "category": "frontend_config_and_lock",
+      "bytes": 472,
+      "sha256": "7b778d4a77f7e4e14c8225a31b5d8c9bd47a3d88cb7f6305a03e6ce221c13397"
+    },
+    {
+      "path": "frontend/package-lock.json",
+      "category": "frontend_config_and_lock",
+      "bytes": 65755,
+      "sha256": "c6e40a38b6e24ec92191d47220decd094bfeeb895bb2141eadd67e39b64ac950"
+    },
+    {
+      "path": "frontend/package.json",
+      "category": "frontend_config_and_lock",
+      "bytes": 700,
+      "sha256": "f53128be110a8c3b398976bac1ce1a9ac7bfc1b1f21b8baa13f9c621f5392e6b"
+    },
+    {
+      "path": "frontend/src/App.css",
+      "category": "frontend_src",
+      "bytes": 8195,
+      "sha256": "06a7f62171216b46f0180d20e234a6daaad5795b677d669502df4498640547b5"
+    },
+    {
+      "path": "frontend/src/App.tsx",
+      "category": "frontend_src",
+      "bytes": 371,
+      "sha256": "bac74cd7f0dbf23e6db1f64f3dffbd6bed3452ccd898fd829fc380070ec8001f"
+    },
+    {
+      "path": "frontend/src/KnowledgeWorkspace.tsx",
+      "category": "frontend_src",
+      "bytes": 27350,
+      "sha256": "2ee9fa557d90897b777d971573916391392c681b1ab8fdce2c3dc7f490fd1281"
+    },
+    {
+      "path": "frontend/src/appStatus.test.ts",
+      "category": "frontend_tests",
+      "bytes": 644,
+      "sha256": "94f15eb15215c9f94995147fc076bd80204cf37d0c116972c0fab49afcfd7cf2"
+    },
+    {
+      "path": "frontend/src/appStatus.ts",
+      "category": "frontend_src",
+      "bytes": 665,
+      "sha256": "97468f655de2f1821204e0b736fabf07f68cabda77522f1754b38b6af3104a27"
+    },
+    {
+      "path": "frontend/src/index.css",
+      "category": "frontend_src",
+      "bytes": 714,
+      "sha256": "36aa6063c674e2a3234624ded1411a949d73c63b148786c6a8f090bb1d09ad53"
+    },
+    {
+      "path": "frontend/src/knowledge.e2e.test.ts",
+      "category": "frontend_tests",
+      "bytes": 4674,
+      "sha256": "228fee1eb7a72cb754d71ec1a4829bc65f92dfd8a2e06534bf9763dda26a47af"
+    },
+    {
+      "path": "frontend/src/knowledge.test.ts",
+      "category": "frontend_tests",
+      "bytes": 1932,
+      "sha256": "df90ab3ea4ec40f8630508f34ead1fe7c8a7f6a90c9ff9d7129f4d71da65f960"
+    },
+    {
+      "path": "frontend/src/knowledge.ts",
+      "category": "frontend_src",
+      "bytes": 1996,
+      "sha256": "1afe811813640467baed6323f7e599604da094bab256bd924af588b3d02cfea4"
+    },
+    {
+      "path": "frontend/src/knowledgeApi.ts",
+      "category": "frontend_src",
+      "bytes": 5779,
+      "sha256": "b90b555a895419cd0907aa641e020ab899381f33cc36f225ed6b3041e4a8d28d"
+    },
+    {
+      "path": "frontend/src/main.tsx",
+      "category": "frontend_src",
+      "bytes": 230,
+      "sha256": "6e9e5807fcbd48b75a96db5cbef36c996262196be42e6d4760dc86babbe61ad2"
+    },
+    {
+      "path": "frontend/src/vite-env.d.ts",
+      "category": "frontend_src",
+      "bytes": 281,
+      "sha256": "b5d36f039c9602a50ada1de0bc8a8df13d8a61900ac246e40c8c67644829acb1"
+    },
+    {
+      "path": "frontend/tsconfig.app.json",
+      "category": "frontend_config_and_lock",
+      "bytes": 655,
+      "sha256": "8e5d12ba330e7d86409edec74b95451e0db22ee09b9426c94b5bf817571eddb0"
+    },
+    {
+      "path": "frontend/tsconfig.json",
+      "category": "frontend_config_and_lock",
+      "bytes": 119,
+      "sha256": "770b4140bbb581e2dfd9ea9946ffc9c75a1d86ba7d2db5f77c83e37cbdf9d808"
+    },
+    {
+      "path": "frontend/tsconfig.node.json",
+      "category": "frontend_config_and_lock",
+      "bytes": 558,
+      "sha256": "d366cc0827139db39c61815f22491bbfda56c654354a42ad7795143d314e45e8"
+    },
+    {
+      "path": "frontend/vite.config.ts",
+      "category": "frontend_config_and_lock",
+      "bytes": 292,
+      "sha256": "a10d3ea2ef02a9fe6164579adf7cd2b372950edf6be513edbb1c6a41f76994cc"
+    },
+    {
+      "path": "pyproject.toml",
+      "category": "root_config",
+      "bytes": 1283,
+      "sha256": "cde780e60191808326e61bebbb6ad6635be6a3dac9a7e3bd436f51d59654f3f3"
+    }
+  ],
+  "exclusions": [
+    {
+      "category": "documentation and historical evidence",
+      "count": 2347,
+      "examples": [
+        "docs/ (including docs/review historical reports, plans, T0/T1 packages)"
+      ],
+      "reason": "Documentation/history is not runtime source; T0 and prior evidence are already on ancestor branches; T1/T2/T3 decisions and reports are added explicitly as separate deliverables."
+    },
+    {
+      "category": "documentation and evidence subset under docs/review",
+      "count": 2244,
+      "examples": [
+        "docs/review/"
+      ],
+      "reason": "Subset of docs; historical review/evidence trees are not part of the application source baseline."
+    },
+    {
+      "category": "top-level environment/project-structure tests",
+      "count": 3,
+      "examples": [
+        "tests/test_project_structure.py",
+        "tests/test_set_deepseek_key.py"
+      ],
+      "reason": "These tests assert local workspace directory name, local docs directory presence, .env ignore behavior and helper script presence; they are not the backend T1 test suite and are environment-specific."
+    },
+    {
+      "category": "operational scripts",
+      "count": 26,
+      "examples": [
+        "scripts/check_n8n_*.py",
+        "scripts/check_s5_department_mapping_v1.py",
+        "scripts/security/*"
+      ],
+      "reason": "Operational/historical helper scripts are not needed to import or test the T1 backend source; the T0 ancestor branch retains its existing scripts. No local script was modified or added by this baseline."
+    },
+    {
+      "category": "n8n workflows and runtime artifacts",
+      "count": 16,
+      "examples": [
+        "workflows/n8n/"
+      ],
+      "reason": "Owned by S3 workflow work; not needed by T1 core architecture and includes unaccepted candidates. T0 ancestor retains its existing workflow files."
+    },
+    {
+      "category": "local run artifacts and data",
+      "count": {
+        "logs": 15,
+        "backups": 17,
+        "knowledge": 1,
+        "agents": 1,
+        "prototypes": 0
+      },
+      "examples": [
+        "logs/",
+        "backups/",
+        "knowledge/",
+        "agents/",
+        "prototypes/"
+      ],
+      "reason": "Local runtime outputs, backups or data; not source and may contain local operational information."
+    },
+    {
+      "category": "real environment files",
+      "count": 2,
+      "examples": [
+        ".env",
+        "deploy/minimal/.env"
+      ],
+      "reason": "Real local configuration/secrets are never uploaded. .env.example templates are included instead."
+    },
+    {
+      "category": "root README and scoped README/docs",
+      "count": 1,
+      "examples": [
+        "README.md (root)"
+      ],
+      "reason": "Root README is historical documentation and contains a local absolute project path; the base branch README is retained unchanged. Markdown files under scoped source roots are also excluded."
+    },
+    {
+      "category": "caches, virtualenvs, dependencies and build artifacts",
+      "count": "not enumerated (generated/dependency trees)",
+      "examples": [
+        ".venv/",
+        "frontend/node_modules/",
+        "**/__pycache__/",
+        "**/*.pyc",
+        ".pytest_cache/",
+        ".ruff_cache/",
+        ".mypy_cache/",
+        "frontend/dist/",
+        "frontend/.vite/",
+        "backend/src/ai_company.egg-info/",
+        ".DS_Store"
+      ],
+      "reason": "Generated, dependency or local cache content; not source baseline. These are never part of the commit."
+    },
+    {
+      "category": "workspace-level delivery archive",
+      "count": 1,
+      "examples": [
+        "AIC001_TECH_CENTER_T0_5_DELIVERABLES_20270102.zip (outside AI-Company repository)"
+      ],
+      "reason": "A delivery convenience artifact generated for the founder; it is outside the project source scope."
+    }
+  ],
+  "sensitive_content_checks": {
+    "patterns_checked": [
+      "local absolute paths",
+      "real email addresses (reserved example domains allowed)",
+      "tokens/private keys",
+      "GitHub secret scanner rules"
+    ],
+    "local_precheck": "Selected files contain no real token/private key; synthetic emails use reserved .test domains. Scope READMEs with local absolute paths were excluded.",
+    "scanner": "scripts/security/scan_secrets.py",
+    "scanner_local_sha256": "7ff4e4c11ad74d06ad3dca5ab5cfe24cf23ecb54e4e0abe9431005c3467dee67",
+    "scanner_result": "PASS",
+    "scanned_files": 128,
+    "finding_count": 0,
+    "passed": true,
+    "note": "The scanner was run on a staged copy of exactly the 128 selected files; real .env files and excluded directories were not scanned as part of the baseline upload."
+  },
+  "remote_verification": {
+    "verified_at_utc": "2027-01-02T03:50:16Z",
+    "branch_head": "c300bb022bcbfa0b8d86ff5c93c0516226c82cb6",
+    "parent": "01ac768b9468b61b2dace3df8dc1a13d8385bf35",
+    "added_blob_count": 128,
+    "removed_blob_count": 0,
+    "planned_added_paths_equal_actual": true,
+    "every_blob_sha256_matches_local_file": true,
+    "old_branch_heads_unchanged_count": 23,
+    "old_branch_heads_unchanged": true,
+    "branch_count_after_source_commit": 24,
+    "secret_scanning_note": "GitHub Secret Scanning open alerts were 0 at T0; this baseline's local scanner found 0 findings. GitHub alerts are to be rechecked after the record and T1 uploads."
+  },
+  "known_limitations": [
+    "This is a T1 implementation source baseline, not a production deployment snapshot.",
+    "Documentation, scripts, workflows and historical evidence are excluded; the ancestor branch's existing docs/scripts/workflows remain present.",
+    "The base branch's README remains; local README and scoped READMEs are not uploaded.",
+    "The local worktree remains dirty; the remote branch is the reproducible record. Local uncommitted changes outside the enumerated 128 files are not represented.",
+    "T1 acceptance, T2 special approvals, T2 execution, S5 recovery and automatic task resumption are not authorized or performed by this baseline."
+  ],
+  "conclusion": "T1 source baseline is established on an independent branch. The source commit adds exactly 128 explicitly listed application/test/migration/frontend/deploy/config files to the T0 ancestor, verified byte-for-byte remotely, with no overwrite and no old branch changes. T1 implementation may proceed with this source commit as the baseline for diff."
+}
