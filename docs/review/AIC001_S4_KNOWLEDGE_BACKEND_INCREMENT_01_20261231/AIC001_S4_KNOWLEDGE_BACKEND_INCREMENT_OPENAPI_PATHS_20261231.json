@@ -1,0 +1,14 @@
+{
+  "/api/v1/knowledge/docs": [
+    "get",
+    "post"
+  ],
+  "/api/v1/knowledge/docs/{doc_id}": [
+    "delete",
+    "get",
+    "patch"
+  ],
+  "/api/v1/knowledge/search": [
+    "get"
+  ]
+}

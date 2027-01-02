@@ -1,0 +1,34 @@
+{
+  "command": "python -m pytest backend/tests/test_knowledge_api.py -q -ra --junitxml=/tmp/aic001-s4-knowledge-tests.xml",
+  "environment": "temporary isolated PostgreSQL container ai-company-pg-test on 127.0.0.1:55432",
+  "exit_code": 0,
+  "tests": 5,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "time_seconds": 1.435,
+  "timestamp": "2026-12-31T16:08:15.105677+08:00",
+  "testcases": [
+    {
+      "name": "test_founder_document_lifecycle_search_and_audit",
+      "time_seconds": 0.297
+    },
+    {
+      "name": "test_project_scope_permissions_and_denials",
+      "time_seconds": 0.286
+    },
+    {
+      "name": "test_validation_authentication_and_missing_project",
+      "time_seconds": 0.148
+    },
+    {
+      "name": "test_search_default_top_five",
+      "time_seconds": 0.146
+    },
+    {
+      "name": "test_audit_logger_emits_structured_redacted_lines",
+      "time_seconds": 0.134
+    }
+  ],
+  "note": "The temporary test database container was removed by the harness trap after the run."
+}

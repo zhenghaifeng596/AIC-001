@@ -115,8 +115,8 @@
     {
       "path": "docs/review/AIC001_S4_FINAL_ACCEPTANCE_EVIDENCE_01_20270102/AIC001_S4_FORMAL_ACCEPTANCE_EVIDENCE_REPORT_20270102.md",
       "role": "formal_acceptance_evidence_report_r2",
-      "bytes": 10362,
-      "sha256": "ad4e5cf7b6a59c5fb3a5f7d3f5c875185539e08248302488892b75713a34a4fc"
+      "bytes": 10732,
+      "sha256": "cabad2f2f727a8724062e3a49fd55aa018c47378ba9845303cc46e66dd6d9eb4"
     },
     {
       "path": "docs/review/AIC001_S4_FINAL_ACCEPTANCE_EVIDENCE_01_20270102/AIC001_S4_FOUNDER_DECISION_RECORD_20270102.md",
@@ -149,10 +149,40 @@
       "sha256": "c3db6e50f25a0c0a1b481499898dba8599ad5941e7cf417d1558b7a39435a00d"
     },
     {
+      "path": "docs/review/AIC001_S4_KNOWLEDGE_BACKEND_INCREMENT_01_20261231/AIC001_S4_KNOWLEDGE_BACKEND_INCREMENT_EVIDENCE_20261231.json",
+      "role": "backend_increment_evidence",
+      "bytes": 13949,
+      "sha256": "0e54970e733cc564b602ce05a58859546243ab1d9d220d21bdeb0db86d2f01af"
+    },
+    {
+      "path": "docs/review/AIC001_S4_KNOWLEDGE_BACKEND_INCREMENT_01_20261231/AIC001_S4_KNOWLEDGE_BACKEND_INCREMENT_FULL_SUITE_SUMMARY_20261231.json",
+      "role": "backend_increment_full_suite_summary",
+      "bytes": 1051,
+      "sha256": "b32891e4a7b0fa16726705473885a2e009a269a9f97ac11b0541b0fca778cde1"
+    },
+    {
+      "path": "docs/review/AIC001_S4_KNOWLEDGE_BACKEND_INCREMENT_01_20261231/AIC001_S4_KNOWLEDGE_BACKEND_INCREMENT_MIGRATION_CHECK_20261231.log.txt",
+      "role": "backend_increment_migration_check_log",
+      "bytes": 1144,
+      "sha256": "bbc8553be0f7bf88604671ebb735df54c4f59046e0b6bc15704415c19bf0927e"
+    },
+    {
+      "path": "docs/review/AIC001_S4_KNOWLEDGE_BACKEND_INCREMENT_01_20261231/AIC001_S4_KNOWLEDGE_BACKEND_INCREMENT_OPENAPI_PATHS_20261231.json",
+      "role": "backend_increment_openapi_paths",
+      "bytes": 188,
+      "sha256": "454ca357f9a22cadd48084d29a0fafc62c7da5b9c0ab2cc4e85e1b214efd250c"
+    },
+    {
       "path": "docs/review/AIC001_S4_KNOWLEDGE_BACKEND_INCREMENT_01_20261231/AIC001_S4_KNOWLEDGE_BACKEND_INCREMENT_REPORT_20261231.md",
       "role": "backend_increment_report",
       "bytes": 13982,
       "sha256": "88985923672f9420ee6ac6ec85aab05c48b17fb45def5df6de31da805a9681a6"
+    },
+    {
+      "path": "docs/review/AIC001_S4_KNOWLEDGE_BACKEND_INCREMENT_01_20261231/AIC001_S4_KNOWLEDGE_BACKEND_INCREMENT_TARGETED_TEST_RUN_20261231.log.txt",
+      "role": "backend_increment_targeted_test_run_log",
+      "bytes": 80,
+      "sha256": "4d2df7a96ce4a667da3ccf295f2d16c728a65ed0e861a3baa919f7bb469b02b5"
     },
     {
       "path": "docs/review/AIC001_S4_KNOWLEDGE_BACKEND_INCREMENT_01_20261231/AIC001_S4_KNOWLEDGE_BACKEND_INCREMENT_TARGETED_TEST_SUMMARY_20261231.json",
@@ -161,10 +191,22 @@
       "sha256": "95c29e23b7589d6bc6a4c4be8e3fec8aec8ba07724e5469f9aa0749ba9a291e8"
     },
     {
-      "path": "docs/review/AIC001_S4_KNOWLEDGE_BACKEND_INCREMENT_01_20261231/AIC001_S4_KNOWLEDGE_BACKEND_INCREMENT_EVIDENCE_20261231.json",
-      "role": "backend_increment_evidence",
-      "bytes": 13949,
-      "sha256": "0e54970e733cc564b602ce05a58859546243ab1d9d220d21bdeb0db86d2f01af"
+      "path": "docs/review/AIC001_S4_KNOWLEDGE_AGENT_INTEGRATION_01_20261231/AIC001_S4_KNOWLEDGE_AGENT_INTEGRATION_EVIDENCE_20261231.json",
+      "role": "agent_integration_evidence",
+      "bytes": 19671,
+      "sha256": "3c796d95558d5f68023f6c9a68bb00486f69a37d962c7bf721a673b5667af007"
+    },
+    {
+      "path": "docs/review/AIC001_S4_KNOWLEDGE_AGENT_INTEGRATION_01_20261231/AIC001_S4_KNOWLEDGE_AGENT_INTEGRATION_FULL_SUITE_SUMMARY_20261231.json",
+      "role": "agent_integration_full_suite_summary",
+      "bytes": 1011,
+      "sha256": "0d17b6e958de3285f1c89515897d29d4f7da48b1b63b61b1a00ac9b9ff3f2532"
+    },
+    {
+      "path": "docs/review/AIC001_S4_KNOWLEDGE_AGENT_INTEGRATION_01_20261231/AIC001_S4_KNOWLEDGE_AGENT_INTEGRATION_MIGRATION_CHECK_20261231.log.txt",
+      "role": "agent_integration_migration_check_log",
+      "bytes": 1144,
+      "sha256": "bbc8553be0f7bf88604671ebb735df54c4f59046e0b6bc15704415c19bf0927e"
     },
     {
       "path": "docs/review/AIC001_S4_KNOWLEDGE_AGENT_INTEGRATION_01_20261231/AIC001_S4_KNOWLEDGE_AGENT_INTEGRATION_REPORT_20261231.md",
@@ -173,16 +215,34 @@
       "sha256": "d6b38b7f3d6a1598d6dac83adeb3550aec06385d8cb0770d7828a8976a66816c"
     },
     {
+      "path": "docs/review/AIC001_S4_KNOWLEDGE_AGENT_INTEGRATION_01_20261231/AIC001_S4_KNOWLEDGE_AGENT_INTEGRATION_TARGETED_TEST_RUN_20261231.log.txt",
+      "role": "agent_integration_targeted_test_run_log",
+      "bytes": 80,
+      "sha256": "a4ba55c7ec7daeede2ecfea3dda9a793665ee142066911215af4f033a9e8412a"
+    },
+    {
       "path": "docs/review/AIC001_S4_KNOWLEDGE_AGENT_INTEGRATION_01_20261231/AIC001_S4_KNOWLEDGE_AGENT_INTEGRATION_TARGETED_TEST_SUMMARY_20261231.json",
       "role": "agent_integration_test_summary",
       "bytes": 5632,
       "sha256": "770be1b92b0913338f45f592775c80a36ba0dd05c78c0f9fd2ae7fc49a9c0a0b"
     },
     {
-      "path": "docs/review/AIC001_S4_KNOWLEDGE_AGENT_INTEGRATION_01_20261231/AIC001_S4_KNOWLEDGE_AGENT_INTEGRATION_EVIDENCE_20261231.json",
-      "role": "agent_integration_evidence",
-      "bytes": 19671,
-      "sha256": "3c796d95558d5f68023f6c9a68bb00486f69a37d962c7bf721a673b5667af007"
+      "path": "docs/review/AIC001_S4_KNOWLEDGE_FULL_FLOW_INTEGRATION_01_20261231/AIC001_S4_KNOWLEDGE_FULL_FLOW_INTEGRATION_EVIDENCE_20261231.json",
+      "role": "full_flow_evidence",
+      "bytes": 19643,
+      "sha256": "8f021ad07b45110075e84e99ca3830f8d872538f800ffa2daee708f6b7df6b7b"
+    },
+    {
+      "path": "docs/review/AIC001_S4_KNOWLEDGE_FULL_FLOW_INTEGRATION_01_20261231/AIC001_S4_KNOWLEDGE_FULL_FLOW_INTEGRATION_FULL_SUITE_SUMMARY_20261231.json",
+      "role": "full_flow_full_suite_summary",
+      "bytes": 983,
+      "sha256": "f89746fddc477d21c80158ff12f83352e36cd7a00db948e1449ea7bf04d423bb"
+    },
+    {
+      "path": "docs/review/AIC001_S4_KNOWLEDGE_FULL_FLOW_INTEGRATION_01_20261231/AIC001_S4_KNOWLEDGE_FULL_FLOW_INTEGRATION_MIGRATION_CHECK_20261231.log.txt",
+      "role": "full_flow_migration_check_log",
+      "bytes": 1144,
+      "sha256": "bbc8553be0f7bf88604671ebb735df54c4f59046e0b6bc15704415c19bf0927e"
     },
     {
       "path": "docs/review/AIC001_S4_KNOWLEDGE_FULL_FLOW_INTEGRATION_01_20261231/AIC001_S4_KNOWLEDGE_FULL_FLOW_INTEGRATION_REPORT_20261231.md",
@@ -191,16 +251,28 @@
       "sha256": "575a94c2ff01de95858280ab4176801e89bbe62ffe8e730bea85b78de93ffc67"
     },
     {
+      "path": "docs/review/AIC001_S4_KNOWLEDGE_FULL_FLOW_INTEGRATION_01_20261231/AIC001_S4_KNOWLEDGE_FULL_FLOW_INTEGRATION_TARGETED_TEST_RUN_20261231.log.txt",
+      "role": "full_flow_targeted_test_run_log",
+      "bytes": 80,
+      "sha256": "b71db6006ecc410f6085db2500759568a2da5d0cdf2fd3f7165307654085abe2"
+    },
+    {
       "path": "docs/review/AIC001_S4_KNOWLEDGE_FULL_FLOW_INTEGRATION_01_20261231/AIC001_S4_KNOWLEDGE_FULL_FLOW_INTEGRATION_TARGETED_TEST_SUMMARY_20261231.json",
       "role": "full_flow_test_summary",
       "bytes": 5713,
       "sha256": "38150238e9b506cb9b0eff2909d0083d16e431c78eddf7294268b40438bc8df3"
     },
     {
-      "path": "docs/review/AIC001_S4_KNOWLEDGE_FULL_FLOW_INTEGRATION_01_20261231/AIC001_S4_KNOWLEDGE_FULL_FLOW_INTEGRATION_EVIDENCE_20261231.json",
-      "role": "full_flow_evidence",
-      "bytes": 19643,
-      "sha256": "8f021ad07b45110075e84e99ca3830f8d872538f800ffa2daee708f6b7df6b7b"
+      "path": "docs/review/AIC001_S4_KNOWLEDGE_FULL_FLOW_INTEGRATION_01_20261231/source_snapshots/manager_round7.py.snapshot",
+      "role": "full_flow_source_snapshot_manager",
+      "bytes": 32864,
+      "sha256": "6f443c4adf0813564d6551332aa67be97935abd214649caa09994dada3636a4b"
+    },
+    {
+      "path": "docs/review/AIC001_S4_KNOWLEDGE_FULL_FLOW_INTEGRATION_01_20261231/source_snapshots/professional_round7.py.snapshot",
+      "role": "full_flow_source_snapshot_professional",
+      "bytes": 36451,
+      "sha256": "955a25a083b32f0736df056b94e6e58506c963f9ba85a536ad9efae52d052723"
     },
     {
       "path": "docs/review/AIC001_S4_MODEL_CITATIONS_VERIFICATION_01_20270101/AIC001_S4_MODEL_CITATIONS_VERIFICATION_REPORT_20270101.md",
@@ -347,7 +419,7 @@
       "sha256": "663d8b1d18ef89de8e9b5cc7e3898ee2803e8f4cb30a66ffd4c6309ab0cdbba6"
     }
   ],
-  "collected_at_utc": "2027-01-02T00:19:45+00:00",
+  "collected_at_utc": "2027-01-02T00:22:05+00:00",
   "revision": "R2-20270102",
   "founder_decision": {
     "record_id": "AIC001-S4-FOUNDER-DECISION-20270102",
@@ -445,5 +517,15 @@
       "DOC0"
     ],
     "historical_status_note": "S0/S1/S2 historical status and evidence verification retained unchanged; S1 mapping decision is not S1 formal acceptance"
+  },
+  "evidence_accessibility": {
+    "total_indexed_artifacts": 51,
+    "historical_s4_packages_previously_local_only": [
+      "docs/review/AIC001_S4_KNOWLEDGE_BACKEND_INCREMENT_01_20261231",
+      "docs/review/AIC001_S4_KNOWLEDGE_AGENT_INTEGRATION_01_20261231",
+      "docs/review/AIC001_S4_KNOWLEDGE_FULL_FLOW_INTEGRATION_01_20261231"
+    ],
+    "historical_s4_package_files_uploaded_in_r2": 21,
+    "note": "The three early S4 evidence packages were previously only local and were uploaded unchanged in R2 to make all indexed evidence accessible on the final review branch"
   }
 }

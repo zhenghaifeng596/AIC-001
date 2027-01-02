@@ -1,0 +1,423 @@
+{
+  "evidence_schema": "aic001-s4-knowledge-full-flow-integration/1.0",
+  "report_id": "AIC001-S4-KNOWLEDGE-FULL-FLOW-INTEGRATION-01-20261231",
+  "date": "2026-12-31",
+  "generated_at_utc": "2026-12-31T08:21:41Z",
+  "stage": "S4",
+  "status": "S4_KNOWLEDGE_FULL_FLOW_INTEGRATION_VERIFIED — S4_NOT_ACCEPTED",
+  "formal_stage_acceptance": false,
+  "wbs_status_unchanged": {
+    "S4": {
+      "current_status": "NOT_IMPLEMENTED",
+      "formally_accepted": false,
+      "dependencies": [
+        "S1"
+      ],
+      "founder_gate": "S1 mapping founder confirmation REQUIRED; currently pending"
+    },
+    "S4-W3": {
+      "current_status": "NOT_IMPLEMENTED",
+      "formally_accepted": false,
+      "in_current_denominator": false,
+      "dependencies": [
+        "S1"
+      ]
+    },
+    "S3": "PARTIALLY_IMPLEMENTED_NOT_ACCEPTED (unchanged; S3-6 review/acceptance pending)",
+    "S2": "final acceptance pending (unchanged)"
+  },
+  "authorization": {
+    "basis": "founder restored autonomous development/implementation for subsequent stages while retaining formal stage acceptance authority",
+    "source_write": true,
+    "test_execution": true,
+    "database_schema_migration_performed": false,
+    "business_database_accessed": false,
+    "isolated_temporary_test_database_used": true,
+    "production_deployment_or_live_api_restart": false,
+    "paid_services_or_budget": false,
+    "git_commit_or_staging": false,
+    "historical_evidence_or_wbs_changes": false
+  },
+  "implementation": {
+    "increment": "S4-5 completion of knowledge context across manager plan, specialist run, manager summary and quality review",
+    "task_input_reference_keys": [
+      "knowledge_query",
+      "knowledge_doc_ids",
+      "knowledge_limit"
+    ],
+    "authorization_subject": "task.created_by_id (task owner); inactive/missing owner or unauthorized IDs => no context/citations",
+    "context_limits": {
+      "max_documents_per_call": 2,
+      "content_excerpt_chars_per_document": 1200,
+      "max_query_chars": 200,
+      "max_explicit_ids": 10
+    },
+    "manager_plan": {
+      "prompt": "knowledge_context_json injection plus prompt-injection caution",
+      "citations": [
+        "task.output_data.knowledge_citations",
+        "task.extra_data.manager_plan.knowledge_citations"
+      ],
+      "task_log": "knowledge.context_attached (surface=manager_plan)",
+      "child_propagation": "authorized knowledge_doc_ids copied to child input_data"
+    },
+    "specialist_run": {
+      "prompt": "knowledge_context_json injection plus prompt-injection caution",
+      "citations": [
+        "task.output_data.knowledge_citations"
+      ],
+      "task_log": "knowledge.context_attached (surface=specialist_run)"
+    },
+    "manager_summary": {
+      "prompt": "knowledge_context_json injection plus prompt-injection caution",
+      "citations": [
+        "task.output_data.knowledge_citations",
+        "task.extra_data.manager_summary.knowledge_citations"
+      ],
+      "task_log": "knowledge.context_attached (surface=manager_summary)"
+    },
+    "quality_review": {
+      "prompt": "knowledge_context_json injection plus prompt-injection caution",
+      "citations": [
+        "task.output_data.knowledge_citations",
+        "task.extra_data.quality_review.knowledge_citations"
+      ],
+      "task_log": "knowledge.context_attached (surface=quality_review)"
+    },
+    "citation_fields": [
+      "document_id",
+      "title",
+      "version",
+      "checksum_sha256",
+      "source_uri"
+    ],
+    "model_citation_generation": "not enforced; citations are service-attached references to documents supplied in prompt context",
+    "not_integrated": [
+      "S4 minimal frontend",
+      "file/binary upload and extraction",
+      "durable DB audit/external log shipping",
+      "model-emitted citation consistency enforcement"
+    ]
+  },
+  "prior_increment_integrity": {
+    "round6_s4_backend_evidence": {
+      "path": "docs/review/AIC001_S4_KNOWLEDGE_BACKEND_INCREMENT_01_20261231/AIC001_S4_KNOWLEDGE_BACKEND_INCREMENT_EVIDENCE_20261231.json",
+      "sha256": "0e54970e733cc564b602ce05a58859546243ab1d9d220d21bdeb0db86d2f01af"
+    },
+    "round7_s4_agent_report": {
+      "path": "docs/review/AIC001_S4_KNOWLEDGE_AGENT_INTEGRATION_01_20261231/AIC001_S4_KNOWLEDGE_AGENT_INTEGRATION_REPORT_20261231.md",
+      "sha256": "d6b38b7f3d6a1598d6dac83adeb3550aec06385d8cb0770d7828a8976a66816c"
+    },
+    "round7_s4_agent_evidence": {
+      "path": "docs/review/AIC001_S4_KNOWLEDGE_AGENT_INTEGRATION_01_20261231/AIC001_S4_KNOWLEDGE_AGENT_INTEGRATION_EVIDENCE_20261231.json",
+      "sha256": "3c796d95558d5f68023f6c9a68bb00486f69a37d962c7bf721a673b5667af007"
+    },
+    "note": "Round 7 manager.py/professional.py hashes are source revision hashes; this increment extends those files. Their round 7 versions are archived under source_snapshots and verified against the round 7 evidence hashes. Previous report/evidence files themselves remain unchanged.",
+    "round7_manager_snapshot_sha256": "6f443c4adf0813564d6551332aa67be97935abd214649caa09994dada3636a4b",
+    "round7_professional_snapshot_sha256": "955a25a083b32f0736df056b94e6e58506c963f9ba85a536ad9efae52d052723"
+  },
+  "test_evidence": {
+    "targeted_related_tests": {
+      "command": "python -m pytest backend/tests/test_knowledge_api.py backend/tests/test_knowledge_agent_api.py backend/tests/test_manager_api.py backend/tests/test_specialists_api.py -q -ra --junitxml=/tmp/aic001-s4-final-tests.xml",
+      "environment": "temporary isolated PostgreSQL container ai-company-pg-test on 127.0.0.1:55432",
+      "exit_code": 0,
+      "tests": 29,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_seconds": 7.246,
+      "timestamp": "2026-12-31T16:20:10.097434+08:00",
+      "testcases": [
+        {
+          "classname": "backend.tests.test_knowledge_api",
+          "name": "test_founder_document_lifecycle_search_and_audit",
+          "time_seconds": 0.342
+        },
+        {
+          "classname": "backend.tests.test_knowledge_api",
+          "name": "test_project_scope_permissions_and_denials",
+          "time_seconds": 0.324
+        },
+        {
+          "classname": "backend.tests.test_knowledge_api",
+          "name": "test_validation_authentication_and_missing_project",
+          "time_seconds": 0.15
+        },
+        {
+          "classname": "backend.tests.test_knowledge_api",
+          "name": "test_search_default_top_five",
+          "time_seconds": 0.149
+        },
+        {
+          "classname": "backend.tests.test_knowledge_api",
+          "name": "test_audit_logger_emits_structured_redacted_lines",
+          "time_seconds": 0.135
+        },
+        {
+          "classname": "backend.tests.test_knowledge_agent_api",
+          "name": "test_manager_plan_uses_only_task_owner_authorized_knowledge",
+          "time_seconds": 0.358
+        },
+        {
+          "classname": "backend.tests.test_knowledge_agent_api",
+          "name": "test_specialist_run_uses_authorized_knowledge_and_records_citations",
+          "time_seconds": 0.366
+        },
+        {
+          "classname": "backend.tests.test_knowledge_agent_api",
+          "name": "test_full_manager_summary_and_quality_flow_uses_authorized_knowledge",
+          "time_seconds": 0.336
+        },
+        {
+          "classname": "backend.tests.test_manager_api",
+          "name": "test_organization_seed_is_idempotent",
+          "time_seconds": 0.083
+        },
+        {
+          "classname": "backend.tests.test_manager_api",
+          "name": "test_model_calls_are_blocked_by_default_and_zero_budget",
+          "time_seconds": 0.22
+        },
+        {
+          "classname": "backend.tests.test_manager_api",
+          "name": "test_plan_success_persists_subtasks_and_audit_usage",
+          "time_seconds": 0.188
+        },
+        {
+          "classname": "backend.tests.test_manager_api",
+          "name": "test_invalid_plan_fails_without_children_and_retry_counts_toward_quota",
+          "time_seconds": 0.226
+        },
+        {
+          "classname": "backend.tests.test_manager_api",
+          "name": "test_provider_failure_is_logged_without_fake_cost",
+          "time_seconds": 0.25
+        },
+        {
+          "classname": "backend.tests.test_manager_api",
+          "name": "test_manager_only_allows_task_owner_or_privileged",
+          "time_seconds": 0.24
+        },
+        {
+          "classname": "backend.tests.test_manager_api",
+          "name": "test_summary_requires_completed_children_and_persists_manager_summary",
+          "time_seconds": 0.223
+        },
+        {
+          "classname": "backend.tests.test_manager_api",
+          "name": "test_oversized_manager_input_is_rejected_without_model_call",
+          "time_seconds": 0.161
+        },
+        {
+          "classname": "backend.tests.test_manager_api",
+          "name": "test_missing_manager_agent_returns_configuration_error",
+          "time_seconds": 0.145
+        },
+        {
+          "classname": "backend.tests.test_manager_api",
+          "name": "test_daily_budget_denial_returns_429_without_provider_call",
+          "time_seconds": 0.19
+        },
+        {
+          "classname": "backend.tests.test_specialists_api",
+          "name": "test_specialist_catalog_seed_has_professional_roles",
+          "time_seconds": 0.215
+        },
+        {
+          "classname": "backend.tests.test_specialists_api",
+          "name": "test_market_specialist_success_persists_output_usage_and_audit",
+          "time_seconds": 0.294
+        },
+        {
+          "classname": "backend.tests.test_specialists_api",
+          "name": "test_content_copy_and_media_specialists_validate_their_schemas",
+          "time_seconds": 0.257
+        },
+        {
+          "classname": "backend.tests.test_specialists_api",
+          "name": "test_technology_specialists_validate_plans_and_automation_design",
+          "time_seconds": 0.216
+        },
+        {
+          "classname": "backend.tests.test_specialists_api",
+          "name": "test_specialist_invalid_output_fails_and_retry_succeeds",
+          "time_seconds": 0.206
+        },
+        {
+          "classname": "backend.tests.test_specialists_api",
+          "name": "test_specialist_department_and_owner_guards",
+          "time_seconds": 0.228
+        },
+        {
+          "classname": "backend.tests.test_specialists_api",
+          "name": "test_specialist_requires_live_calls_and_budget",
+          "time_seconds": 0.235
+        },
+        {
+          "classname": "backend.tests.test_specialists_api",
+          "name": "test_oversized_specialist_input_and_unknown_slug_are_rejected",
+          "time_seconds": 0.233
+        },
+        {
+          "classname": "backend.tests.test_specialists_api",
+          "name": "test_full_specialist_summary_quality_flow_awaits_human_approval",
+          "time_seconds": 0.327
+        },
+        {
+          "classname": "backend.tests.test_specialists_api",
+          "name": "test_quality_review_can_fail_without_auto_approval",
+          "time_seconds": 0.27
+        },
+        {
+          "classname": "backend.tests.test_specialists_api",
+          "name": "test_daily_budget_denial_returns_429_without_specialist_provider_call",
+          "time_seconds": 0.235
+        }
+      ],
+      "new_full_flow_test": "test_full_manager_summary_and_quality_flow_uses_authorized_knowledge",
+      "note": "29 tests = 5 knowledge API + 3 knowledge agent integration (including new full flow) + 10 existing manager API + 11 existing specialist API regression tests. Temporary database removed."
+    },
+    "full_suite": {
+      "command": "zsh scripts/run_database_checks.sh",
+      "environment": "temporary isolated PostgreSQL container ai-company-pg-test on 127.0.0.1:55432; migration, full pytest, downgrade, cleanup",
+      "exit_code": 1,
+      "result": "failed",
+      "passed": 210,
+      "failed": 4,
+      "subtests_passed": 30,
+      "duration_seconds": 22.97,
+      "failures": [
+        "backend/tests/test_a5_health.py::test_a5_ready_worker_not_required_db_only",
+        "backend/tests/test_a5_health.py::test_a5_ready_200_db_ok_worker_fresh",
+        "backend/tests/test_a5_health.py::test_a5_ready_503_worker_missing",
+        "backend/tests/test_a5_health.py::test_a5_ready_worker_unconfigured"
+      ],
+      "failure_summary": "TypeError: object DatabaseReadinessResult can't be used in await expression at backend/src/ai_company/api/routes/health.py:86",
+      "relationship_to_increment": "Same 4 pre-existing /health/ready test failures documented in the previous two S4 increments; unrelated to knowledge/agent changes and not fixed here."
+    },
+    "test_database_isolation": "temporary Docker PostgreSQL ai-company-pg-test 127.0.0.1:55432; container removed after each run; business DB and live API not used",
+    "alembic_check": "No new upgrade operations detected (no new migration)",
+    "test_database_cleanup_verified": true
+  },
+  "s4_acceptance_matrix": [
+    {
+      "criterion": "S4-1",
+      "status": "partial_backend_only",
+      "notes": "Prior increment: JSON document CRUD/list/archive APIs and validation/permission tests; file upload/extraction and UI not implemented."
+    },
+    {
+      "criterion": "S4-2",
+      "status": "verified_backend_partial",
+      "notes": "Prior increment: keyword search with top-5 default, source_uri and match_excerpt."
+    },
+    {
+      "criterion": "S4-3",
+      "status": "verified_backend_partial",
+      "notes": "Prior increment: negative search returns HTTP 200 with empty items."
+    },
+    {
+      "criterion": "S4-4",
+      "status": "partial",
+      "notes": "Knowledge API project-scope permissions plus agent tests excluding another owner project document from context/citations."
+    },
+    {
+      "criterion": "S4-5",
+      "status": "partial_backend_chain_complete",
+      "notes": "Manager plan, specialist run, manager summary and quality review consume authorized task-referenced knowledge and record citations; model must not be assumed to quote citations and no automatic citation-consistency check exists."
+    },
+    {
+      "criterion": "S4-6",
+      "status": "partial",
+      "notes": "Knowledge API audit plus knowledge.context_attached TaskLog events at all four agent stages; no durable audit table or log shipping."
+    },
+    {
+      "criterion": "S4-7",
+      "status": "not_complete",
+      "notes": "Stage test set freeze, ChatGPT independent review and founder formal acceptance remain pending."
+    }
+  ],
+  "limitations": [
+    "Still a partial S4 technical increment; S4/S4-W3 remain NOT_IMPLEMENTED in the unchanged WBS and are not accepted.",
+    "Citations are service-attached references, not enforced model-generated citations or verified quotations.",
+    "Knowledge content is untrusted data; prompt caution exists but no strong injection isolation.",
+    "Only two documents with 1200-character excerpts are attached per call; no embeddings/semantic retrieval.",
+    "Task-owner permissions only; no project membership/sharing beyond Project.owner_id.",
+    "Minimal knowledge frontend, file upload/extraction, durable audit storage and external log shipping are not implemented.",
+    "Four unrelated existing /health/ready tests still fail; the full suite is not all-green.",
+    "New code is not deployed to the live API process; verification used isolated TestClient runs."
+  ],
+  "next_steps": [
+    "Decide whether S4 acceptance requires model-emitted citation checks, full file upload/extraction, a minimal frontend, and durable audit before proceeding.",
+    "If acceptance requires those, implement them in a later authorized round with a dedicated test set and independent review.",
+    "Review and decide S2/S3 prerequisites and formal acceptance; do not self-accept S4/S3.",
+    "Consider a separate fix for the pre-existing /health/ready test mock bug."
+  ],
+  "files": [
+    {
+      "category": "source",
+      "path": "backend/src/ai_company/services/manager.py",
+      "sha256": "3c62eb6a4d7bf26d37e8b77aedcad308d19a2d48094d85d496537fd170bd7e42",
+      "purpose": "manager plan and summary knowledge context, prompt caution, citations and TaskLog events"
+    },
+    {
+      "category": "source",
+      "path": "backend/src/ai_company/services/professional.py",
+      "sha256": "18e66ae51c731eddfecdfde848f4645b466479f64348620cdd920236c2f88500",
+      "purpose": "specialist run and quality review knowledge context, prompt caution, citations and TaskLog events"
+    },
+    {
+      "category": "source",
+      "path": "backend/src/ai_company/services/knowledge_task_context.py",
+      "sha256": "a12016558081af79d58946d7bb01b74f44c203956c64eee593030994161c7147",
+      "purpose": "task knowledge-context resolver from previous increment; unchanged in this increment"
+    },
+    {
+      "category": "test",
+      "path": "backend/tests/test_knowledge_agent_api.py",
+      "sha256": "f94a9046d888a535c2cc60bae6e003bd9fbb5c4ccb6eb6d804b9c4a74b752545",
+      "purpose": "3 integration tests, including full plan-specialist-summary-quality flow with authorized knowledge"
+    },
+    {
+      "category": "archive",
+      "path": "docs/review/AIC001_S4_KNOWLEDGE_FULL_FLOW_INTEGRATION_01_20261231/source_snapshots/manager_round7.py.snapshot",
+      "sha256": "6f443c4adf0813564d6551332aa67be97935abd214649caa09994dada3636a4b",
+      "purpose": "round 7 version of manager.py (hash matches round 7 evidence, 6f443c4a...)"
+    },
+    {
+      "category": "archive",
+      "path": "docs/review/AIC001_S4_KNOWLEDGE_FULL_FLOW_INTEGRATION_01_20261231/source_snapshots/professional_round7.py.snapshot",
+      "sha256": "955a25a083b32f0736df056b94e6e58506c963f9ba85a536ad9efae52d052723",
+      "purpose": "round 7 version of professional.py (hash matches round 7 evidence, 955a25a0...)"
+    },
+    {
+      "category": "evidence",
+      "path": "docs/review/AIC001_S4_KNOWLEDGE_FULL_FLOW_INTEGRATION_01_20261231/AIC001_S4_KNOWLEDGE_FULL_FLOW_INTEGRATION_TARGETED_TEST_SUMMARY_20261231.json",
+      "sha256": "38150238e9b506cb9b0eff2909d0083d16e431c78eddf7294268b40438bc8df3",
+      "purpose": "29 related tests, all passed"
+    },
+    {
+      "category": "evidence",
+      "path": "docs/review/AIC001_S4_KNOWLEDGE_FULL_FLOW_INTEGRATION_01_20261231/AIC001_S4_KNOWLEDGE_FULL_FLOW_INTEGRATION_FULL_SUITE_SUMMARY_20261231.json",
+      "sha256": "f89746fddc477d21c80158ff12f83352e36cd7a00db948e1449ea7bf04d423bb",
+      "purpose": "full suite 210 passed, 4 existing health-test failures"
+    },
+    {
+      "category": "evidence",
+      "path": "docs/review/AIC001_S4_KNOWLEDGE_FULL_FLOW_INTEGRATION_01_20261231/AIC001_S4_KNOWLEDGE_FULL_FLOW_INTEGRATION_MIGRATION_CHECK_20261231.log.txt",
+      "sha256": "bbc8553be0f7bf88604671ebb735df54c4f59046e0b6bc15704415c19bf0927e",
+      "purpose": "temporary test DB migration and alembic check"
+    },
+    {
+      "category": "evidence",
+      "path": "docs/review/AIC001_S4_KNOWLEDGE_FULL_FLOW_INTEGRATION_01_20261231/AIC001_S4_KNOWLEDGE_FULL_FLOW_INTEGRATION_TARGETED_TEST_RUN_20261231.log.txt",
+      "sha256": "b71db6006ecc410f6085db2500759568a2da5d0cdf2fd3f7165307654085abe2",
+      "purpose": "raw targeted pytest output"
+    }
+  ],
+  "notes": [
+    "No migration, model, permission, service, production or business-database change was made.",
+    "No WBS, S1/S2/S3 historical acceptance, governance, or historical evidence file was modified.",
+    "manager.py and professional.py had pre-existing working-tree differences before this session; this round only extends their knowledge prompt/citation behavior.",
+    "The round 7 source snapshots preserve the previous versions for hash verification."
+  ]
+}

@@ -1,0 +1,290 @@
+{
+  "evidence_schema": "aic001-s4-knowledge-backend-increment/1.0",
+  "report_id": "AIC001-S4-KNOWLEDGE-BACKEND-INCREMENT-01-20261231",
+  "date": "2026-12-31",
+  "generated_at_utc": "2026-12-31T08:09:00Z",
+  "stage": "S4",
+  "status": "S4_KNOWLEDGE_BACKEND_INCREMENT_VERIFIED — S4_NOT_ACCEPTED",
+  "formal_stage_acceptance": false,
+  "wbs_status_unchanged": {
+    "S4": {
+      "current_status": "NOT_IMPLEMENTED",
+      "formally_accepted": false,
+      "dependencies": [
+        "S1"
+      ],
+      "founder_gate": "S1 mapping founder confirmation REQUIRED; currently pending"
+    },
+    "S4-W3": {
+      "current_status": "NOT_IMPLEMENTED",
+      "formally_accepted": false,
+      "in_current_denominator": false,
+      "dependencies": [
+        "S1"
+      ]
+    },
+    "S3": "PARTIALLY_IMPLEMENTED_NOT_ACCEPTED (unchanged; S3-6 review/acceptance pending)",
+    "S2": "final acceptance pending (unchanged)"
+  },
+  "authorization": {
+    "basis": "founder restored autonomous development/implementation for subsequent stages while retaining formal stage acceptance authority",
+    "source_write": true,
+    "test_execution": true,
+    "database_schema_migration_performed": false,
+    "business_database_accessed": false,
+    "isolated_temporary_test_database_used": true,
+    "production_deployment": false,
+    "paid_services_or_budget": false,
+    "git_commit_or_staging": false,
+    "historical_evidence_or_wbs_changes": false
+  },
+  "implementation": {
+    "increment": "S4 knowledge-base backend first increment",
+    "endpoints": {
+      "/api/v1/knowledge/docs": [
+        "get",
+        "post"
+      ],
+      "/api/v1/knowledge/docs/{doc_id}": [
+        "delete",
+        "get",
+        "patch"
+      ],
+      "/api/v1/knowledge/search": [
+        "get"
+      ]
+    },
+    "existing_table_used": "knowledge_docs (already present in migration 20261223_0001_initial_schema.py)",
+    "new_migrations_added": [],
+    "alembic_check": "No new upgrade operations detected",
+    "source_modules": {
+      "schemas": "backend/src/ai_company/schemas/knowledge.py",
+      "services": "backend/src/ai_company/services/knowledge.py",
+      "routes": "backend/src/ai_company/api/routes/knowledge.py",
+      "router": "backend/src/ai_company/api/router.py"
+    },
+    "permission_model": {
+      "privileged_roles": [
+        "founder",
+        "admin"
+      ],
+      "global_documents": "readable by any authenticated user; creation restricted to founder/admin; management allowed to founder/admin or original uploader if the uploader later becomes non-privileged",
+      "project_documents": "readable/manageable by founder/admin or the project owner; a non-privileged project owner may create documents in their own project",
+      "project_reassignment": "only founder/admin may change project_id",
+      "archived_documents": "excluded from list/search; readable by founder/admin or a manager of that document",
+      "unprivileged_access": "project documents of other owners are excluded from list/search and denied on explicit access with HTTP 403"
+    },
+    "search_model": {
+      "type": "case-insensitive keyword search over title, content, source_uri and excerpt; all query terms must match",
+      "default_limit": 5,
+      "max_limit": 20,
+      "offset_supported": true,
+      "negative_query": "HTTP 200 with empty items and total=0, not an error",
+      "ranking": "SQL score weights title match (3) and content/source/excerpt matches (1) per term, then updated_at/id",
+      "snippet": "match_excerpt is derived from stored content around the first matching term",
+      "wildcards": "user LIKE wildcard characters are escaped"
+    },
+    "audit_logging": {
+      "mechanism": "dedicated logger ai_company.audit.knowledge emitting one JSON object per event to stderr via a dedicated handler",
+      "event_schema": "aic001.knowledge.audit/1.0",
+      "actions": [
+        "create",
+        "read",
+        "search",
+        "update",
+        "archive",
+        "denied outcomes"
+      ],
+      "fields": [
+        "event_id",
+        "event_time",
+        "action",
+        "outcome",
+        "actor_user_id",
+        "doc_id",
+        "project_id",
+        "details"
+      ],
+      "sensitive_data_policy": "no document title/content/excerpt, no search query text, no passwords or keys; details limited to lengths, checksums, versions, field names, counts, filters and denial reasons",
+      "durability": "application log stream only; durable DB audit table/log shipping was NOT added",
+      "test_coverage": [
+        "mocked-audit assertions across lifecycle and denied requests",
+        "real structured log record capture and redaction assertion"
+      ]
+    }
+  },
+  "test_evidence": {
+    "targeted_s4_tests": {
+      "command": "python -m pytest backend/tests/test_knowledge_api.py -q -ra --junitxml=/tmp/aic001-s4-knowledge-tests.xml",
+      "environment": "temporary isolated PostgreSQL container ai-company-pg-test on 127.0.0.1:55432",
+      "exit_code": 0,
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_seconds": 1.435,
+      "timestamp": "2026-12-31T16:08:15.105677+08:00",
+      "testcases": [
+        {
+          "name": "test_founder_document_lifecycle_search_and_audit",
+          "time_seconds": 0.297
+        },
+        {
+          "name": "test_project_scope_permissions_and_denials",
+          "time_seconds": 0.286
+        },
+        {
+          "name": "test_validation_authentication_and_missing_project",
+          "time_seconds": 0.148
+        },
+        {
+          "name": "test_search_default_top_five",
+          "time_seconds": 0.146
+        },
+        {
+          "name": "test_audit_logger_emits_structured_redacted_lines",
+          "time_seconds": 0.134
+        }
+      ],
+      "note": "The temporary test database container was removed by the harness trap after the run."
+    },
+    "full_suite": {
+      "command": "zsh scripts/run_database_checks.sh",
+      "environment": "temporary isolated PostgreSQL container ai-company-pg-test on 127.0.0.1:55432; same script runs migrations, full pytest suite, downgrade, cleanup",
+      "result": "failed",
+      "passed": 207,
+      "failed": 4,
+      "subtests_passed": 30,
+      "duration_seconds": 22.04,
+      "failures": [
+        "backend/tests/test_a5_health.py::test_a5_ready_worker_not_required_db_only",
+        "backend/tests/test_a5_health.py::test_a5_ready_200_db_ok_worker_fresh",
+        "backend/tests/test_a5_health.py::test_a5_ready_503_worker_missing",
+        "backend/tests/test_a5_health.py::test_a5_ready_worker_unconfigured"
+      ],
+      "failure_summary": "TypeError: object DatabaseReadinessResult can't be used in await expression at backend/src/ai_company/api/routes/health.py:86",
+      "relationship_to_increment": "These failures are in existing /health/ready test/route code in the starting workspace and are unrelated to the knowledge increment. The health files were not modified by this increment. They were not fixed here."
+    },
+    "full_suite_log_retained_outside_repo": "/tmp/aic001-s4-db-checks-final.log",
+    "test_database_isolation": "Temporary Docker PostgreSQL container ai-company-pg-test (127.0.0.1:55432) created for each test run and removed by cleanup; the running business database and live API process were not used.",
+    "test_database_cleanup_verified": true
+  },
+  "s4_acceptance_matrix": [
+    {
+      "criterion": "S4-1",
+      "status": "partial_backend_only",
+      "notes": "JSON text document creation/list/detail/archive, validation, authentication and archive persistence are implemented and tested. Multipart/binary file upload, extraction and minimal UI are not implemented."
+    },
+    {
+      "criterion": "S4-2",
+      "status": "verified_backend_partial",
+      "notes": "Keyword search returns the relevant document within Top-5 with source_uri and match_excerpt; default limit 5 tested."
+    },
+    {
+      "criterion": "S4-3",
+      "status": "verified_backend_partial",
+      "notes": "Nonexistent token returns HTTP 200 with empty items and total 0; tested."
+    },
+    {
+      "criterion": "S4-4",
+      "status": "verified_backend_partial",
+      "notes": "Member denied access to another owner project documents; denied search/upload/update/delete and no content leaked; project-owner access tested."
+    },
+    {
+      "criterion": "S4-5",
+      "status": "not_implemented",
+      "notes": "No agent/task knowledge retrieval integration or TaskLog/agent call evidence."
+    },
+    {
+      "criterion": "S4-6",
+      "status": "partial",
+      "notes": "Structured redacted application audit logs are emitted and tested; durable audit storage/external shipping and DB-level audit remain pending."
+    },
+    {
+      "criterion": "S4-7",
+      "status": "not_complete",
+      "notes": "Stage test set freeze, independent review and founder formal acceptance not done."
+    }
+  ],
+  "limitations": [
+    "Only an initial backend increment; S4 remains NOT_IMPLEMENTED in the unchanged WBS and is not accepted.",
+    "No minimal frontend, file/binary upload, document parsing/extraction, embeddings/semantic retrieval, agent/task retrieval integration, or durable audit table is implemented.",
+    "Access control uses only privileged roles plus Project.owner_id; no per-document ACL or shared project membership exists in the current data model.",
+    "Audit logs are emitted to the process audit stream and require external collection for durable audit; this is not equivalent to a persisted audit table.",
+    "The pre-existing /health/ready test failures (4) were not fixed; they are unrelated to this increment but prevented the full test suite from being all-green."
+  ],
+  "next_steps": [
+    "Get founder/S1 gate and stage-scope decisions before treating further S4 work as acceptance work.",
+    "Add minimal knowledge frontend and, if required, file upload/extraction; implement agent/task retrieval integration for S4-5.",
+    "Decide whether to add a durable audit table/migration (requires the relevant database authorization) or establish approved JSON log collection.",
+    "Complete S4 test evidence, independent review and founder formal acceptance in a later increment."
+  ],
+  "files": [
+    {
+      "category": "source",
+      "path": "backend/src/ai_company/schemas/knowledge.py",
+      "sha256": "15d91cdebba5085ad5dc76a60633ece29c3b637d21a85e21f5cf98f44b49b294",
+      "purpose": "knowledge document create/update/read/search Pydantic schemas"
+    },
+    {
+      "category": "source",
+      "path": "backend/src/ai_company/services/knowledge.py",
+      "sha256": "86c7ba896d8195368379d288bbb3bba9d44944178eb6bf42d52487c55efd5944",
+      "purpose": "knowledge CRUD, project-scope permissions, search, structured sanitized audit events"
+    },
+    {
+      "category": "source",
+      "path": "backend/src/ai_company/api/routes/knowledge.py",
+      "sha256": "02c40b58ca9b02c7484e29cae52860b79f66868c7861d5fd7129af975f85e964",
+      "purpose": "knowledge API routes"
+    },
+    {
+      "category": "source",
+      "path": "backend/src/ai_company/api/router.py",
+      "sha256": "9376c80957e74dcf6306806f2aba675c25d7a156be347c0afc6268c400c41c34",
+      "purpose": "registers the knowledge router; file also contains pre-existing working-tree changes such as text_workflow registration"
+    },
+    {
+      "category": "test",
+      "path": "backend/tests/test_knowledge_api.py",
+      "sha256": "f42f35457e902c4ba1fb020d9cfe6ffd51080fec846e101bcc4f54c0bdfcd9d1",
+      "purpose": "5 integration tests covering lifecycle, search, permissions, validation and audit log redaction"
+    },
+    {
+      "category": "evidence",
+      "path": "docs/review/AIC001_S4_KNOWLEDGE_BACKEND_INCREMENT_01_20261231/AIC001_S4_KNOWLEDGE_BACKEND_INCREMENT_TARGETED_TEST_SUMMARY_20261231.json",
+      "sha256": "95c29e23b7589d6bc6a4c4be8e3fec8aec8ba07724e5469f9aa0749ba9a291e8",
+      "purpose": "targeted S4 test result summary (5 tests, 0 failures)"
+    },
+    {
+      "category": "evidence",
+      "path": "docs/review/AIC001_S4_KNOWLEDGE_BACKEND_INCREMENT_01_20261231/AIC001_S4_KNOWLEDGE_BACKEND_INCREMENT_FULL_SUITE_SUMMARY_20261231.json",
+      "sha256": "b32891e4a7b0fa16726705473885a2e009a269a9f97ac11b0541b0fca778cde1",
+      "purpose": "full-suite summary; 207 passed, 4 unrelated existing health-test failures"
+    },
+    {
+      "category": "evidence",
+      "path": "docs/review/AIC001_S4_KNOWLEDGE_BACKEND_INCREMENT_01_20261231/AIC001_S4_KNOWLEDGE_BACKEND_INCREMENT_MIGRATION_CHECK_20261231.log.txt",
+      "sha256": "bbc8553be0f7bf88604671ebb735df54c4f59046e0b6bc15704415c19bf0927e",
+      "purpose": "temporary test-database migration and alembic-drift check output"
+    },
+    {
+      "category": "evidence",
+      "path": "docs/review/AIC001_S4_KNOWLEDGE_BACKEND_INCREMENT_01_20261231/AIC001_S4_KNOWLEDGE_BACKEND_INCREMENT_TARGETED_TEST_RUN_20261231.log.txt",
+      "sha256": "4d2df7a96ce4a667da3ccf295f2d16c728a65ed0e861a3baa919f7bb469b02b5",
+      "purpose": "raw targeted pytest run output"
+    },
+    {
+      "category": "evidence",
+      "path": "docs/review/AIC001_S4_KNOWLEDGE_BACKEND_INCREMENT_01_20261231/AIC001_S4_KNOWLEDGE_BACKEND_INCREMENT_OPENAPI_PATHS_20261231.json",
+      "sha256": "454ca357f9a22cadd48084d29a0fafc62c7da5b9c0ab2cc4e85e1b214efd250c",
+      "purpose": "discovered knowledge API paths and methods"
+    }
+  ],
+  "notes": [
+    "No adapter or model change was made to knowledge_docs; no migration was added.",
+    "No WBS, S1/S2/S3 historical acceptance, governance, or business database state was changed.",
+    "The tracked router.py diff contains pre-existing working-tree changes (for example text_workflow) plus this increment knowledge registration; those pre-existing changes are not claimed as part of this increment.",
+    "The health.py/health_probes.py working-tree changes and test_a5_health failures were present outside this increment and were left untouched."
+  ]
+}

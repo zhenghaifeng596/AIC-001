@@ -1,0 +1,160 @@
+{
+  "command": "python -m pytest backend/tests/test_knowledge_api.py backend/tests/test_knowledge_agent_api.py backend/tests/test_manager_api.py backend/tests/test_specialists_api.py -q -ra --junitxml=/tmp/aic001-s4-final-tests.xml",
+  "environment": "temporary isolated PostgreSQL container ai-company-pg-test on 127.0.0.1:55432",
+  "exit_code": 0,
+  "tests": 29,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "time_seconds": 7.246,
+  "timestamp": "2026-12-31T16:20:10.097434+08:00",
+  "testcases": [
+    {
+      "classname": "backend.tests.test_knowledge_api",
+      "name": "test_founder_document_lifecycle_search_and_audit",
+      "time_seconds": 0.342
+    },
+    {
+      "classname": "backend.tests.test_knowledge_api",
+      "name": "test_project_scope_permissions_and_denials",
+      "time_seconds": 0.324
+    },
+    {
+      "classname": "backend.tests.test_knowledge_api",
+      "name": "test_validation_authentication_and_missing_project",
+      "time_seconds": 0.15
+    },
+    {
+      "classname": "backend.tests.test_knowledge_api",
+      "name": "test_search_default_top_five",
+      "time_seconds": 0.149
+    },
+    {
+      "classname": "backend.tests.test_knowledge_api",
+      "name": "test_audit_logger_emits_structured_redacted_lines",
+      "time_seconds": 0.135
+    },
+    {
+      "classname": "backend.tests.test_knowledge_agent_api",
+      "name": "test_manager_plan_uses_only_task_owner_authorized_knowledge",
+      "time_seconds": 0.358
+    },
+    {
+      "classname": "backend.tests.test_knowledge_agent_api",
+      "name": "test_specialist_run_uses_authorized_knowledge_and_records_citations",
+      "time_seconds": 0.366
+    },
+    {
+      "classname": "backend.tests.test_knowledge_agent_api",
+      "name": "test_full_manager_summary_and_quality_flow_uses_authorized_knowledge",
+      "time_seconds": 0.336
+    },
+    {
+      "classname": "backend.tests.test_manager_api",
+      "name": "test_organization_seed_is_idempotent",
+      "time_seconds": 0.083
+    },
+    {
+      "classname": "backend.tests.test_manager_api",
+      "name": "test_model_calls_are_blocked_by_default_and_zero_budget",
+      "time_seconds": 0.22
+    },
+    {
+      "classname": "backend.tests.test_manager_api",
+      "name": "test_plan_success_persists_subtasks_and_audit_usage",
+      "time_seconds": 0.188
+    },
+    {
+      "classname": "backend.tests.test_manager_api",
+      "name": "test_invalid_plan_fails_without_children_and_retry_counts_toward_quota",
+      "time_seconds": 0.226
+    },
+    {
+      "classname": "backend.tests.test_manager_api",
+      "name": "test_provider_failure_is_logged_without_fake_cost",
+      "time_seconds": 0.25
+    },
+    {
+      "classname": "backend.tests.test_manager_api",
+      "name": "test_manager_only_allows_task_owner_or_privileged",
+      "time_seconds": 0.24
+    },
+    {
+      "classname": "backend.tests.test_manager_api",
+      "name": "test_summary_requires_completed_children_and_persists_manager_summary",
+      "time_seconds": 0.223
+    },
+    {
+      "classname": "backend.tests.test_manager_api",
+      "name": "test_oversized_manager_input_is_rejected_without_model_call",
+      "time_seconds": 0.161
+    },
+    {
+      "classname": "backend.tests.test_manager_api",
+      "name": "test_missing_manager_agent_returns_configuration_error",
+      "time_seconds": 0.145
+    },
+    {
+      "classname": "backend.tests.test_manager_api",
+      "name": "test_daily_budget_denial_returns_429_without_provider_call",
+      "time_seconds": 0.19
+    },
+    {
+      "classname": "backend.tests.test_specialists_api",
+      "name": "test_specialist_catalog_seed_has_professional_roles",
+      "time_seconds": 0.215
+    },
+    {
+      "classname": "backend.tests.test_specialists_api",
+      "name": "test_market_specialist_success_persists_output_usage_and_audit",
+      "time_seconds": 0.294
+    },
+    {
+      "classname": "backend.tests.test_specialists_api",
+      "name": "test_content_copy_and_media_specialists_validate_their_schemas",
+      "time_seconds": 0.257
+    },
+    {
+      "classname": "backend.tests.test_specialists_api",
+      "name": "test_technology_specialists_validate_plans_and_automation_design",
+      "time_seconds": 0.216
+    },
+    {
+      "classname": "backend.tests.test_specialists_api",
+      "name": "test_specialist_invalid_output_fails_and_retry_succeeds",
+      "time_seconds": 0.206
+    },
+    {
+      "classname": "backend.tests.test_specialists_api",
+      "name": "test_specialist_department_and_owner_guards",
+      "time_seconds": 0.228
+    },
+    {
+      "classname": "backend.tests.test_specialists_api",
+      "name": "test_specialist_requires_live_calls_and_budget",
+      "time_seconds": 0.235
+    },
+    {
+      "classname": "backend.tests.test_specialists_api",
+      "name": "test_oversized_specialist_input_and_unknown_slug_are_rejected",
+      "time_seconds": 0.233
+    },
+    {
+      "classname": "backend.tests.test_specialists_api",
+      "name": "test_full_specialist_summary_quality_flow_awaits_human_approval",
+      "time_seconds": 0.327
+    },
+    {
+      "classname": "backend.tests.test_specialists_api",
+      "name": "test_quality_review_can_fail_without_auto_approval",
+      "time_seconds": 0.27
+    },
+    {
+      "classname": "backend.tests.test_specialists_api",
+      "name": "test_daily_budget_denial_returns_429_without_specialist_provider_call",
+      "time_seconds": 0.235
+    }
+  ],
+  "new_full_flow_test": "test_full_manager_summary_and_quality_flow_uses_authorized_knowledge",
+  "note": "29 tests = 5 knowledge API + 3 knowledge agent integration (including new full flow) + 10 existing manager API + 11 existing specialist API regression tests. Temporary database removed."
+}

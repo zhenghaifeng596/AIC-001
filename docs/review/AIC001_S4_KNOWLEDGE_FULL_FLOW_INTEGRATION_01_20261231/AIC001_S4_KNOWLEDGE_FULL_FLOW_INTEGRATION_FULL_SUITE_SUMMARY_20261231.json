@@ -1,0 +1,18 @@
+{
+  "command": "zsh scripts/run_database_checks.sh",
+  "environment": "temporary isolated PostgreSQL container ai-company-pg-test on 127.0.0.1:55432; migration, full pytest, downgrade, cleanup",
+  "exit_code": 1,
+  "result": "failed",
+  "passed": 210,
+  "failed": 4,
+  "subtests_passed": 30,
+  "duration_seconds": 22.97,
+  "failures": [
+    "backend/tests/test_a5_health.py::test_a5_ready_worker_not_required_db_only",
+    "backend/tests/test_a5_health.py::test_a5_ready_200_db_ok_worker_fresh",
+    "backend/tests/test_a5_health.py::test_a5_ready_503_worker_missing",
+    "backend/tests/test_a5_health.py::test_a5_ready_worker_unconfigured"
+  ],
+  "failure_summary": "TypeError: object DatabaseReadinessResult can't be used in await expression at backend/src/ai_company/api/routes/health.py:86",
+  "relationship_to_increment": "Same 4 pre-existing /health/ready test failures documented in the previous two S4 increments; unrelated to knowledge/agent changes and not fixed here."
+}
