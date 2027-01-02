@@ -1,0 +1,180 @@
+{
+  "schema_version": "aic001.tech_center_t2_authorization/1.0",
+  "authorization_id": "AIC001-TECH-CENTER-T2-SPECIAL-AUTHORIZATION-20270102",
+  "authority": "FOUNDER",
+  "date": "2027-01-02",
+  "timezone": "Asia/Shanghai",
+  "project": "AIC-001",
+  "status": "T2_LOCAL_ISOLATED_AUTHORIZED — T2_IMPLEMENTATION_AUTHORIZED — T2_NOT_ACCEPTED",
+  "nature": "T2 special authorization record limited to local and isolated test environment; not production/cloud/T3/T4 authorization; not T2 completion/acceptance",
+  "recorded_at_utc": "2027-01-02T09:24:24Z",
+  "t1_acceptance": {
+    "status": "T1_FOUNDER_FORMAL_ACCEPTANCE_RECORDED",
+    "acceptance_branch": "tech-center-t1-acceptance-20270102",
+    "acceptance_commit": "a7664afab444d775a846a0f45d1cc944d662c53e",
+    "t1_acceptance_does_not_authorize_t2": true
+  },
+  "t2_plan": {
+    "branch": "plan-tech-center-t2-20270102",
+    "commit": "046cff55d84e70a4ee6453f8c3280fbc622c14f8",
+    "previous_status": "T2_NOT_STARTED"
+  },
+  "approvals": {
+    "TC-APR-01": {
+      "decision": "APPROVED",
+      "scope_conditions": [
+        "add only tech-software-engineer and tech-qa-engineer",
+        "specialist, department technology_automation",
+        "no other technical roles, departments, tech director or supervisors"
+      ],
+      "status": "AUTHORIZED_NOT_YET_IMPLEMENTED"
+    },
+    "TC-APR-02": {
+      "decision": "CONDITIONALLY_APPROVED",
+      "scope_conditions": [
+        "T2 dedicated isolated workspace",
+        "explicit minimal auditable AgentTool grants only for two new roles",
+        "software engineer: code read/write, test execution, restricted Git tools",
+        "QA: code read, test execution, Git status/diff read only",
+        "no arbitrary shell/network/DB/cloud/key/Docker socket/prod deployment",
+        "T1 three role permissions unchanged",
+        "no writes to main or unauthorized branches",
+        "path allowlist, sensitive-path denial, timeout, call limits, audit",
+        "product defaults remain no workspace/no default grants/tool execution off"
+      ],
+      "status": "AUTHORIZED_NOT_YET_IMPLEMENTED"
+    },
+    "TC-APR-03": {
+      "decision": "CONDITIONALLY_APPROVED",
+      "scope_conditions": [
+        "service-bound T2 technical tasks only",
+        "all tools through existing ToolGateway, no direct bypass",
+        "only approved T2 roles and TC-SVC-03/04",
+        "model call, tool call, total time, total cost limits",
+        "stop and honestly log timeout/failure/budget/permission denial",
+        "no automatic push/merge/deploy/production changes",
+        "T1 ordinary roles/non-technical tasks no automatic tool access"
+      ],
+      "status": "AUTHORIZED_NOT_YET_IMPLEMENTED"
+    },
+    "TC-APR-04": {
+      "decision": "APPROVED",
+      "scope_conditions": [
+        "local T2 test short-lived container/sandbox",
+        "non-root",
+        "fixed image digest",
+        "network disabled by default",
+        "no host sensitive dirs/project root/keys/.env/SSH/Docker socket mounts",
+        "CPU/memory/process/disk/time/concurrency limits",
+        "cleanup containers/workspaces",
+        "fail closed on isolation failure",
+        "no production firewall/network/existing service changes",
+        "DeepSeek calls outside sandbox; code container no network"
+      ],
+      "status": "AUTHORIZED_NOT_YET_IMPLEMENTED"
+    },
+    "TC-APR-05": {
+      "decision": "APPROVED",
+      "scope_conditions": [
+        "existing DeepSeek service and credentials only",
+        "no new provider/paid service",
+        "single T2 task <= USD 0.50",
+        "T2 controlled test day <= CNY 20",
+        "normal day total <= CNY 100",
+        "ModelUsage/budget record actual usage and task association",
+        "stop at any cap; no retry/split/side channel bypass",
+        "do not read/print/commit/upload real key"
+      ],
+      "status": "AUTHORIZED_NOT_YET_IMPLEMENTED"
+    },
+    "TC-APR-09": {
+      "decision": "CONDITIONALLY_APPROVED",
+      "scope_conditions": [
+        "T2 minimal human approval API",
+        "prefer existing Approval table/statuses",
+        "initially no new DB table/column/migration",
+        "only human FOUNDER/authorized ADMIN approve/reject",
+        "AI GM/professional/quality agents cannot approver",
+        "quality pass != human approval",
+        "pending/rejected/withdrawn/expired/consumed approval cannot execute protected operation",
+        "handle duplicate decisions, concurrent consumption, state conflicts",
+        "stop and apply TC-APR-08 if DB fields/table/migration truly needed"
+      ],
+      "status": "AUTHORIZED_NOT_YET_IMPLEMENTED"
+    }
+  },
+  "environment_scope": "T2 local and isolated test environment only; no production deployment/cloud/T3/T4",
+  "allowed_actions": [
+    "T2 ordinary application/test code changes",
+    "new roles/service catalog/output schemas/task binding",
+    "controlled tool loop and sandbox implementation",
+    "minimal approval API",
+    "one-off isolated PostgreSQL/temp Git repos/test containers",
+    "FakeProvider and approved in-scope real DeepSeek calls",
+    "T2 independent tests/fixes/regression/evidence"
+  ],
+  "prohibited_actions": [
+    "production DB schema/permissions/auth/HBA",
+    "existing production service start/stop/deploy",
+    "cloud/production infrastructure/external systems",
+    "read/modify/delete/rotate existing keys",
+    "real n8n workflow config/execution",
+    "new paid services",
+    "GitHub visibility/access/branch protection changes",
+    "modify/resume S5",
+    "resume/close/delete automatic task",
+    "auto-enter T3/T4"
+  ],
+  "stage_order": [
+    "roles/service catalog/task binding",
+    "workspace/tool grants/container isolation",
+    "controlled LLM tool loop",
+    "human approval API",
+    "FakeProvider/security tests",
+    "real end-to-end tasks"
+  ],
+  "mandatory_evidence": [
+    "code changes/source diff",
+    "role/permission matrix",
+    "tool calls/denial audits",
+    "container isolation/resource evidence",
+    "Task/TaskLog/Output/ModelUsage/ToolExecution/Approval linkage",
+    "test command/exit/JUnit/logs",
+    "real success and failure evidence",
+    "actual cost/budget reconciliation",
+    "temporary resource cleanup/port release",
+    "SHA256 inventory/delivery index",
+    "unresolved issues/risks/scope deviations"
+  ],
+  "stop_conditions": [
+    "unapproved DB/production/cloud/key operation",
+    "tool bypass of ToolGateway",
+    "container/network/sensitive-path failure",
+    "approval gate bypass",
+    "budget/call limit exceeded",
+    "unapproved role/tool/permission expansion",
+    "impact on existing 8000 API/55433 DB/n8n/other services",
+    "need new DB fields/table/migration",
+    "need paid service/infrastructure beyond authorization"
+  ],
+  "stage_gate": {
+    "t2_not_accepted": true,
+    "must_stop_after_implementation": true,
+    "chatgpt_independent_review_required": true,
+    "founder_t2_formal_acceptance_required": true,
+    "no_auto_t3_t4": true,
+    "no_auto_s5_resume": true,
+    "no_auto_automatic_task_resume": true
+  },
+  "unchanged_states": {
+    "S5": "S5_PAUSED_PENDING_TECH_CENTER_CORE_ACCEPTANCE",
+    "automatic_task": "PAUSED_PENDING_TECH_CENTER_CORE_ACCEPTANCE — paused/disarmed; scheduled tasks 0; not closed/deleted/resumed",
+    "repository_visibility": "public; no visibility/access/branch protection change authorized",
+    "technology_center_overall": "NOT_COMPLETE_NOT_ACCEPTED"
+  },
+  "record": {
+    "path": "docs/review/AIC001_TECH_CENTER_T2_AUTHORIZATION_01_20270102/AIC001_TECH_CENTER_T2_SPECIAL_AUTHORIZATION_RECORD_20270102.md",
+    "bytes": 8568,
+    "sha256": "29104fb458e5f3bc8683a5de9ca768d7edd426a9efdd951df46621de481729e4"
+  }
+}
