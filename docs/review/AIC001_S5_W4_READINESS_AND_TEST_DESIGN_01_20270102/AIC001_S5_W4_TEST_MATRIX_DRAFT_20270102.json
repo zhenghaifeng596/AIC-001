@@ -1,0 +1,336 @@
+{
+  "schema_version": "aic001.s5.w4_readiness_and_test_design/1.0",
+  "document_id": "AIC001-S5-W4-READINESS-AND-TEST-DESIGN-20270102",
+  "date": "2027-01-02",
+  "timezone": "Asia/Shanghai",
+  "project_id": "AIC-001",
+  "status": "S5_READINESS_TEST_DESIGN_PREPARED — PENDING_FOUNDER_DECISIONS — S5_NOT_ACCEPTED",
+  "nature": "READ_ONLY_READINESS_ASSESSMENT_AND_TEST_DESIGN",
+  "s5_formal_acceptance_claimed": false,
+  "basis": {
+    "founder_s3_decision": "S3 formal acceptance 2027-01-02 point 8: proceed along approved route with S5, S6, S7 and DOC0",
+    "s5_decision_request": "docs/review/AIC001_S5_ENTRY_DECISION_REQUEST_01_20270102/AIC001_S5_ENTRY_AND_RESPONSIBILITY_MAPPING_DECISION_REQUEST_20270102.md",
+    "s3_acceptance_record": "docs/review/AIC001_S3_FORMAL_ACCEPTANCE_AND_S5_ENTRY_01_20270102/AIC001_S3_FORMAL_ACCEPTANCE_AND_S5_ENTRY_RECORD_20270102.md",
+    "wbs": {
+      "path": "docs/review/AIC001_FINAL_PLANNING_02_REMEDIATION_01_20261231/AIC001_FINAL_UNIFIED_WBS.json",
+      "sha256": "a90717cd8c9f266c645518fa306aeb1500b197e4379e31e78df4478430e7a4ab",
+      "S5": "PARTIALLY_IMPLEMENTED_NOT_ACCEPTED",
+      "S5-W4": "PARTIALLY_IMPLEMENTED",
+      "S1": "MAPPING_PENDING_FOUNDER_CONFIRMATION",
+      "S5_dependencies": [
+        "S1"
+      ]
+    }
+  },
+  "pending_founder_decisions": [
+    "D-S5-01 S1 dependency applicability to S5",
+    "D-S5-02 eight-department responsibility mapping (three candidates and five uncovered departments)",
+    "D-S5-03 S5 runtime scope interpretation (minimal vs all-eight plan-routable/executable)",
+    "D-S5-04 permission to continue read-only preparation before decisions"
+  ],
+  "existing_test_assets": [
+    {
+      "path": "backend/tests/test_manager_api.py",
+      "function": "test_organization_seed_is_idempotent",
+      "covers": "S5-1/S5-W4 seed: 11 departments, 11 agents, idempotency, 7 specialists",
+      "status": "EXISTING_NOT_RERUN_THIS_ROUND",
+      "present_in_public_repo": false
+    },
+    {
+      "path": "backend/tests/test_specialists_api.py",
+      "function": "test_specialist_catalog_seed_has_professional_roles",
+      "covers": "7 professional roles catalog seed",
+      "status": "EXISTING_NOT_RERUN_THIS_ROUND",
+      "present_in_public_repo": false
+    },
+    {
+      "path": "backend/tests/test_manager_api.py",
+      "function": "test_plan_success_persists_subtasks_and_audit_usage",
+      "covers": "S5-3 manager plan assignment/persistence/audit (existing executor departments)",
+      "status": "EXISTING_NOT_RERUN_THIS_ROUND",
+      "present_in_public_repo": false
+    },
+    {
+      "path": "backend/tests/test_manager_api.py",
+      "function": "test_manager_only_allows_task_owner_or_privileged",
+      "covers": "S5-5 manager permission guards",
+      "status": "EXISTING_NOT_RERUN_THIS_ROUND",
+      "present_in_public_repo": false
+    },
+    {
+      "path": "backend/tests/test_manager_api.py",
+      "function": "test_invalid_plan_fails_without_children_and_retry_counts_toward_quota",
+      "covers": "finance as an invalid plan department; demonstrates current routing limitation",
+      "status": "EXISTING_NOT_RERUN_THIS_ROUND",
+      "present_in_public_repo": false
+    },
+    {
+      "path": "backend/tests/test_manager_api.py",
+      "function": "test_summary_requires_completed_children_and_persists_manager_summary",
+      "covers": "S5-4 summary requirements and persistence",
+      "status": "EXISTING_NOT_RERUN_THIS_ROUND",
+      "present_in_public_repo": false
+    },
+    {
+      "path": "backend/tests/test_specialists_api.py",
+      "function": "test_market_specialist_success_persists_output_usage_and_audit",
+      "covers": "S5-3 specialist execution/output/usage/audit",
+      "status": "EXISTING_NOT_RERUN_THIS_ROUND",
+      "present_in_public_repo": false
+    },
+    {
+      "path": "backend/tests/test_specialists_api.py",
+      "function": "test_specialist_department_and_owner_guards",
+      "covers": "S5-5 cross-department and owner guards",
+      "status": "EXISTING_NOT_RERUN_THIS_ROUND",
+      "present_in_public_repo": false
+    },
+    {
+      "path": "backend/tests/test_specialists_api.py",
+      "function": "test_full_specialist_summary_quality_flow_awaits_human_approval",
+      "covers": "S5-4 full chain and awaiting_approval boundary",
+      "status": "EXISTING_NOT_RERUN_THIS_ROUND",
+      "present_in_public_repo": false
+    },
+    {
+      "path": "backend/tests/test_specialists_api.py",
+      "function": "test_quality_review_can_fail_without_auto_approval",
+      "covers": "S5-4 quality failure and no auto approval",
+      "status": "EXISTING_NOT_RERUN_THIS_ROUND",
+      "present_in_public_repo": false
+    },
+    {
+      "path": "backend/tests/test_a4_auth_permissions.py",
+      "function": "module",
+      "covers": "authentication and role permissions",
+      "status": "EXISTING_NOT_RERUN_THIS_ROUND",
+      "present_in_public_repo": false
+    }
+  ],
+  "test_matrix": [
+    {
+      "test_id": "S5-T-01",
+      "requirement": "S5-1",
+      "method": "isolated test DB seed; read-only query of departments and business department codes; check agent department assignment",
+      "expected": "eight business departments (plus three support centers) exist and are enumerable; record codes/names",
+      "dependencies": [],
+      "status": "PROPOSED_NOT_EXECUTED"
+    },
+    {
+      "test_id": "S5-T-02",
+      "requirement": "S5-2",
+      "method": "read founder-confirmed mapping record; verify each responsible agent slug exists in isolated test DB; verify type/department scope matches confirmation; verify no candidate or uncovered rows",
+      "expected": "8/8 confirmed and verifiable; no new roles; no candidate counted as confirmed",
+      "dependencies": [
+        "D-S5-02"
+      ],
+      "status": "PROPOSED_NOT_EXECUTED"
+    },
+    {
+      "test_id": "S5-T-03",
+      "requirement": "S5-W4",
+      "method": "run seed twice on isolated test DB; compare department/agent counts and IDs",
+      "expected": "idempotent: second run creates no new rows; counts stable (11 departments/11 agents or founder-approved exact counts)",
+      "dependencies": [
+        "D-S5-02"
+      ],
+      "status": "PROPOSED_NOT_EXECUTED"
+    },
+    {
+      "test_id": "S5-T-04",
+      "requirement": "S5-3",
+      "method": "create task via API; manager plan assigns to approved executable department/responsible agent; specialist executes",
+      "expected": "task/subtask state, assigned_agent_id, TaskLog and Output verifiable; existing status enums used",
+      "dependencies": [
+        "D-S5-03"
+      ],
+      "status": "PROPOSED_NOT_EXECUTED"
+    },
+    {
+      "test_id": "S5-T-05",
+      "requirement": "S5-4",
+      "method": "summarize completed children and run quality review; cover pass and blocking/fail paths",
+      "expected": "quality pass only reaches awaiting_approval, no automatic approval/publishing; blocking issue cannot pass",
+      "dependencies": [
+        "D-S5-03"
+      ],
+      "status": "PROPOSED_NOT_EXECUTED"
+    },
+    {
+      "test_id": "S5-T-06",
+      "requirement": "S5-5",
+      "method": "unauthenticated, non-owner, cross-department and non-executor role attempts to assign or execute",
+      "expected": "401/403/409 as applicable; no model call or fake completion; audit/TaskLog recorded",
+      "dependencies": [
+        "D-S5-02",
+        "D-S5-03"
+      ],
+      "status": "PROPOSED_NOT_EXECUTED"
+    },
+    {
+      "test_id": "S5-T-07",
+      "requirement": "boundary",
+      "method": "verify mapping change introduces no new roles, database schema or permission changes; mapping used only within approved scope",
+      "expected": "no unauthorized changes; schema/permissions unchanged",
+      "dependencies": [],
+      "status": "PROPOSED_NOT_EXECUTED"
+    },
+    {
+      "test_id": "S5-T-08",
+      "requirement": "conditional D-S5-03 B",
+      "method": "plan/assign/execute for each of the eight business departments",
+      "expected": "all eight runnable; additional implementation and separate scope/time approval required",
+      "dependencies": [
+        "D-S5-03 B",
+        "separate scope/approval"
+      ],
+      "status": "CONDITIONAL_NOT_IN_MINIMAL_SCOPE"
+    }
+  ],
+  "test_environment_plan": {
+    "isolated_test_database": true,
+    "default_provider": "FakeProvider or controlled test provider; real model calls require separate budget/authorization",
+    "evidence_required": [
+      "test log/results",
+      "task/TaskLog/Output",
+      "sanitized organization and mapping verification",
+      "token leak scan",
+      "temporary environment cleanup record"
+    ],
+    "rerun_policy": "After founder decisions, rerun S5-related targeted tests on an isolated test DB to obtain S5-stage evidence; do not rerun unrelated already-passed stage tests."
+  },
+  "runtime_constraints_observed": {
+    "manager_plan_department_rule": "departments must have an agent_type=department_head and department code in TASK_EXECUTOR_DEPARTMENT_CODES",
+    "task_executor_department_codes": [
+      "market_research",
+      "content_marketing",
+      "technology_automation"
+    ],
+    "business_departments_currently_plan_routable": [
+      "market_research",
+      "content_marketing"
+    ],
+    "business_departments_currently_not_plan_routable": [
+      "strategy",
+      "sales_customer_service",
+      "product_rd",
+      "operations",
+      "finance",
+      "hr_admin"
+    ],
+    "professional_run_guard": "agent.department_id must equal task.department_id; assigned agent type must be department_head/specialist/reviewer"
+  },
+  "proposed_minimal_implementation_path": [
+    "Record founder-confirmed 8-row mapping as a formal S5-W4 confirmation record.",
+    "Make mapping verifiable without database schema/permission changes: machine-readable mapping file plus read-only check script/test against isolated test DB; no new roles or routing changes by default.",
+    "Add S5 mapping completeness test and rerun S5-related targeted existing tests on isolated test DB; store sanitized evidence.",
+    "Produce S5-6 formal test set/report; submit for ChatGPT independent review and founder S5 acceptance."
+  ],
+  "not_executed": {
+    "tests_run": false,
+    "database_queries": false,
+    "live_model_calls": 0,
+    "services_started": false,
+    "code_modified": false,
+    "wbs_modified": false,
+    "roles_created_or_reassigned": false,
+    "permissions_or_schema_changed": false,
+    "acceptance_status_changed": false
+  },
+  "public_repo_accessibility": {
+    "checked_refs": [
+      "main",
+      "review-s3-acceptance-r2-20270102",
+      "acceptance-s3-formal-20270102"
+    ],
+    "backend_and_test_source_present_in_public_repo": false,
+    "note": "Public AIC-001 repo branches contain only docs, scripts and workflows (plus README at R2 tree). Backend/test source exists locally in the workspace. Source references here were read locally; independent review needing direct source access requires a separate publication/controlled-access decision."
+  },
+  "referenced_evidence": [
+    {
+      "path": "docs/review/AIC001_S3_FORMAL_ACCEPTANCE_AND_S5_ENTRY_01_20270102/AIC001_S3_FORMAL_ACCEPTANCE_AND_S5_ENTRY_RECORD_20270102.md",
+      "sha256": "f83c6dde9bd3a4d8137201a47ea0a89917e171ba8e0193829843c88c23dcfbb3",
+      "bytes": 13093,
+      "role": "S3 formal acceptance and S5 entry record",
+      "present_in_public_repo": true
+    },
+    {
+      "path": "docs/review/AIC001_S5_ENTRY_DECISION_REQUEST_01_20270102/AIC001_S5_ENTRY_AND_RESPONSIBILITY_MAPPING_DECISION_REQUEST_20270102.md",
+      "sha256": "428e0ce1f4eac69c07c8def686a4529326743eac5a6207f8c49c499baa7cd745",
+      "bytes": 10311,
+      "role": "S5 entry and responsibility mapping decision request",
+      "present_in_public_repo": true
+    },
+    {
+      "path": "docs/review/AIC001_S5_ENTRY_DECISION_REQUEST_01_20270102/AIC001_S5_EIGHT_DEPARTMENT_MAPPING_DRAFT_20270102.json",
+      "sha256": "7c8917c957a48df5b2a7b8098eea7d6f5e40ee6300fcb0ed15b067d93f5df746",
+      "bytes": 13700,
+      "role": "S5 eight-department mapping draft JSON",
+      "present_in_public_repo": true
+    },
+    {
+      "path": "docs/review/AIC001_FINAL_PLANNING_02_REMEDIATION_01_20261231/AIC001_FINAL_UNIFIED_WBS.json",
+      "sha256": "a90717cd8c9f266c645518fa306aeb1500b197e4379e31e78df4478430e7a4ab",
+      "bytes": 164733,
+      "role": "R4 WBS",
+      "present_in_public_repo": true
+    },
+    {
+      "path": "docs/review/AIC001_FINAL_PLANNING_02_REMEDIATION_01_20261231/AIC001_ACCEPTANCE_CRITERIA.md",
+      "sha256": "2029d34780488f5f315eff7a7270234ec575ff39891a22a3e951d8b0f45e6a0e",
+      "bytes": 29661,
+      "role": "S5 acceptance criteria section 6/6.1",
+      "present_in_public_repo": true
+    },
+    {
+      "path": "backend/src/ai_company/services/organization.py",
+      "sha256": "9e6ecd02be3f48d6ab36ca0d6b313f6bf210103e4c0355f5e27c195b88178249",
+      "bytes": 5168,
+      "role": "organization seed source (local only)",
+      "present_in_public_repo": false
+    },
+    {
+      "path": "backend/src/ai_company/services/specialist_catalog.py",
+      "sha256": "dc82e787aa45c71b0d0fdc8f1ae8e2d0a110d174788bea2ec7da08f9606605a9",
+      "bytes": 7134,
+      "role": "specialist catalog and executor department codes (local only)",
+      "present_in_public_repo": false
+    },
+    {
+      "path": "backend/src/ai_company/services/manager.py",
+      "sha256": "d4aa9dd916f2ef0e43bf7e8623cc22a47c175d818232d6d871d9d423c7bcedc1",
+      "bytes": 37841,
+      "role": "manager routing source (local only)",
+      "present_in_public_repo": false
+    },
+    {
+      "path": "backend/src/ai_company/api/routes/agents.py",
+      "sha256": "8b507af9da15751d0022a80eee769af94a69837a8f1d0bf5c0ba28905fad03ac",
+      "bytes": 2232,
+      "role": "agent read-only list API (local only)",
+      "present_in_public_repo": false
+    },
+    {
+      "path": "backend/tests/test_manager_api.py",
+      "sha256": "e54dd2b806d7fb647c8390a337d57f3cfb6addd29aee2deb699d3940c6475aea",
+      "bytes": 23037,
+      "role": "existing manager/organization tests (local only)",
+      "present_in_public_repo": false
+    },
+    {
+      "path": "backend/tests/test_specialists_api.py",
+      "sha256": "2bdf6d82ff38df89d970eeb32342d1dc909f8d614cc92ef5f3eeaac02746eb7c",
+      "bytes": 39131,
+      "role": "existing specialist/quality tests (local only)",
+      "present_in_public_repo": false
+    },
+    {
+      "path": "backend/tests/test_a4_auth_permissions.py",
+      "sha256": "01ece8910db2ee73b9eb29e341617618407711aefa59d7d48a88a175e42f28ee",
+      "bytes": 12051,
+      "role": "existing auth/permission tests (local only)",
+      "present_in_public_repo": false
+    }
+  ],
+  "collected_at_utc": "2027-01-02T02:25:07+00:00"
+}
