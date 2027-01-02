@@ -1,0 +1,18 @@
+{
+  "test_database": "isolated temporary PostgreSQL container",
+  "founder_role": "founder",
+  "workflow_actor_role": "member",
+  "workflow_actor_id": "c4efc4a6-0c60-4492-accb-0b54ef4eac0b",
+  "copywriting_agent": {
+    "slug": "specialist-copywriting",
+    "id": "c04d2a26-1c40-44c4-8119-129cef9d62a3",
+    "department_id": "cf32278c-c7f5-4fca-908d-53209c784c97"
+  },
+  "failure_validation_agent": {
+    "slug": "specialist-quality-review",
+    "id": "c858d789-b348-4f54-b39c-2b971c8e8670",
+    "department_id": "86a2edc0-2664-467f-b9b1-b71d85d138d4"
+  },
+  "success_request_business_title": "AIC-001 官网首页公司简介文案",
+  "failure_request_business_title": "S3 WF04 失败分支验证：错误角色调用"
+}

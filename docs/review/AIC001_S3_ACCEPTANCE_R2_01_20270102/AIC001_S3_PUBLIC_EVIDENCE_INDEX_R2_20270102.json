@@ -1,0 +1,682 @@
+{
+  "schema_version": "aic001.s3.public_evidence_index.r2/1.0",
+  "submission_id": "AIC001-S3-FORMAL-ACCEPTANCE-SUBMISSION-R2-20270102",
+  "revision": "R2",
+  "date": "2027-01-02",
+  "timezone": "Asia/Shanghai",
+  "project_id": "AIC-001",
+  "stage": "S3",
+  "status": "S3_FORMAL_ACCEPTANCE_SUBMISSION_R2_PREPARED — PENDING CHATGPT INDEPENDENT REVIEW AND FOUNDER FINAL DECISION",
+  "formal_stage_acceptance_claimed": false,
+  "wbs_status": {
+    "S3": "PARTIALLY_IMPLEMENTED_NOT_ACCEPTED",
+    "S3-W2": "NOT_IMPLEMENTED",
+    "formally_accepted": false
+  },
+  "prior_submission": {
+    "branch": "review-s3-acceptance-20270102",
+    "commit": "ee082cbdcdba3f4dcb9424f5ade32e5dc9e9be54",
+    "status": "R1 WF10-only S3 acceptance submission; retained as historical and not modified by R2",
+    "documents": {
+      "r1_submission_report": {
+        "path": "docs/review/AIC001_S3_FORMAL_ACCEPTANCE_SUBMISSION_01_20270102/AIC001_S3_FORMAL_ACCEPTANCE_SUBMISSION_REPORT_20270102.md",
+        "role": "r1_submission_report",
+        "bytes": 8569,
+        "sha256": "a22c85eac61c8f934855450226b22061e03fa61eb76be3e38170780261a8083d"
+      },
+      "r1_acceptance_request": {
+        "path": "docs/review/AIC001_S3_FORMAL_ACCEPTANCE_SUBMISSION_01_20270102/AIC001_S3_FORMAL_ACCEPTANCE_REQUEST_20270102.md",
+        "role": "r1_acceptance_request",
+        "bytes": 3203,
+        "sha256": "808b6b21789f4aceacfbd4445bd1221aefea7b17245b30abd6a106d1c232b147"
+      },
+      "r1_public_evidence_index": {
+        "path": "docs/review/AIC001_S3_FORMAL_ACCEPTANCE_SUBMISSION_01_20270102/AIC001_S3_PUBLIC_EVIDENCE_INDEX_20270102.json",
+        "role": "r1_public_evidence_index",
+        "bytes": 24090,
+        "sha256": "35c9889f394b8399abf88fc32007ff56f24407d9f2fe96ac1eb99303dd25d50e"
+      }
+    }
+  },
+  "founder_s3_business_flow_instruction": {
+    "date": "2027-01-02",
+    "requirement": "Before S3 formal acceptance, add one minimal real business workflow; preserve WF10 V2.2 as health/monitoring/API/error evidence; do not rerun already-passed S3-1/S3-3/S3-4 tests; do not expand S4 S1 non-blocking decision to S3; keep S1 mapping and S2 final acceptance gates separate for founder decision.",
+    "s3_acceptance_claimed": false
+  },
+  "evidence_summary": {
+    "prior_s3_evidence_files": 42,
+    "new_business_flow_evidence_files": 9,
+    "new_workflow_and_script_files": 4,
+    "r2_submission_documents": 7,
+    "business_flow_test": {
+      "http_check_passed": true,
+      "success_task_number": "TASK-20270102-0001",
+      "success_task_status": "completed",
+      "model_call": {
+        "model": "deepseek-flash",
+        "prompt_tokens": 1019,
+        "completion_tokens": 744,
+        "total_tokens": 1763,
+        "cache_hit_tokens": 0,
+        "cost_usd": "0.001199",
+        "currency": "USD",
+        "call_number": 1,
+        "latency_ms": 3813
+      },
+      "failure_report": {
+        "workflow_code": "WF01-WF04",
+        "workflow_variant": "copywriting_task_flow_authenticated_v1",
+        "workflow_revision": "v1.0-candidate",
+        "execution_id": "2",
+        "failed_at": "2027-01-02T01:55:52.077Z",
+        "failed_step": "specialist_run",
+        "result": "error",
+        "completed": false,
+        "task_id": "646b9b71-739d-4ea7-aa20-345bce9f8282",
+        "error_name": "AxiosError",
+        "error_description": "409 - \"{\\\"detail\\\":{\\\"code\\\":\\\"specialist_invalid_task_state\\\",\\\"message\\\":\\\"质量审核智能体请使用质量审核入口\\\"}}\"",
+        "error_http_code": 409,
+        "message": "AIC-001 copywriting task flow failed at specialist execution; no successful completion was recorded by the workflow."
+      },
+      "failure_task_status": "assigned",
+      "auth_checks": {
+        "tasks_api_without_auth_status": 401,
+        "webhook_without_auth_status": 403,
+        "webhook_with_wrong_token_status": 403,
+        "webhook_success_status": 200,
+        "webhook_failure_status": 503
+      }
+    },
+    "logging_check_passed": true,
+    "execution_count": 2,
+    "plaintext_token_locations": {
+      "webhook": [],
+      "member_jwt": []
+    }
+  },
+  "stage_test_set": {
+    "path": "docs/review/AIC001_S3_ACCEPTANCE_R2_01_20270102/AIC001_S3_FORMAL_TEST_SET_R2_20270102.md",
+    "sha256": "d98f150780d57ab4d3d91826edc9b3697a89af784c57fe1f543869b60c9ef364",
+    "status": "prepared_with_new_business_flow_results; pending independent review and founder final decision"
+  },
+  "open_gates": {
+    "S1_mapping": "OPEN — not expanded from S4 decision; founder decision required",
+    "S2_final_acceptance": "OPEN — founder decision required",
+    "S3_6": "PENDING — ChatGPT independent review and founder final formal acceptance",
+    "S3_W2": "NOT_IMPLEMENTED — scope/decision required"
+  },
+  "prior_evidence_files": [
+    {
+      "path": "docs/governance/AIC-001_TARGETED_GAP_REMEDIATION_REGISTER_V1.0.md",
+      "role": "Governance gap register context (unchanged)",
+      "original_sha256": "9a936854d3359ddd3fb6a6ab79f52ceee7629f30955181acfbca139a179e7ddb",
+      "original_bytes": 116904,
+      "public_sha256": "e5cd76bed2b1537998c08e50ab4c974710756e5e3bcdcac293bb2832e7747c77",
+      "public_bytes": 116868,
+      "redacted": true,
+      "redaction_counts": {
+        "user_specific_project_absolute_path": 1,
+        "user_specific_home_absolute_path": 0
+      }
+    },
+    {
+      "path": "docs/review/AIC001_FINAL_PLANNING_02_REVISION_02_20261231/AIC001_FINAL_UNIFIED_WBS.json",
+      "role": "S3/S3-W2 scope, statuses, acceptance criteria and founder gate",
+      "original_sha256": "ed33382596ce109cb665eacf7ac6d58803869894181b12987f90f35a7de6d5fe",
+      "original_bytes": 110292,
+      "public_sha256": "ed33382596ce109cb665eacf7ac6d58803869894181b12987f90f35a7de6d5fe",
+      "public_bytes": 110292,
+      "redacted": false,
+      "redaction_counts": null
+    },
+    {
+      "path": "docs/review/AIC001_S2_FINAL_ACCEPTANCE_REVIEW_01_20261231/AIC001_S2_FINAL_ACCEPTANCE_REVIEW_REPORT_20261231.md",
+      "role": "S2 final acceptance review material; founder decision pending",
+      "original_sha256": "1b925046f398a40e480f002fa6f395bc3c3807fd99907fccb9c107d2cf6e44e4",
+      "original_bytes": 15006,
+      "public_sha256": "1b925046f398a40e480f002fa6f395bc3c3807fd99907fccb9c107d2cf6e44e4",
+      "public_bytes": 15006,
+      "redacted": false,
+      "redaction_counts": null
+    },
+    {
+      "path": "docs/review/AIC001_S3_FINAL_ACCEPTANCE_REVIEW_01_20261231/AIC001_S3_FINAL_ACCEPTANCE_EVIDENCE_INDEX_20261231.json",
+      "role": "s3_original_local_evidence_index_original_hashes",
+      "original_sha256": "469caf815cef9b2ee99e25f9d8de4d84f9b6d6a19b5d7e7d13a9abcda744f86d",
+      "original_bytes": 19216,
+      "public_sha256": "469caf815cef9b2ee99e25f9d8de4d84f9b6d6a19b5d7e7d13a9abcda744f86d",
+      "public_bytes": 19216,
+      "redacted": false,
+      "redaction_counts": null
+    },
+    {
+      "path": "docs/review/AIC001_S3_FINAL_ACCEPTANCE_REVIEW_01_20261231/AIC001_S3_FINAL_ACCEPTANCE_REVIEW_REPORT_20261231.md",
+      "role": "s3_final_acceptance_review_report",
+      "original_sha256": "397969a4034743a7966ba3e10c5f401bea94cc5c48179516846a531435c8f806",
+      "original_bytes": 13856,
+      "public_sha256": "397969a4034743a7966ba3e10c5f401bea94cc5c48179516846a531435c8f806",
+      "public_bytes": 13856,
+      "redacted": false,
+      "redaction_counts": null
+    },
+    {
+      "path": "docs/review/AIC001_S3_N8N_RUNTIME_HEALTH_01_20261231/AIC001_S3_N8N_RUNTIME_HEALTH_EVIDENCE_20261231.json",
+      "role": "V1 machine-readable evidence",
+      "original_sha256": "1756926948b1ba3166569b649b443ba0761fddb2c9e2f7942fa76a64485ec2af",
+      "original_bytes": 17067,
+      "public_sha256": "1756926948b1ba3166569b649b443ba0761fddb2c9e2f7942fa76a64485ec2af",
+      "public_bytes": 17067,
+      "redacted": false,
+      "redaction_counts": null
+    },
+    {
+      "path": "docs/review/AIC001_S3_N8N_RUNTIME_HEALTH_01_20261231/AIC001_S3_N8N_RUNTIME_HEALTH_REPORT_20261231.md",
+      "role": "V1: n8n installation/health/WF10 minimal success and failure evidence",
+      "original_sha256": "b06aaeec143c583d1acd2ad1e5ea0247fdd8f770e76a6afa08ae0270243847d2",
+      "original_bytes": 12194,
+      "public_sha256": "ee0ba278256d84c7a211b5c92cf76b1860fab56959c1a180f85676ea841a2afd",
+      "public_bytes": 12187,
+      "redacted": true,
+      "redaction_counts": {
+        "user_specific_project_absolute_path": 0,
+        "user_specific_home_absolute_path": 1
+      }
+    },
+    {
+      "path": "docs/review/AIC001_S3_N8N_RUNTIME_HEALTH_01_20261231/AIC001_S3_N8N_WF10_PUBLISHED_EXPORT_20261231.json",
+      "role": "V1 published workflow export",
+      "original_sha256": "cdbc71a2c4a2487d496d40045dd1643951d7a21f3b589d9248fb2618acf124e5",
+      "original_bytes": 2572,
+      "public_sha256": "cdbc71a2c4a2487d496d40045dd1643951d7a21f3b589d9248fb2618acf124e5",
+      "public_bytes": 2572,
+      "redacted": false,
+      "redaction_counts": null
+    },
+    {
+      "path": "docs/review/AIC001_S3_N8N_WF10_AUTH_V2_01_20261231/AIC001_S3_N8N_WF10_AUTH_V2_CHECK_RESULT_20261231.json",
+      "role": "V2 HTTP check result",
+      "original_sha256": "e868b90c8c25df3235c886809296445abe5a33a05a42efb70b66572c75e634d2",
+      "original_bytes": 1928,
+      "public_sha256": "e868b90c8c25df3235c886809296445abe5a33a05a42efb70b66572c75e634d2",
+      "public_bytes": 1928,
+      "redacted": false,
+      "redaction_counts": null
+    },
+    {
+      "path": "docs/review/AIC001_S3_N8N_WF10_AUTH_V2_01_20261231/AIC001_S3_N8N_WF10_AUTH_V2_EVIDENCE_20261231.json",
+      "role": "V2 machine-readable evidence",
+      "original_sha256": "77464c62bc7fee9752376d6732094b6d40da8af1f493846c92ed5fe65b369478",
+      "original_bytes": 14907,
+      "public_sha256": "77464c62bc7fee9752376d6732094b6d40da8af1f493846c92ed5fe65b369478",
+      "public_bytes": 14907,
+      "redacted": false,
+      "redaction_counts": null
+    },
+    {
+      "path": "docs/review/AIC001_S3_N8N_WF10_AUTH_V2_01_20261231/AIC001_S3_N8N_WF10_AUTH_V2_EXECUTIONS_SANITIZED_20261231.json",
+      "role": "V2 sanitized executions",
+      "original_sha256": "03766f350dd2406f77ec2b0d901eea1e17402aa03a3f01611c15d3b3916ad0a7",
+      "original_bytes": 10710,
+      "public_sha256": "03766f350dd2406f77ec2b0d901eea1e17402aa03a3f01611c15d3b3916ad0a7",
+      "public_bytes": 10710,
+      "redacted": false,
+      "redaction_counts": null
+    },
+    {
+      "path": "docs/review/AIC001_S3_N8N_WF10_AUTH_V2_01_20261231/AIC001_S3_N8N_WF10_AUTH_V2_PUBLISHED_EXPORT_20261231.json",
+      "role": "V2 published export",
+      "original_sha256": "96d60171cf49d4f8ff965a7c7c06c3d9eef00f73d579184f9d54593e99402684",
+      "original_bytes": 4307,
+      "public_sha256": "96d60171cf49d4f8ff965a7c7c06c3d9eef00f73d579184f9d54593e99402684",
+      "public_bytes": 4307,
+      "redacted": false,
+      "redaction_counts": null
+    },
+    {
+      "path": "docs/review/AIC001_S3_N8N_WF10_AUTH_V2_01_20261231/AIC001_S3_N8N_WF10_AUTH_V2_REPORT_20261231.md",
+      "role": "V2: authenticated webhook and explicit 503 branch",
+      "original_sha256": "328de36ad3417fefd87d837ad4bf1c357e3e6e6f1394120bbc1b2a4473d29e36",
+      "original_bytes": 14132,
+      "public_sha256": "328de36ad3417fefd87d837ad4bf1c357e3e6e6f1394120bbc1b2a4473d29e36",
+      "public_bytes": 14132,
+      "redacted": false,
+      "redaction_counts": null
+    },
+    {
+      "path": "docs/review/AIC001_S3_N8N_WF10_AUTH_V2_AUDITABLE_01_20261231/AIC001_S3_N8N_WF10_AUTH_V2_AUDITABLE_CHECK_RESULT_20261231.json",
+      "role": "V2.2 HTTP check result",
+      "original_sha256": "225426e00725e2639e22cfa21ed00fb8534a58f6ca69f846861247ff0d4c858b",
+      "original_bytes": 2094,
+      "public_sha256": "225426e00725e2639e22cfa21ed00fb8534a58f6ca69f846861247ff0d4c858b",
+      "public_bytes": 2094,
+      "redacted": false,
+      "redaction_counts": null
+    },
+    {
+      "path": "docs/review/AIC001_S3_N8N_WF10_AUTH_V2_AUDITABLE_01_20261231/AIC001_S3_N8N_WF10_AUTH_V2_AUDITABLE_EVIDENCE_20261231.json",
+      "role": "V2.2 machine-readable evidence",
+      "original_sha256": "1e0de7604865cadebc90c7261704c2c36f68724255de732acd40ad21d53eb9fc",
+      "original_bytes": 20799,
+      "public_sha256": "1e0de7604865cadebc90c7261704c2c36f68724255de732acd40ad21d53eb9fc",
+      "public_bytes": 20799,
+      "redacted": false,
+      "redaction_counts": null
+    },
+    {
+      "path": "docs/review/AIC001_S3_N8N_WF10_AUTH_V2_AUDITABLE_01_20261231/AIC001_S3_N8N_WF10_AUTH_V2_AUDITABLE_EXECUTIONS_SANITIZED_20261231.json",
+      "role": "V2.2 sanitized execution summaries 15-19",
+      "original_sha256": "ac8a74f987f05393267a5186193f5ebe0cf670ea94b820886abc8e347f8080f2",
+      "original_bytes": 14795,
+      "public_sha256": "ac8a74f987f05393267a5186193f5ebe0cf670ea94b820886abc8e347f8080f2",
+      "public_bytes": 14795,
+      "redacted": false,
+      "redaction_counts": null
+    },
+    {
+      "path": "docs/review/AIC001_S3_N8N_WF10_AUTH_V2_AUDITABLE_01_20261231/AIC001_S3_N8N_WF10_AUTH_V2_AUDITABLE_LOGGING_CHECKS_20261231.json",
+      "role": "V2.2 SQLite log checks",
+      "original_sha256": "00074a094a13a5bc55a3785411c0a120e5357d84e21700df230e2bfb1e1f6be1",
+      "original_bytes": 3820,
+      "public_sha256": "00074a094a13a5bc55a3785411c0a120e5357d84e21700df230e2bfb1e1f6be1",
+      "public_bytes": 3820,
+      "redacted": false,
+      "redaction_counts": null
+    },
+    {
+      "path": "docs/review/AIC001_S3_N8N_WF10_AUTH_V2_AUDITABLE_01_20261231/AIC001_S3_N8N_WF10_AUTH_V2_AUDITABLE_PUBLISHED_EXPORT_20261231.json",
+      "role": "V2.2 published export",
+      "original_sha256": "299ea52e71bff98feee99bd42e9854b10332b50de450f166a34c92d234172a3a",
+      "original_bytes": 4857,
+      "public_sha256": "299ea52e71bff98feee99bd42e9854b10332b50de450f166a34c92d234172a3a",
+      "public_bytes": 4857,
+      "redacted": false,
+      "redaction_counts": null
+    },
+    {
+      "path": "docs/review/AIC001_S3_N8N_WF10_AUTH_V2_AUDITABLE_01_20261231/AIC001_S3_N8N_WF10_AUTH_V2_AUDITABLE_REPORT_20261231.md",
+      "role": "V2.2: Webhook 2.3 auth-header hiding and restored execution logs",
+      "original_sha256": "b78fc35c7c71dd021827e6c328e0514a8cac309dc95f4b2df2af517c57453ff2",
+      "original_bytes": 13570,
+      "public_sha256": "b78fc35c7c71dd021827e6c328e0514a8cac309dc95f4b2df2af517c57453ff2",
+      "public_bytes": 13570,
+      "redacted": false,
+      "redaction_counts": null
+    },
+    {
+      "path": "docs/review/AIC001_S3_N8N_WF10_AUTH_V2_AUDITABLE_01_20261231/AIC001_S3_N8N_WF10_AUTH_V2_AUDITABLE_RUNTIME_SNAPSHOT_20261231.json",
+      "role": "V2.2 runtime/config snapshot",
+      "original_sha256": "cf457c2f930039cc6def8e0df4eb77266ccc641ddd4c0d2098981242d2dc2f57",
+      "original_bytes": 2210,
+      "public_sha256": "cf457c2f930039cc6def8e0df4eb77266ccc641ddd4c0d2098981242d2dc2f57",
+      "public_bytes": 2210,
+      "redacted": false,
+      "redaction_counts": null
+    },
+    {
+      "path": "docs/review/AIC001_S3_N8N_WF10_AUTH_V2_HARDENED_01_20261231/AIC001_S3_N8N_WF10_AUTH_V2_HARDENED_CHECK_RESULT_20261231.json",
+      "role": "V2.1 HTTP check result",
+      "original_sha256": "9b67f4f8d286fea1c8ecc5e5b0c1b2a4e059ab8c7b150e80c0f0039af7e4aaa7",
+      "original_bytes": 2031,
+      "public_sha256": "9b67f4f8d286fea1c8ecc5e5b0c1b2a4e059ab8c7b150e80c0f0039af7e4aaa7",
+      "public_bytes": 2031,
+      "redacted": false,
+      "redaction_counts": null
+    },
+    {
+      "path": "docs/review/AIC001_S3_N8N_WF10_AUTH_V2_HARDENED_01_20261231/AIC001_S3_N8N_WF10_AUTH_V2_HARDENED_EVIDENCE_20261231.json",
+      "role": "V2.1 machine-readable evidence",
+      "original_sha256": "e060959c3e33bcbd658e0feae8718dfda0e2cea53879460e6a60f612f941527a",
+      "original_bytes": 17070,
+      "public_sha256": "e060959c3e33bcbd658e0feae8718dfda0e2cea53879460e6a60f612f941527a",
+      "public_bytes": 17070,
+      "redacted": false,
+      "redaction_counts": null
+    },
+    {
+      "path": "docs/review/AIC001_S3_N8N_WF10_AUTH_V2_HARDENED_01_20261231/AIC001_S3_N8N_WF10_AUTH_V2_HARDENED_PUBLISHED_EXPORT_20261231.json",
+      "role": "V2.1 published export",
+      "original_sha256": "55f4a0f45ce64f89b897a88818132feff5987bbabace99dfdd8622a4de4a9752",
+      "original_bytes": 4752,
+      "public_sha256": "55f4a0f45ce64f89b897a88818132feff5987bbabace99dfdd8622a4de4a9752",
+      "public_bytes": 4752,
+      "redacted": false,
+      "redaction_counts": null
+    },
+    {
+      "path": "docs/review/AIC001_S3_N8N_WF10_AUTH_V2_HARDENED_01_20261231/AIC001_S3_N8N_WF10_AUTH_V2_HARDENED_REPORT_20261231.md",
+      "role": "V2.1: error_http_code fix and execution-retention hardening",
+      "original_sha256": "fd4a68b54f5d9d85e22f92dc5782a6dca714982fc2b55673c4c53d321f0e6698",
+      "original_bytes": 13516,
+      "public_sha256": "fd4a68b54f5d9d85e22f92dc5782a6dca714982fc2b55673c4c53d321f0e6698",
+      "public_bytes": 13516,
+      "redacted": false,
+      "redaction_counts": null
+    },
+    {
+      "path": "docs/review/AIC001_S3_N8N_WF10_AUTH_V2_HARDENED_01_20261231/AIC001_S3_N8N_WF10_AUTH_V2_HARDENED_RETENTION_OBSERVATION_20261231.json",
+      "role": "V2.1 retention observation",
+      "original_sha256": "bd022b95267d198e19bfc92a8551cc3a6633193c9c8b202bfa28a0519fc78653",
+      "original_bytes": 3821,
+      "public_sha256": "bd022b95267d198e19bfc92a8551cc3a6633193c9c8b202bfa28a0519fc78653",
+      "public_bytes": 3821,
+      "redacted": false,
+      "redaction_counts": null
+    },
+    {
+      "path": "scripts/check_n8n_execution_logging_v22.py",
+      "role": "V2.2 SQLite log verification",
+      "original_sha256": "f0592a5a2c1801f804ee08dc9e0c37580c76087f7dd61f643057f2bf10d4774c",
+      "original_bytes": 8751,
+      "public_sha256": "f0592a5a2c1801f804ee08dc9e0c37580c76087f7dd61f643057f2bf10d4774c",
+      "public_bytes": 8751,
+      "redacted": false,
+      "redaction_counts": null
+    },
+    {
+      "path": "scripts/check_n8n_execution_retention_v21.py",
+      "role": "V2.1 SQLite retention verification",
+      "original_sha256": "8c63d0eb5e101ee28d7a14e4b32409c0ea4db56884a8a5e3fecf87988fb7f34c",
+      "original_bytes": 6761,
+      "public_sha256": "8c63d0eb5e101ee28d7a14e4b32409c0ea4db56884a8a5e3fecf87988fb7f34c",
+      "public_bytes": 6761,
+      "redacted": false,
+      "redaction_counts": null
+    },
+    {
+      "path": "scripts/check_n8n_runtime_health.py",
+      "role": "V1 read-only health check script",
+      "original_sha256": "1056c6f9b145636db48e1ab47bc746b772847bc6f6759d2e415e3259cebb619d",
+      "original_bytes": 4628,
+      "public_sha256": "1056c6f9b145636db48e1ab47bc746b772847bc6f6759d2e415e3259cebb619d",
+      "public_bytes": 4628,
+      "redacted": false,
+      "redaction_counts": null
+    },
+    {
+      "path": "scripts/check_n8n_runtime_health_v2.py",
+      "role": "V2 HTTP check script",
+      "original_sha256": "51224880d6eadb2ff6ff617513c16b7c24d3689a04fb268f369dc05ba891be14",
+      "original_bytes": 10397,
+      "public_sha256": "51224880d6eadb2ff6ff617513c16b7c24d3689a04fb268f369dc05ba891be14",
+      "public_bytes": 10397,
+      "redacted": false,
+      "redaction_counts": null
+    },
+    {
+      "path": "scripts/check_n8n_runtime_health_v2_auditable.py",
+      "role": "V2.2 HTTP check script",
+      "original_sha256": "30694f7df0060e1b9a0c8e2faf7edd081fbd23627437074b90d94a75d3d5d0bf",
+      "original_bytes": 11773,
+      "public_sha256": "30694f7df0060e1b9a0c8e2faf7edd081fbd23627437074b90d94a75d3d5d0bf",
+      "public_bytes": 11773,
+      "redacted": false,
+      "redaction_counts": null
+    },
+    {
+      "path": "scripts/check_n8n_runtime_health_v2_hardened.py",
+      "role": "V2.1 HTTP check script",
+      "original_sha256": "11023a5fc7e9300130a482647663df63270ddf42f184e15f088dc2d0e7c2e76d",
+      "original_bytes": 11219,
+      "public_sha256": "11023a5fc7e9300130a482647663df63270ddf42f184e15f088dc2d0e7c2e76d",
+      "public_bytes": 11219,
+      "redacted": false,
+      "redaction_counts": null
+    },
+    {
+      "path": "workflows/n8n/README.md",
+      "role": "V1 runbook",
+      "original_sha256": "368edbc5b54168458218676ced7d3ec8f91be3087a7822b7f550da6e9052a510",
+      "original_bytes": 6229,
+      "public_sha256": "7f239a73143b5026b909856f67a73b7a5e7d084c2a84d6865b02a561d989862d",
+      "public_bytes": 6121,
+      "redacted": true,
+      "redaction_counts": {
+        "user_specific_project_absolute_path": 3,
+        "user_specific_home_absolute_path": 0
+      }
+    },
+    {
+      "path": "workflows/n8n/README_AUTH_V2.md",
+      "role": "V2 runbook",
+      "original_sha256": "34f74f201025040520d9c6a8a3399c02650996353e21f0eb6e83f24953cb51c1",
+      "original_bytes": 8922,
+      "public_sha256": "b721afbc3f97a3438050016f0400636a1b7fba1dd51b69c5baa38c9d92b8b300",
+      "public_bytes": 8850,
+      "redacted": true,
+      "redaction_counts": {
+        "user_specific_project_absolute_path": 2,
+        "user_specific_home_absolute_path": 0
+      }
+    },
+    {
+      "path": "workflows/n8n/README_AUTH_V2_AUDITABLE.md",
+      "role": "V2.2 runbook",
+      "original_sha256": "b1ddf63d24d69d28906faec2e953792394cb8974d807c8a17802241666d95721",
+      "original_bytes": 9009,
+      "public_sha256": "023ca366ca32683f599cbbe89c7addd44862b6cc2456780979a0c2bf9bbe2dfd",
+      "public_bytes": 8937,
+      "redacted": true,
+      "redaction_counts": {
+        "user_specific_project_absolute_path": 2,
+        "user_specific_home_absolute_path": 0
+      }
+    },
+    {
+      "path": "workflows/n8n/README_AUTH_V2_HARDENED.md",
+      "role": "V2.1 runbook",
+      "original_sha256": "8d87bd1dae7c97b637bd2b8b1bab41d35ac7fa58811af360a4d4412aca3124cc",
+      "original_bytes": 9112,
+      "public_sha256": "5a92c5edde27fb602a5bbafdae8b4802054f77327616e03c9fa5ee0e680bab6f",
+      "public_bytes": 8932,
+      "redacted": true,
+      "redaction_counts": {
+        "user_specific_project_absolute_path": 5,
+        "user_specific_home_absolute_path": 0
+      }
+    },
+    {
+      "path": "workflows/n8n/WF10_HEADER_AUTH.credential.example.json",
+      "role": "V2 credential example with placeholder",
+      "original_sha256": "420ba165da920801eb0d1d6842b15550ecc0ed9b62c02ad90f12831bfcba265e",
+      "original_bytes": 244,
+      "public_sha256": "420ba165da920801eb0d1d6842b15550ecc0ed9b62c02ad90f12831bfcba265e",
+      "public_bytes": 244,
+      "redacted": false,
+      "redaction_counts": null
+    },
+    {
+      "path": "workflows/n8n/WF10_RUNTIME_HEALTH_REPORT.json",
+      "role": "V1 minimal WF10 workflow",
+      "original_sha256": "b65f027445f72b006fdf3454a54bb5cd3fb129dc761fc28796e5c5e098d4f1df",
+      "original_bytes": 2394,
+      "public_sha256": "b65f027445f72b006fdf3454a54bb5cd3fb129dc761fc28796e5c5e098d4f1df",
+      "public_bytes": 2394,
+      "redacted": false,
+      "redaction_counts": null
+    },
+    {
+      "path": "workflows/n8n/WF10_RUNTIME_HEALTH_REPORT_SECURE_V2.json",
+      "role": "V2 workflow",
+      "original_sha256": "5638f93a4ad028c464c974d0c3abcad6edd4d9d1f1b60a5e719c3cb8e89b409b",
+      "original_bytes": 4895,
+      "public_sha256": "5638f93a4ad028c464c974d0c3abcad6edd4d9d1f1b60a5e719c3cb8e89b409b",
+      "public_bytes": 4895,
+      "redacted": false,
+      "redaction_counts": null
+    },
+    {
+      "path": "workflows/n8n/WF10_RUNTIME_HEALTH_REPORT_SECURE_V2_AUDITABLE.json",
+      "role": "V2.2 workflow",
+      "original_sha256": "a2a47fe6a92ec1e616e4a30c2e13f1ea1c63e77f7a534bcf7109667e825bcd53",
+      "original_bytes": 5492,
+      "public_sha256": "a2a47fe6a92ec1e616e4a30c2e13f1ea1c63e77f7a534bcf7109667e825bcd53",
+      "public_bytes": 5492,
+      "redacted": false,
+      "redaction_counts": null
+    },
+    {
+      "path": "workflows/n8n/WF10_RUNTIME_HEALTH_REPORT_SECURE_V2_HARDENED.json",
+      "role": "V2.1 workflow",
+      "original_sha256": "edffad5b9dfbd4a1a7fee7f5ad7dc3346eedfb7509c4f0b4f8fb991c3cad3439",
+      "original_bytes": 5387,
+      "public_sha256": "edffad5b9dfbd4a1a7fee7f5ad7dc3346eedfb7509c4f0b4f8fb991c3cad3439",
+      "public_bytes": 5387,
+      "redacted": false,
+      "redaction_counts": null
+    },
+    {
+      "path": "workflows/n8n/package.json",
+      "role": "Pinned n8n runtime declaration",
+      "original_sha256": "d3b0607f75a563fcd6dc9f6c1abbd5e71af2907de5345fc56f71367f4991bdee",
+      "original_bytes": 304,
+      "public_sha256": "d3b0607f75a563fcd6dc9f6c1abbd5e71af2907de5345fc56f71367f4991bdee",
+      "public_bytes": 304,
+      "redacted": false,
+      "redaction_counts": null
+    },
+    {
+      "path": "workflows/n8n/wf10_v21_execution_hardening.env.example",
+      "role": "V2.1 historical hardening env fragment",
+      "original_sha256": "0953a620500757a8ebbffaa08f7e67e304e4bb4c52b387cccfd98db0540ca51c",
+      "original_bytes": 793,
+      "public_sha256": "0953a620500757a8ebbffaa08f7e67e304e4bb4c52b387cccfd98db0540ca51c",
+      "public_bytes": 793,
+      "redacted": false,
+      "redaction_counts": null
+    }
+  ],
+  "business_flow_evidence": [
+    {
+      "path": "docs/review/AIC001_S3_ACCEPTANCE_R2_01_20270102/AIC001_S3_BF_HTTP_CHECK_20270102.json",
+      "role": "business_flow_http_contract_check",
+      "bytes": 22957,
+      "sha256": "88b29651de8cb429859f991f1ac0d9b4026d7e65bcb97eacda3f2ac11b72e67c"
+    },
+    {
+      "path": "docs/review/AIC001_S3_ACCEPTANCE_R2_01_20270102/AIC001_S3_BF_LOGGING_CHECK_20270102.json",
+      "role": "business_flow_n8n_execution_and_token_check",
+      "bytes": 1804,
+      "sha256": "7d655f57d80df976fa2efd6c1de77dd30b32853b5bc14d3433ebf86e2ee54e2b"
+    },
+    {
+      "path": "docs/review/AIC001_S3_ACCEPTANCE_R2_01_20270102/AIC001_S3_BF_TOKEN_LEAK_SCAN_20270102.json",
+      "role": "evidence_output_token_scan",
+      "bytes": 70,
+      "sha256": "effecc8c5ef843f9e154c324b3d95084ff59b7114857f4059701be9cb1caee39"
+    },
+    {
+      "path": "docs/review/AIC001_S3_ACCEPTANCE_R2_01_20270102/AIC001_S3_BF_TASK_SETUP_20270102.json",
+      "role": "test_actor_and_agent_route_setup",
+      "bytes": 723,
+      "sha256": "01bcc9be33c8b13ea879a7963135edad3d6e399ec97f007cbd23a2364a79f9d7"
+    },
+    {
+      "path": "docs/review/AIC001_S3_ACCEPTANCE_R2_01_20270102/AIC001_S3_BF_RUNTIME_SNAPSHOT_20270102.json",
+      "role": "runtime_and_budget_caps_snapshot",
+      "bytes": 485,
+      "sha256": "164829ea8147062f4c1ba72dbc1896ab88ae85a32a80ed8506f78ee22da48dc0"
+    },
+    {
+      "path": "docs/review/AIC001_S3_ACCEPTANCE_R2_01_20270102/AIC001_S3_BF_PUBLISHED_WORKFLOWS_20270102.json",
+      "role": "isolated_n8n_published_workflow_export",
+      "bytes": 11366,
+      "sha256": "6215ea699ff571645fa7d67a229775d8f7395b8810d1c4d331e47b4113137610"
+    },
+    {
+      "path": "docs/review/AIC001_S3_ACCEPTANCE_R2_01_20270102/AIC001_S3_BF_REQUEST_SUCCESS_20270102.json",
+      "role": "success_business_request_payload",
+      "bytes": 1033,
+      "sha256": "a87a730aa4b949d8b274426b670f36b22312097a06eb20eb0a83bf8c81c1a092"
+    },
+    {
+      "path": "docs/review/AIC001_S3_ACCEPTANCE_R2_01_20270102/AIC001_S3_BF_REQUEST_FAILURE_20270102.json",
+      "role": "failure_business_request_payload",
+      "bytes": 527,
+      "sha256": "f0ec97e86da7551ccb502d20d57024d565c936299f3d4cfd1714662149eace37"
+    },
+    {
+      "path": "docs/review/AIC001_S3_ACCEPTANCE_R2_01_20270102/AIC001_S3_BF_CLEANUP_VERIFICATION_20270102.json",
+      "role": "temporary_environment_cleanup_verification",
+      "bytes": 849,
+      "sha256": "72e53d28c47fb67fcfbf4d75f3e08dd29d61ca4624cdf0681f63fb95caa12081"
+    }
+  ],
+  "workflow_and_scripts": [
+    {
+      "path": "workflows/n8n/WF01_WF04_COPYWRITING_TASK_FLOW_V1_CANDIDATE.json",
+      "role": "copywriting_business_workflow_template",
+      "bytes": 14133,
+      "sha256": "3e3a685ee3dd15753e19b4578813b0282b71211e00190dcd70bff57727835dfc"
+    },
+    {
+      "path": "workflows/n8n/README_COPYWRITING_TASK_FLOW_V1_CANDIDATE.md",
+      "role": "copywriting_business_workflow_readme",
+      "bytes": 4271,
+      "sha256": "00e0b3123accdeeb839a1badb181da8994ed3d7f88a138b703bb5ed93bce3b3a"
+    },
+    {
+      "path": "scripts/check_n8n_business_task_v1.py",
+      "role": "http_contract_check_script",
+      "bytes": 14545,
+      "sha256": "c43a3b6687ae8290160f372e8a32e3a4ef1bbe6b329b70291251829209a1d4ab"
+    },
+    {
+      "path": "scripts/check_n8n_business_task_logging_v1.py",
+      "role": "n8n_execution_logging_check_script",
+      "bytes": 10137,
+      "sha256": "77bf145bd70029568f6069595bac1193f1573c491f03919ed5f746daeb6f06d7"
+    }
+  ],
+  "submission_documents": [
+    {
+      "path": "docs/review/AIC001_S3_ACCEPTANCE_R2_01_20270102/AIC001_S3_FORMAL_ACCEPTANCE_SUBMISSION_REPORT_R2_20270102.md",
+      "role": "r2_submission_report",
+      "bytes": 7962,
+      "sha256": "6da94cf0809339cc2f1c7fd844299cd0a9d3b0d79391c9ac0ea2273ca7abff87"
+    },
+    {
+      "path": "docs/review/AIC001_S3_ACCEPTANCE_R2_01_20270102/AIC001_S3_FORMAL_ACCEPTANCE_REQUEST_R2_20270102.md",
+      "role": "r2_acceptance_request",
+      "bytes": 3885,
+      "sha256": "17763cfceb58d3a27450564b4562f1f27d4e3cc1450072e168cb2bf532a2aed4"
+    },
+    {
+      "path": "docs/review/AIC001_S3_ACCEPTANCE_R2_01_20270102/AIC001_S3_BUSINESS_FLOW_DEFINITION_20270102.md",
+      "role": "business_flow_definition",
+      "bytes": 6996,
+      "sha256": "73005d479720fea952db3f53da1f39578e1de78ff188384d816998d64b09b960"
+    },
+    {
+      "path": "docs/review/AIC001_S3_ACCEPTANCE_R2_01_20270102/AIC001_S3_BUSINESS_FLOW_TEST_REPORT_20270102.md",
+      "role": "business_flow_test_report",
+      "bytes": 6609,
+      "sha256": "86174c84329768ff9390cc9b134e06751280b1f51377bc0415c570882d032d53"
+    },
+    {
+      "path": "docs/review/AIC001_S3_ACCEPTANCE_R2_01_20270102/AIC001_S3_FORMAL_TEST_SET_R2_20270102.md",
+      "role": "s3_6_formal_test_set_r2",
+      "bytes": 6498,
+      "sha256": "d98f150780d57ab4d3d91826edc9b3697a89af784c57fe1f543869b60c9ef364"
+    },
+    {
+      "path": "docs/review/AIC001_S3_ACCEPTANCE_R2_01_20270102/AIC001_S3_REQUIREMENT_TRACEABILITY_MATRIX_R2_20270102.md",
+      "role": "s3_requirement_traceability_matrix_r2",
+      "bytes": 5702,
+      "sha256": "a83e72b77ef7fdaf6fdd6156c88b7b6e4862b08c99a687dd30d5a4d818bc3d8d"
+    },
+    {
+      "path": "docs/review/AIC001_S3_ACCEPTANCE_R2_01_20270102/AIC001_S3_OPEN_GATES_R2_20270102.md",
+      "role": "s3_open_gates_and_scope_r2",
+      "bytes": 4270,
+      "sha256": "7e0a0f9d4988675625ba962975a93cefab63285469df601aa077b7e112113564"
+    }
+  ],
+  "public_copy_integrity": {
+    "prior_evidence_files": 42,
+    "prior_redacted_files": 6,
+    "new_business_flow_evidence_redacted": 0,
+    "note": "Prior evidence files are the public sanitized copies recorded in the R1 public evidence index. The 6 prior files with local-path-only redactions have original/public hash mapping there. New business-flow evidence and R2 documents contain no user-specific local absolute paths and no token values."
+  },
+  "this_index_self_hashed": false,
+  "collected_at_utc": "2027-01-02T01:59:29+00:00"
+}

@@ -1,0 +1,63 @@
+{
+  "database": "/tmp/aic001-n8n-wf04.02L4ux/user/.n8n/database.sqlite",
+  "workflow": {
+    "id": "ZaxS8T9Lt1KjYI2I",
+    "name": "AIC-001 WF01-WF04 Copywriting Task Flow (Authenticated V1.0 Candidate)",
+    "active": true,
+    "webhook_type_version": 2.3,
+    "webhook_authentication": "headerAuth",
+    "http_node_count": 3,
+    "http_node_auth_types": [
+      {
+        "name": "HTTP - create task",
+        "authentication": "genericCredentialType",
+        "generic_auth_type": "httpBearerAuth"
+      },
+      {
+        "name": "HTTP - assign task",
+        "authentication": "genericCredentialType",
+        "generic_auth_type": "httpBearerAuth"
+      },
+      {
+        "name": "HTTP - run copywriting specialist",
+        "authentication": "genericCredentialType",
+        "generic_auth_type": "httpBearerAuth"
+      }
+    ],
+    "settings": {
+      "executionOrder": "v1",
+      "saveDataSuccessExecution": "all",
+      "saveDataErrorExecution": "all",
+      "saveManualExecutions": true,
+      "saveExecutionProgress": false
+    }
+  },
+  "execution_count": 2,
+  "execution_data_rows": 2,
+  "execution_data_rows_with_hidden_auth_marker": 2,
+  "executions": [
+    {
+      "id": 2,
+      "workflowId": "ZaxS8T9Lt1KjYI2I",
+      "status": "success",
+      "mode": "webhook",
+      "startedAt": "2027-01-02 01:55:52.017",
+      "stoppedAt": "2027-01-02 01:55:52.078",
+      "finished": 1
+    },
+    {
+      "id": 1,
+      "workflowId": "ZaxS8T9Lt1KjYI2I",
+      "status": "success",
+      "mode": "webhook",
+      "startedAt": "2027-01-02 01:55:47.962",
+      "stoppedAt": "2027-01-02 01:55:51.986",
+      "finished": 1
+    }
+  ],
+  "plaintext_webhook_token_text_locations": [],
+  "plaintext_api_token_text_locations": [],
+  "hidden_auth_marker": "**hidden**",
+  "warnings": [],
+  "passed": true
+}

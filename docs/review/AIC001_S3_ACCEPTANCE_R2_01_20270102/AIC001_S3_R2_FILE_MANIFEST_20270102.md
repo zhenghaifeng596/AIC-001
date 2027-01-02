@@ -1,0 +1,36 @@
+# AIC-001｜S3 正式阶段验收提交 R2 文件清单（2027-01-02）
+
+- 仓库：`zhenghaifeng596/AIC-001`（Public）
+- 审核分支：`review-s3-acceptance-r2-20270102`
+- 父提交：`review-s3-acceptance-20270102` 的 `ee082cbdcdba3f4dcb9424f5ade32e5dc9e9be54`
+- 状态：`S3_FORMAL_ACCEPTANCE_SUBMISSION_R2_PREPARED — PENDING CHATGPT INDEPENDENT REVIEW AND FOUNDER FINAL DECISION`；S3 尚未验收。
+- 本清单由实际文件内容生成；不包含本清单自身与 SHA256 校验文件。
+- ZIP 包含 R2 提交文档、业务闭环证据、源码快照与 R2 证据索引；R1 既有 42 个 S3 证据文件与 R1 提交文档位于同一分支的父提交中，不在本 ZIP 内重复打包。
+- R2 证据索引包含 R1 既有 42 个证据文件的公开哈希，以及 R2 新增文件哈希；完整对应关系见 `AIC001_S3_PUBLIC_EVIDENCE_INDEX_R2_20270102.json`。
+
+列出文件数：22
+
+| 分类 | 仓库路径 | 字节 |
+|---|---|---:|
+| `s3_r2_package` | `docs/review/AIC001_S3_ACCEPTANCE_R2_01_20270102/AIC001_S3_BF_CLEANUP_VERIFICATION_20270102.json` | 849 |
+| `s3_r2_package` | `docs/review/AIC001_S3_ACCEPTANCE_R2_01_20270102/AIC001_S3_BF_HTTP_CHECK_20270102.json` | 22957 |
+| `s3_r2_package` | `docs/review/AIC001_S3_ACCEPTANCE_R2_01_20270102/AIC001_S3_BF_LOGGING_CHECK_20270102.json` | 1804 |
+| `s3_r2_package` | `docs/review/AIC001_S3_ACCEPTANCE_R2_01_20270102/AIC001_S3_BF_PUBLISHED_WORKFLOWS_20270102.json` | 11366 |
+| `s3_r2_package` | `docs/review/AIC001_S3_ACCEPTANCE_R2_01_20270102/AIC001_S3_BF_REQUEST_FAILURE_20270102.json` | 527 |
+| `s3_r2_package` | `docs/review/AIC001_S3_ACCEPTANCE_R2_01_20270102/AIC001_S3_BF_REQUEST_SUCCESS_20270102.json` | 1033 |
+| `s3_r2_package` | `docs/review/AIC001_S3_ACCEPTANCE_R2_01_20270102/AIC001_S3_BF_RUNTIME_SNAPSHOT_20270102.json` | 485 |
+| `s3_r2_package` | `docs/review/AIC001_S3_ACCEPTANCE_R2_01_20270102/AIC001_S3_BF_TASK_SETUP_20270102.json` | 723 |
+| `s3_r2_package` | `docs/review/AIC001_S3_ACCEPTANCE_R2_01_20270102/AIC001_S3_BF_TOKEN_LEAK_SCAN_20270102.json` | 70 |
+| `s3_r2_package` | `docs/review/AIC001_S3_ACCEPTANCE_R2_01_20270102/AIC001_S3_BUSINESS_FLOW_DEFINITION_20270102.md` | 6996 |
+| `s3_r2_package` | `docs/review/AIC001_S3_ACCEPTANCE_R2_01_20270102/AIC001_S3_BUSINESS_FLOW_TEST_REPORT_20270102.md` | 6609 |
+| `s3_r2_package` | `docs/review/AIC001_S3_ACCEPTANCE_R2_01_20270102/AIC001_S3_FORMAL_ACCEPTANCE_REQUEST_R2_20270102.md` | 3885 |
+| `s3_r2_package` | `docs/review/AIC001_S3_ACCEPTANCE_R2_01_20270102/AIC001_S3_FORMAL_ACCEPTANCE_SUBMISSION_REPORT_R2_20270102.md` | 7962 |
+| `s3_r2_package` | `docs/review/AIC001_S3_ACCEPTANCE_R2_01_20270102/AIC001_S3_FORMAL_TEST_SET_R2_20270102.md` | 6498 |
+| `s3_r2_package` | `docs/review/AIC001_S3_ACCEPTANCE_R2_01_20270102/AIC001_S3_OPEN_GATES_R2_20270102.md` | 4270 |
+| `s3_r2_package` | `docs/review/AIC001_S3_ACCEPTANCE_R2_01_20270102/AIC001_S3_PUBLIC_EVIDENCE_INDEX_R2_20270102.json` | 30824 |
+| `s3_r2_package` | `docs/review/AIC001_S3_ACCEPTANCE_R2_01_20270102/AIC001_S3_REQUIREMENT_TRACEABILITY_MATRIX_R2_20270102.md` | 5702 |
+| `s3_r2_package` | `docs/review/AIC001_S3_ACCEPTANCE_R2_01_20270102/source_snapshot/scripts/check_n8n_business_task_logging_v1.py` | 10137 |
+| `s3_r2_package` | `docs/review/AIC001_S3_ACCEPTANCE_R2_01_20270102/source_snapshot/scripts/check_n8n_business_task_v1.py` | 14545 |
+| `s3_r2_package` | `docs/review/AIC001_S3_ACCEPTANCE_R2_01_20270102/source_snapshot/workflows/n8n/README_COPYWRITING_TASK_FLOW_V1_CANDIDATE.md` | 4271 |
+| `s3_r2_package` | `docs/review/AIC001_S3_ACCEPTANCE_R2_01_20270102/source_snapshot/workflows/n8n/WF01_WF04_COPYWRITING_TASK_FLOW_V1_CANDIDATE.json` | 14133 |
+| `s3_r2_package` | `docs/review/AIC001_S3_ACCEPTANCE_R2_01_20270102/AIC001_S3_R2_ALL_20270102.zip` | 56486 |

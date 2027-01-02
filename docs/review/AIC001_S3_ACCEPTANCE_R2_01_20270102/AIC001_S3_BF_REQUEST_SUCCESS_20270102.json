@@ -1,0 +1,28 @@
+{
+  "title": "AIC-001 官网首页公司简介文案",
+  "description": "请为 AIC-001 撰写一段面向中小企业负责人的官网首页公司简介文案草稿。",
+  "priority": 3,
+  "department_id": "cf32278c-c7f5-4fca-908d-53209c784c97",
+  "assigned_agent_id": "c04d2a26-1c40-44c4-8119-129cef9d62a3",
+  "specialist_slug": "specialist-copywriting",
+  "input_data": {
+    "request_id": "S3-WF04-COPY-20270102-01",
+    "business_request": "撰写 AIC-001 官网首页公司简介文案草稿",
+    "audience": "中小企业负责人",
+    "channel": "官网首页",
+    "objective": "让访客快速理解 AIC-001 如何通过 AI 智能体协作、企业知识库和任务管理提升自动化能力",
+    "tone": "专业、简洁、可信",
+    "length": "150-220字",
+    "must_include": [
+      "AI 智能体协作",
+      "企业知识库",
+      "任务与流程自动化"
+    ],
+    "must_not_claim": [
+      "真实客户案例",
+      "价格承诺",
+      "效果保证",
+      "未提供的外部数据"
+    ]
+  }
+}

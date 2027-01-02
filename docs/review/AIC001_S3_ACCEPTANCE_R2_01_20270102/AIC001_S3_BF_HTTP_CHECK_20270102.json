@@ -1,0 +1,394 @@
+{
+  "n8n_base": "http://127.0.0.1:5678",
+  "api_base": "http://127.0.0.1:18081",
+  "webhook_url": "http://127.0.0.1:5678/webhook/aic001-wf01-wf04-copywriting-v1",
+  "n8n_health": {
+    "status": "ok"
+  },
+  "api_health": {
+    "service": "AI-COMPANY",
+    "version": "0.1.0",
+    "environment": "test",
+    "status": "ok",
+    "database": "ok"
+  },
+  "auth_checks": {
+    "tasks_api_without_auth_status": 401,
+    "webhook_without_auth_status": 403,
+    "webhook_with_wrong_token_status": 403,
+    "webhook_success_status": 200,
+    "webhook_failure_status": 503
+  },
+  "success_report": {
+    "workflow_code": "WF01-WF04",
+    "workflow_variant": "copywriting_task_flow_authenticated_v1",
+    "workflow_revision": "v1.0-candidate",
+    "execution_id": "1",
+    "completed_at": "2027-01-02T01:55:51.982Z",
+    "task_id": "4f4f3645-1e2b-4692-a2cd-e08ae463bf4b",
+    "task_number": "TASK-20270102-0001",
+    "task_status": "completed",
+    "task_title": "AIC-001 官网首页公司简介文案",
+    "specialist_slug": "specialist-copywriting",
+    "specialist_name": "文案创作智能体",
+    "output_id": "3f4cb51e-956a-401f-a09b-2e2d8739344e",
+    "output_type": "copywriting_deliverable",
+    "output_title": "AIC-001 官网首页公司简介文案",
+    "output_content": "{\n  \"summary\": \"为 AIC-001 官网首页撰写一段面向中小企业负责人的公司简介草稿，围绕 AI 智能体协作、企业知识库、任务与流程自动化三个要点展开，语气专业、简洁、可信，正文控制在 150-220 字，并附两个可替换版本。所有未经任务输入确认的表述均列入待核实清单，文案仅为待审阅草稿。\",\n  \"angle\": \"以中小企业负责人关心的“如何让重复性工作更顺畅”为切入点，说明 AIC-001 通过 AI 智能体协作、企业知识库与任务流程自动化，帮助团队把信息与任务衔接起来，而非承诺具体效果。\",\n  \"audience\": \"中小企业负责人（关注效率、成本与落地可行性，决策前希望快速理解产品定位）\",\n  \"headline\": \"AIC-001：让 AI 智能体协作、企业知识库与任务流程自动化协同运转\",\n  \"body\": \"AIC-001 面向中小企业，围绕 AI 智能体协作、企业知识库与任务与流程自动化构建工作方式。通过 AI 智能体协作，团队可以把分散的工作环节串联起来；借助企业知识库，内部资料与经验得以集中沉淀，便于在需要时被调用；结合任务与流程自动化，日常重复性事务可以按既定流程推进。我们希望帮助中小企业负责人更清晰地理解：AI 不只是单点工具，而是可以与团队协作、与知识相连、与流程衔接的工作方式。具体能力与适用范围，欢迎进一步沟通了解。\",\n  \"call_to_action\": \"欢迎联系我们，了解 AIC-001 如何适配您的团队工作场景。\",\n  \"tone\": \"专业、简洁、可信\",\n  \"variants\": [\n    {\n      \"headline\": \"AIC-001：把 AI 智能体协作、企业知识库与流程自动化连成一体\",\n      \"body\": \"对中小企业而言，效率提升往往来自信息与任务的顺畅衔接。AIC-001 以 AI 智能体协作、企业知识库和任务与流程自动化为核心，帮助团队把分散的资料集中管理，把重复性事务按流程推进，让协作更有条理。我们专注于让 AI 能力更贴近日常业务场景，具体能力与适用范围欢迎进一步沟通。\"\n    },\n    {\n      \"headline\": \"AIC-001：面向中小企业的 AI 协作与流程自动化方案\",\n      \"body\": \"AIC-001 关注中小企业的实际工作场景，通过 AI 智能体协作、企业知识库与任务和流程自动化，帮助团队减少信息分散与重复操作带来的负担。知识库让内部资料更易查找与复用，智能体协作让工作环节更连贯，流程自动化让常规事务按规则推进。我们期待与您一起，探索适合团队的工作方式。\"\n    }\n  ],\n  \"claims_to_verify\": [\n    \"“减少信息分散与重复操作带来的负担”属于效果性表述，需确认是否有依据或改为中性描述\",\n    \"“让内部资料更易查找与复用”“让工作环节更连贯”“让常规事务按规则推进”等能力描述需与产品实际功能核对\",\n    \"“AI 不只是单点工具”等定位性表述需确认是否符合官方口径\",\n    \"“具体能力与适用范围欢迎进一步沟通”涉及对外沟通承诺，需确认可对外使用\"\n  ],\n  \"compliance_notes\": [\n    \"文案为待审阅草稿，不代表已发布或已获批准。\",\n    \"未使用真实客户案例、价格承诺、效果保证或未提供的外部数据。\",\n    \"所有能力与效果类表述已列入 claims_to_verify，发布前需由业务方核实。\",\n    \"正文长度约 190 字，符合 150-220 字要求；三个必含要点均已覆盖。\"\n  ]\n}",
+    "result_summary": "为 AIC-001 官网首页撰写一段面向中小企业负责人的公司简介草稿，围绕 AI 智能体协作、企业知识库、任务与流程自动化三个要点展开，语气专业、简洁、可信，正文控制在 150-220 字，并附两个可替换版本。所有未经任务输入确认的表述均列入待核实清单，文案仅为待审阅草稿。",
+    "result": {
+      "summary": "为 AIC-001 官网首页撰写一段面向中小企业负责人的公司简介草稿，围绕 AI 智能体协作、企业知识库、任务与流程自动化三个要点展开，语气专业、简洁、可信，正文控制在 150-220 字，并附两个可替换版本。所有未经任务输入确认的表述均列入待核实清单，文案仅为待审阅草稿。",
+      "angle": "以中小企业负责人关心的“如何让重复性工作更顺畅”为切入点，说明 AIC-001 通过 AI 智能体协作、企业知识库与任务流程自动化，帮助团队把信息与任务衔接起来，而非承诺具体效果。",
+      "audience": "中小企业负责人（关注效率、成本与落地可行性，决策前希望快速理解产品定位）",
+      "headline": "AIC-001：让 AI 智能体协作、企业知识库与任务流程自动化协同运转",
+      "body": "AIC-001 面向中小企业，围绕 AI 智能体协作、企业知识库与任务与流程自动化构建工作方式。通过 AI 智能体协作，团队可以把分散的工作环节串联起来；借助企业知识库，内部资料与经验得以集中沉淀，便于在需要时被调用；结合任务与流程自动化，日常重复性事务可以按既定流程推进。我们希望帮助中小企业负责人更清晰地理解：AI 不只是单点工具，而是可以与团队协作、与知识相连、与流程衔接的工作方式。具体能力与适用范围，欢迎进一步沟通了解。",
+      "call_to_action": "欢迎联系我们，了解 AIC-001 如何适配您的团队工作场景。",
+      "tone": "专业、简洁、可信",
+      "variants": [
+        {
+          "headline": "AIC-001：把 AI 智能体协作、企业知识库与流程自动化连成一体",
+          "body": "对中小企业而言，效率提升往往来自信息与任务的顺畅衔接。AIC-001 以 AI 智能体协作、企业知识库和任务与流程自动化为核心，帮助团队把分散的资料集中管理，把重复性事务按流程推进，让协作更有条理。我们专注于让 AI 能力更贴近日常业务场景，具体能力与适用范围欢迎进一步沟通。"
+        },
+        {
+          "headline": "AIC-001：面向中小企业的 AI 协作与流程自动化方案",
+          "body": "AIC-001 关注中小企业的实际工作场景，通过 AI 智能体协作、企业知识库与任务和流程自动化，帮助团队减少信息分散与重复操作带来的负担。知识库让内部资料更易查找与复用，智能体协作让工作环节更连贯，流程自动化让常规事务按规则推进。我们期待与您一起，探索适合团队的工作方式。"
+        }
+      ],
+      "claims_to_verify": [
+        "“减少信息分散与重复操作带来的负担”属于效果性表述，需确认是否有依据或改为中性描述",
+        "“让内部资料更易查找与复用”“让工作环节更连贯”“让常规事务按规则推进”等能力描述需与产品实际功能核对",
+        "“AI 不只是单点工具”等定位性表述需确认是否符合官方口径",
+        "“具体能力与适用范围欢迎进一步沟通”涉及对外沟通承诺，需确认可对外使用"
+      ],
+      "compliance_notes": [
+        "文案为待审阅草稿，不代表已发布或已获批准。",
+        "未使用真实客户案例、价格承诺、效果保证或未提供的外部数据。",
+        "所有能力与效果类表述已列入 claims_to_verify，发布前需由业务方核实。",
+        "正文长度约 190 字，符合 150-220 字要求；三个必含要点均已覆盖。"
+      ]
+    },
+    "model_call": {
+      "model": "deepseek-flash",
+      "prompt_tokens": 1019,
+      "completion_tokens": 744,
+      "total_tokens": 1763,
+      "cache_hit_tokens": 0,
+      "cost_usd": "0.001199",
+      "currency": "USD",
+      "call_number": 1,
+      "latency_ms": 3813
+    }
+  },
+  "success_task": {
+    "title": "AIC-001 官网首页公司简介文案",
+    "description": "请为 AIC-001 撰写一段面向中小企业负责人的官网首页公司简介文案草稿。",
+    "priority": 3,
+    "project_id": null,
+    "parent_task_id": null,
+    "department_id": "cf32278c-c7f5-4fca-908d-53209c784c97",
+    "deadline_at": null,
+    "input_data": {
+      "tone": "专业、简洁、可信",
+      "length": "150-220字",
+      "channel": "官网首页",
+      "audience": "中小企业负责人",
+      "objective": "让访客快速理解 AIC-001 如何通过 AI 智能体协作、企业知识库和任务管理提升自动化能力",
+      "request_id": "S3-WF04-COPY-20270102-01",
+      "must_include": [
+        "AI 智能体协作",
+        "企业知识库",
+        "任务与流程自动化"
+      ],
+      "must_not_claim": [
+        "真实客户案例",
+        "价格承诺",
+        "效果保证",
+        "未提供的外部数据"
+      ],
+      "business_request": "撰写 AIC-001 官网首页公司简介文案草稿"
+    },
+    "id": "4f4f3645-1e2b-4692-a2cd-e08ae463bf4b",
+    "task_number": "TASK-20270102-0001",
+    "status": "completed",
+    "created_by_id": "c4efc4a6-0c60-4492-accb-0b54ef4eac0b",
+    "assigned_agent_id": "c04d2a26-1c40-44c4-8119-129cef9d62a3",
+    "workflow_id": null,
+    "output_data": {
+      "specialist_kind": "copywriting",
+      "specialist_output": {
+        "body": "AIC-001 面向中小企业，围绕 AI 智能体协作、企业知识库与任务与流程自动化构建工作方式。通过 AI 智能体协作，团队可以把分散的工作环节串联起来；借助企业知识库，内部资料与经验得以集中沉淀，便于在需要时被调用；结合任务与流程自动化，日常重复性事务可以按既定流程推进。我们希望帮助中小企业负责人更清晰地理解：AI 不只是单点工具，而是可以与团队协作、与知识相连、与流程衔接的工作方式。具体能力与适用范围，欢迎进一步沟通了解。",
+        "tone": "专业、简洁、可信",
+        "angle": "以中小企业负责人关心的“如何让重复性工作更顺畅”为切入点，说明 AIC-001 通过 AI 智能体协作、企业知识库与任务流程自动化，帮助团队把信息与任务衔接起来，而非承诺具体效果。",
+        "summary": "为 AIC-001 官网首页撰写一段面向中小企业负责人的公司简介草稿，围绕 AI 智能体协作、企业知识库、任务与流程自动化三个要点展开，语气专业、简洁、可信，正文控制在 150-220 字，并附两个可替换版本。所有未经任务输入确认的表述均列入待核实清单，文案仅为待审阅草稿。",
+        "audience": "中小企业负责人（关注效率、成本与落地可行性，决策前希望快速理解产品定位）",
+        "headline": "AIC-001：让 AI 智能体协作、企业知识库与任务流程自动化协同运转",
+        "variants": [
+          {
+            "body": "对中小企业而言，效率提升往往来自信息与任务的顺畅衔接。AIC-001 以 AI 智能体协作、企业知识库和任务与流程自动化为核心，帮助团队把分散的资料集中管理，把重复性事务按流程推进，让协作更有条理。我们专注于让 AI 能力更贴近日常业务场景，具体能力与适用范围欢迎进一步沟通。",
+            "headline": "AIC-001：把 AI 智能体协作、企业知识库与流程自动化连成一体"
+          },
+          {
+            "body": "AIC-001 关注中小企业的实际工作场景，通过 AI 智能体协作、企业知识库与任务和流程自动化，帮助团队减少信息分散与重复操作带来的负担。知识库让内部资料更易查找与复用，智能体协作让工作环节更连贯，流程自动化让常规事务按规则推进。我们期待与您一起，探索适合团队的工作方式。",
+            "headline": "AIC-001：面向中小企业的 AI 协作与流程自动化方案"
+          }
+        ],
+        "call_to_action": "欢迎联系我们，了解 AIC-001 如何适配您的团队工作场景。",
+        "claims_to_verify": [
+          "“减少信息分散与重复操作带来的负担”属于效果性表述，需确认是否有依据或改为中性描述",
+          "“让内部资料更易查找与复用”“让工作环节更连贯”“让常规事务按规则推进”等能力描述需与产品实际功能核对",
+          "“AI 不只是单点工具”等定位性表述需确认是否符合官方口径",
+          "“具体能力与适用范围欢迎进一步沟通”涉及对外沟通承诺，需确认可对外使用"
+        ],
+        "compliance_notes": [
+          "文案为待审阅草稿，不代表已发布或已获批准。",
+          "未使用真实客户案例、价格承诺、效果保证或未提供的外部数据。",
+          "所有能力与效果类表述已列入 claims_to_verify，发布前需由业务方核实。",
+          "正文长度约 190 字，符合 150-220 字要求；三个必含要点均已覆盖。"
+        ]
+      },
+      "model_knowledge_citations": []
+    },
+    "result_summary": "为 AIC-001 官网首页撰写一段面向中小企业负责人的公司简介草稿，围绕 AI 智能体协作、企业知识库、任务与流程自动化三个要点展开，语气专业、简洁、可信，正文控制在 150-220 字，并附两个可替换版本。所有未经任务输入确认的表述均列入待核实清单，文案仅为待审阅草稿。",
+    "retry_count": 0,
+    "max_retries": 2,
+    "model_call_count": 1,
+    "max_model_calls": 10,
+    "cost_limit_usd": "0.100000",
+    "cost_spent_usd": "0.001199",
+    "extra_data": {
+      "specialist_run": {
+        "kind": "copywriting",
+        "model": "deepseek-flash",
+        "status": "completed",
+        "output_id": "3f4cb51e-956a-401f-a09b-2e2d8739344e",
+        "agent_slug": "specialist-copywriting",
+        "model_call": {
+          "model": "deepseek-flash",
+          "cost_usd": "0.001199",
+          "currency": "USD",
+          "latency_ms": 3813,
+          "call_number": 1,
+          "total_tokens": 1763,
+          "prompt_tokens": 1019,
+          "cache_hit_tokens": 0,
+          "completion_tokens": 744
+        },
+        "started_at": "2027-01-02T01:55:48.113602+00:00",
+        "completed_at": "2027-01-02T01:55:51.962904+00:00",
+        "model_knowledge_citations": []
+      }
+    },
+    "started_at": "2027-01-02T01:55:48.113619Z",
+    "completed_at": "2027-01-02T01:55:51.962980Z",
+    "created_at": "2027-01-02T01:55:48.024988Z",
+    "updated_at": "2027-01-02T01:55:51.964042Z"
+  },
+  "success_task_log_events": [
+    "task.created",
+    "task.status_changed",
+    "task.updated",
+    "specialist.run_started",
+    "specialist.run_completed"
+  ],
+  "success_task_logs": [
+    {
+      "id": 1,
+      "task_id": "4f4f3645-1e2b-4692-a2cd-e08ae463bf4b",
+      "agent_id": null,
+      "level": "info",
+      "event_type": "task.created",
+      "message": "任务已创建",
+      "from_status": null,
+      "to_status": "pending",
+      "details": {
+        "task_number": "TASK-20270102-0001",
+        "created_by_id": "c4efc4a6-0c60-4492-accb-0b54ef4eac0b"
+      },
+      "duration_ms": null,
+      "created_at": "2027-01-02T01:55:48.024988Z",
+      "updated_at": "2027-01-02T01:55:48.024988Z"
+    },
+    {
+      "id": 2,
+      "task_id": "4f4f3645-1e2b-4692-a2cd-e08ae463bf4b",
+      "agent_id": null,
+      "level": "info",
+      "event_type": "task.status_changed",
+      "message": "任务状态从 pending 变更为 assigned",
+      "from_status": "pending",
+      "to_status": "assigned",
+      "details": {
+        "changed_by_id": "c4efc4a6-0c60-4492-accb-0b54ef4eac0b"
+      },
+      "duration_ms": null,
+      "created_at": "2027-01-02T01:55:48.063798Z",
+      "updated_at": "2027-01-02T01:55:48.063798Z"
+    },
+    {
+      "id": 3,
+      "task_id": "4f4f3645-1e2b-4692-a2cd-e08ae463bf4b",
+      "agent_id": null,
+      "level": "info",
+      "event_type": "task.updated",
+      "message": "任务字段已更新",
+      "from_status": null,
+      "to_status": null,
+      "details": {
+        "changed_by_id": "c4efc4a6-0c60-4492-accb-0b54ef4eac0b",
+        "changed_fields": [
+          "assigned_agent_id"
+        ]
+      },
+      "duration_ms": null,
+      "created_at": "2027-01-02T01:55:48.063798Z",
+      "updated_at": "2027-01-02T01:55:48.063798Z"
+    },
+    {
+      "id": 4,
+      "task_id": "4f4f3645-1e2b-4692-a2cd-e08ae463bf4b",
+      "agent_id": "c04d2a26-1c40-44c4-8119-129cef9d62a3",
+      "level": "info",
+      "event_type": "specialist.run_started",
+      "message": "文案创作智能体开始执行任务",
+      "from_status": "assigned",
+      "to_status": "running",
+      "details": {
+        "kind": "copywriting",
+        "model": "deepseek-flash",
+        "call_number": 1,
+        "specialist_slug": "specialist-copywriting"
+      },
+      "duration_ms": null,
+      "created_at": "2027-01-02T01:55:48.089896Z",
+      "updated_at": "2027-01-02T01:55:48.089896Z"
+    },
+    {
+      "id": 5,
+      "task_id": "4f4f3645-1e2b-4692-a2cd-e08ae463bf4b",
+      "agent_id": "c04d2a26-1c40-44c4-8119-129cef9d62a3",
+      "level": "info",
+      "event_type": "specialist.run_completed",
+      "message": "文案创作智能体完成任务并生成 copywriting_deliverable",
+      "from_status": "running",
+      "to_status": "completed",
+      "details": {
+        "cost_usd": "0.001199",
+        "output_id": "3f4cb51e-956a-401f-a09b-2e2d8739344e",
+        "prompt_tokens": 1019,
+        "specialist_slug": "specialist-copywriting",
+        "completion_tokens": 744
+      },
+      "duration_ms": null,
+      "created_at": "2027-01-02T01:55:51.937886Z",
+      "updated_at": "2027-01-02T01:55:51.937886Z"
+    }
+  ],
+  "failure_report": {
+    "workflow_code": "WF01-WF04",
+    "workflow_variant": "copywriting_task_flow_authenticated_v1",
+    "workflow_revision": "v1.0-candidate",
+    "execution_id": "2",
+    "failed_at": "2027-01-02T01:55:52.077Z",
+    "failed_step": "specialist_run",
+    "result": "error",
+    "completed": false,
+    "task_id": "646b9b71-739d-4ea7-aa20-345bce9f8282",
+    "error_name": "AxiosError",
+    "error_description": "409 - \"{\\\"detail\\\":{\\\"code\\\":\\\"specialist_invalid_task_state\\\",\\\"message\\\":\\\"质量审核智能体请使用质量审核入口\\\"}}\"",
+    "error_http_code": 409,
+    "message": "AIC-001 copywriting task flow failed at specialist execution; no successful completion was recorded by the workflow."
+  },
+  "failure_task": {
+    "title": "S3 WF04 失败分支验证：错误角色调用",
+    "description": "验证专业智能体执行失败时工作流返回真实错误且不伪造完成。",
+    "priority": 3,
+    "project_id": null,
+    "parent_task_id": null,
+    "department_id": "86a2edc0-2664-467f-b9b1-b71d85d138d4",
+    "deadline_at": null,
+    "input_data": {
+      "request_id": "S3-WF04-FAILURE-20270102-01",
+      "business_request": "验证非任务执行角色不能被直接用于专业智能体执行"
+    },
+    "id": "646b9b71-739d-4ea7-aa20-345bce9f8282",
+    "task_number": "TASK-20270102-0002",
+    "status": "assigned",
+    "created_by_id": "c4efc4a6-0c60-4492-accb-0b54ef4eac0b",
+    "assigned_agent_id": "c858d789-b348-4f54-b39c-2b971c8e8670",
+    "workflow_id": null,
+    "output_data": {},
+    "result_summary": null,
+    "retry_count": 0,
+    "max_retries": 2,
+    "model_call_count": 0,
+    "max_model_calls": 10,
+    "cost_limit_usd": "0.100000",
+    "cost_spent_usd": "0.000000",
+    "extra_data": {},
+    "started_at": null,
+    "completed_at": null,
+    "created_at": "2027-01-02T01:55:52.026748Z",
+    "updated_at": "2027-01-02T01:55:52.046442Z"
+  },
+  "failure_task_log_events": [
+    "task.created",
+    "task.status_changed",
+    "task.updated"
+  ],
+  "failure_task_logs": [
+    {
+      "id": 6,
+      "task_id": "646b9b71-739d-4ea7-aa20-345bce9f8282",
+      "agent_id": null,
+      "level": "info",
+      "event_type": "task.created",
+      "message": "任务已创建",
+      "from_status": null,
+      "to_status": "pending",
+      "details": {
+        "task_number": "TASK-20270102-0002",
+        "created_by_id": "c4efc4a6-0c60-4492-accb-0b54ef4eac0b"
+      },
+      "duration_ms": null,
+      "created_at": "2027-01-02T01:55:52.026748Z",
+      "updated_at": "2027-01-02T01:55:52.026748Z"
+    },
+    {
+      "id": 7,
+      "task_id": "646b9b71-739d-4ea7-aa20-345bce9f8282",
+      "agent_id": null,
+      "level": "info",
+      "event_type": "task.status_changed",
+      "message": "任务状态从 pending 变更为 assigned",
+      "from_status": "pending",
+      "to_status": "assigned",
+      "details": {
+        "changed_by_id": "c4efc4a6-0c60-4492-accb-0b54ef4eac0b"
+      },
+      "duration_ms": null,
+      "created_at": "2027-01-02T01:55:52.042396Z",
+      "updated_at": "2027-01-02T01:55:52.042396Z"
+    },
+    {
+      "id": 8,
+      "task_id": "646b9b71-739d-4ea7-aa20-345bce9f8282",
+      "agent_id": null,
+      "level": "info",
+      "event_type": "task.updated",
+      "message": "任务字段已更新",
+      "from_status": null,
+      "to_status": null,
+      "details": {
+        "changed_by_id": "c4efc4a6-0c60-4492-accb-0b54ef4eac0b",
+        "changed_fields": [
+          "assigned_agent_id"
+        ]
+      },
+      "duration_ms": null,
+      "created_at": "2027-01-02T01:55:52.042396Z",
+      "updated_at": "2027-01-02T01:55:52.042396Z"
+    }
+  ],
+  "warnings": [],
+  "passed": true
+}

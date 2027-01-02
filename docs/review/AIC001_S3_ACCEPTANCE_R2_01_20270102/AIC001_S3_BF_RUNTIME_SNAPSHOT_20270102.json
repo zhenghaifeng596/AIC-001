@@ -1,0 +1,14 @@
+{
+  "n8n_version": "2.50.22",
+  "node_version": "v26.15.1",
+  "npm_version": "11.21.3",
+  "python_version": "Python 3.13.18",
+  "isolated_api": "http://127.0.0.1:18081",
+  "isolated_n8n": "http://127.0.0.1:5678",
+  "database": "temporary isolated PostgreSQL container",
+  "live_model_calls_enabled_in_test": true,
+  "model_task_budget_usd_cap": "0.10",
+  "model_daily_budget_cny_cap": "1.00",
+  "normal_daily_budget_ceiling_cny": "100.00",
+  "deepseek_api_key_value_recorded": false
+}

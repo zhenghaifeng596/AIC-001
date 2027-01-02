@@ -1,0 +1,24 @@
+{
+  "verified_at_utc": "2027-01-02T01:57:47+00:00",
+  "temporary_n8n_run_dirs_removed": true,
+  "temporary_secret_dirs_removed": true,
+  "temporary_postgres_container_removed": true,
+  "ports": {
+    "5678": {
+      "listening": false
+    },
+    "5679": {
+      "listening": false
+    },
+    "18081": {
+      "listening": false
+    },
+    "55441": {
+      "listening": false
+    }
+  },
+  "existing_n8n_run_dir_preserved": true,
+  "existing_n8n_runtime_dir_preserved": true,
+  "existing_api_8000_listening_observed": true,
+  "note": "The test used a new temporary n8n user folder, a temporary PostgreSQL database, and a temporary API on 18081. It did not stop or modify the existing API on 8000 or the existing /tmp/aic001-n8n-run directory. All temporary test credentials, n8n data and the database container were removed after evidence capture."
+}

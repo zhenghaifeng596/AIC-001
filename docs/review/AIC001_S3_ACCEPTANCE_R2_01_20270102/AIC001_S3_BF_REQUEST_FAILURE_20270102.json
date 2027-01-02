@@ -1,0 +1,12 @@
+{
+  "title": "S3 WF04 失败分支验证：错误角色调用",
+  "description": "验证专业智能体执行失败时工作流返回真实错误且不伪造完成。",
+  "priority": 3,
+  "department_id": "86a2edc0-2664-467f-b9b1-b71d85d138d4",
+  "assigned_agent_id": "c858d789-b348-4f54-b39c-2b971c8e8670",
+  "specialist_slug": "specialist-quality-review",
+  "input_data": {
+    "request_id": "S3-WF04-FAILURE-20270102-01",
+    "business_request": "验证非任务执行角色不能被直接用于专业智能体执行"
+  }
+}
