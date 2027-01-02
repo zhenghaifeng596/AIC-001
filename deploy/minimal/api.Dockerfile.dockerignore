@@ -1,0 +1,10 @@
+# Keep the build context to files required by the A1 API image.
+# Never include local secrets, the virtualenv, Git data, docs, logs, or frontend dependencies.
+*
+!pyproject.toml
+!README.md
+!backend
+!backend/src
+!backend/src/**
+!database
+!database/**

@@ -1,0 +1,39 @@
+:root {
+  font-family:
+    system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei',
+    sans-serif;
+  color: #233346;
+  background: #f2f6f9;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  --ink: #132238;
+  --muted: #586d83;
+  --accent: #147d73;
+  --line: #d7e2ea;
+  --surface: #ffffff;
+  --chip: #f3faf8;
+  --page-glow: #d9f1ea;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 15% 15%, var(--page-glow), transparent 42%),
+    #f2f6f9;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}

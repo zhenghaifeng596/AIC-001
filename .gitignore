@@ -1,0 +1,52 @@
+# === 真实密钥和本地配置：绝不提交 ===
+.env
+.env.*
+!.env.example
+.envrc
+*.pem
+*.key
+secrets/
+
+# === Python ===
+.venv/
+venv/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+*.egg-info/
+dist/
+build/
+
+# === Node.js / React ===
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+*.tsbuildinfo
+
+# === 本地服务数据与运行文件 ===
+postgres-data/
+redis-data/
+n8n-data/
+*.log
+# 阶段独立审查的原始证据日志必须随正式交付入库（不是运行日志）
+!docs/review/evidence/STEP_*.log
+!docs/review/evidence/STEP_*.exit
+
+# === 备份目录中的运行时文件（保留占位文件） ===
+backups/*
+!backups/.gitkeep
+
+# === 本机下载缓存（例如经官方 API 校验的安装脚本；不提交缓存） ===
+.tools/
+
+# === 操作系统与编辑器临时文件 ===
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
