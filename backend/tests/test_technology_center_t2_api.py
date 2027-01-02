@@ -640,3 +640,47 @@ def test_t2_git_branch_creation_then_write_on_approved_branch(
             assert all(row.permission_decision == "allowed" for row in rows)
             assert all(row.success is True for row in rows)
             assert by_tool["tests.run"].result_summary["sandbox"]["network_mode"] == "none"
+
+
+def test_t2_service_binding_refuses_wrong_role_before_any_model_call(
+    api_engine: Engine, workspace_base: Path
+) -> None:
+    tm._seed(api_engine)
+    results = [tm._result(support.T2_PLAN_PAYLOAD)]
+    with tm._client(results, **support.t2_settings_overrides(workspace_base)) as (client, provider):
+        _, headers = tm._bootstrap(client)
+        root = support.create_task(client, headers)
+        plan = client.post(f"{tm.API}/manager/tasks/{root['id']}/plan", headers=headers)
+        assert plan.status_code == 200, plan.text
+        children = plan.json()["subtasks"]
+        implementation = support.child_by_service(children, "TC-SVC-03")
+        support.prepare_workspace(workspace_base, root["id"])
+        support.grant_t2_tools(client, headers, api_engine)
+        response = client.post(
+            f"{tm.API}/specialists/tasks/{implementation['id']}/run",
+            headers=headers,
+            json={"specialist_slug": "tech-qa-engineer"},
+        )
+        assert response.status_code == 409, response.text
+        assert response.json()["detail"]["code"] == "specialist_invalid_task_state"
+        assert "执行角色" in response.json()["detail"]["message"]
+        assert len(provider.requests) == 1
+        with Session(api_engine) as session:
+            task = session.get(Task, UUID(implementation["id"]))
+            assert task is not None and task.status.value == "assigned"
+            assert (
+                session.scalar(
+                    select(func.count())
+                    .select_from(Output)
+                    .where(Output.task_id == UUID(implementation["id"]))
+                )
+                == 0
+            )
+            assert (
+                session.scalar(
+                    select(func.count())
+                    .select_from(ToolExecution)
+                    .where(ToolExecution.task_id == UUID(implementation["id"]))
+                )
+                == 0
+            )
