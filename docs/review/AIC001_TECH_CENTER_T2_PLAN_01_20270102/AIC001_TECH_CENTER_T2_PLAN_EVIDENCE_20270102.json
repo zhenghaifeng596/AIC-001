@@ -1,0 +1,225 @@
+{
+  "schema_version": "aic001.tech_center_t2_plan_evidence/1.0",
+  "evidence_id": "AIC001-TECH-CENTER-T2-PLAN-EVIDENCE-20270102",
+  "date": "2027-01-02",
+  "timezone": "Asia/Shanghai",
+  "project": "AIC-001",
+  "collected_at_utc": "2027-01-02T09:11:31Z",
+  "status": "T2_PLAN_AND_SPECIAL_APPROVAL_APPLICATIONS_SUBMITTED — PENDING_FOUNDER_SPECIAL_APPROVALS — T2_NOT_STARTED — T2_NOT_IMPLEMENTED",
+  "nature": "T2 planning and special-approval application only; not T2 authorization, implementation, test execution or acceptance",
+  "authority": "Founder T1 formal acceptance decision 2027-01-02 items 5-8: T2 not authorized to execute; T2 implementation plan and special approval applications may be submitted after T1 acceptance.",
+  "t1_acceptance": {
+    "status": "T1_FOUNDER_FORMAL_ACCEPTANCE_RECORDED",
+    "accepted": "T1 stage only; technology-center overall construction not complete",
+    "acceptance_branch": "tech-center-t1-acceptance-20270102",
+    "acceptance_record_commit": "a7664afab444d775a846a0f45d1cc944d662c53e",
+    "accepted_core_tests": 49,
+    "supplementary_tool_tests_archived": 13,
+    "supplementary_not_product_tool_authorization": true,
+    "t1_scope_02_acknowledged": true,
+    "scope_02_does_not_authorize_visibility_access_or_protection_changes": true,
+    "t1_t2_counter": "T1 accepted; T2 only plan/applications submitted; T2 not started"
+  },
+  "t2_publication": {
+    "target_branch": "plan-tech-center-t2-20270102",
+    "parent_branch": "tech-center-t1-acceptance-20270102",
+    "parent_commit": "a7664afab444d775a846a0f45d1cc944d662c53e",
+    "docs_evidence_commit": null,
+    "docs_evidence_commit_note": "This evidence and T2 plan documents are committed as the child record commit after the T1 acceptance commit; final branch head is verified outside this self-referential JSON.",
+    "branch_count_before_plan": 26
+  },
+  "t2_execution_state": {
+    "t2_started": false,
+    "t2_implementation_performed": false,
+    "t2_tests_executed": false,
+    "t2_real_tasks_executed": false,
+    "t2_code_changes": false,
+    "t2_roles_created": false,
+    "t2_tool_workspace_enabled": false,
+    "t2_agent_tool_grants_created": 0,
+    "t2_llm_tool_loop_implemented": false,
+    "t2_os_container_isolation_enabled": false,
+    "t2_real_model_calls": 0,
+    "t2_approval_api_implemented": false,
+    "t2_database_schema_permission_auth_changes": false,
+    "t2_production_or_paid_actions": false,
+    "s5_resumed": false,
+    "automatic_task_resumed": false
+  },
+  "planned_approvals": [
+    {
+      "id": "TC-APR-01",
+      "operation": "新增 tech-software-engineer、tech-qa-engineer 两名 T2 specialist 角色",
+      "status": "PENDING_FOUNDER_DECISION — NOT_APPROVED — NOT_IMPLEMENTED"
+    },
+    {
+      "id": "TC-APR-02",
+      "operation": "T2 专用工具工作区与两名新角色的逐工具显式 AgentTool 授权；仅既有 9 个工具",
+      "status": "PENDING_FOUNDER_DECISION — NOT_APPROVED — NOT_ENABLED"
+    },
+    {
+      "id": "TC-APR-03",
+      "operation": "服务绑定 T2 技术任务的受控 LLM 工具调用循环；优先不新增执行 API",
+      "status": "PENDING_FOUNDER_DECISION — NOT_APPROVED — NOT_IMPLEMENTED"
+    },
+    {
+      "id": "TC-APR-04",
+      "operation": "T2 本地 OS/容器隔离、网络禁用/限制、资源上限、临时资源清理",
+      "status": "PENDING_FOUNDER_DECISION — NOT_APPROVED — NOT_ENABLED"
+    },
+    {
+      "id": "TC-APR-05",
+      "operation": "仅 T2 受控环境使用现有 DeepSeek 真实模型与预算上限",
+      "status": "PENDING_FOUNDER_DECISION — NOT_APPROVED — NO_REAL_CALLS"
+    },
+    {
+      "id": "TC-APR-09",
+      "operation": "T2 最小人工审批 API；复用现有 Approval，初始不新增 DB 字段",
+      "status": "PENDING_FOUNDER_DECISION — NOT_APPROVED — NOT_IMPLEMENTED"
+    },
+    {
+      "id": "TC-APR-08",
+      "operation": "仅在确认需要新增表/字段/迁移时才另行申请",
+      "status": "NOT_REQUESTED_IN_THIS_APPLICATION — MUST_STOP_AND_RESUBMIT_IF_NEEDED"
+    },
+    {
+      "id": "TC-APR-06",
+      "operation": "T3/T4 条件角色",
+      "status": "NOT_REQUESTED_FOR_T2"
+    },
+    {
+      "id": "TC-APR-07",
+      "operation": "生产/云/DB/密钥/付费基础设施",
+      "status": "NOT_REQUESTED_FOR_T2"
+    },
+    {
+      "id": "TC-APR-10",
+      "operation": "仓库可见性、访问权限、分支保护治理",
+      "status": "NOT_REQUESTED — VISIBILITY/ACCESS/PROTECTION UNCHANGED"
+    }
+  ],
+  "t2_scope": {
+    "in_scope_after_approval": [
+      "两名 T2 技术执行 specialist 角色（tech-software-engineer、tech-qa-engineer）",
+      "服务 TC-SVC-03 软件实现与维护、TC-SVC-04 独立技术测试与质量验证（T1 已登记规划中服务）",
+      "既有 9 个工具的专用工作区/显式授权/受控代码测试执行",
+      "服务绑定技术任务的有限模型—工具循环",
+      "本地短期 OS/容器隔离、网络/资源上限、清理",
+      "T2 实体验证使用现有 DeepSeek 与预算上限",
+      "最小人工审批 API（复用现有 Approval，初始无 DB 变更）",
+      "真实成功/失败端到端任务、审计、测试与验收证据"
+    ],
+    "out_of_scope": [
+      "T3/T4 平台运维、备份/监控/云/生产/数据库/认证/HBA/密钥/付费基础设施",
+      "n8n 产品级配置/执行、外部 API 集成、对外发布",
+      "S5 新角色/映射/路由/权限或 S5 恢复",
+      "原持续自动任务恢复",
+      "仓库可见性/访问权限/分支保护修改",
+      "生产客户数据、真实凭证、生产系统测试"
+    ],
+    "new_execution_api_planned": false,
+    "new_approval_api_planned": true,
+    "approval_api_item": "TC-APR-09",
+    "new_tools_planned": 0,
+    "database_schema_migration_planned": false
+  },
+  "planned_organization_after_TC_APR_01": {
+    "departments": 11,
+    "agents": 13,
+    "specialist_definitions": 9,
+    "tech_center_members": 5,
+    "new_roles": [
+      "tech-software-engineer",
+      "tech-qa-engineer"
+    ],
+    "new_tech_director": false,
+    "new_platform_ops_role": false,
+    "t1_existing_roles_unchanged": true
+  },
+  "planned_t2_services": [
+    {
+      "service_id": "TC-SVC-03",
+      "name": "软件实现与维护",
+      "executor": "tech-software-engineer",
+      "output_type": "technology_implementation_result",
+      "status": "PLANNED_T2_NOT_APPROVED"
+    },
+    {
+      "service_id": "TC-SVC-04",
+      "name": "独立技术测试与质量验证",
+      "executor": "tech-qa-engineer",
+      "output_type": "technology_qa_result",
+      "status": "PLANNED_T2_NOT_APPROVED"
+    }
+  ],
+  "planned_budget": {
+    "provider": "existing DeepSeek only; no new provider/paid service",
+    "single_task_limit_usd": "0.50",
+    "t2_controlled_test_day_limit_cny": "20",
+    "normal_daily_limit_cny": "100",
+    "S3_historical_reference": {
+      "tokens": 1763,
+      "cost_usd": "0.001199"
+    },
+    "estimated_per_task_usd": "0.03-0.17 before retries; estimate only, actual ledger controls",
+    "overrun_stop": true
+  },
+  "acceptance_frame": {
+    "t2_1_9_required": [
+      "接收技术任务",
+      "理解并形成可执行方案",
+      "分配至绑定技术角色/执行组件",
+      "实际工具/API/代码执行",
+      "任务状态/结果/完整TaskLog持久化",
+      "测试与质量验证",
+      "真实失败如实记录并处理",
+      "权限隔离与必要人工审批",
+      "结果反馈给发起部门"
+    ],
+    "real_tasks_minimum": 2,
+    "real_task_requirement": "至少 1 个真实成功（真实代码/测试/QA）与 1 个真实失败/拒绝；FakeProvider 不计入真实数量",
+    "independence": "T2 验收需要独立审查与创始人正式验收；T1 验收不自动作为 T2 验收",
+    "s5_gate": "Only after T2 founder formal acceptance may an S5 resume application be submitted; T3/T4 do not block S5; S5 remains paused now"
+  },
+  "safety_state": {
+    "s5": "S5_PAUSED_PENDING_TECH_CENTER_CORE_ACCEPTANCE — NOT_RESUMED",
+    "automatic_task": "PAUSED_PENDING_TECH_CENTER_CORE_ACCEPTANCE — Goal paused/disarmed — scheduled tasks 0 — NOT_CLOSED/DELETED/RESUMED",
+    "repository_visibility_change_authorized": false,
+    "access_permission_branch_protection_change_authorized": false,
+    "production_db_auth_hba_key_paid_change_authorized": false
+  },
+  "no_t2_operations_assertion": {
+    "new_code_commits": 0,
+    "new_tests_run": 0,
+    "new_roles": 0,
+    "new_agent_tool_grants": 0,
+    "new_tool_workspace_config": false,
+    "new_real_model_calls": 0,
+    "new_external_services": 0,
+    "new_production_actions": 0,
+    "no_other_phase_changes": true
+  },
+  "artifacts": [
+    {
+      "path": "docs/review/AIC001_TECH_CENTER_T2_PLAN_01_20270102/AIC001_TECH_CENTER_T2_IMPLEMENTATION_PLAN_20270102.md",
+      "role": "T2 实施方案",
+      "bytes": 15176,
+      "sha256": "1e3180734329bfc5b4c24733620da88fbcbdfdf24ca351461f5a1d5dd4354260"
+    },
+    {
+      "path": "docs/review/AIC001_TECH_CENTER_T2_PLAN_01_20270102/AIC001_TECH_CENTER_T2_SPECIAL_APPROVAL_APPLICATION_20270102.md",
+      "role": "T2 专项授权申请（TC-APR-01/02/03/04/05/09）",
+      "bytes": 15598,
+      "sha256": "5ec464a89bc5e02a114814de77ecb5efab434897c0d050e38ed4f009723efa38"
+    },
+    {
+      "path": "docs/review/AIC001_TECH_CENTER_T2_PLAN_01_20270102/AIC001_TECH_CENTER_T2_ACCEPTANCE_AND_TEST_PLAN_20270102.md",
+      "role": "T2 验收与测试计划",
+      "bytes": 10839,
+      "sha256": "4aec0f430bafe25b4302fd6fcc8eef93230afeb94142630db386559924d083bf"
+    }
+  ],
+  "expected_package_files": 5,
+  "checksum_rule": "SHA256SUMS covers 3 T2 documents + this evidence JSON; checksum file itself excluded.",
+  "conclusion": "T2 implementation plan, acceptance/test plan and special approval applications submitted. T2 not started; all T2 operations remain prohibited until the founder explicitly approves the corresponding TC-APR items. T1 stage accepted by founder; technology center overall not complete; S5 and automatic task remain paused."
+}
