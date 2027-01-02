@@ -1,0 +1,489 @@
+{
+  "schema_version": "aic001.tech_center_t1_evidence/1.0",
+  "evidence_id": "AIC001-TECH-CENTER-T1-IMPLEMENTATION-EVIDENCE-20270102",
+  "project": "AIC-001",
+  "date": "2027-01-02",
+  "timezone": "Asia/Shanghai",
+  "collected_at_utc": "2027-01-02T08:55:18Z",
+  "status": {
+    "t1": "T1_IMPLEMENTATION_COMPLETE_FOR_INDEPENDENT_REVIEW — T1_NOT_ACCEPTED — STOPPED_BEFORE_T2",
+    "t2": "NOT_STARTED",
+    "t2_new_roles": "NOT_APPROVED — NOT_CREATED",
+    "s5": "S5_PAUSED_PENDING_TECH_CENTER_CORE_ACCEPTANCE — NOT_RESUMED",
+    "automatic_task": "PAUSED_PENDING_TECH_CENTER_CORE_ACCEPTANCE — PAUSED/DISARMED — NOT_CLOSED/DELETED/RESUMED",
+    "independent_review": "NOT_YET_PERFORMED",
+    "founder_t1_acceptance": "NOT_YET_RECORDED"
+  },
+  "authority": "Founder 2027-01-02 T0 review decision and T1 implementation instruction; T0 approved and T1 authorized; T2 roles not approved; S5/automatic task remain paused.",
+  "source_baseline": {
+    "baseline_branch": "tech-center-t1-baseline-20270102",
+    "baseline_source_commit": "c300bb022bcbfa0b8d86ff5c93c0516226c82cb6",
+    "baseline_parent_commit": "01ac768b9468b61b2dace3df8dc1a13d8385bf35",
+    "baseline_tree": "74856b0d91d13e91df18ffee7e74415a96a9729a",
+    "baseline_file_count": 128,
+    "baseline_total_bytes": 1161314,
+    "baseline_security_scan": "128 files, 0 findings, PASS on staged copy",
+    "baseline_record_commit": "27a8c88c60d4b811a416b0f0de3c804a40272e14",
+    "baseline_parent_evidence": "T0 commit 01ac768b9468b61b2dace3df8dc1a13d8385bf35"
+  },
+  "t1_publication": {
+    "branch": "tech-center-t1-20270102",
+    "code_commit": "335098ced6a9e3037b8184865ef0aef6e06b69bc",
+    "code_commit_parent": "27a8c88c60d4b811a416b0f0de3c804a40272e14",
+    "code_commit_parent_is_baseline_record": true,
+    "docs_evidence_commit": null,
+    "docs_evidence_commit_note": "This evidence and the T1 documents are committed as a child record commit after code_commit; the final branch head is verified outside this self-referential JSON.",
+    "branch_count_after_code_commit": 25,
+    "note": "Code commit is immutable. The final T1 branch head will be the documentation/evidence record commit after upload; remote verification is recorded outside this hashable JSON."
+  },
+  "code_changes": {
+    "changed_file_count": 6,
+    "modified_file_count": 3,
+    "added_file_count": 3,
+    "files": [
+      {
+        "path": "backend/src/ai_company/services/technology_center.py",
+        "change_type": "added",
+        "category": "product_source",
+        "baseline_sha256": null,
+        "current_sha256": "8a0c9dce161e23070f5a42deade17040bc0c0d2abcba151608e5310b41d1a5f0",
+        "bytes": 34885
+      },
+      {
+        "path": "backend/src/ai_company/services/manager.py",
+        "change_type": "modified",
+        "category": "product_source",
+        "baseline_sha256": "d4aa9dd916f2ef0e43bf7e8623cc22a47c175d818232d6d871d9d423c7bcedc1",
+        "current_sha256": "8f674b6b921fb484e17ebff5f61e59979919f9ec98b4f6cb2302fb7c5b3ec330",
+        "bytes": 40289
+      },
+      {
+        "path": "backend/src/ai_company/services/professional.py",
+        "change_type": "modified",
+        "category": "product_source",
+        "baseline_sha256": "b7d1d92471dfb8be6d3d25b0838c83c3d971c678b6b55dfb593725c0d0118459",
+        "current_sha256": "fc72bdf63028ea924189c5bc938721944ba8e6cbef7d23d143c5881098e38c32",
+        "bytes": 45243
+      },
+      {
+        "path": "backend/src/ai_company/schemas/manager.py",
+        "change_type": "modified",
+        "category": "product_source",
+        "baseline_sha256": "11f20b03852bb3ea389dab6d3d6f8f22945b24a6501df49ba5b46e3ed0716030",
+        "current_sha256": "5cd5becae416be84ddf6c93b0cc1119913cde2e24b0189450031c777093dba9f",
+        "bytes": 4108
+      },
+      {
+        "path": "backend/tests/test_technology_center_policy.py",
+        "change_type": "added",
+        "category": "test",
+        "baseline_sha256": null,
+        "current_sha256": "0a214284514e415189bb730823a2d9ede88fead3fbdb657037d11e405f3194d9",
+        "bytes": 6485
+      },
+      {
+        "path": "backend/tests/test_technology_center_api.py",
+        "change_type": "added",
+        "category": "test",
+        "baseline_sha256": null,
+        "current_sha256": "549e05e61bb1a4f949be7ec126b7a071cd543a9aa00474de1305080d80d3c59a",
+        "bytes": 13303
+      }
+    ],
+    "diff_file": "docs/review/AIC001_TECH_CENTER_T1_IMPLEMENTATION_01_20270102/AIC001_TECH_CENTER_T1_SOURCE_DIFF_20270102.diff",
+    "diff_stats": {
+      "added_lines": 1378,
+      "deleted_lines": 6,
+      "hunks": 15
+    },
+    "new_api_routes": 0,
+    "new_api_route_files": 0,
+    "new_database_tables": 0,
+    "new_database_migrations": 0,
+    "new_roles": 0,
+    "new_departments": 0,
+    "new_tool_names": 0,
+    "default_agent_tool_grants_created": 0
+  },
+  "implementation": {
+    "service_catalog_module": "backend/src/ai_company/services/technology_center.py",
+    "policy_version": "2027-01-02.t1",
+    "active_services": [
+      {
+        "service_id": "TC-SVC-01",
+        "name": "技术方案设计",
+        "executor": "specialist-technology-planning",
+        "output_type": "technical_plan"
+      },
+      {
+        "service_id": "TC-SVC-02",
+        "name": "自动化流程设计",
+        "executor": "specialist-automation-engineering",
+        "output_type": "automation_design"
+      }
+    ],
+    "future_services_not_orderable": [
+      "TC-SVC-03",
+      "TC-SVC-04",
+      "TC-SVC-05",
+      "TC-SVC-06",
+      "TC-SVC-07"
+    ],
+    "organization_facts": {
+      "departments": 11,
+      "business_departments": 8,
+      "agents": 11,
+      "tech_center_members": 3,
+      "specialist_definitions": 7,
+      "tech_center_members_unchanged": true,
+      "new_execution_roles_created": false
+    },
+    "manager_intake": {
+      "technology_center_service_context_injected": true,
+      "technology_center_subtasks_require_active_technology_service_id": true,
+      "non_tech_subtasks_must_not_include_technology_service_id": true,
+      "child_input_data_binding": "input_data.technology_service",
+      "tasklog_assignment_records_service_id": true,
+      "invalid_service_result": "manager_output_invalid (502), no child created",
+      "existing_non_tech_plans_compatible": true
+    },
+    "execution_guard": {
+      "service_bound_task_requires_catalog_bound_executor": true,
+      "wrong_specialist_result": "409 specialist_service_assignment_mismatch, no model call",
+      "direct_manual_tech_tasks_without_binding": "legacy guard only; not a T1 service-intake path — disclosed limitation"
+    },
+    "test_files_added": [
+      "backend/tests/test_technology_center_policy.py",
+      "backend/tests/test_technology_center_api.py"
+    ]
+  },
+  "runtime_counts_after_change": {
+    "api_route_files": 14,
+    "api_route_operations": 54,
+    "database_metadata_tables": 37,
+    "database_migrations": 3,
+    "alembic_head": "20261229_0003",
+    "departments": 11,
+    "agents": 11,
+    "specialist_definitions": 7,
+    "tech_center_members": 3
+  },
+  "tests": {
+    "pytest_result": {
+      "tests": 62,
+      "passed": 62,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "duration_seconds": 13.739,
+      "raw_output_summary": "62 passed in 13.74s"
+    },
+    "junit": {
+      "tests": "62",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "13.739"
+    },
+    "module_counts": [
+      {
+        "module": "backend.tests.test_database_metadata",
+        "tests": 8
+      },
+      {
+        "module": "backend.tests.test_manager_api",
+        "tests": 10
+      },
+      {
+        "module": "backend.tests.test_s5_organization_baseline",
+        "tests": 2
+      },
+      {
+        "module": "backend.tests.test_schemas",
+        "tests": 9
+      },
+      {
+        "module": "backend.tests.test_specialists_api",
+        "tests": 11
+      },
+      {
+        "module": "backend.tests.test_technology_center_api",
+        "tests": 4
+      },
+      {
+        "module": "backend.tests.test_technology_center_policy",
+        "tests": 5
+      },
+      {
+        "module": "backend.tests.test_tool_gateway_api",
+        "tests": 7
+      },
+      {
+        "module": "backend.tests.test_tooling",
+        "tests": 6
+      }
+    ],
+    "core_or_affected_tests": 49,
+    "supplementary_existing_tool_tests": 13,
+    "supplementary_tool_modules": [
+      "backend/tests/test_tool_gateway_api.py",
+      "backend/tests/test_tooling.py"
+    ],
+    "scope_disclosure": "The 13 supplementary tests run existing controlled tool paths in a temporary test workspace, including a real pytest subprocess; product TOOL_WORKSPACE_ROOT was not set, no product AgentTool grant was created, no production/project-source tool execution and no real model call occurred. T1-SCOPE-01 asks founder to confirm acceptance treatment; if not accepted, the 49 core tests remain the T1 core evidence.",
+    "environment": {
+      "python": "3.13.18",
+      "pytest": "9.2.0",
+      "database_container": "ai-company-pg-test-t1 (temporary, removed)",
+      "postgres_image_id": "8b91ad9fee48",
+      "database_url_bind": "127.0.0.1:55444",
+      "database_name": "ai_company_test",
+      "alembic": "upgrade head -> 20261229_0003",
+      "model_provider": "FakeProvider",
+      "real_model_calls": 0,
+      "testclient": true,
+      "product_api_or_n8n_started": false
+    },
+    "cleanup": {
+      "container_removed": true,
+      "port_55444_released": true,
+      "existing_8000_api_disturbed": false,
+      "existing_55433_db_disturbed": false,
+      "n8n_disturbed": false
+    },
+    "static_checks": {
+      "ruff_format": "PASS on changed files",
+      "ruff_check": "PASS on changed files"
+    }
+  },
+  "tool_boundary": {
+    "catalog_tools": [
+      "repo.read",
+      "repo.write",
+      "tests.run",
+      "git.status",
+      "git.diff",
+      "git.current_branch",
+      "git.create_branch",
+      "git.stage",
+      "git.commit"
+    ],
+    "tool_count": 9,
+    "tool_workspace_root_product_config": "unset",
+    "product_agent_tool_grants": 0,
+    "execute_disabled_without_workspace": true,
+    "llm_tool_orchestration_enabled": false,
+    "os_network_isolation_implemented": false,
+    "tool_gateway_or_tooling_code_changed": false,
+    "existing_tool_test_coverage": "7 gateway API + 6 tooling tests passed; supplementary, see scope disclosure",
+    "t1_new_test": "test_t1_tool_workspace_remains_disabled_with_no_default_grants"
+  },
+  "human_approval_state": {
+    "design_submitted": true,
+    "approval_api_implemented": false,
+    "approval_rows_created_by_t1": 0,
+    "quality_pass_terminal_state": "awaiting_approval",
+    "approval_design": "Reuse existing Approval table/statuses; 'withdrawn' -> cancelled with reason_code; 'timeout' -> expired; approved does not itself execute; new T2 API requires separate approval.",
+    "pending_t2_approvals": [
+      "TC-APR-09 (narrow T2 approval API)",
+      "TC-APR-08 (only if new DB fields are later required)",
+      "TC-APR-01",
+      "TC-APR-02",
+      "TC-APR-03",
+      "TC-APR-04",
+      "TC-APR-05"
+    ]
+  },
+  "founder_t0_decisions_applied": {
+    "T0": "APPROVED; T1 authorized",
+    "T0_T4_roadmap": "PRINCIPLED_APPROVED",
+    "T1_organization": "reuse existing head and two professional roles",
+    "tech-software-engineer": "NOT_APPROVED — NOT_CREATED",
+    "tech-qa-engineer": "NOT_APPROVED — NOT_CREATED",
+    "T3_T4_conditional_roles": "NOT_APPROVED — NOT_CREATED",
+    "S5": "REMAINS_PAUSED",
+    "automatic_task": "REMAINS_PAUSED_AND_DISARMED"
+  },
+  "scope_disclosures": [
+    "T1-SCOPE-01: 13 supplementary existing tool tests exercised controlled temporary-workspace tool paths; founder must confirm whether this fits 'controlled test assets'; product tools remain disabled/unconfigured and no real model/production action occurred.",
+    "T1-SCOPE-02: 128 application/test/config files were published to the existing public repository on a new explicit baseline branch; .env/secrets/caches/history docs excluded; visibility/access/branch protection unchanged; local scanner 0 findings.",
+    "Direct manual Task-API technical tasks without a service binding retain legacy behavior; T1 service-intake path is Task -> manager plan with technology_service_id.",
+    "No autonomous technology-center head dispatch API; task owner triggers bound specialist via existing endpoint.",
+    "T1 author prompt/model compliance not validated with live model; no real model calls allowed in T1."
+  ],
+  "remaining_special_approval_status": [
+    {
+      "id": "TC-APR-01",
+      "status": "NOT_APPROVED — T2 roles not created"
+    },
+    {
+      "id": "TC-APR-02",
+      "status": "NOT_APPROVED — tool workspace/AgentTool disabled"
+    },
+    {
+      "id": "TC-APR-03",
+      "status": "NOT_APPROVED — no LLM tool loop"
+    },
+    {
+      "id": "TC-APR-04",
+      "status": "NOT_APPROVED — no OS/network sandbox changes"
+    },
+    {
+      "id": "TC-APR-05",
+      "status": "NOT_APPROVED — no real model calls"
+    },
+    {
+      "id": "TC-APR-06",
+      "status": "NOT_APPROVED — T3/T4 conditional roles not created"
+    },
+    {
+      "id": "TC-APR-07",
+      "status": "NOT_APPROVED — no production/DB/key/paid actions"
+    },
+    {
+      "id": "TC-APR-08",
+      "status": "NOT_APPROVED — no DB changes; may be needed for future approval fields"
+    },
+    {
+      "id": "TC-APR-09",
+      "status": "NOT_APPROVED — T2 minimal approval API not implemented"
+    },
+    {
+      "id": "TC-APR-10",
+      "status": "T1 baseline branch created per authorization; visibility/access/branch protection unchanged"
+    }
+  ],
+  "non_actions": {
+    "no_s5_implementation_or_resume": true,
+    "no_automatic_task_resume": true,
+    "no_new_roles_or_departments": true,
+    "no_new_database_tables_or_migrations": true,
+    "no_new_api_routes": true,
+    "no_database_permission_auth_hba_change": true,
+    "no_service_start_stop_or_production_deploy": true,
+    "no_key_read_delete_rotate_transfer": true,
+    "no_paid_service_or_budget_overrun": true,
+    "no_tool_workspace_enabled_or_default_agent_tool_grant": true,
+    "no_llm_tool_orchestration": true,
+    "no_real_model_calls": true,
+    "no_production_or_project_source_tool_execution": true,
+    "no_new_user_roles_or_external_publication": true
+  },
+  "unverified_or_not_executed": [
+    "Full 265-test backend suite not rerun; targeted/affected regressions only.",
+    "No live DeepSeek call; AI manager prompt compliance with technology_service_id not validated against a real model.",
+    "No live test of T2 autonomous dispatch or task-owner-independent execution; not implemented.",
+    "No real technical QA, code execution, n8n configuration, deployment, backup, monitoring or production validation.",
+    "No approval lifecycle/API test because T2 approval is design-only and not implemented.",
+    "No independent ChatGPT review and no founder T1 acceptance yet.",
+    "Database runtime roles/permissions and model usage/AgentTool/tool_execution live tables not re-queried; T1 test DB was isolated and removed.",
+    "No frontend tests run; frontend code was not changed.",
+    "No T3/T4 execution or T2 role creation."
+  ],
+  "deliverables_map": {
+    "1_organization_charter": "AIC001_TECH_CENTER_T1_ORGANIZATION_CHARTER_20270102.md",
+    "2_six_domains_by_eight_departments_matrix": "AIC001_TECH_CENTER_T1_SERVICE_MATRIX_AND_RACI_20270102.md",
+    "3_raci": "AIC001_TECH_CENTER_T1_SERVICE_MATRIX_AND_RACI_20270102.md",
+    "4_service_catalog_intake_allocation_feedback": "AIC001_TECH_CENTER_T1_SERVICE_CATALOG_AND_REUSE_PLAN_20270102.md",
+    "5_task_tasklog_workflow_output_approval_reuse": "AIC001_TECH_CENTER_T1_SERVICE_CATALOG_AND_REUSE_PLAN_20270102.md",
+    "6_tool_permission_isolation_audit_rejection": "AIC001_TECH_CENTER_T1_TOOL_PERMISSION_AND_ISOLATION_DESIGN_20270102.md",
+    "7_source_baseline_sha256": "Parent branch baseline report/manifest (AIC001_TECH_CENTER_T1_SOURCE_BASELINE_01_20270102)",
+    "8_t2_human_approval_design": "AIC001_TECH_CENTER_T1_T2_HUMAN_APPROVAL_DESIGN_20270102.md",
+    "9_test_report_log_junit_source_diff": "AIC001_TECH_CENTER_T1_IMPLEMENTATION_AND_TEST_REPORT_20270102.md + test log/JUnit/diff",
+    "10_risks_unresolved_special_approvals": "AIC001_TECH_CENTER_T1_RISKS_AND_SPECIAL_APPROVAL_REQUESTS_20270102.md",
+    "11_t1_acceptance_application": "AIC001_TECH_CENTER_T1_ACCEPTANCE_APPLICATION_20270102.md"
+  },
+  "artifacts": [
+    {
+      "path": "docs/review/AIC001_TECH_CENTER_T1_IMPLEMENTATION_01_20270102/AIC001_TECH_CENTER_T1_ORGANIZATION_CHARTER_20270102.md",
+      "category": "t1_document",
+      "role": "T1 交付文档",
+      "bytes": 7636,
+      "sha256": "d61ff4e7aed7dca1c5a2fc4933dac21a242aafa44045045a2c6516f206e540fb"
+    },
+    {
+      "path": "docs/review/AIC001_TECH_CENTER_T1_IMPLEMENTATION_01_20270102/AIC001_TECH_CENTER_T1_SERVICE_MATRIX_AND_RACI_20270102.md",
+      "category": "t1_document",
+      "role": "T1 交付文档",
+      "bytes": 15873,
+      "sha256": "3b0a97b8aa2404f3facf71d9a8ae9ced01c5309ebe4e877cf2251cc176c9d4b4"
+    },
+    {
+      "path": "docs/review/AIC001_TECH_CENTER_T1_IMPLEMENTATION_01_20270102/AIC001_TECH_CENTER_T1_SERVICE_CATALOG_AND_REUSE_PLAN_20270102.md",
+      "category": "t1_document",
+      "role": "T1 交付文档",
+      "bytes": 10832,
+      "sha256": "f9cab73c4df8a00c31c0e8e79578d922f4801f3032b64857b4f3a2bc68fea1e4"
+    },
+    {
+      "path": "docs/review/AIC001_TECH_CENTER_T1_IMPLEMENTATION_01_20270102/AIC001_TECH_CENTER_T1_TOOL_PERMISSION_AND_ISOLATION_DESIGN_20270102.md",
+      "category": "t1_document",
+      "role": "T1 交付文档",
+      "bytes": 8008,
+      "sha256": "73bc053aa53cec42997e18070f1b13bb84e17a0bdd1aff5edbc66bd845127c06"
+    },
+    {
+      "path": "docs/review/AIC001_TECH_CENTER_T1_IMPLEMENTATION_01_20270102/AIC001_TECH_CENTER_T1_T2_HUMAN_APPROVAL_DESIGN_20270102.md",
+      "category": "t1_document",
+      "role": "T1 交付文档",
+      "bytes": 11047,
+      "sha256": "ce6fbb9bf5b7de7cb70693bb13f8f1c79310b01a03e0bb16453ba2b9147b6a0b"
+    },
+    {
+      "path": "docs/review/AIC001_TECH_CENTER_T1_IMPLEMENTATION_01_20270102/AIC001_TECH_CENTER_T1_IMPLEMENTATION_AND_TEST_REPORT_20270102.md",
+      "category": "t1_document",
+      "role": "T1 交付文档",
+      "bytes": 10550,
+      "sha256": "ad78bac007d895fd8390053a2e3629dde572fc657c60fc2f19590383801da86a"
+    },
+    {
+      "path": "docs/review/AIC001_TECH_CENTER_T1_IMPLEMENTATION_01_20270102/AIC001_TECH_CENTER_T1_RISKS_AND_SPECIAL_APPROVAL_REQUESTS_20270102.md",
+      "category": "t1_document",
+      "role": "T1 交付文档",
+      "bytes": 9614,
+      "sha256": "44f63afe6d31b18fdf4a2bdec73f85f1fd581191b0b846c786a3c5af6a7e11f7"
+    },
+    {
+      "path": "docs/review/AIC001_TECH_CENTER_T1_IMPLEMENTATION_01_20270102/AIC001_TECH_CENTER_T1_ACCEPTANCE_APPLICATION_20270102.md",
+      "category": "t1_document",
+      "role": "T1 交付文档",
+      "bytes": 6130,
+      "sha256": "05bf53a13b0e910eef376a0bd2b1b306358a77a425aa41d96640ae66789be2b1"
+    },
+    {
+      "path": "docs/review/AIC001_TECH_CENTER_T1_IMPLEMENTATION_01_20270102/AIC001_TECH_CENTER_T1_SOURCE_DIFF_20270102.diff",
+      "category": "t1_artifact",
+      "role": "T1 代码统一差异（相对基线源码提交）",
+      "bytes": 64438,
+      "sha256": "beb895f9ceb0d80414106a7a2e21d9fc9258479eff1c926ae1ad6296c4687a0a"
+    },
+    {
+      "path": "docs/review/AIC001_TECH_CENTER_T1_IMPLEMENTATION_01_20270102/AIC001_TECH_CENTER_T1_TARGETED_JUNIT_20270102.xml",
+      "category": "t1_artifact",
+      "role": "62 项目标/受影响测试 JUnit（hostname 脱敏）",
+      "bytes": 8584,
+      "sha256": "d00627bb160c3b5bc8e11f02ae0e92b4301444b7f4f7dc04d93196168dde5587"
+    },
+    {
+      "path": "docs/review/AIC001_TECH_CENTER_T1_IMPLEMENTATION_01_20270102/AIC001_TECH_CENTER_T1_TEST_LOG_20270102.txt",
+      "category": "t1_artifact",
+      "role": "测试环境、命令与 pytest 原始输出",
+      "bytes": 942,
+      "sha256": "770ed63870dc9739bbe809782e7d797ff68ee49ff1c2f9717bd0788229524c29"
+    }
+  ],
+  "artifact_counts": {
+    "documents": 8,
+    "artifacts": 3,
+    "files_excluding_this_evidence_and_checksum": 11,
+    "expected_package_files_including_evidence_and_checksum": 13
+  },
+  "local_worktree": {
+    "outer_repo_branch": "main",
+    "outer_repo_head": "c5babc514b0ad7b02c3e7bb6315f3913da36d859",
+    "tracked_modified_entries": 32,
+    "untracked_entries": 352,
+    "staged_entries": 0,
+    "note": "T1 used the remote explicit baseline and Git Data API; local outer worktree was not committed/staged/reset/cleaned. T1 added/changed local files only for the enumerated code/tests/docs."
+  },
+  "conclusion": "T1 implementation and evidence are submitted for ChatGPT independent review and founder T1 acceptance. T1 is not accepted; T2 is not started; no new roles, tool grants, DB changes, real model calls, production actions or S5/automatic task resumption occurred. The two T1 scope clarifications and all T2 special approvals remain for founder decision."
+}

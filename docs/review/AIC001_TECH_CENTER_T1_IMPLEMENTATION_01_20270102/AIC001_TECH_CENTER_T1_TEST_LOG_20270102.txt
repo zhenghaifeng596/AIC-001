@@ -1,0 +1,11 @@
+AIC-001 T1 目标测试与受影响回归日志
+- 日期：2027-01-02（Asia/Shanghai）
+- Python：3.13.18；pytest：9.2.0
+- 数据库：一次性隔离 PostgreSQL 容器 ai-company-pg-test-t1，仅监听 127.0.0.1:55444，库 ai_company_test
+- 迁移：alembic upgrade head → 20261229_0003
+- 模型：FakeProvider；无真实模型调用
+- 测试命令：AI_COMPANY_TEST_DATABASE_URL=<isolated-test-db-url> .venv/bin/python -m pytest backend/tests/test_technology_center_policy.py backend/tests/test_technology_center_api.py backend/tests/test_manager_api.py backend/tests/test_specialists_api.py backend/tests/test_s5_organization_baseline.py backend/tests/test_tool_gateway_api.py backend/tests/test_tooling.py backend/tests/test_database_metadata.py backend/tests/test_schemas.py -ra --junitxml=<junit.xml>
+- 原始 pytest 输出：
+
+..............................................................           [100%]
+62 passed in 13.74s
