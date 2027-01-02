@@ -1,0 +1,1420 @@
+{
+  "schema_version": "aic001.tech_center_t0_evidence/1.0",
+  "evidence_id": "AIC001-TECH-CENTER-T0-EVIDENCE-INDEX-20270102",
+  "project": "AIC-001",
+  "date": "2027-01-02",
+  "timezone": "Asia/Shanghai",
+  "collected_at_utc": "2027-01-02T03:29:43Z",
+  "scope": "技术与自动化中心 T0 现状盘点、能力评估、总体设计与 T0–T4 计划",
+  "nature": "T0_READ_ONLY_ASSESSMENT_AND_PLANNING_EVIDENCE; NOT_IMPLEMENTATION; NOT_ACCEPTANCE",
+  "overall_status": "T0_SUBMITTED_PENDING_FOUNDER_REVIEW — S5_PAUSED — AUTO_TASK_PAUSED",
+  "founder_review_required": true,
+  "t0_implementation_status": "NOT_STARTED; this package only submits T0 assessment/plan and special approval register.",
+  "status": {
+    "t0": {
+      "status": "T0_SUBMITTED_PENDING_FOUNDER_REVIEW",
+      "meaning": "T0 design/assessment submitted; founder review not yet recorded; T1–T4 not started."
+    },
+    "technology_center": {
+      "formal_acceptance": "NOT_ACCEPTED",
+      "independent_operation": "NOT_ESTABLISHED",
+      "current_form": "3-agent technology advisory/design unit plus tooling/gateway foundations",
+      "summary": "不能独立完成技术需求接收→分析/方案→分配→实际工具/代码执行→测试验证→反馈的端到端技术工作。"
+    },
+    "s5": {
+      "status": "S5_PAUSED_PENDING_TECH_CENTER_CORE_ACCEPTANCE",
+      "substantive_development": "PAUSED; no new S5 product functions, roles, routing, permissions, DB or deployment performed.",
+      "resume_gate": "T2 core runtime capability must pass real end-to-end verification and founder formal acceptance; a separate resume application and founder confirmation are required.",
+      "latest_baseline_branch": "plan-s5-mapping-runtime-20270102",
+      "latest_baseline_commit": "8e858dea6697eca4934448b9c665a6e26cf82183",
+      "pause_snapshot_branch": "s5-pause-20270102",
+      "pause_snapshot_commit": "58274599d9589e109e6db28a5cec7c9553933976",
+      "pause_snapshot_status": "COMPLETE_AND_VERIFIABLE",
+      "historical_valid_baselines": [
+        {
+          "round": 19,
+          "item": "八部门映射离线校验工具",
+          "rerun_in_t0": false
+        },
+        {
+          "round": 21,
+          "item": "组织基线测试 4/4 PASS",
+          "rerun_in_t0": false
+        },
+        {
+          "round": 22,
+          "item": "任务链与权限基线测试 7/7 PASS",
+          "rerun_in_t0": false
+        }
+      ],
+      "pending_s5_special_approvals": [
+        {
+          "id": "APP-S5-NEW-SPECIALIST-ROLES-01",
+          "status": "PENDING_FOUNDER_SPECIAL_APPROVAL",
+          "implemented": false
+        },
+        {
+          "id": "APP-S5-RESPONSIBILITY-ROUTING-01",
+          "status": "PENDING_FOUNDER_SPECIAL_APPROVAL",
+          "implemented": false
+        }
+      ],
+      "not_cancelled": true
+    },
+    "automatic_task": {
+      "status": "PAUSED_PENDING_TECH_CENTER_CORE_ACCEPTANCE",
+      "goal_id": "goal-bc73001c-92e1-4355-89ea-7f7c7b635d46",
+      "goal_revision": 23,
+      "goal_phase": "paused",
+      "goal_activation": "disarmed",
+      "rounds_started": 23,
+      "max_goal_rounds": 24,
+      "active_scheduled_tasks": 0,
+      "all_scheduled_tasks": 0,
+      "closed": false,
+      "deleted": false,
+      "objective_preserved": true,
+      "automatic_resume_or_bypass": false,
+      "resume_condition": "Re-evaluate and submit a resume plan only after T2 core capability is formally accepted by the founder; founder confirmation is required.",
+      "confirmation_branch": "auto-task-pause-20270102",
+      "confirmation_commit": "9da1a6e49914b1cad09e0e896b35ca7f4083eb8f"
+    },
+    "previously_accepted_phases": {
+      "S3": "FORMALLY_ACCEPTED_LOCAL_ISOLATED; retained, not reopened",
+      "S4": "FORMALLY_ACCEPTED_BY_FOUNDER; retained, not reopened",
+      "WBS_NOTE": "WBS JSON still shows historical planning statuses; this evidence does not change WBS or prior acceptance records."
+    },
+    "other_phase_snapshot": {
+      "S2": "final acceptance still pending",
+      "S5_scope_decision": "D-S5-01 A; D-S5-02 partial; D-S5-03 B; D-S5-04 approved; mapping/new-role/routing approvals still pending",
+      "S6": "not started / no accepted admin console",
+      "S7": "in progress / not accepted; S7-DEP PARTIAL_LOCAL_RUNTIME_ONLY; S7-A5-FINAL not started",
+      "S3-W2": "not implemented",
+      "DOC0": "not started",
+      "A1": "conditionally accepted local minimal runtime only"
+    }
+  },
+  "repository": {
+    "remote": {
+      "owner": "zhenghaifeng596",
+      "repo": "AIC-001",
+      "visibility": "public",
+      "publicization_record": [
+        "docs/review/AIC001_GITHUB_PUBLICIZATION_SECURITY_20270101/AIC001_GITHUB_PUBLICIZATION_ACTION_RECORD_20270101.md",
+        "docs/review/AIC001_GITHUB_PUBLICIZATION_SECURITY_20270101/AIC001_GITHUB_PUBLICIZATION_POST_AUDIT_REPORT_20270101.md"
+      ],
+      "branch_count_at_collection": 22,
+      "base_branch_for_t0": "auto-task-pause-20270102",
+      "base_commit": "9da1a6e49914b1cad09e0e896b35ca7f4083eb8f",
+      "base_parent_commit": "58274599d9589e109e6db28a5cec7c9553933976",
+      "t0_publication_target_branch": "tech-center-t0-20270102",
+      "t0_publication_note": "Target branch did not exist when this evidence was generated; the T0 package is published as a new branch on top of the base commit and verified separately."
+    },
+    "local_outer_worktree": {
+      "observed_at_utc": "2027-01-02T03:29:43Z",
+      "branch": "main",
+      "head": "c5babc514b0ad7b02c3e7bb6315f3913da36d859",
+      "head_parent": "54e2f736316af9679ae2159bbbc4aa2357e3ae8d",
+      "tracked_modified_entries": 32,
+      "untracked_entries": 346,
+      "staged_entries": 0,
+      "s5_pause_snapshot_recorded_worktree": {
+        "tracked_modified_entries": 32,
+        "untracked_entries": 343,
+        "staged_entries": 0
+      },
+      "note": "Git collapses untracked directories by default; these are porcelain entries, not file counts. T0 writes only new untracked docs/snapshots under the T0 package; no tracked code/test file was modified by T0, no file staged, no rollback, no cleanup."
+    },
+    "base_commit_contains": [
+      "S5 pause snapshot package",
+      "auto-task pause confirmation package",
+      "prior accepted S3/S4 evidence and final planning tree"
+    ]
+  },
+  "environment": {
+    "configuration_only_no_secret_values": {
+      "env_file": ".env",
+      "app_env": "development",
+      "model_live_calls_enabled": false,
+      "model_task_budget_usd": "0.00",
+      "model_daily_budget_cny": "unset (code default 100 CNY/day)",
+      "tool_workspace_root": "unset",
+      "tool_allowed_branch_prefixes": "unset",
+      "deploy_minimal_env_exists": true,
+      "deploy_minimal_app_env_label": "production",
+      "deploy_minimal_interpretation": "label only; A1 is a local minimal runtime, not a verified production deployment"
+    },
+    "observed_local_listeners": {
+      "127.0.0.1:8000": "existing API listener",
+      "127.0.0.1:55433": "A1 local minimal runtime database listener",
+      "127.0.0.1:5678": "not listening",
+      "127.0.0.1:5679": "not listening",
+      "127.0.0.1:55442": "not listening",
+      "127.0.0.1:55443": "not listening"
+    },
+    "containers": {
+      "temporary_s5_test_containers": "none present",
+      "note": "No container was started, stopped, modified or deleted by T0."
+    },
+    "runtime_actions_taken_in_t0": [],
+    "current_process_pid_or_container_identity": "NOT_REVERIFIED"
+  },
+  "organization": {
+    "departments_total": 11,
+    "business_departments": 8,
+    "support_centers": {
+      "count": 3,
+      "codes": [
+        "technology_automation",
+        "data_knowledge",
+        "security_quality"
+      ]
+    },
+    "business_department_codes": [
+      "strategy",
+      "market_research",
+      "content_marketing",
+      "sales_customer_service",
+      "product_rd",
+      "operations",
+      "finance",
+      "hr_admin"
+    ],
+    "agents_total": 11,
+    "agent_type_counts": {
+      "executive": 1,
+      "department_head": 3,
+      "specialist": 6,
+      "reviewer": 1
+    },
+    "specialist_definitions_total": 7,
+    "technology_center": {
+      "department_code": "technology_automation",
+      "name": "技术与自动化中心",
+      "members": [
+        {
+          "slug": "head-technology-automation",
+          "name": "技术部主管",
+          "agent_type": "department_head",
+          "model_provider": "deepseek",
+          "model_name": "deepseek-flash",
+          "max_calls_per_task": 5,
+          "system_prompt": null,
+          "independent_plan_summary_run_api": false,
+          "current_role": "可被 AI 总经理规划分配的技术中心任务负责人；无独立分析/规划/分派/工具执行/部署能力。",
+          "default_tool_grants": "none"
+        },
+        {
+          "slug": "specialist-technology-planning",
+          "name": "技术方案智能体",
+          "agent_type": "specialist",
+          "output_type": "technical_plan",
+          "current_role": "只产出结构化技术方案、数据/工具准备、实施步骤与风险；不写代码、不运行、不部署、不采购。",
+          "default_tool_grants": "none"
+        },
+        {
+          "slug": "specialist-automation-engineering",
+          "name": "自动化工程智能体",
+          "agent_type": "specialist",
+          "output_type": "automation_design",
+          "current_role": "只设计自动化流程、审批关口、幂等与错误处理；不配置 n8n、不调用外部系统、不执行部署。",
+          "default_tool_grants": "none"
+        }
+      ],
+      "additional_nonmembers": {
+        "specialist-quality-review": "security_quality 支撑中心的通用质量审核角色，不属于技术中心，无代码测试/工具执行能力。",
+        "ai-general-manager": "AI 总经理，executive，属于 strategy；公司级规划/汇总入口，不属于技术中心。"
+      }
+    },
+    "manager_routing_facts": {
+      "available_department_rule": "_available_departments requires an active department_head in the department and department code in TASK_EXECUTOR_DEPARTMENT_CODES.",
+      "TASK_EXECUTOR_DEPARTMENT_CODES": [
+        "market_research",
+        "content_marketing",
+        "technology_automation"
+      ],
+      "plannable_from_eight_business_departments": [
+        "market_research",
+        "content_marketing"
+      ],
+      "business_departments_plannable_ratio": "2/8",
+      "ai_general_manager_agent_type": "executive",
+      "executive_direct_task_owner_allowed_by_professional_guard": false
+    },
+    "professional_execution_guard_facts": {
+      "task_owner_must_belong_to_task_department": true,
+      "allowed_owner_agent_types": [
+        "department_head",
+        "specialist",
+        "reviewer"
+      ],
+      "ai_general_manager_cannot_be_professional_task_owner_under_current_guard": true,
+      "no_generic_task_approval_api": true,
+      "quality_pass_terminal_boundary": "awaiting_approval"
+    },
+    "historical_stage5_live_model_evidence": {
+      "status": "HISTORICAL; NOT_RERUN_IN_T0",
+      "specialist-technology-planning": "live validation succeeded in historical stage 5",
+      "specialist-automation-engineering": "first live attempt failed specialist_output_invalid (502); retry succeeded",
+      "interpretation": "Proves two existing specialists can produce controlled outputs in the older task chain; does not prove independent technology-center service or production operation.",
+      "S2_status": "final acceptance still pending"
+    }
+  },
+  "system_assets": {
+    "backend": {
+      "stack": "FastAPI + SQLAlchemy + Alembic",
+      "route_files": 14,
+      "route_operations": 54,
+      "test_modules": 25,
+      "test_functions": 216,
+      "metadata_tables": 37,
+      "migrations": 3,
+      "alembic_head": "20261229_0003"
+    },
+    "frontend": {
+      "stack": "React 19 + TypeScript + Vite + Vitest",
+      "admin_console": "S6 not started; no accepted technology-center operations console or approval UI"
+    },
+    "workflows": {
+      "S3_accepted_local_isolated": [
+        "WF10 V2.2",
+        "WF01-WF04"
+      ],
+      "S3-W2": "NOT_IMPLEMENTED (persistent deployment, backup, rate limiting, idempotency/retry, etc.)",
+      "n8n_listening": false,
+      "local_n8n_runtime_present": true,
+      "production": "not established",
+      "WF10_V3_candidate": "uncommitted local candidate; not in any acceptance scope; not counted as current capability"
+    },
+    "minimal_runtime": {
+      "A1_status": "CONDITIONALLY_ACCEPTED",
+      "components": "PostgreSQL container + host .venv API process",
+      "API_containerized": false,
+      "S3_scope_note": "A1 acceptance does not establish S3 automation center or technology center acceptance",
+      "worker_n8n_redis_real_ai_publish": "not in A1 local runtime",
+      "ports": [
+        8000,
+        55433
+      ]
+    },
+    "operations_and_monitoring": {
+      "health_endpoints": "historical tests exist",
+      "D5-2_logs": "NOT_AUTHORIZED_NOT_IMPLEMENTED",
+      "D5-3_worker": "NOT_AUTHORIZED_NOT_IMPLEMENTED",
+      "D5-4_heartbeat": "NOT_AUTHORIZED_NOT_IMPLEMENTED",
+      "D5-6_restart_switch": "NOT_AUTHORIZED_NOT_IMPLEMENTED",
+      "backup_restore": "no implemented capability or test evidence found",
+      "production_monitoring_alerting": "not established",
+      "S7-DEP": "PARTIAL_LOCAL_RUNTIME_ONLY",
+      "S7-A5-FINAL": "NOT_STARTED"
+    },
+    "database_and_security": {
+      "runtime_role_history": "aic001_runtime is the only custom role; history records superuser/owner and broad attributes (VERIFIED in historical P2-A; NOT re-queried in T0).",
+      "restricted_role_plan": "P2-A PLAN_READY — PENDING FOUNDER REVIEW; not implemented.",
+      "secret_manager": "not implemented",
+      "JWT_RBAC": "tests exist",
+      "repository_public": true,
+      "secrets_in_public_repo": "not permitted; T0 package scanned and contains no secret values"
+    }
+  },
+  "tooling": {
+    "tool_names": [
+      "repo.read",
+      "repo.write",
+      "tests.run",
+      "git.status",
+      "git.diff",
+      "git.current_branch",
+      "git.create_branch",
+      "git.stage",
+      "git.commit"
+    ],
+    "tool_count": 9,
+    "api_prefix": "/api/v1/tools",
+    "api_paths_count": 5,
+    "authorization": {
+      "explicit_AgentTool_grant": true,
+      "default_enabled": false,
+      "JWT_task_agent_binding": true,
+      "path_branch_call_limit_guards": true,
+      "persistent_tool_executions_audit": true,
+      "denies_env_git_secret_paths": true,
+      "source_default_agent_grants": "none",
+      "workspace_root_configured": false,
+      "allowed_branch_prefixes_configured": false
+    },
+    "test_files": {
+      "backend/tests/test_tooling.py": {
+        "test_functions": 6,
+        "historical_result": "historical PASS; included in A5 full suite; NOT rerun in T0"
+      },
+      "backend/tests/test_tool_gateway_api.py": {
+        "test_functions": 7,
+        "historical_result": "historical PASS; included in A5 full suite; NOT rerun in T0"
+      }
+    },
+    "limitations": [
+      "No LLM tool-call orchestration loop.",
+      "No OS-level network isolation/container sandbox for tool execution.",
+      "tests.run executes workspace code and can access network; T2 requires approved isolation.",
+      "No n8n/Docker/cloud/DB/log/secret tools.",
+      "Current environment does not enable the workspace or default grants; runtime grant rows and tool_executions were not queried."
+    ]
+  },
+  "six_responsibility_capability_matrix": [
+    {
+      "responsibility": "AI 系统研发与维护",
+      "current_level": "L1",
+      "evidence": "技术中心仅有技术方案角色；代码库/测试平台存在，但技术中心无研发执行角色、无 LLM 工具编排，未以技术中心为主体完成真实研发任务。",
+      "gap": "无软件工程执行角色、代码评审/变更控制、生产维护。",
+      "target": "T1 服务/权限架构；T2 tech-software-engineer；T3/T4 运维与生产就绪。"
+    },
+    {
+      "responsibility": "自动化工作流建设",
+      "current_level": "L1",
+      "evidence": "自动化设计角色；S3 WF10 V2.2/WF01-04 已本地/隔离验收但非技术中心运行；无 n8n 配置/执行工具。",
+      "gap": "无真实自动化实施角色/工具权限、运行监控/回滚。",
+      "target": "T2 设计复用；T3 受控 n8n 工具与执行角色（需批准）；T4 八部门服务。"
+    },
+    {
+      "responsibility": "智能体技术管理",
+      "current_level": "L2",
+      "evidence": "AI GM 经理、专业角色目录、模型预算/用量、Task/TaskLog、AgentTool/工具网关、质量审核等基础代码/测试存在；主管无管理执行 API，无集中运行治理。",
+      "gap": "无技术中心独立管理/编排、工具循环、监控与健康治理。",
+      "target": "T1 主管+RACI/服务编排；T2 受控工具编排；T3 运行监控/运维。"
+    },
+    {
+      "responsibility": "基础设施与部署运维",
+      "current_level": "L0-L1",
+      "evidence": "A1 本地最小运行（条件验收）、compose/Dockerfile、健康接口历史测试；API 未容器化，无生产/云/监控/备份/Worker/心跳/日志轮转。",
+      "gap": "无部署/回滚/监控/日志/备份恢复/性能/容量/成本运维和平台角色。",
+      "target": "T3 tech-platform-operations（如需）、所有生产操作另批；T4 独立运行。"
+    },
+    {
+      "responsibility": "技术集成与工具管理",
+      "current_level": "L2",
+      "evidence": "9 个安全工具、AgentTool 授权/审计、路径/分支/密钥拦截已实现并有历史测试；当前默认禁用、无 workspace/授权；无外部平台工具、LLM 编排或 OS 隔离。",
+      "gap": "缺外部 API/平台集成、受控工具编排/沙箱、秘密管理、生产工具授权。",
+      "target": "T1 权限/审计/接口设计；T2 工具编排+最小工具集；T3 工具/运维集成逐项批准。"
+    },
+    {
+      "responsibility": "技术安全与质量保障",
+      "current_level": "L2",
+      "evidence": "JWT/RBAC、任务权限守卫、工具网关拒绝规则、历史 265/0 回归、审计表/日志、通用质量审核存在；DB 最小权限未实施，无秘密管理、无技术 QA/安全角色、无生产安全监控/备份。",
+      "gap": "DB 最小权限/秘密与凭证安全、独立技术 QA、安全审计与生产连续性。",
+      "target": "T1/T2 tech-qa-engineer 与权限/审计验证；T2/T3 最小权限/秘密管理另批；T4 独立安全验证。"
+    }
+  ],
+  "status_matrix": [
+    {
+      "asset": "技术中心组织种子（主管+2专业角色）",
+      "implemented": true,
+      "tested": true,
+      "deployed_running": "local/test only; no production",
+      "formally_accepted": false,
+      "remaining": "independent service, execution roles, tool use, responsibility expansion"
+    },
+    {
+      "asset": "V3 Step1 工具库/安全命令/Git/真实 pytest",
+      "implemented": true,
+      "tested": true,
+      "deployed_running": "code present; workspace not configured",
+      "formally_accepted": "historical user acceptance; not current technology-center acceptance",
+      "remaining": "OS/network isolation, long-running governance"
+    },
+    {
+      "asset": "V3 Step2 18 表/迁移 0002",
+      "implemented": true,
+      "tested": true,
+      "deployed_running": "historical local/test DB; current head 0003",
+      "formally_accepted": "historical user acceptance",
+      "remaining": "not reopened; production/backup not verified"
+    },
+    {
+      "asset": "V3 Step3 媒体/工作流 API",
+      "implemented": true,
+      "tested": "historical tests; supplementary review pending",
+      "deployed_running": "local/test only, not production",
+      "formally_accepted": "original step accepted; supplementary review incomplete",
+      "remaining": "V3 Step5 approval backend; production operations"
+    },
+    {
+      "asset": "V3 Step4 工具权限网关（9 工具）",
+      "implemented": true,
+      "tested": true,
+      "deployed_running": "not enabled (no workspace/default grants)",
+      "formally_accepted": "pending",
+      "remaining": "tool orchestration/LLM loop, sandbox, external tools, production grants"
+    },
+    {
+      "asset": "技术方案/自动化工程设计角色",
+      "implemented": true,
+      "tested": true,
+      "deployed_running": "local seed only; no independent tech-center runtime",
+      "formally_accepted": false,
+      "remaining": "code execution/tool use/QA by new roles (T2)"
+    },
+    {
+      "asset": "V3 提案的 5 名技术角色",
+      "implemented": false,
+      "tested": false,
+      "deployed_running": false,
+      "formally_accepted": false,
+      "remaining": "T1/T2 assess; T0 reuses existing roles; only 2 T2 execution roles requested"
+    },
+    {
+      "asset": "n8n 已验收工作流 WF10/WF01-04",
+      "implemented": true,
+      "tested": true,
+      "deployed_running": "S3 local/isolated acceptance; n8n not listening now",
+      "formally_accepted": "yes (S3 local/isolated)",
+      "remaining": "technology-center operation/new workflow capability; S3-W2 unimplemented"
+    },
+    {
+      "asset": "A1 本地最小运行（DB+API）",
+      "implemented": true,
+      "tested": "A1 8/8 historical",
+      "deployed_running": "8000/55433 listeners; API host .venv, not containerized",
+      "formally_accepted": "conditionally accepted (not final deployment)",
+      "remaining": "API containerization deviation; Worker/n8n/Redis/production/cloud/monitoring/backup"
+    },
+    {
+      "asset": "监控/心跳/日志轮转/备份恢复",
+      "implemented": "partial health endpoints only",
+      "tested": "historical health tests",
+      "deployed_running": "no production monitor/alert/backup/restore",
+      "formally_accepted": false,
+      "remaining": "D5-2/3/4/6 not authorized/implemented; backup restoration no evidence; T3"
+    },
+    {
+      "asset": "数据库最小权限/秘密管理",
+      "implemented": "plan/local .env only",
+      "tested": "RBAC/JWT/permission tests; P2-A plan only",
+      "deployed_running": "runtime superuser/owner historical; no secret manager",
+      "formally_accepted": false,
+      "remaining": "restricted roles/ACL/HBA/secret management need special approval; T2/T3"
+    },
+    {
+      "asset": "通用人工审批后台/审批 API",
+      "implemented": "partial: awaiting_approval boundary/Approval model",
+      "tested": "quality pass→awaiting_approval and related tests",
+      "deployed_running": "no approval UI/generic approval API; no production",
+      "formally_accepted": false,
+      "remaining": "V3 Step5 not started; S6 not started; T1/T2 define narrow approval gates"
+    },
+    {
+      "asset": "八业务部门技术服务",
+      "implemented": false,
+      "tested": "not tested (S5 paused)",
+      "deployed_running": false,
+      "formally_accepted": false,
+      "remaining": "T4; depends on S5 resume/organization; currently manager can plan to 2 business departments + technology center"
+    }
+  ],
+  "gaps": [
+    "No independent technology-demand intake and closed-loop service management",
+    "Technology center head has no independent analysis/planning/assignment/summary API or system prompt",
+    "No code/test execution roles within technology center",
+    "No LLM tool-call orchestration loop",
+    "Tool workspace and AgentTool grants not enabled; runtime rows unverified",
+    "No OS/container network isolation for executing code tools",
+    "No independent technology QA/verification role or evidence",
+    "No operations/deployment/monitoring/log rotation/backup-recovery capability",
+    "No least-privilege database role implementation or secret manager",
+    "No external API/platform/n8n/Docker/cloud integration tools",
+    "No mechanism to serve eight business departments as technology center; T4 depends on S5 resume",
+    "No generic human approval backend/API/UI in the current scope (V3 Step5 not started)"
+  ],
+  "risks": [
+    {
+      "risk": "架构耦合/未提交工作树与远程基线漂移",
+      "mitigation": "记录源码快照与原始/快照 SHA256；T1 前经批准建立不可变源码基线；不将未提交树当作发布包。"
+    },
+    {
+      "risk": "权限边界扩大或误用 AI 总经理/主管身份等同于执行能力",
+      "mitigation": "复用现有角色但职责分离；权限变更走专项；默认拒绝与负向测试；主管/总经理不宣称研发执行能力。"
+    },
+    {
+      "risk": "工具执行与 tests.run 的代码/网络风险",
+      "mitigation": "当前默认禁用；T2 前取得工具授权、专用工作区、OS/容器隔离与出网限制批准；tests.run 仅在受控沙箱。"
+    },
+    {
+      "risk": "凭证/密钥/数据库安全",
+      "mitigation": "不在公开仓库或文档存密钥；T0 不读取/轮换；T1/T2 最小权限、秘密管理、HBA/认证变更逐项批准。"
+    },
+    {
+      "risk": "数据完整性/任务结果不可信",
+      "mitigation": "真实任务必须持久化 Task/Output/TaskLog、测试与失败证据；不得模拟成功；失败如实记录；隔离环境执行。"
+    },
+    {
+      "risk": "服务稳定性与运维缺失",
+      "mitigation": "A1 仅条件验收；T3 建设部署/监控/日志/备份恢复并演练；生产前逐项批准；不以健康检查代替真实运行验收。"
+    },
+    {
+      "risk": "角色/成本膨胀与预算超限",
+      "mitigation": "T0/T1 不新增角色；T2 仅申请 2 个执行角色；T3 条件角色另批；使用现有 DeepSeek；设单任务/每日上限，无新增付费服务。"
+    },
+    {
+      "risk": "公开仓库暴露技术细节/敏感配置",
+      "mitigation": "证据脱敏、密钥扫描；不存 .env/密钥；公开仓库只保存可公开材料；私有化/访问变更由创始人决定。"
+    },
+    {
+      "risk": "与 S5 互相阻塞/误用 S5 角色映射",
+      "mitigation": "T0–T2 不依赖 S5 新角色/映射；T2 验收后才可申请恢复 S5；T3/T4 不阻塞 S5；技术中心角色不等于 S5 新增专业角色。"
+    },
+    {
+      "risk": "测试基线/影响评估",
+      "mitigation": "T0 不重跑测试；后续仅在共享代码/角色/路由/工具/环境变化后按影响定向回归；不重开 S3/S4；T1/T2 重跑相关受影响测试并保存原始日志。"
+    }
+  ],
+  "proposed_organization": {
+    "recommendation": "优先复用现有主管和两名专业角色；不新增技术总监或部门主管。",
+    "reuse_existing": [
+      {
+        "role": "head-technology-automation",
+        "T0_T1_use": "技术中心责任主体；服务目录/RACI/需求受理/分析/分配/反馈；不新增技术总监。"
+      },
+      {
+        "role": "specialist-technology-planning",
+        "T0_T1_use": "技术方案/架构分析与验证准备；不直接执行工具。"
+      },
+      {
+        "role": "specialist-automation-engineering",
+        "T0_T2_use": "自动化/工作流设计；执行能力与工具授权另行 T3 评估/批准。"
+      }
+    ],
+    "new_roles_requested_for_T2": [
+      {
+        "slug": "tech-software-engineer",
+        "agent_type": "specialist",
+        "department_code": "technology_automation",
+        "scope": "under controlled workspace, implement approved code/tests and report actual results; no merge/push/prod deploy."
+      },
+      {
+        "slug": "tech-qa-engineer",
+        "agent_type": "specialist",
+        "department_code": "technology_automation",
+        "scope": "independent read/test/verify; no product-code edits; no self-approval."
+      }
+    ],
+    "conditional_later_roles": [
+      {
+        "stage": "T3",
+        "slug": "tech-platform-operations",
+        "status": "TO_BE_JUSTIFIED_AND_APPROVED_SEPARATELY"
+      }
+    ],
+    "not_adopted": "V3 proposal's five technical execution roles (tech-director, tech-developer, tech-automation-engineer, tech-qa-engineer, tech-sre-engineer) were not implemented or approved as a whole; T0 does not adopt them wholesale.",
+    "T2_target_runtime": "At least 2 real technology tasks (one actual code/test/QA success path and one genuine failure/denial path); full chain task intake → AI GM plan → tech center responsibility → professional execution → persistence → TaskLog → summary/quality → awaiting human approval → feedback; T2-1..T2-9 acceptance."
+  },
+  "roadmap": {
+    "T0": {
+      "status": "SUBMITTED_PENDING_FOUNDER_REVIEW",
+      "deliverable": "this assessment/plan package"
+    },
+    "T1": {
+      "status": "NOT_STARTED",
+      "goal": "core architecture and organizational capability; roles/responsibilities, technology service intake, analysis/planning/assignment/execution mechanism, cross-department collaboration, tool/API/isolation/audit requirements; tests/evidence",
+      "depends_on": "T0 approval"
+    },
+    "T2": {
+      "status": "NOT_STARTED",
+      "goal": "core runtime capability; 2 execution roles, controlled LLM tool orchestration, real end-to-end success/failure/permission/approval/feedback; true repeatable test and evidence; S5 resume gate only after founder formal acceptance",
+      "depends_on": "T1 completion"
+    },
+    "T3": {
+      "status": "NOT_STARTED",
+      "goal": "infrastructure and operations: local/cloud environments, deployment/status monitoring, logs/audit/exception handling, backup recovery, resource/cost control, stability/performance",
+      "depends_on": "T2 and separate approvals for production/DB/keys/paid services; does not block S5 resume"
+    },
+    "T4": {
+      "status": "NOT_STARTED",
+      "goal": "services to all eight business departments, cross-department technology collaboration, R&D/integration/automation/operations/security capabilities, independent operation acceptance",
+      "depends_on": "T2/T3 and S5 resumed/organizational capability; does not block S5 resume"
+    },
+    "acceptance_principle": "No simulated success/fixed text/static configuration/organization-seed test may substitute for real execution. Test pass/internal review is not founder formal acceptance.",
+    "detailed_criteria": "See T0–T4 roadmap document."
+  },
+  "test_plan": {
+    "t0_tests_rerun": [],
+    "historical_full_backend_regression": {
+      "tests": 265,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "date": "2027-01-02",
+      "status": "HISTORICAL_NOT_RERUN_IN_T0",
+      "included_tooling_and_gateway_tests": true,
+      "reference": "docs/review/AIC001_A5_HEALTH_READY_ASYNC_MOCK_FIX_01_20270102/AIC001_A5_HEALTH_FIX_FULL_SUITE_JUNIT_20270102.xml"
+    },
+    "T2_required_verification": [
+      "T2-1 internal technology task intake",
+      "T2-2 task understanding and executable plan",
+      "T2-3 assignment to a technology professional role or execution component",
+      "T2-4 actual tool/API/code execution",
+      "T2-5 task state, execution result and complete TaskLog persistence",
+      "T2-6 tests and quality verification",
+      "T2-7 genuine failure record and handling result",
+      "T2-8 strict permission isolation and required human approval",
+      "T2-9 result feedback to the requesting department",
+      "At least 2 real, repeatable end-to-end tasks (success and genuine failure/denial paths)"
+    ],
+    "independent_acceptance": "T2/T4 critical gates require independent review (e.g. ChatGPT) and founder formal acceptance; internal self-check/test pass is not formal acceptance. T3/T4 do not block S5 resume.",
+    "regression_policy": "Do not repeat effective existing tests without relevant changes; after T1/T2 code/role/routing/tool/environment changes, update and rerun affected tests; do not reopen S3/S4/WF10."
+  },
+  "budget_and_resources": {
+    "current": {
+      "model_live_calls_enabled": false,
+      "task_budget_usd": "0.00",
+      "daily_budget_default_cny": 100,
+      "paid_services": "none new"
+    },
+    "S3_historical_reference": {
+      "tokens": 1763,
+      "cost_usd": "0.001199"
+    },
+    "T2_proposed_limits": {
+      "per_task_usd": "0.50",
+      "controlled_test_day_cny": "20",
+      "normal_daily_cny": "100",
+      "note": "Proposal only; requires founder approval before enabling live calls; actual ledger and stop-on-overrun required."
+    },
+    "estimated_T2_per_task_range_usd": "0.03-0.17 (before retries; rough estimate, not a quote)",
+    "new_roles_fixed_cost": "None; only token costs when actually invoked. No new departments or paid subscriptions.",
+    "human_headcount": "Not assessed; any human operations/procurement needs separate report.",
+    "future_costs": "T3/T4 cloud, monitoring/storage, external APIs, paid infrastructure require separate approval."
+  },
+  "security_controls": [
+    "Default deny: tool gateway disabled/unconfigured; explicit AgentTool grant, active agent, task binding, owner/privileged user checks.",
+    "Least privilege: use only the nine safe tools unless separately approved; path/branch/call limits; deny secrets/.env/.git; dedicated workspace outside source root; clean child-process environment.",
+    "Execution isolation: current code has no OS-level network/container sandbox; T2 must obtain approved isolation before running real code tools; no arbitrary model tool execution before approval.",
+    "Credential boundary: T0 does not read/output/delete/rotate keys; public repo contains no secrets; DB least privilege/HBA/auth/secret management needs separate specific approval.",
+    "Human approval: high-risk tools/production/DB/migrations/keys/paid services/external publication/merges are human-approved; quality pass only reaches awaiting_approval, never automatic publish.",
+    "Data integrity: isolated/approved environments only; no automatic production writes; task/tool/model evidence and failure records; no fabricated success.",
+    "Change/regression: establish an immutable source baseline in T1; do not reopen accepted S3/S4/WF10; stop and report if accepted outcomes are affected.",
+    "Stop conditions: any privilege breach, secret exposure, data-integrity issue, budget overrun, instability, out-of-scope production action or S1/S2 gate issue stops the related work and is reported."
+  ],
+  "special_approval_register": [
+    {
+      "id": "TC-APR-01",
+      "stage": "T2",
+      "title": "新增 2 名技术执行智能体（tech-software-engineer、tech-qa-engineer）",
+      "status": "PENDING_FOUNDER_APPROVAL — NOT_APPROVED — NOT_IMPLEMENTED"
+    },
+    {
+      "id": "TC-APR-02",
+      "stage": "T1/T2",
+      "title": "启用工具工作区与显式 AgentTool 授权（仅 9 个安全工具，路径/分支/调用上限）",
+      "status": "PENDING_FOUNDER_APPROVAL — NOT_APPROVED — NOT_IMPLEMENTED"
+    },
+    {
+      "id": "TC-APR-03",
+      "stage": "T2",
+      "title": "受控 LLM 工具调用与执行编排",
+      "status": "PENDING_FOUNDER_APPROVAL — NOT_APPROVED — NOT_IMPLEMENTED"
+    },
+    {
+      "id": "TC-APR-04",
+      "stage": "T2/T3",
+      "title": "OS/容器网络与进程隔离、出网限制/沙箱",
+      "status": "PENDING_FOUNDER_APPROVAL — NOT_APPROVED — NOT_IMPLEMENTED"
+    },
+    {
+      "id": "TC-APR-05",
+      "stage": "T2",
+      "title": "使用现有 DeepSeek 的受控真实模型调用与预算上限（单任务/日上限）",
+      "status": "PENDING_FOUNDER_APPROVAL — NOT_APPROVED — NOT_IMPLEMENTED"
+    },
+    {
+      "id": "TC-APR-06",
+      "stage": "T3/T4",
+      "title": "条件性新增 tech-platform-operations、自动化执行/技术安全角色",
+      "status": "FUTURE_T3_T4_SEPARATE_APPROVAL — NOT_APPROVED — NOT_IMPLEMENTED"
+    },
+    {
+      "id": "TC-APR-07",
+      "stage": "T3/T4",
+      "title": "生产/云部署、服务启停、数据库权限/迁移/HBA、秘密/密钥操作、备份存储与付费基础设施",
+      "status": "EACH_ITEM_REQUIRES_SPECIFIC_APPROVAL — NOT_APPROVED — NOT_IMPLEMENTED"
+    },
+    {
+      "id": "TC-APR-08",
+      "stage": "T1/T3",
+      "title": "如需新增数据库表/审批记录/服务 API 的数据模型",
+      "status": "REQUIRES_SPECIFIC_APPROVAL_IF_NEEDED — NOT_APPROVED — NOT_IMPLEMENTED"
+    },
+    {
+      "id": "TC-APR-09",
+      "stage": "T2/T3",
+      "title": "V3 第 5 步通用人工审批后台/接口（与 S6 边界，窄化审批关口）",
+      "status": "PENDING_FOUNDER_APPROVAL — NOT_APPROVED — NOT_IMPLEMENTED"
+    },
+    {
+      "id": "TC-APR-10",
+      "stage": "T1/T2",
+      "title": "建立不可变代码基线/提交、分支保护/公开仓库访问策略变更",
+      "status": "PENDING_FOUNDER_DECISION_OR_APPROVAL — NOT_APPROVED — NOT_IMPLEMENTED"
+    }
+  ],
+  "s5_resume_conditions": [
+    {
+      "id": 1,
+      "condition": "T0 overall assessment and implementation plan reviewed and approved by founder",
+      "status": "PENDING_FOUNDER_REVIEW"
+    },
+    {
+      "id": 2,
+      "condition": "T1 core architecture/organization capability and required tests completed",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": 3,
+      "condition": "T2 core runtime capability verified by real end-to-end tests",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": 4,
+      "condition": "key security, permission, data integrity and budget controls checked",
+      "status": "PENDING_IMPLEMENTATION_AND_CHECK"
+    },
+    {
+      "id": 5,
+      "condition": "T2 formally accepted by founder",
+      "status": "PENDING"
+    },
+    {
+      "id": 6,
+      "condition": "S5 pause snapshot and resume baseline complete and verifiable",
+      "status": "SATISFIED_IN_S5_PAUSE_SNAPSHOT"
+    }
+  ],
+  "s5_resume_overall": "CONDITIONS_NOT_MET — S5 remains paused. T2 is the key capability gate; T3/T4 do not block S5 resume. Resume requires separate application, baseline commit/current diff/environment review, reuse of rounds 19/21/22, pre-resume checks and founder confirmation; no automatic resume.",
+  "not_executed_or_unverified": [
+    "No A5/V3/S2/S3/S4/S5 test rerun in T0; historical results referenced only.",
+    "No real model call, tool execution, API call (other than this package's GitHub publication checks), database query, migration, service operation, deployment or key operation in T0.",
+    "Current runtime DB roles/permissions/tables/schema not re-queried; P2-A runtime superuser/owner is historical.",
+    "Actual AgentTool grant rows, tool_executions and model usage DB tables not queried; runtime default-disable is inferred from env unset and source.",
+    "Current API process PID/container identity not verified; only port listening observed.",
+    "Production/cloud deployment not verified; no evidence found; A1 local minimal runtime is not production.",
+    "Backup/restore not implemented or evidenced; A1 restart persistence is not backup/restore.",
+    "V3 Step3 supplementary review and Step4 acceptance status from reports; no current closure record found.",
+    "Current worktree uncommitted; no immutable commit-level source baseline established by T0.",
+    "T0 approval register items are proposals only; none approved or implemented.",
+    "No T1/T2/T3/T4 implementation, new roles, tool grants, database/migration, auth/HBA, production/service, key or paid-service action.",
+    "No T0 test run; no simulated success counted as execution capability.",
+    "No independent ChatGPT review of this T0 package yet; founder review and independent review not recorded."
+  ],
+  "non_actions_and_preservation": {
+    "s5_status_changed": false,
+    "s5_product_code_changed": false,
+    "s5_roles_routing_permissions_changed": false,
+    "automatic_task_closed_deleted_resumed": false,
+    "scheduled_task_created": false,
+    "goal_resumed_or_edited": false,
+    "existing_branch_heads_changed_before_t0_publication": false,
+    "accepted_s3_s4_wbs_or_prior_acceptance_modified": false,
+    "database_schema_or_permissions_changed": false,
+    "services_started_stopped_or_deployed": false,
+    "keys_read_rotated_deleted_or_transferred": false,
+    "paid_service_added_or_budget_exceeded": false,
+    "new_implementation_started": false,
+    "only_new_untracked_docs_and_snapshots_added_in_t0": true,
+    "preserved_s5_pause_snapshot": true,
+    "preserved_automatic_task_history_and_dependencies": true,
+    "preserved_existing_worktree": true,
+    "rollback_performed": false
+  },
+  "source_snapshot": {
+    "method": "Read current local uncommitted worktree, copy 20 key source/test/deployment files into source_snapshot preserving project-relative paths; record original and snapshot SHA256. This is a review snapshot, not a committed source baseline.",
+    "file_count": 20,
+    "files": [
+      {
+        "source_path": "backend/src/ai_company/services/organization.py",
+        "snapshot_path": "docs/review/AIC001_TECH_CENTER_T0_ASSESSMENT_AND_PLAN_01_20270102/source_snapshot/backend/src/ai_company/services/organization.py",
+        "role": "组织种子（部门、主管、成员）",
+        "source_sha256": "9e6ecd02be3f48d6ab36ca0d6b313f6bf210103e4c0355f5e27c195b88178249",
+        "snapshot_sha256": "9e6ecd02be3f48d6ab36ca0d6b313f6bf210103e4c0355f5e27c195b88178249",
+        "bytes": 5168,
+        "copied_verbatim": true,
+        "transformation": "none"
+      },
+      {
+        "source_path": "backend/src/ai_company/services/specialist_catalog.py",
+        "snapshot_path": "docs/review/AIC001_TECH_CENTER_T0_ASSESSMENT_AND_PLAN_01_20270102/source_snapshot/backend/src/ai_company/services/specialist_catalog.py",
+        "role": "专业角色目录与技术中心专业定义",
+        "source_sha256": "dc82e787aa45c71b0d0fdc8f1ae8e2d0a110d174788bea2ec7da08f9606605a9",
+        "snapshot_sha256": "dc82e787aa45c71b0d0fdc8f1ae8e2d0a110d174788bea2ec7da08f9606605a9",
+        "bytes": 7134,
+        "copied_verbatim": true,
+        "transformation": "none"
+      },
+      {
+        "source_path": "backend/src/ai_company/services/manager.py",
+        "snapshot_path": "docs/review/AIC001_TECH_CENTER_T0_ASSESSMENT_AND_PLAN_01_20270102/source_snapshot/backend/src/ai_company/services/manager.py",
+        "role": "经理规划/汇总与技术中心路由守卫",
+        "source_sha256": "d4aa9dd916f2ef0e43bf7e8623cc22a47c175d818232d6d871d9d423c7bcedc1",
+        "snapshot_sha256": "d4aa9dd916f2ef0e43bf7e8623cc22a47c175d818232d6d871d9d423c7bcedc1",
+        "bytes": 37841,
+        "copied_verbatim": true,
+        "transformation": "none"
+      },
+      {
+        "source_path": "backend/src/ai_company/services/professional.py",
+        "snapshot_path": "docs/review/AIC001_TECH_CENTER_T0_ASSESSMENT_AND_PLAN_01_20270102/source_snapshot/backend/src/ai_company/services/professional.py",
+        "role": "专业任务执行守卫与输出持久化",
+        "source_sha256": "b7d1d92471dfb8be6d3d25b0838c83c3d971c678b6b55dfb593725c0d0118459",
+        "snapshot_sha256": "b7d1d92471dfb8be6d3d25b0838c83c3d971c678b6b55dfb593725c0d0118459",
+        "bytes": 43914,
+        "copied_verbatim": true,
+        "transformation": "none"
+      },
+      {
+        "source_path": "backend/src/ai_company/services/tool_gateway.py",
+        "snapshot_path": "docs/review/AIC001_TECH_CENTER_T0_ASSESSMENT_AND_PLAN_01_20270102/source_snapshot/backend/src/ai_company/services/tool_gateway.py",
+        "role": "工具网关、AgentTool 授权与工具执行审计",
+        "source_sha256": "879316fe543b136a09cb270f5a354a4df93ef8414e3a0f19034c4d1e1c362ee5",
+        "snapshot_sha256": "879316fe543b136a09cb270f5a354a4df93ef8414e3a0f19034c4d1e1c362ee5",
+        "bytes": 21477,
+        "copied_verbatim": true,
+        "transformation": "none"
+      },
+      {
+        "source_path": "backend/src/ai_company/api/routes/tools.py",
+        "snapshot_path": "docs/review/AIC001_TECH_CENTER_T0_ASSESSMENT_AND_PLAN_01_20270102/source_snapshot/backend/src/ai_company/api/routes/tools.py",
+        "role": "工具网关 API 路由",
+        "source_sha256": "6bae7469344fd09fa8c116cf65880c178a0c16f70c644ce99dc3fc15fc0d0136",
+        "snapshot_sha256": "6bae7469344fd09fa8c116cf65880c178a0c16f70c644ce99dc3fc15fc0d0136",
+        "bytes": 7152,
+        "copied_verbatim": true,
+        "transformation": "none"
+      },
+      {
+        "source_path": "backend/src/ai_company/tooling/toolkit.py",
+        "snapshot_path": "docs/review/AIC001_TECH_CENTER_T0_ASSESSMENT_AND_PLAN_01_20270102/source_snapshot/backend/src/ai_company/tooling/toolkit.py",
+        "role": "技术中心工具入口",
+        "source_sha256": "ccd0c79df0f02f573064d03144b88a4cf7672c89ca2b81baa04b35fe4a130eaa",
+        "snapshot_sha256": "ccd0c79df0f02f573064d03144b88a4cf7672c89ca2b81baa04b35fe4a130eaa",
+        "bytes": 3112,
+        "copied_verbatim": true,
+        "transformation": "none"
+      },
+      {
+        "source_path": "backend/src/ai_company/tooling/commands.py",
+        "snapshot_path": "docs/review/AIC001_TECH_CENTER_T0_ASSESSMENT_AND_PLAN_01_20270102/source_snapshot/backend/src/ai_company/tooling/commands.py",
+        "role": "安全命令白名单与子进程执行",
+        "source_sha256": "a1941d394515c33f4466a469eb7e5d541038fa254dbb12d74e7e91f8f48da866",
+        "snapshot_sha256": "a1941d394515c33f4466a469eb7e5d541038fa254dbb12d74e7e91f8f48da866",
+        "bytes": 9072,
+        "copied_verbatim": true,
+        "transformation": "none"
+      },
+      {
+        "source_path": "backend/src/ai_company/tooling/gitops.py",
+        "snapshot_path": "docs/review/AIC001_TECH_CENTER_T0_ASSESSMENT_AND_PLAN_01_20270102/source_snapshot/backend/src/ai_company/tooling/gitops.py",
+        "role": "受控 Git 操作",
+        "source_sha256": "247c6d5c79047047350378bc880ed48e82025d14fb35b0d6bcc707c74130cdee",
+        "snapshot_sha256": "247c6d5c79047047350378bc880ed48e82025d14fb35b0d6bcc707c74130cdee",
+        "bytes": 1592,
+        "copied_verbatim": true,
+        "transformation": "none"
+      },
+      {
+        "source_path": "backend/src/ai_company/tooling/workspace.py",
+        "snapshot_path": "docs/review/AIC001_TECH_CENTER_T0_ASSESSMENT_AND_PLAN_01_20270102/source_snapshot/backend/src/ai_company/tooling/workspace.py",
+        "role": "受控工作区读写",
+        "source_sha256": "88bd2a276479bf121364ff72613029b35d27c8bc03e4f67454fc4cb645d843fb",
+        "snapshot_sha256": "88bd2a276479bf121364ff72613029b35d27c8bc03e4f67454fc4cb645d843fb",
+        "bytes": 2279,
+        "copied_verbatim": true,
+        "transformation": "none"
+      },
+      {
+        "source_path": "backend/src/ai_company/schemas/tools.py",
+        "snapshot_path": "docs/review/AIC001_TECH_CENTER_T0_ASSESSMENT_AND_PLAN_01_20270102/source_snapshot/backend/src/ai_company/schemas/tools.py",
+        "role": "工具/授权/执行 schema",
+        "source_sha256": "41dacb7e6ab4b50f3c123e12c2f98ba51e065553ed2ad2ff30ff6b91de5287e4",
+        "snapshot_sha256": "41dacb7e6ab4b50f3c123e12c2f98ba51e065553ed2ad2ff30ff6b91de5287e4",
+        "bytes": 4585,
+        "copied_verbatim": true,
+        "transformation": "none"
+      },
+      {
+        "source_path": "backend/src/ai_company/config.py",
+        "snapshot_path": "docs/review/AIC001_TECH_CENTER_T0_ASSESSMENT_AND_PLAN_01_20270102/source_snapshot/backend/src/ai_company/config.py",
+        "role": "模型/工具运行配置",
+        "source_sha256": "db122247892cac699cb947ac500d3b058440e386f2ada5f372a5473fbef7c95a",
+        "snapshot_sha256": "db122247892cac699cb947ac500d3b058440e386f2ada5f372a5473fbef7c95a",
+        "bytes": 5984,
+        "copied_verbatim": true,
+        "transformation": "none"
+      },
+      {
+        "source_path": "backend/src/ai_company/db/models.py",
+        "snapshot_path": "docs/review/AIC001_TECH_CENTER_T0_ASSESSMENT_AND_PLAN_01_20270102/source_snapshot/backend/src/ai_company/db/models.py",
+        "role": "数据库模型、AgentTool/ToolExecution 等",
+        "source_sha256": "bbb43c94ee18c293ef0d690d370cdb31c6560acbc005da0314980ecbeb4986e5",
+        "snapshot_sha256": "bbb43c94ee18c293ef0d690d370cdb31c6560acbc005da0314980ecbeb4986e5",
+        "bytes": 73641,
+        "copied_verbatim": true,
+        "transformation": "none"
+      },
+      {
+        "source_path": "backend/tests/test_tool_gateway_api.py",
+        "snapshot_path": "docs/review/AIC001_TECH_CENTER_T0_ASSESSMENT_AND_PLAN_01_20270102/source_snapshot/backend/tests/test_tool_gateway_api.py",
+        "role": "工具网关 API 测试",
+        "source_sha256": "99c09d3d93a21520007ecb8f260b60006b34f037223af4a94d06f97e27b98c76",
+        "snapshot_sha256": "99c09d3d93a21520007ecb8f260b60006b34f037223af4a94d06f97e27b98c76",
+        "bytes": 26039,
+        "copied_verbatim": true,
+        "transformation": "none"
+      },
+      {
+        "source_path": "backend/tests/test_tooling.py",
+        "snapshot_path": "docs/review/AIC001_TECH_CENTER_T0_ASSESSMENT_AND_PLAN_01_20270102/source_snapshot/backend/tests/test_tooling.py",
+        "role": "工具库与安全命令测试",
+        "source_sha256": "d55a4624baf05f963ef3c252997a8af77d9bb1ce4a782888e565a9d68d3e06c3",
+        "snapshot_sha256": "d55a4624baf05f963ef3c252997a8af77d9bb1ce4a782888e565a9d68d3e06c3",
+        "bytes": 5682,
+        "copied_verbatim": true,
+        "transformation": "none"
+      },
+      {
+        "source_path": "backend/tests/test_specialists_api.py",
+        "snapshot_path": "docs/review/AIC001_TECH_CENTER_T0_ASSESSMENT_AND_PLAN_01_20270102/source_snapshot/backend/tests/test_specialists_api.py",
+        "role": "专业角色与结构化输出测试",
+        "source_sha256": "2bdf6d82ff38df89d970eeb32342d1dc909f8d614cc92ef5f3eeaac02746eb7c",
+        "snapshot_sha256": "2bdf6d82ff38df89d970eeb32342d1dc909f8d614cc92ef5f3eeaac02746eb7c",
+        "bytes": 39131,
+        "copied_verbatim": true,
+        "transformation": "none"
+      },
+      {
+        "source_path": "backend/tests/test_manager_api.py",
+        "snapshot_path": "docs/review/AIC001_TECH_CENTER_T0_ASSESSMENT_AND_PLAN_01_20270102/source_snapshot/backend/tests/test_manager_api.py",
+        "role": "经理规划/路由与权限测试",
+        "source_sha256": "e54dd2b806d7fb647c8390a337d57f3cfb6addd29aee2deb699d3940c6475aea",
+        "snapshot_sha256": "e54dd2b806d7fb647c8390a337d57f3cfb6addd29aee2deb699d3940c6475aea",
+        "bytes": 23037,
+        "copied_verbatim": true,
+        "transformation": "none"
+      },
+      {
+        "source_path": "frontend/package.json",
+        "snapshot_path": "docs/review/AIC001_TECH_CENTER_T0_ASSESSMENT_AND_PLAN_01_20270102/source_snapshot/frontend/package.json",
+        "role": "前端依赖与脚本清单",
+        "source_sha256": "f53128be110a8c3b398976bac1ce1a9ac7bfc1b1f21b8baa13f9c621f5392e6b",
+        "snapshot_sha256": "f53128be110a8c3b398976bac1ce1a9ac7bfc1b1f21b8baa13f9c621f5392e6b",
+        "bytes": 700,
+        "copied_verbatim": true,
+        "transformation": "none"
+      },
+      {
+        "source_path": "deploy/minimal/README.md",
+        "snapshot_path": "docs/review/AIC001_TECH_CENTER_T0_ASSESSMENT_AND_PLAN_01_20270102/source_snapshot/deploy/minimal/README.md",
+        "role": "A1 本地最小运行说明（已脱敏本机项目路径一行）",
+        "source_sha256": "b319e34826ecdd53fd82cd7653cda61a3bb3e6d98deeb1259bc2434cf830946d",
+        "snapshot_sha256": "362c7043f26c60014775b11fe6ac01c6f8d933f3d47be7a3548abd7ab7f32618",
+        "bytes": 2106,
+        "copied_verbatim": false,
+        "transformation": "One line replaced: cd <local project absolute path> -> cd <PROJECT_ROOT>; no other change."
+      },
+      {
+        "source_path": "deploy/minimal/compose.yaml",
+        "snapshot_path": "docs/review/AIC001_TECH_CENTER_T0_ASSESSMENT_AND_PLAN_01_20270102/source_snapshot/deploy/minimal/compose.yaml",
+        "role": "A1 本地最小运行 compose 定义",
+        "source_sha256": "b51d0c3e3517bd0358d309389467737f763eb82d8bffacf7241f393b73696277",
+        "snapshot_sha256": "b51d0c3e3517bd0358d309389467737f763eb82d8bffacf7241f393b73696277",
+        "bytes": 1681,
+        "copied_verbatim": true,
+        "transformation": "none"
+      }
+    ],
+    "sensitive_content_check": "No secret values, real personal email, token-like values or local absolute paths in snapshot copies; deploy README one local path redacted; test email is synthetic test@example.invalid."
+  },
+  "supporting_docs": {
+    "method": "Verbatim copies of historical documents from local worktree; original/source and copy SHA256 recorded; internal links may refer to original locations.",
+    "file_count": 9,
+    "files": [
+      {
+        "source_path": "docs/V3_TECH_CENTER_STEP1_REPORT.md",
+        "path": "docs/review/AIC001_TECH_CENTER_T0_ASSESSMENT_AND_PLAN_01_20270102/supporting_docs/V3_TECH_CENTER_STEP1_REPORT.md",
+        "role": "V3 技术中心第 1 步历史报告（工具基础）",
+        "copied_verbatim": true,
+        "source_sha256": "0e20b034825313f5abaabb19d7c26bbfe41e7956b1cbf9390f0dd0aa4e72be19",
+        "sha256": "0e20b034825313f5abaabb19d7c26bbfe41e7956b1cbf9390f0dd0aa4e72be19",
+        "bytes": 6591
+      },
+      {
+        "source_path": "docs/V3_TECH_CENTER_STEP2_REPORT.md",
+        "path": "docs/review/AIC001_TECH_CENTER_T0_ASSESSMENT_AND_PLAN_01_20270102/supporting_docs/V3_TECH_CENTER_STEP2_REPORT.md",
+        "role": "V3 技术中心第 2 步历史报告（V3 表/迁移）",
+        "copied_verbatim": true,
+        "source_sha256": "c94ab9c88444c329cf4a049de67e6d1a07a3512123577bd04ee478ab4806ae0f",
+        "sha256": "c94ab9c88444c329cf4a049de67e6d1a07a3512123577bd04ee478ab4806ae0f",
+        "bytes": 7942
+      },
+      {
+        "source_path": "docs/V3_TECH_CENTER_STEP3_REPORT.md",
+        "path": "docs/review/AIC001_TECH_CENTER_T0_ASSESSMENT_AND_PLAN_01_20270102/supporting_docs/V3_TECH_CENTER_STEP3_REPORT.md",
+        "role": "V3 技术中心第 3 步历史报告（媒体/工作流 API）",
+        "copied_verbatim": true,
+        "source_sha256": "faf29d584b886b48f5c42b4798bf316a2de7a0f3508e3c7ebf1ee5785f3f349b",
+        "sha256": "faf29d584b886b48f5c42b4798bf316a2de7a0f3508e3c7ebf1ee5785f3f349b",
+        "bytes": 8580
+      },
+      {
+        "source_path": "docs/V3_TECH_CENTER_STEP4_REPORT.md",
+        "path": "docs/review/AIC001_TECH_CENTER_T0_ASSESSMENT_AND_PLAN_01_20270102/supporting_docs/V3_TECH_CENTER_STEP4_REPORT.md",
+        "role": "V3 技术中心第 4 步历史报告（工具权限网关）",
+        "copied_verbatim": true,
+        "source_sha256": "af0089f12bbf8709b30ff58601483ca6c768b7948332ad8ed14db3ebeed41903",
+        "sha256": "af0089f12bbf8709b30ff58601483ca6c768b7948332ad8ed14db3ebeed41903",
+        "bytes": 8866
+      },
+      {
+        "source_path": "docs/V3_TECH_DEPARTMENT_UPGRADE.md",
+        "path": "docs/review/AIC001_TECH_CENTER_T0_ASSESSMENT_AND_PLAN_01_20270102/supporting_docs/V3_TECH_DEPARTMENT_UPGRADE.md",
+        "role": "V3 技术中心升级总体方案",
+        "copied_verbatim": true,
+        "source_sha256": "a4c333081dbcfc94943cdf239b5306f5ccd6159881dd8a7be2ae6b13c8d35e9f",
+        "sha256": "a4c333081dbcfc94943cdf239b5306f5ccd6159881dd8a7be2ae6b13c8d35e9f",
+        "bytes": 11320
+      },
+      {
+        "source_path": "docs/review/AIC001_A1_MINIMAL_RUNTIME_01_20261229/AIC001_A1_MINIMAL_RUNTIME_ACCEPTANCE_RECORD.md",
+        "path": "docs/review/AIC001_TECH_CENTER_T0_ASSESSMENT_AND_PLAN_01_20270102/supporting_docs/AIC001_A1_MINIMAL_RUNTIME_ACCEPTANCE_RECORD.md",
+        "role": "A1 本地最小运行创始人验收记录",
+        "copied_verbatim": true,
+        "source_sha256": "b94a533816a76b02344476b97f46bdd55e1968d92799212d8aba2667b5d4ca19",
+        "sha256": "b94a533816a76b02344476b97f46bdd55e1968d92799212d8aba2667b5d4ca19",
+        "bytes": 3926
+      },
+      {
+        "source_path": "docs/review/AIC001_A5_D5_7_P2_A_RESTRICTED_TEST_ROLE_PLAN_01_20261230/AIC001_A5_D5_7_P2_A_SUMMARY_REPORT_20261230.md",
+        "path": "docs/review/AIC001_TECH_CENTER_T0_ASSESSMENT_AND_PLAN_01_20270102/supporting_docs/AIC001_A5_D5_7_P2_A_SUMMARY_REPORT_20261230.md",
+        "role": "D5-7 P2-A 受限测试角色与数据库权限方案摘要",
+        "copied_verbatim": true,
+        "source_sha256": "b873ef48a378359ae3fba0ea72dd75bc747b367eb2d692b5dc3805adb093122d",
+        "sha256": "b873ef48a378359ae3fba0ea72dd75bc747b367eb2d692b5dc3805adb093122d",
+        "bytes": 8006
+      },
+      {
+        "source_path": "docs/review/AIC001_GITHUB_PUBLICIZATION_SECURITY_20270101/AIC001_GITHUB_PUBLICIZATION_ACTION_RECORD_20270101.md",
+        "path": "docs/review/AIC001_TECH_CENTER_T0_ASSESSMENT_AND_PLAN_01_20270102/supporting_docs/AIC001_GITHUB_PUBLICIZATION_ACTION_RECORD_20270101.md",
+        "role": "GitHub 仓库公开化操作记录",
+        "copied_verbatim": true,
+        "source_sha256": "24b03e22e3f7c0f10c477723d9814622fcb5abc39fc4c7b43796398eb87a8921",
+        "sha256": "24b03e22e3f7c0f10c477723d9814622fcb5abc39fc4c7b43796398eb87a8921",
+        "bytes": 1509
+      },
+      {
+        "source_path": "docs/review/AIC001_GITHUB_PUBLICIZATION_SECURITY_20270101/AIC001_GITHUB_PUBLICIZATION_POST_AUDIT_REPORT_20270101.md",
+        "path": "docs/review/AIC001_TECH_CENTER_T0_ASSESSMENT_AND_PLAN_01_20270102/supporting_docs/AIC001_GITHUB_PUBLICIZATION_POST_AUDIT_REPORT_20270101.md",
+        "role": "GitHub 公开化后安全复检报告",
+        "copied_verbatim": true,
+        "source_sha256": "66aa17a183cc434e9a28887246fb18de7f9a3668622d2a0cd448c0ad4b4c923d",
+        "sha256": "66aa17a183cc434e9a28887246fb18de7f9a3668622d2a0cd448c0ad4b4c923d",
+        "bytes": 5251
+      }
+    ]
+  },
+  "documents": [
+    {
+      "path": "docs/review/AIC001_TECH_CENTER_T0_ASSESSMENT_AND_PLAN_01_20270102/AIC001_TECH_CENTER_T0_ASSESSMENT_AND_IMPLEMENTATION_PLAN_20270102.md",
+      "category": "t0_document",
+      "bytes": 51303,
+      "sha256": "776f5b820ce3852c73b90b661e13a331e6cd707284ea2b8ee6954bfe5b5db853",
+      "role": "T0 主评估与总体实施方案"
+    },
+    {
+      "path": "docs/review/AIC001_TECH_CENTER_T0_ASSESSMENT_AND_PLAN_01_20270102/AIC001_TECH_CENTER_T0_T4_ROADMAP_AND_ACCEPTANCE_20270102.md",
+      "category": "t0_document",
+      "bytes": 19324,
+      "sha256": "578afac7fc5c2f4e6476cb8663b7a7ce3ff8ab450a323c65a5e95a6411d85a95",
+      "role": "T0–T4 路线图与可量化验收标准"
+    },
+    {
+      "path": "docs/review/AIC001_TECH_CENTER_T0_ASSESSMENT_AND_PLAN_01_20270102/AIC001_TECH_CENTER_T0_SPECIAL_APPROVAL_REGISTER_20270102.md",
+      "category": "t0_document",
+      "bytes": 11905,
+      "sha256": "d627d1a9ce702db3b1ab62d78cf29853d32fc95ab0229f652cb35ecf7ee0a4d2",
+      "role": "创始人专项批准事项清单"
+    },
+    {
+      "path": "docs/review/AIC001_TECH_CENTER_T0_ASSESSMENT_AND_PLAN_01_20270102/AIC001_S5_RESUME_CONDITIONS_AND_TECH_CENTER_DEPENDENCIES_20270102.md",
+      "category": "t0_document",
+      "bytes": 6311,
+      "sha256": "f457470a5a44729096399bf3cac5488577899413a37188f970078c1837c639f6",
+      "role": "S5 恢复条件与技术中心依赖关系"
+    }
+  ],
+  "readmes": [
+    {
+      "path": "docs/review/AIC001_TECH_CENTER_T0_ASSESSMENT_AND_PLAN_01_20270102/supporting_docs/README.md",
+      "category": "t0_readme",
+      "bytes": 1977,
+      "sha256": "79c53be2e58e09b5b060654b053bd85350ad9eed9e6097f35a513596195a0025",
+      "role": "支撑文档副本说明"
+    },
+    {
+      "path": "docs/review/AIC001_TECH_CENTER_T0_ASSESSMENT_AND_PLAN_01_20270102/source_snapshot/README.md",
+      "category": "t0_readme",
+      "bytes": 2144,
+      "sha256": "8057c4083fd6774782937b12f61e0ca18968f3a09c000a4e520ce452f0fe8b3d",
+      "role": "源码快照来源、脱敏与边界说明"
+    }
+  ],
+  "publication": {
+    "target_branch": "tech-center-t0-20270102",
+    "base_branch": "auto-task-pause-20270102",
+    "base_commit": "9da1a6e49914b1cad09e0e896b35ca7f4083eb8f",
+    "status_at_evidence_generation": "READY_FOR_UPLOAD; new branch not yet created; all files in this package are to be published as one commit.",
+    "verification_performed_outside_this_hashable_json": [
+      "new branch head and parent",
+      "per-file byte/SHA256 verification",
+      "old branch heads unchanged",
+      "GitHub secret scanning alerts=0",
+      "package links, JSON validity and SHA256SUMS verification"
+    ]
+  },
+  "artifact_counts": {
+    "t0_documents": 4,
+    "readmes": 2,
+    "supporting_docs": 9,
+    "source_snapshot_files": 20,
+    "files_excluding_this_evidence_and_checksum": 35,
+    "expected_package_files_including_this_evidence_and_checksum": 37
+  },
+  "artifacts": [
+    {
+      "path": "docs/review/AIC001_TECH_CENTER_T0_ASSESSMENT_AND_PLAN_01_20270102/AIC001_S5_RESUME_CONDITIONS_AND_TECH_CENTER_DEPENDENCIES_20270102.md",
+      "category": "t0_package_file",
+      "bytes": 6311,
+      "sha256": "f457470a5a44729096399bf3cac5488577899413a37188f970078c1837c639f6",
+      "role": "S5 恢复条件与技术中心依赖关系"
+    },
+    {
+      "path": "docs/review/AIC001_TECH_CENTER_T0_ASSESSMENT_AND_PLAN_01_20270102/AIC001_TECH_CENTER_T0_ASSESSMENT_AND_IMPLEMENTATION_PLAN_20270102.md",
+      "category": "t0_package_file",
+      "bytes": 51303,
+      "sha256": "776f5b820ce3852c73b90b661e13a331e6cd707284ea2b8ee6954bfe5b5db853",
+      "role": "T0 主评估与总体实施方案"
+    },
+    {
+      "path": "docs/review/AIC001_TECH_CENTER_T0_ASSESSMENT_AND_PLAN_01_20270102/AIC001_TECH_CENTER_T0_SPECIAL_APPROVAL_REGISTER_20270102.md",
+      "category": "t0_package_file",
+      "bytes": 11905,
+      "sha256": "d627d1a9ce702db3b1ab62d78cf29853d32fc95ab0229f652cb35ecf7ee0a4d2",
+      "role": "创始人专项批准事项清单"
+    },
+    {
+      "path": "docs/review/AIC001_TECH_CENTER_T0_ASSESSMENT_AND_PLAN_01_20270102/AIC001_TECH_CENTER_T0_T4_ROADMAP_AND_ACCEPTANCE_20270102.md",
+      "category": "t0_package_file",
+      "bytes": 19324,
+      "sha256": "578afac7fc5c2f4e6476cb8663b7a7ce3ff8ab450a323c65a5e95a6411d85a95",
+      "role": "T0–T4 路线图与可量化验收标准"
+    },
+    {
+      "path": "docs/review/AIC001_TECH_CENTER_T0_ASSESSMENT_AND_PLAN_01_20270102/source_snapshot/README.md",
+      "category": "t0_package_file",
+      "bytes": 2144,
+      "sha256": "8057c4083fd6774782937b12f61e0ca18968f3a09c000a4e520ce452f0fe8b3d",
+      "role": "源码快照说明"
+    },
+    {
+      "path": "docs/review/AIC001_TECH_CENTER_T0_ASSESSMENT_AND_PLAN_01_20270102/source_snapshot/backend/src/ai_company/api/routes/tools.py",
+      "category": "t0_package_file",
+      "bytes": 7152,
+      "sha256": "6bae7469344fd09fa8c116cf65880c178a0c16f70c644ce99dc3fc15fc0d0136"
+    },
+    {
+      "path": "docs/review/AIC001_TECH_CENTER_T0_ASSESSMENT_AND_PLAN_01_20270102/source_snapshot/backend/src/ai_company/config.py",
+      "category": "t0_package_file",
+      "bytes": 5984,
+      "sha256": "db122247892cac699cb947ac500d3b058440e386f2ada5f372a5473fbef7c95a"
+    },
+    {
+      "path": "docs/review/AIC001_TECH_CENTER_T0_ASSESSMENT_AND_PLAN_01_20270102/source_snapshot/backend/src/ai_company/db/models.py",
+      "category": "t0_package_file",
+      "bytes": 73641,
+      "sha256": "bbb43c94ee18c293ef0d690d370cdb31c6560acbc005da0314980ecbeb4986e5"
+    },
+    {
+      "path": "docs/review/AIC001_TECH_CENTER_T0_ASSESSMENT_AND_PLAN_01_20270102/source_snapshot/backend/src/ai_company/schemas/tools.py",
+      "category": "t0_package_file",
+      "bytes": 4585,
+      "sha256": "41dacb7e6ab4b50f3c123e12c2f98ba51e065553ed2ad2ff30ff6b91de5287e4"
+    },
+    {
+      "path": "docs/review/AIC001_TECH_CENTER_T0_ASSESSMENT_AND_PLAN_01_20270102/source_snapshot/backend/src/ai_company/services/manager.py",
+      "category": "t0_package_file",
+      "bytes": 37841,
+      "sha256": "d4aa9dd916f2ef0e43bf7e8623cc22a47c175d818232d6d871d9d423c7bcedc1"
+    },
+    {
+      "path": "docs/review/AIC001_TECH_CENTER_T0_ASSESSMENT_AND_PLAN_01_20270102/source_snapshot/backend/src/ai_company/services/organization.py",
+      "category": "t0_package_file",
+      "bytes": 5168,
+      "sha256": "9e6ecd02be3f48d6ab36ca0d6b313f6bf210103e4c0355f5e27c195b88178249"
+    },
+    {
+      "path": "docs/review/AIC001_TECH_CENTER_T0_ASSESSMENT_AND_PLAN_01_20270102/source_snapshot/backend/src/ai_company/services/professional.py",
+      "category": "t0_package_file",
+      "bytes": 43914,
+      "sha256": "b7d1d92471dfb8be6d3d25b0838c83c3d971c678b6b55dfb593725c0d0118459"
+    },
+    {
+      "path": "docs/review/AIC001_TECH_CENTER_T0_ASSESSMENT_AND_PLAN_01_20270102/source_snapshot/backend/src/ai_company/services/specialist_catalog.py",
+      "category": "t0_package_file",
+      "bytes": 7134,
+      "sha256": "dc82e787aa45c71b0d0fdc8f1ae8e2d0a110d174788bea2ec7da08f9606605a9"
+    },
+    {
+      "path": "docs/review/AIC001_TECH_CENTER_T0_ASSESSMENT_AND_PLAN_01_20270102/source_snapshot/backend/src/ai_company/services/tool_gateway.py",
+      "category": "t0_package_file",
+      "bytes": 21477,
+      "sha256": "879316fe543b136a09cb270f5a354a4df93ef8414e3a0f19034c4d1e1c362ee5"
+    },
+    {
+      "path": "docs/review/AIC001_TECH_CENTER_T0_ASSESSMENT_AND_PLAN_01_20270102/source_snapshot/backend/src/ai_company/tooling/commands.py",
+      "category": "t0_package_file",
+      "bytes": 9072,
+      "sha256": "a1941d394515c33f4466a469eb7e5d541038fa254dbb12d74e7e91f8f48da866"
+    },
+    {
+      "path": "docs/review/AIC001_TECH_CENTER_T0_ASSESSMENT_AND_PLAN_01_20270102/source_snapshot/backend/src/ai_company/tooling/gitops.py",
+      "category": "t0_package_file",
+      "bytes": 1592,
+      "sha256": "247c6d5c79047047350378bc880ed48e82025d14fb35b0d6bcc707c74130cdee"
+    },
+    {
+      "path": "docs/review/AIC001_TECH_CENTER_T0_ASSESSMENT_AND_PLAN_01_20270102/source_snapshot/backend/src/ai_company/tooling/toolkit.py",
+      "category": "t0_package_file",
+      "bytes": 3112,
+      "sha256": "ccd0c79df0f02f573064d03144b88a4cf7672c89ca2b81baa04b35fe4a130eaa"
+    },
+    {
+      "path": "docs/review/AIC001_TECH_CENTER_T0_ASSESSMENT_AND_PLAN_01_20270102/source_snapshot/backend/src/ai_company/tooling/workspace.py",
+      "category": "t0_package_file",
+      "bytes": 2279,
+      "sha256": "88bd2a276479bf121364ff72613029b35d27c8bc03e4f67454fc4cb645d843fb"
+    },
+    {
+      "path": "docs/review/AIC001_TECH_CENTER_T0_ASSESSMENT_AND_PLAN_01_20270102/source_snapshot/backend/tests/test_manager_api.py",
+      "category": "t0_package_file",
+      "bytes": 23037,
+      "sha256": "e54dd2b806d7fb647c8390a337d57f3cfb6addd29aee2deb699d3940c6475aea"
+    },
+    {
+      "path": "docs/review/AIC001_TECH_CENTER_T0_ASSESSMENT_AND_PLAN_01_20270102/source_snapshot/backend/tests/test_specialists_api.py",
+      "category": "t0_package_file",
+      "bytes": 39131,
+      "sha256": "2bdf6d82ff38df89d970eeb32342d1dc909f8d614cc92ef5f3eeaac02746eb7c"
+    },
+    {
+      "path": "docs/review/AIC001_TECH_CENTER_T0_ASSESSMENT_AND_PLAN_01_20270102/source_snapshot/backend/tests/test_tool_gateway_api.py",
+      "category": "t0_package_file",
+      "bytes": 26039,
+      "sha256": "99c09d3d93a21520007ecb8f260b60006b34f037223af4a94d06f97e27b98c76"
+    },
+    {
+      "path": "docs/review/AIC001_TECH_CENTER_T0_ASSESSMENT_AND_PLAN_01_20270102/source_snapshot/backend/tests/test_tooling.py",
+      "category": "t0_package_file",
+      "bytes": 5682,
+      "sha256": "d55a4624baf05f963ef3c252997a8af77d9bb1ce4a782888e565a9d68d3e06c3"
+    },
+    {
+      "path": "docs/review/AIC001_TECH_CENTER_T0_ASSESSMENT_AND_PLAN_01_20270102/source_snapshot/deploy/minimal/README.md",
+      "category": "t0_package_file",
+      "bytes": 2106,
+      "sha256": "362c7043f26c60014775b11fe6ac01c6f8d933f3d47be7a3548abd7ab7f32618"
+    },
+    {
+      "path": "docs/review/AIC001_TECH_CENTER_T0_ASSESSMENT_AND_PLAN_01_20270102/source_snapshot/deploy/minimal/compose.yaml",
+      "category": "t0_package_file",
+      "bytes": 1681,
+      "sha256": "b51d0c3e3517bd0358d309389467737f763eb82d8bffacf7241f393b73696277"
+    },
+    {
+      "path": "docs/review/AIC001_TECH_CENTER_T0_ASSESSMENT_AND_PLAN_01_20270102/source_snapshot/frontend/package.json",
+      "category": "t0_package_file",
+      "bytes": 700,
+      "sha256": "f53128be110a8c3b398976bac1ce1a9ac7bfc1b1f21b8baa13f9c621f5392e6b"
+    },
+    {
+      "path": "docs/review/AIC001_TECH_CENTER_T0_ASSESSMENT_AND_PLAN_01_20270102/supporting_docs/AIC001_A1_MINIMAL_RUNTIME_ACCEPTANCE_RECORD.md",
+      "category": "t0_package_file",
+      "bytes": 3926,
+      "sha256": "b94a533816a76b02344476b97f46bdd55e1968d92799212d8aba2667b5d4ca19",
+      "role": "支撑文档副本"
+    },
+    {
+      "path": "docs/review/AIC001_TECH_CENTER_T0_ASSESSMENT_AND_PLAN_01_20270102/supporting_docs/AIC001_A5_D5_7_P2_A_SUMMARY_REPORT_20261230.md",
+      "category": "t0_package_file",
+      "bytes": 8006,
+      "sha256": "b873ef48a378359ae3fba0ea72dd75bc747b367eb2d692b5dc3805adb093122d",
+      "role": "支撑文档副本"
+    },
+    {
+      "path": "docs/review/AIC001_TECH_CENTER_T0_ASSESSMENT_AND_PLAN_01_20270102/supporting_docs/AIC001_GITHUB_PUBLICIZATION_ACTION_RECORD_20270101.md",
+      "category": "t0_package_file",
+      "bytes": 1509,
+      "sha256": "24b03e22e3f7c0f10c477723d9814622fcb5abc39fc4c7b43796398eb87a8921",
+      "role": "支撑文档副本"
+    },
+    {
+      "path": "docs/review/AIC001_TECH_CENTER_T0_ASSESSMENT_AND_PLAN_01_20270102/supporting_docs/AIC001_GITHUB_PUBLICIZATION_POST_AUDIT_REPORT_20270101.md",
+      "category": "t0_package_file",
+      "bytes": 5251,
+      "sha256": "66aa17a183cc434e9a28887246fb18de7f9a3668622d2a0cd448c0ad4b4c923d",
+      "role": "支撑文档副本"
+    },
+    {
+      "path": "docs/review/AIC001_TECH_CENTER_T0_ASSESSMENT_AND_PLAN_01_20270102/supporting_docs/README.md",
+      "category": "t0_package_file",
+      "bytes": 1977,
+      "sha256": "79c53be2e58e09b5b060654b053bd85350ad9eed9e6097f35a513596195a0025",
+      "role": "支撑文档副本说明"
+    },
+    {
+      "path": "docs/review/AIC001_TECH_CENTER_T0_ASSESSMENT_AND_PLAN_01_20270102/supporting_docs/V3_TECH_CENTER_STEP1_REPORT.md",
+      "category": "t0_package_file",
+      "bytes": 6591,
+      "sha256": "0e20b034825313f5abaabb19d7c26bbfe41e7956b1cbf9390f0dd0aa4e72be19",
+      "role": "支撑文档副本"
+    },
+    {
+      "path": "docs/review/AIC001_TECH_CENTER_T0_ASSESSMENT_AND_PLAN_01_20270102/supporting_docs/V3_TECH_CENTER_STEP2_REPORT.md",
+      "category": "t0_package_file",
+      "bytes": 7942,
+      "sha256": "c94ab9c88444c329cf4a049de67e6d1a07a3512123577bd04ee478ab4806ae0f",
+      "role": "支撑文档副本"
+    },
+    {
+      "path": "docs/review/AIC001_TECH_CENTER_T0_ASSESSMENT_AND_PLAN_01_20270102/supporting_docs/V3_TECH_CENTER_STEP3_REPORT.md",
+      "category": "t0_package_file",
+      "bytes": 8580,
+      "sha256": "faf29d584b886b48f5c42b4798bf316a2de7a0f3508e3c7ebf1ee5785f3f349b",
+      "role": "支撑文档副本"
+    },
+    {
+      "path": "docs/review/AIC001_TECH_CENTER_T0_ASSESSMENT_AND_PLAN_01_20270102/supporting_docs/V3_TECH_CENTER_STEP4_REPORT.md",
+      "category": "t0_package_file",
+      "bytes": 8866,
+      "sha256": "af0089f12bbf8709b30ff58601483ca6c768b7948332ad8ed14db3ebeed41903",
+      "role": "支撑文档副本"
+    },
+    {
+      "path": "docs/review/AIC001_TECH_CENTER_T0_ASSESSMENT_AND_PLAN_01_20270102/supporting_docs/V3_TECH_DEPARTMENT_UPGRADE.md",
+      "category": "t0_package_file",
+      "bytes": 11320,
+      "sha256": "a4c333081dbcfc94943cdf239b5306f5ccd6159881dd8a7be2ae6b13c8d35e9f",
+      "role": "支撑文档副本"
+    }
+  ],
+  "evidence_integrity": {
+    "this_file_path": "docs/review/AIC001_TECH_CENTER_T0_ASSESSMENT_AND_PLAN_01_20270102/AIC001_TECH_CENTER_T0_EVIDENCE_INDEX_20270102.json",
+    "note": "This evidence file and the SHA256SUMS file are not included in this file's own hash list to avoid self-reference. The package checksum file will cover this evidence JSON and all other package files."
+  },
+  "conclusion": "T0 assessment and implementation plan package is complete for founder review. Technology center currently cannot independently receive, analyze, allocate, execute with tools, verify and feed back real technology work; T2 is proposed as the S5 resume gate. No T1–T4 implementation, role/tool/DB/permission/production/key/paid-service change is authorized or performed by this T0 submission. S5 and the automatic task remain paused."
+}
