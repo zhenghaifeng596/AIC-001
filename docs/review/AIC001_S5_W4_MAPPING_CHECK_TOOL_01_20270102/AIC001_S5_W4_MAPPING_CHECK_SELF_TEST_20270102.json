@@ -1,0 +1,56 @@
+{
+  "database_accessed": false,
+  "generated_at_utc": "2027-01-02T02:34:26+00:00",
+  "mode": "self_test",
+  "network_accessed": false,
+  "read_only_offline": true,
+  "result": {
+    "passed": true,
+    "tests": [
+      {
+        "actual_passed": true,
+        "expected_passed": true,
+        "name": "confirmed_8_of_8_with_known_agents",
+        "ok": true
+      },
+      {
+        "actual_passed": false,
+        "expected_passed": false,
+        "name": "missing_one_department",
+        "ok": true
+      },
+      {
+        "actual_passed": false,
+        "expected_passed": false,
+        "name": "one_unconfirmed_row",
+        "ok": true
+      },
+      {
+        "actual_passed": false,
+        "expected_passed": false,
+        "name": "empty_responsibility_scope",
+        "ok": true
+      },
+      {
+        "actual_passed": false,
+        "expected_passed": false,
+        "name": "unknown_agent_with_available_list",
+        "ok": true
+      },
+      {
+        "actual_passed": false,
+        "expected_passed": false,
+        "name": "top_level_status_not_confirmed",
+        "ok": true
+      },
+      {
+        "actual_status": "NOT_READY",
+        "expected_status": "NOT_READY",
+        "name": "draft_report_not_ready_3_candidates_5_uncovered_8_pending",
+        "ok": true
+      }
+    ]
+  },
+  "tool": "scripts/check_s5_department_mapping_v1.py",
+  "tool_version": "1.0"
+}

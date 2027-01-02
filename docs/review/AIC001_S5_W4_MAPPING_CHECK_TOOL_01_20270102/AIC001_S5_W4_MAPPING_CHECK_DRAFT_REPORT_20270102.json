@@ -1,0 +1,70 @@
+{
+  "database_accessed": false,
+  "generated_at_utc": "2027-01-02T02:34:26+00:00",
+  "input_file": "docs/review/AIC001_S5_ENTRY_DECISION_REQUEST_01_20270102/AIC001_S5_EIGHT_DEPARTMENT_MAPPING_DRAFT_20270102.json",
+  "input_sha256": "7c8917c957a48df5b2a7b8098eea7d6f5e40ee6300fcb0ed15b067d93f5df746",
+  "mode": "draft_report",
+  "network_accessed": false,
+  "read_only_offline": true,
+  "result": {
+    "candidate_count": 3,
+    "departments": [
+      {
+        "current_mapping_status": "CANDIDATE_ONLY_PENDING_FOUNDER_CONFIRMATION",
+        "department_id": "strategy",
+        "founder_confirmation": "PENDING",
+        "proposed_agent_slug": "ai-general-manager"
+      },
+      {
+        "current_mapping_status": "CANDIDATE_ONLY_PENDING_FOUNDER_CONFIRMATION",
+        "department_id": "market_research",
+        "founder_confirmation": "PENDING",
+        "proposed_agent_slug": "head-market-research"
+      },
+      {
+        "current_mapping_status": "CANDIDATE_ONLY_PENDING_FOUNDER_CONFIRMATION",
+        "department_id": "content_marketing",
+        "founder_confirmation": "PENDING",
+        "proposed_agent_slug": "head-content-marketing"
+      },
+      {
+        "current_mapping_status": "NOT_COVERED_PENDING_FOUNDER_DECISION",
+        "department_id": "sales_customer_service",
+        "founder_confirmation": "PENDING",
+        "proposed_agent_slug": "ai-general-manager"
+      },
+      {
+        "current_mapping_status": "NOT_COVERED_PENDING_FOUNDER_DECISION",
+        "department_id": "product_rd",
+        "founder_confirmation": "PENDING",
+        "proposed_agent_slug": "head-technology-automation"
+      },
+      {
+        "current_mapping_status": "NOT_COVERED_PENDING_FOUNDER_DECISION",
+        "department_id": "operations",
+        "founder_confirmation": "PENDING",
+        "proposed_agent_slug": "ai-general-manager"
+      },
+      {
+        "current_mapping_status": "NOT_COVERED_PENDING_FOUNDER_DECISION",
+        "department_id": "finance",
+        "founder_confirmation": "PENDING",
+        "proposed_agent_slug": "ai-general-manager"
+      },
+      {
+        "current_mapping_status": "NOT_COVERED_PENDING_FOUNDER_DECISION",
+        "department_id": "hr_admin",
+        "founder_confirmation": "PENDING",
+        "proposed_agent_slug": "ai-general-manager"
+      }
+    ],
+    "errors": [],
+    "expected_departments": 8,
+    "passed": false,
+    "pending_confirmation_count": 8,
+    "status": "NOT_READY",
+    "uncovered_count": 5
+  },
+  "tool": "scripts/check_s5_department_mapping_v1.py",
+  "tool_version": "1.0"
+}

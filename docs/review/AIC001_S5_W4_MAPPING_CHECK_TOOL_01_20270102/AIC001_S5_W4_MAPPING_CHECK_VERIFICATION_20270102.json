@@ -1,0 +1,137 @@
+{
+  "schema_version": "aic001.s5.w4_mapping_check_tool_verification/1.0",
+  "package_id": "AIC001-S5-W4-MAPPING-CHECK-TOOL-20270102",
+  "date": "2027-01-02",
+  "timezone": "Asia/Shanghai",
+  "project_id": "AIC-001",
+  "status": "S5_TOOLING_PREPARED — S5_NOT_ACCEPTED",
+  "nature": "OFFLINE_READ_ONLY_MAPPING_COMPLETENESS_CHECK_TOOL_AND_SELF_TEST",
+  "s5_formal_acceptance_claimed": false,
+  "founder_mapping_confirmed": false,
+  "purpose": "Offline check of an eight-department responsibility mapping file after the founder confirms it; optional check that responsible agent slugs exist in a supplied read-only agent list.",
+  "tool": {
+    "path": "scripts/check_s5_department_mapping_v1.py",
+    "sha256": "f622e7a8d4b637eec3635a3566567f2d961102c5f7789307786d01bdee0ef5c3",
+    "bytes": 19834,
+    "version": "1.0",
+    "lines": 526
+  },
+  "checks": {
+    "ruff_check": "PASS",
+    "ruff_format_check": "PASS",
+    "py_compile": "PASS",
+    "self_test": {
+      "exit_code": 0,
+      "passed": true,
+      "test_count": 7,
+      "all_tests_ok": true,
+      "test_names": [
+        "confirmed_8_of_8_with_known_agents",
+        "missing_one_department",
+        "one_unconfirmed_row",
+        "empty_responsibility_scope",
+        "unknown_agent_with_available_list",
+        "top_level_status_not_confirmed",
+        "draft_report_not_ready_3_candidates_5_uncovered_8_pending"
+      ],
+      "evidence": {
+        "path": "docs/review/AIC001_S5_W4_MAPPING_CHECK_TOOL_01_20270102/AIC001_S5_W4_MAPPING_CHECK_SELF_TEST_20270102.json",
+        "sha256": "98dfc8c0e004731e0dfff2c2b992fdf1a2ffbf96df8586e8584e9f27082c34d6",
+        "bytes": 1389
+      }
+    },
+    "draft_report": {
+      "exit_code": 1,
+      "status": "NOT_READY",
+      "passed": false,
+      "candidates": 3,
+      "uncovered": 5,
+      "pending_confirmation": 8,
+      "errors": [],
+      "input_file": "docs/review/AIC001_S5_ENTRY_DECISION_REQUEST_01_20270102/AIC001_S5_EIGHT_DEPARTMENT_MAPPING_DRAFT_20270102.json",
+      "input_sha256": "7c8917c957a48df5b2a7b8098eea7d6f5e40ee6300fcb0ed15b067d93f5df746",
+      "evidence": {
+        "path": "docs/review/AIC001_S5_W4_MAPPING_CHECK_TOOL_01_20270102/AIC001_S5_W4_MAPPING_CHECK_DRAFT_REPORT_20270102.json",
+        "sha256": "e3cfbe63f5bd0ef167d0203ac386444758aff4307c1c0325a0003ad694809d6a",
+        "bytes": 2548
+      }
+    },
+    "synthetic_cli_positive": {
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "passed": true,
+      "note": "SYNTHETIC fixture only; not a founder decision; fixture was not uploaded."
+    },
+    "synthetic_cli_negative_unknown_agent": {
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "passed": false,
+      "error": "strategy: agent slug not found in available agents: unknown-agent",
+      "note": "SYNTHETIC fixture only; not a founder decision; fixture was not uploaded."
+    }
+  },
+  "files": [
+    {
+      "path": "docs/review/AIC001_S5_W4_MAPPING_CHECK_TOOL_01_20270102/AIC001_S5_W4_MAPPING_CHECK_TOOL_README_20270102.md",
+      "sha256": "77eb2cd77635752855a502a74d7add1b1413d3acdffd647f01707a89d1ad5ad3",
+      "bytes": 5535,
+      "role": "tool README"
+    },
+    {
+      "path": "docs/review/AIC001_S5_W4_MAPPING_CHECK_TOOL_01_20270102/AIC001_S5_W4_MAPPING_CHECK_SELF_TEST_20270102.json",
+      "sha256": "98dfc8c0e004731e0dfff2c2b992fdf1a2ffbf96df8586e8584e9f27082c34d6",
+      "bytes": 1389,
+      "role": "self-test evidence"
+    },
+    {
+      "path": "docs/review/AIC001_S5_W4_MAPPING_CHECK_TOOL_01_20270102/AIC001_S5_W4_MAPPING_CHECK_DRAFT_REPORT_20270102.json",
+      "sha256": "e3cfbe63f5bd0ef167d0203ac386444758aff4307c1c0325a0003ad694809d6a",
+      "bytes": 2548,
+      "role": "current draft report evidence"
+    },
+    {
+      "path": "scripts/check_s5_department_mapping_v1.py",
+      "sha256": "f622e7a8d4b637eec3635a3566567f2d961102c5f7789307786d01bdee0ef5c3",
+      "bytes": 19834,
+      "role": "checker script"
+    }
+  ],
+  "boundaries": [
+    "Offline and read-only: reads JSON files only; no network, database, service or model access.",
+    "Does not print, store or check credential values.",
+    "PASS means mapping file is complete/confirmed and, when supplied, responsible agent slugs exist in the supplied list.",
+    "It does not replace founder confirmation, runtime database verification, S5-6 isolated tests, independent review or founder acceptance.",
+    "It creates no roles, changes no task routing, database schema or permissions."
+  ],
+  "pending": [
+    "Founder decisions D-S5-01 (S1 dependency), D-S5-02 (responsibility mapping), D-S5-03 (runtime scope), D-S5-04 (preparation authorization)"
+  ],
+  "not_executed": {
+    "network_accessed": false,
+    "database_accessed": false,
+    "services_started": false,
+    "live_model_calls": 0,
+    "roles_or_mapping_confirmed": false,
+    "routing_changed": false,
+    "schema_or_permissions_changed": false,
+    "s5_acceptance_claimed": false
+  },
+  "referenced_evidence": [
+    {
+      "path": "docs/review/AIC001_S5_ENTRY_DECISION_REQUEST_01_20270102/AIC001_S5_ENTRY_AND_RESPONSIBILITY_MAPPING_DECISION_REQUEST_20270102.md",
+      "sha256": "428e0ce1f4eac69c07c8def686a4529326743eac5a6207f8c49c499baa7cd745",
+      "bytes": 10311
+    },
+    {
+      "path": "docs/review/AIC001_S5_ENTRY_DECISION_REQUEST_01_20270102/AIC001_S5_EIGHT_DEPARTMENT_MAPPING_DRAFT_20270102.json",
+      "sha256": "7c8917c957a48df5b2a7b8098eea7d6f5e40ee6300fcb0ed15b067d93f5df746",
+      "bytes": 13700
+    },
+    {
+      "path": "docs/review/AIC001_S5_W4_READINESS_AND_TEST_DESIGN_01_20270102/AIC001_S5_W4_READINESS_AND_TEST_DESIGN_20270102.md",
+      "sha256": "a0bee959ef732c6fa828904844bb14a29d8f36f49cdc90aefe4b49c5e1259304",
+      "bytes": 11802
+    }
+  ],
+  "collected_at_utc": "2027-01-02T02:34:53+00:00"
+}
