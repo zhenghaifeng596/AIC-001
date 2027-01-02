@@ -5,7 +5,7 @@
   "timezone": "Asia/Shanghai",
   "project_id": "AIC-001",
   "stage": "S4",
-  "status": "DESIGN_AND_APPROVAL_OPTIONS_PREPARED — NO MIGRATION/DEPLOYMENT EXECUTED",
+  "status": "DESIGN_MATERIALS_RETAINED_AFTER_FOUNDER_DECISION_20270102 — NOT PART OF S4 ACCEPTANCE — NO MIGRATION/DEPLOYMENT AUTHORIZED OR EXECUTED",
   "acceptance_claimed": false,
   "wbs_stage_status": "PARTIALLY_IMPLEMENTED_NOT_ACCEPTED",
   "wbs_formally_accepted": false,
@@ -47,8 +47,8 @@
     }
   ],
   "approval_status": {
-    "D-S4-01": "PENDING_FOUNDER_DECISION",
-    "D-S4-02": "PENDING_FOUNDER_DECISION"
+    "D-S4-01": "FOUNDER_DECIDED_NOT_REQUIRED_FOR_THIS_S4_ACCEPTANCE; DEFERRED_FOR_SEPARATE_HANDLING; ANY EXECUTION STILL REQUIRES SPECIAL APPROVAL",
+    "D-S4-02": "FOUNDER_DECIDED_NOT_REQUIRED_FOR_THIS_S4_ACCEPTANCE; DEFERRED_UNDER_SPECIAL_APPROVAL_SYSTEM; ANY EXECUTION STILL REQUIRES SPECIAL APPROVAL"
   },
   "executed_actions": {
     "db_migration_created": false,
@@ -74,33 +74,41 @@
     {
       "path": "docs/review/AIC001_S4_SPECIAL_APPROVAL_OPTIONS_01_20270102/AIC001_S4_PERSISTENT_AUDIT_DESIGN_PROPOSAL_20270102.md",
       "role": "persistent_audit_db_migration_design_proposal",
-      "bytes": 4767,
-      "sha256": "e313c1c65d4fdcba4bb5c5b957efd2ef561a708cfc78503e24af17f54ebbe9d4"
+      "bytes": 4983,
+      "sha256": "76a8a022dfcbcfd0b43d0cdc9029f76fd6664d201ecbde0efb1945dfb3eee3e1"
     },
     {
       "path": "docs/review/AIC001_S4_SPECIAL_APPROVAL_OPTIONS_01_20270102/AIC001_S4_LIVE_DEPLOYMENT_PLAN_20270102.md",
       "role": "live_api_deployment_and_rollback_plan",
-      "bytes": 5215,
-      "sha256": "869210ef61ab65ead8f2ca81cc88a08b4e254526b6dc8f194b906b7d0f175260"
+      "bytes": 5428,
+      "sha256": "c1c551460b26de75c60b4e352b9b61c540251ba24898073e5ef0396e0a0950f9"
     },
     {
       "path": "docs/review/AIC001_S4_SPECIAL_APPROVAL_OPTIONS_01_20270102/AIC001_S4_SPECIAL_APPROVAL_REQUEST_20270102.md",
       "role": "special_approval_request",
-      "bytes": 1822,
-      "sha256": "54f2827734b42d17966515c467cb88ec619c57bb3ec0f70163fd4b0e556dfd10"
+      "bytes": 2263,
+      "sha256": "b7b96b4a6d984dfc492426944d9dd191099ba0ad983383710d5347a807d83d5f"
     },
     {
       "path": "docs/review/AIC001_S4_SPECIAL_APPROVAL_OPTIONS_01_20270102/AIC001_S4_APPROVAL_OPTIONS_INDEX_20270102.md",
       "role": "approval_options_index",
-      "bytes": 1754,
-      "sha256": "50e03ed9c4f3d8aa0851a4e75d7922eeefbbbb0e0bf9a2d35c2102cfe8aac1eb"
+      "bytes": 2397,
+      "sha256": "7265b8b5279b2dd60a50882cc4661034642d1b6a85df2d443640d927793b0744"
     }
   ],
   "s4_acceptance_evidence": {
-    "branch": "review-s4-acceptance-20270102",
-    "commit": "537ddb8cc25720ca6f41f4002a4e68555118f03d",
-    "status": "S4_FORMAL_ACCEPTANCE_EVIDENCE_PREPARED — PENDING INDEPENDENT REVIEW AND FOUNDER FORMAL ACCEPTANCE",
-    "not_modified_by_this_package": true
+    "final_review_branch": "review-s4-acceptance-final-20270102",
+    "previous_acceptance_evidence_commit": "537ddb8cc25720ca6f41f4002a4e68555118f03d",
+    "status": "S4_OPTION_A_SCOPE_APPROVED_BY_FOUNDER — PENDING CHATGPT INDEPENDENT REVIEW AND FOUNDER FINAL FORMAL ACCEPTANCE",
+    "note": "This approval-options package is outside S4 acceptance scope and does not authorize execution"
   },
-  "collected_at_utc": "2027-01-01T16:18:00+00:00"
+  "collected_at_utc": "2027-01-02T00:20:14+00:00",
+  "founder_decision_20270102": {
+    "reference": "../AIC001_S4_FINAL_ACCEPTANCE_EVIDENCE_01_20270102/AIC001_S4_FOUNDER_DECISION_RECORD_20270102.md",
+    "date": "2027-01-02",
+    "D-S4-01": "Not a condition for this S4 acceptance; separately handled later",
+    "D-S4-02": "Not a condition for this S4 acceptance; later under special-approval system",
+    "execution_authorized": false,
+    "note": "This package is retained as design/reference material only; no migration, service start/stop, deployment, permission, auth, HBA, budget, or live model-call authorization is granted"
+  }
 }
