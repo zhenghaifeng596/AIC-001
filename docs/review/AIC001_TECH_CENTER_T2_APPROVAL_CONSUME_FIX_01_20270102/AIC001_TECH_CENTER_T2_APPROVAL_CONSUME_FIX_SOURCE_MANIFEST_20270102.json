@@ -1,0 +1,34 @@
+{
+  "schema_version": "aic001.tech_center_t2_approval_consume_fix_source_manifest/1.0",
+  "manifest_id": "AIC001-TECH-CENTER-T2-APPROVAL-CONSUME-FIX-SOURCE-MANIFEST-20270102",
+  "project": "AIC-001",
+  "date": "2027-01-02",
+  "timezone": "Asia/Shanghai",
+  "branch": "tech-center-t2-approval-consume-fix-20270102",
+  "parent_t2_branch_commit": "bd506a6eaf7137c2a07b6c78a419783a1f2db859",
+  "fix_commit": "037768141a8c2f74091f32137b1f59db09179c13",
+  "file_count": 3,
+  "total_bytes": 46160,
+  "added_count": 1,
+  "modified_count": 2,
+  "files": [
+    {
+      "path": "backend/src/ai_company/services/approvals.py",
+      "status": "modified",
+      "bytes": 20678,
+      "sha256": "f0eaf74b95ddb3e746187f0845fcea62c4efb0b2c38036ace3c0e68daefd0484"
+    },
+    {
+      "path": "backend/tests/test_approval_consume_atomicity.py",
+      "status": "added",
+      "bytes": 11633,
+      "sha256": "8f377301f5c021665a8e4e05cfcacaa2984dc75b5db91a07e0b2f41a1c78de3e"
+    },
+    {
+      "path": "backend/tests/test_approvals_api.py",
+      "status": "modified",
+      "bytes": 13849,
+      "sha256": "00d275992e7ee81ac8aa0ae61001f0c99b35fd1c259f65cb9f5ab7393adc883d"
+    }
+  ]
+}

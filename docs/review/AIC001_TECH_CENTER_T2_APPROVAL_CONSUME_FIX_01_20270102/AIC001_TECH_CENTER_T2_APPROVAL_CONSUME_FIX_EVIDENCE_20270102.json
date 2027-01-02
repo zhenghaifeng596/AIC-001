@@ -1,0 +1,261 @@
+{
+  "schema_version": "aic001.tech_center_t2_approval_consume_fix_evidence/1.0",
+  "evidence_id": "AIC001-TECH-CENTER-T2-APPROVAL-CONSUME-FIX-EVIDENCE-20270102",
+  "project": "AIC-001",
+  "date": "2027-01-02",
+  "timezone": "Asia/Shanghai",
+  "collected_at_utc": "2027-01-02T10:38:03+00:00",
+  "status": {
+    "t2": "T2_APPROVAL_CONSUME_FIX_SUBMITTED_FOR_REVIEW — T2_NOT_ACCEPTED",
+    "t2_formal_acceptance": "DEFERRED_PENDING_FIX_REVIEW_AND_FOUNDER_DECISION",
+    "independent_review": "T2 DELIVERY REVIEW COMPLETED; OVERALL IMPLEMENTATION AND REAL E2E PASSED; APPROVAL CONSUME TRANSACTION DEFECT IDENTIFIED",
+    "t3_t4": "NOT_STARTED",
+    "s5": "S5_PAUSED_PENDING_TECH_CENTER_CORE_ACCEPTANCE — NOT_RESUMED",
+    "automatic_task": "PAUSED/DISARMED — NOT_CLOSED/DELETED/RESUMED"
+  },
+  "authority": "ChatGPT T2 independent-review finding and founder instruction to fix ApprovalService.consume(); scope limited to local/isolated fix and tests; no production protected operation.",
+  "base_t2": {
+    "branch": "tech-center-t2-implementation-20270102",
+    "head": "bd506a6eaf7137c2a07b6c78a419783a1f2db859",
+    "original_t2_evidence_unchanged": true,
+    "rt01_evidence_sha256": "5485a13de35e1d1caa68860681cf6fb49aaa9d1652d42512a162087c574a93be",
+    "rt02_evidence_sha256": "5974878bf85fac268cdb6823de6cd9606f212f1630f26c7ca5423b2c295a584a",
+    "rt01_rt02_evidence_modified": false,
+    "original_t2_branch_history_rewritten": false
+  },
+  "fix_publication": {
+    "branch": "tech-center-t2-approval-consume-fix-20270102",
+    "parent": "bd506a6eaf7137c2a07b6c78a419783a1f2db859",
+    "commit": "037768141a8c2f74091f32137b1f59db09179c13",
+    "files_changed": 3,
+    "insertions": 333,
+    "deletions": 7,
+    "added_files": 1,
+    "modified_files": 2,
+    "secret_scan": {
+      "tool": "AIC-001 fail-closed scanner",
+      "mode": "staged",
+      "files": 3,
+      "findings": 0,
+      "result": "PASS"
+    },
+    "source_diff_file": "AIC001_TECH_CENTER_T2_APPROVAL_CONSUME_FIX_SOURCE_DIFF_20270102.diff",
+    "source_manifest_file": "AIC001_TECH_CENTER_T2_APPROVAL_CONSUME_FIX_SOURCE_MANIFEST_20270102.json",
+    "changed_files": [
+      {
+        "path": "backend/src/ai_company/services/approvals.py",
+        "status": "modified",
+        "bytes": 20678,
+        "sha256": "f0eaf74b95ddb3e746187f0845fcea62c4efb0b2c38036ace3c0e68daefd0484"
+      },
+      {
+        "path": "backend/tests/test_approval_consume_atomicity.py",
+        "status": "added",
+        "bytes": 11633,
+        "sha256": "8f377301f5c021665a8e4e05cfcacaa2984dc75b5db91a07e0b2f41a1c78de3e"
+      },
+      {
+        "path": "backend/tests/test_approvals_api.py",
+        "status": "modified",
+        "bytes": 13849,
+        "sha256": "00d275992e7ee81ac8aa0ae61001f0c99b35fd1c259f65cb9f5ab7393adc883d"
+      }
+    ]
+  },
+  "root_cause": [
+    "ApprovalService.consume() wrote approval consumption and approval.consumed TaskLog then called self.db.commit(), committing consumption before the protected operation.",
+    "ApprovalService._load_for_action() also committed on the expiry path, so consume() could still commit the caller transaction when it raised ApprovalConflict for an expired approval."
+  ],
+  "fix": {
+    "service": "backend/src/ai_company/services/approvals.py",
+    "changes": [
+      "consume() removed internal commit/refresh; writes consumption marker and TaskLog then flushes only; never commits or rolls back.",
+      "consume() docstring states caller must commit only after protected operation succeeds or roll back the whole transaction on failure.",
+      "_load_for_action() added commit_on_expired flag (default true); consume() passes false so its expiry path is transaction-neutral.",
+      "Existing permissions, task binding, operation type, payload SHA256, founder/admin approver check, status/expiry checks, single-use, row locks and concurrency behavior preserved."
+    ],
+    "new_db_migrations": 0,
+    "new_db_tables": 0,
+    "new_db_columns": 0,
+    "new_production_routes": 0,
+    "new_production_protected_operations": 0
+  },
+  "transaction_behavior": {
+    "before": {
+      "consume_commit": "consume() committed consumption marker and approval.consumed TaskLog before protected operation.",
+      "protected_operation_failure": "consumption remained committed; approval could not be retried.",
+      "expiry_path": "consume() called _load_for_action(), which committed expiry state before raising.",
+      "visibility": "other sessions could see consumed immediately after consume() returned."
+    },
+    "after": {
+      "consume_commit": "consume() only flushes; caller transaction remains open.",
+      "protected_operation_failure": "caller rollback removes consumption marker, approval.consumed TaskLog and protected-operation effects; approval can be retried.",
+      "protected_operation_success": "caller commit makes consumption, TaskLog and protected-operation effects visible atomically.",
+      "expiry_path": "consume() does not commit expiry state; expiry transition/TaskLog remain in caller transaction and roll back on failure; approval still cannot be consumed.",
+      "visibility": "other sessions see old approved/unconsumed state until caller commits.",
+      "concurrency": "row locks are held until caller commit/rollback; only one concurrent consumer succeeds."
+    },
+    "tests": [
+      "test_consume_rolls_back_with_failed_protected_operation_and_can_be_retried",
+      "test_consume_is_visible_only_after_caller_commits",
+      "test_consume_rejects_expired_withdrawn_and_rejected_approvals",
+      "test_non_privileged_user_cannot_approve",
+      "test_consume_is_single_use_and_checks_payload_and_concurrency (existing, adapted to caller commit)"
+    ]
+  },
+  "tests": {
+    "approval_focused": {
+      "total": 9,
+      "passed": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "duration_seconds": 3.271,
+      "modules": [
+        {
+          "module": "test_approvals_api.py",
+          "tests": 5
+        },
+        {
+          "module": "test_approval_consume_atomicity.py",
+          "tests": 4
+        }
+      ],
+      "junit_file": "AIC001_TECH_CENTER_T2_APPROVAL_CONSUME_FIX_APPROVAL_JUNIT_20270102.xml",
+      "log_file": "AIC001_TECH_CENTER_T2_APPROVAL_CONSUME_FIX_APPROVAL_TEST_LOG_20270102.txt",
+      "hostname_redacted": true
+    },
+    "non_live_regression": {
+      "total": 95,
+      "passed": 95,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "duration_seconds": 24.311,
+      "original_91_test_set_included": true,
+      "new_tests": 4,
+      "modules": [
+        {
+          "module": "test_a4_model_budget.py",
+          "tests": 10,
+          "result": "PASS"
+        },
+        {
+          "module": "test_approval_consume_atomicity.py",
+          "tests": 4,
+          "result": "PASS"
+        },
+        {
+          "module": "test_approvals_api.py",
+          "tests": 5,
+          "result": "PASS"
+        },
+        {
+          "module": "test_database_metadata.py",
+          "tests": 8,
+          "result": "PASS"
+        },
+        {
+          "module": "test_manager_api.py",
+          "tests": 10,
+          "result": "PASS"
+        },
+        {
+          "module": "test_s5_organization_baseline.py",
+          "tests": 2,
+          "result": "PASS"
+        },
+        {
+          "module": "test_schemas.py",
+          "tests": 9,
+          "result": "PASS"
+        },
+        {
+          "module": "test_specialists_api.py",
+          "tests": 11,
+          "result": "PASS"
+        },
+        {
+          "module": "test_technology_center_api.py",
+          "tests": 4,
+          "result": "PASS"
+        },
+        {
+          "module": "test_technology_center_policy.py",
+          "tests": 6,
+          "result": "PASS"
+        },
+        {
+          "module": "test_technology_center_t2_api.py",
+          "tests": 9,
+          "result": "PASS"
+        },
+        {
+          "module": "test_technology_center_t2_sandbox.py",
+          "tests": 4,
+          "result": "PASS"
+        },
+        {
+          "module": "test_tool_gateway_api.py",
+          "tests": 7,
+          "result": "PASS"
+        },
+        {
+          "module": "test_tooling.py",
+          "tests": 6,
+          "result": "PASS"
+        }
+      ],
+      "junit_file": "AIC001_TECH_CENTER_T2_APPROVAL_CONSUME_FIX_REGRESSION_JUNIT_20270102.xml",
+      "log_file": "AIC001_TECH_CENTER_T2_APPROVAL_CONSUME_FIX_REGRESSION_TEST_LOG_20270102.txt",
+      "hostname_redacted": true
+    },
+    "live_model_calls": 0,
+    "new_live_model_cost_usd": "0.000000",
+    "historical_rt_01_rt_02_rerun": false
+  },
+  "environment": {
+    "database": "disposable local PostgreSQL container ai-company-pg-test-t2 on 127.0.0.1:55444",
+    "alembic_head": "20261229_0003 (no new migration)",
+    "python": "3.13.18",
+    "pytest": "9.2.0",
+    "model_provider": "FakeProvider only, no live DeepSeek calls",
+    "sandbox": "existing local aic001-t2-sandbox:pytest-9.2.0, fixed image id sha256:573ba68059641653a8d902a6ebae6bdf03040557d01964a113b279a0ae63ec8c"
+  },
+  "scope_disclosures": [
+    "ApprovalService.consume remains an internal gate; no public consume endpoint and no production protected operation was wired or executed.",
+    "Atomicity was verified with a test-only simulated protected operation TaskLog marker inside the caller transaction.",
+    "consume() on an expired approval no longer commits the expiry transition; if the caller rolls back, storage may remain approved-but-past-expiry until a later get/decide/withdraw persists it; it remains un-consumable. Existing get/decide/withdraw commit-on-expiry behavior is unchanged.",
+    "Existing test_consume_is_single_use_and_checks_payload_and_concurrency was adapted to explicit caller commit/rollback under the new contract; assertions for payload mismatch, duplicate consumption and concurrency were preserved and strengthened.",
+    "No database migration, schema change, production deploy, secret access, live n8n, paid/cloud service, S5/auto-task change or T3/T4 work was performed."
+  ],
+  "unresolved_or_for_reviewer": [
+    "T2 is still not formally accepted; awaiting ChatGPT re-review of this fix and founder formal decision.",
+    "Reviewer to confirm the disclosed expiry-path transaction timing is acceptable.",
+    "No real production protected operation exists in T2 to integrate-test consume() against; only simulated test operation markers were used."
+  ],
+  "cleanup": {
+    "test_db_container": "ai-company-pg-test-t2",
+    "test_db_container_removed": true,
+    "port_55444_released": true,
+    "existing_8000_listener_unchanged": true,
+    "existing_55433_listener_unchanged": true,
+    "sandbox_containers_after": 0,
+    "temp_test_workspaces_removed": true
+  },
+  "protected_state": {
+    "s5": "S5_PAUSED_PENDING_TECH_CENTER_CORE_ACCEPTANCE — NOT_RESUMED",
+    "goal_id": "goal-bc73001c-92e1-4355-89ea-7f7c7b635d46",
+    "goal_phase": "paused",
+    "goal_activation": "disarmed",
+    "goal_revision": 23,
+    "rounds_started": 23,
+    "max_goal_rounds": 24,
+    "scheduled_tasks": 0
+  },
+  "pending": [
+    "ChatGPT re-review of the approval consume fix",
+    "Founder formal decision on T2",
+    "separate S5 restoration application only after T2 formal acceptance"
+  ]
+}
