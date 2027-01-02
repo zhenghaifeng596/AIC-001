@@ -1,0 +1,120 @@
+{
+  "schema_version": "aic001.auto_task_pause_state/1.0",
+  "pause_id": "AIC001-AUTO-TASK-PAUSE-CONFIRMATION-20270102",
+  "date": "2027-01-02",
+  "timezone": "Asia/Shanghai",
+  "project_id": "AIC-001",
+  "status": "PAUSED_PENDING_TECH_CENTER_CORE_ACCEPTANCE",
+  "nature": "CONTINUOUS_AUTOMATIC_TASK_PAUSE_CONFIRMATION_AND_PRESERVATION",
+  "founder_instruction": "持续自动任务暂停，不关闭、不删除；完整保留原任务配置、历史、成果、日志、证据和依赖；暂停期间禁止定时触发、自动重试或其他自动执行绕过；T2 核心能力经创始人正式验收后重新检查并提交恢复方案；恢复前必须创始人确认。",
+  "automatic_state": {
+    "goal_id": "goal-bc73001c-92e1-4355-89ea-7f7c7b635d46",
+    "objective_preserved_verbatim": "在创始人确认的 S4-first 优先路线和现有授权边界内，继续推进 AIC-001：优先完成 S4 知识库的实现、测试、修复与阶段报告，再按 WBS 依赖与实际情况推进 S3、S5、S6、S7 及 DOC0；同步完成 S0/S1/S2 证据核验，以及 GitHub 仓库安全、私有化、文件加密和最小权限访问治理；阶段成果提交 ChatGPT 独立审查与创始人正式验收；不改变已验收历史，不执行未获专项批准的数据库、权限、服务、生产、不可逆或预算操作。",
+    "goal_revision": 23,
+    "goal_phase": "paused",
+    "goal_activation": "disarmed",
+    "rounds_started": 23,
+    "max_goal_rounds": 24,
+    "task_closed": false,
+    "task_deleted": false,
+    "objective_modified": false,
+    "history_reset": false,
+    "scheduled_tasks_active": 0,
+    "scheduled_tasks_total": 0,
+    "auto_continue_stopped": true,
+    "auto_retry_bypass_created": false,
+    "resume_called": false,
+    "verification_method": "Harness goal state and schedule registry queried in this session"
+  },
+  "pause_reason": "Founder adjusted current project priority: prioritize Technology and Automation Center construction and pause S5 subsequent development; stop the original S4-first automatic continuation from conflicting with the latest decision.",
+  "preserved_artifacts": {
+    "s5_pause_branch": "s5-pause-20270102",
+    "s5_pause_commit": "58274599d9589e109e6db28a5cec7c9553933976",
+    "s5_pause_parent_commit": "8e858dea6697eca4934448b9c665a6e26cf82183",
+    "s5_pause_parent_branch": "plan-s5-mapping-runtime-20270102",
+    "s5_pause_report": {
+      "path": "docs/review/AIC001_S5_PAUSE_SNAPSHOT_01_20270102/AIC001_S5_PAUSE_REPORT_20270102.md",
+      "bytes": 10248,
+      "sha256": "0886b1eb87ac9d2a8878f46cf7561e6b8b708853b72c907fc5d484cb52b0e39d"
+    },
+    "s5_pause_snapshot": {
+      "path": "docs/review/AIC001_S5_PAUSE_SNAPSHOT_01_20270102/AIC001_S5_PAUSE_SNAPSHOT_20270102.json",
+      "bytes": 16599,
+      "sha256": "cdf2d1713ba94a8483a1ef9896d0c70153d9c3cda1e6275ac45912f4fb509eef"
+    },
+    "s5_pause_worktree_status": {
+      "path": "docs/review/AIC001_S5_PAUSE_SNAPSHOT_01_20270102/AIC001_S5_PAUSE_WORKTREE_STATUS_20270102.txt",
+      "bytes": 28615,
+      "sha256": "9cf4cb0842afd3c23905295ca6506dce00fd31b626baa4d244e8a6b268385c39"
+    },
+    "s5_local_progress_archive": {
+      "path": "docs/review/AIC001_S5_PAUSE_SNAPSHOT_01_20270102/AIC001_S5_LOCAL_PROGRESS_ARCHIVE_20270102.zip",
+      "bytes": 166250,
+      "sha256": "4be34222a0e93c312a14dc354f7e513bf87dab115098ed3d13b82db593ac735a"
+    },
+    "s5_pause_archive_manifest": {
+      "path": "docs/review/AIC001_S5_PAUSE_SNAPSHOT_01_20270102/AIC001_S5_PAUSE_ARCHIVE_MANIFEST_20270102.json",
+      "bytes": 10822,
+      "sha256": "d160713a702e67fb3b521f51e93f29a483615745ce1f0c2e4d2dd91771790dc0"
+    },
+    "s5_pause_sha256sums": {
+      "path": "docs/review/AIC001_S5_PAUSE_SNAPSHOT_01_20270102/AIC001_S5_PAUSE_SHA256SUMS_20270102.txt",
+      "bytes": 552,
+      "sha256": "c7afc81fa128bfb5d425d2fd739ccdff4cca41cfbf1c35fcaa5f110760e9e43c"
+    },
+    "prior_baseline_evidence": [
+      {
+        "branch": "feat-s5-w4-mapping-check-20270102",
+        "commit": "fa18556841e01976eb69f1096d0ed9e7f49c8a0f",
+        "result": "self-test 7/7; mapping draft NOT_READY"
+      },
+      {
+        "branch": "test-s5-w4-org-baseline-20270102",
+        "commit": "e2d8e4789fe10117194ecd635f1003d4965874c1",
+        "result": "4 tests passed / 0 failed"
+      },
+      {
+        "branch": "test-s5-chain-baseline-20270102",
+        "commit": "ebb58cfe4b133dca45cbff0b7339395c2e5b1825",
+        "result": "7 tests passed / 0 failed"
+      }
+    ],
+    "s3_s4_accepted_results_preserved": true,
+    "local_workspace_preserved": true,
+    "secret_values_recorded": false
+  },
+  "current_work_boundary": {
+    "current_priority": "Technology and Automation Center T0-T4 preparation, with S5 pause protection",
+    "s5_substantive_development_resumed": false,
+    "new_s5_roles_routing_permissions_db_changes": false,
+    "tech_center_t0_preparation_may_continue": true,
+    "old_goal_auto_continuation_must_not_resume": true
+  },
+  "resume_conditions": [
+    "Technology Center T2 core capabilities completed with real end-to-end verification",
+    "T2 formally accepted by founder",
+    "Re-check original continuous task content, dependencies and validity",
+    "Re-check S5 pause snapshot/recovery baseline, code differences, environment, unfinished tasks and approved scope",
+    "Submit resume plan/proposal",
+    "Obtain explicit founder confirmation before resume; no automatic resume"
+  ],
+  "not_done": [
+    "did not close, delete, reset or rewrite the continuous task",
+    "did not modify goal objective, history or dependencies",
+    "did not create or enable scheduled triggers/auto retry",
+    "did not resume the goal or S5",
+    "did not perform database, permission, production, service or key operations"
+  ],
+  "evidence_files": {
+    "pause_confirmation_report": {
+      "path": "docs/review/AIC001_AUTO_TASK_PAUSE_20270102/AIC001_AUTO_TASK_PAUSE_CONFIRMATION_20270102.md",
+      "bytes": 7198,
+      "sha256": "4568fd2405bfcfa5eea73b61921c06baddd283bc60834a1abd0314c96d787925"
+    },
+    "pause_state_json": {
+      "path": "docs/review/AIC001_AUTO_TASK_PAUSE_20270102/AIC001_AUTO_TASK_PAUSE_STATE_20270102.json",
+      "note": "self; hash recorded in SHA256SUMS"
+    }
+  },
+  "collected_at_utc": "2027-01-02T03:23:15+00:00"
+}
