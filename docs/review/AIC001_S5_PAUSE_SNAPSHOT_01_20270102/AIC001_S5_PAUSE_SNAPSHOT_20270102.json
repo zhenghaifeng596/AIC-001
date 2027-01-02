@@ -1,0 +1,425 @@
+{
+  "schema_version": "aic001.s5.pause_snapshot/1.0",
+  "pause_id": "AIC001-S5-PAUSE-SNAPSHOT-20270102",
+  "date": "2027-01-02",
+  "timezone": "Asia/Shanghai",
+  "project_id": "AIC-001",
+  "status": "S5_PAUSED_PENDING_TECH_CENTER_CORE_ACCEPTANCE",
+  "nature": "S5_PAUSE_SNAPSHOT_AND_RECOVERY_BASELINE",
+  "founder_pause_decision": {
+    "summary": "Pause S5 subsequent development; preserve all S5 progress/config/tests/docs/evidence; prioritize Technology and Automation Center T0-T4; resume S5 only after Technology Center T2 founder acceptance and the other stated conditions; preserve S3/S4 accepted status.",
+    "effective_date": "2027-01-02",
+    "s3_s4_reopened": false,
+    "s5_cancelled": false
+  },
+  "safe_checkpoint": {
+    "s5_implementation_started": false,
+    "s5_product_code_changed_by_s5_work": false,
+    "s5_roles_or_agents_created": false,
+    "s5_routing_or_permission_changed": false,
+    "s5_db_schema_or_permissions_changed": false,
+    "in_flight_transaction_or_file_write": false,
+    "in_flight_service_operation": false,
+    "prior_operations_completed": true,
+    "temporary_test_containers_present": false,
+    "temporary_test_ports_55442_55443_free": true,
+    "s5_work_paused": true
+  },
+  "local_git_state": {
+    "working_repository": {
+      "branch": "main",
+      "head": "c5babc514b0ad7b02c3e7bb6315f3913da36d859",
+      "head_parent": "54e2f736316af9679ae2159bbbc4aa2357e3ae8d",
+      "head_subject": "docs: correct final acceptance evidence wording"
+    },
+    "status": {
+      "tracked_modified": 32,
+      "untracked": 344,
+      "staged": 0,
+      "total_non_ignored": 376
+    },
+    "tracked_diff_sha256": "dd189006742decaf9f1258c6ed30181a87a42a8db4fa478100bbb54d18f27e88",
+    "staged_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "worktree_status_file": "docs/review/AIC001_S5_PAUSE_SNAPSHOT_01_20270102/AIC001_S5_PAUSE_WORKTREE_STATUS_20270102.txt",
+    "note": "No S5 product code was modified; the tracked modifications are pre-existing workspace state. S5 artifacts are untracked new files and were archived; nothing was discarded or overwritten."
+  },
+  "remote_repository": {
+    "repo": {
+      "full_name": "zhenghaifeng596/AIC-001",
+      "private": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/zhenghaifeng596/AIC-001"
+    },
+    "branches": [
+      {
+        "name": "acceptance-s3-formal-20270102",
+        "head": "dcb4b2857169cd4e352977a55bf21e5f4d2e527d"
+      },
+      {
+        "name": "delivery-r4-complete-23files-20261231",
+        "head": "1b821a04abcdd80c42d018918f738f8f857ef80d"
+      },
+      {
+        "name": "feat-s5-w4-mapping-check-20270102",
+        "head": "fa18556841e01976eb69f1096d0ed9e7f49c8a0f"
+      },
+      {
+        "name": "main",
+        "head": "443ed407ac08699a18dac51599827d47ac088535"
+      },
+      {
+        "name": "plan-s1-s2-gate-briefing-20270102",
+        "head": "e8dedb03c14f7dfafb6de3df4b73cbafd59cd421"
+      },
+      {
+        "name": "plan-s3-readiness-20270102",
+        "head": "84895ad08a2f476d1aed918340c127323814aa39"
+      },
+      {
+        "name": "plan-s5-entry-decision-20270102",
+        "head": "49cf89e3890542dee7d39e5ec1dab67beee4ac21"
+      },
+      {
+        "name": "plan-s5-mapping-runtime-20270102",
+        "head": "8e858dea6697eca4934448b9c665a6e26cf82183"
+      },
+      {
+        "name": "plan-s5-w4-readiness-20270102",
+        "head": "b376b29ef057784dc5fba1b68f04b30d40d2f56f"
+      },
+      {
+        "name": "review-a5-health-ready-fix-20270102",
+        "head": "c85a93815e213b71dde1dd46e514f3a3242d47eb"
+      },
+      {
+        "name": "review-followup-20270101",
+        "head": "d01b714a99397d8df14ad517a53ea4d99af58455"
+      },
+      {
+        "name": "review-pending-20270101",
+        "head": "cf8c10403a6c01dcdb759c09a9bec753a14e6ad7"
+      },
+      {
+        "name": "review-s3-acceptance-20270102",
+        "head": "ee082cbdcdba3f4dcb9424f5ade32e5dc9e9be54"
+      },
+      {
+        "name": "review-s3-acceptance-r2-20270102",
+        "head": "4ea5fec7d96ad43e97364c6f7360c0499a9aac75"
+      },
+      {
+        "name": "review-s4-acceptance-20270102",
+        "head": "537ddb8cc25720ca6f41f4002a4e68555118f03d"
+      },
+      {
+        "name": "review-s4-acceptance-final-20270102",
+        "head": "90dac7045ad5e3f3d566ff63ed7fc9cb9b73020f"
+      },
+      {
+        "name": "review-s4-approval-options-20270102",
+        "head": "27202a579fa1d35d00e7ca6c37a626b7a14b745b"
+      },
+      {
+        "name": "review-s4-frontend-20270101",
+        "head": "b15045022a40b3cdd2f926c92a005d2131b20331"
+      },
+      {
+        "name": "test-s5-chain-baseline-20270102",
+        "head": "ebb58cfe4b133dca45cbff0b7339395c2e5b1825"
+      },
+      {
+        "name": "test-s5-w4-org-baseline-20270102",
+        "head": "e2d8e4789fe10117194ecd635f1003d4965874c1"
+      }
+    ],
+    "s5_commit_parents": {
+      "review-s3-acceptance-20270102": {
+        "head": "ee082cbdcdba3f4dcb9424f5ade32e5dc9e9be54",
+        "parents": [
+          "84895ad08a2f476d1aed918340c127323814aa39"
+        ],
+        "subject": "docs(s3): add formal acceptance submission, public evidence index and founder S4 acceptance record"
+      },
+      "review-s3-acceptance-r2-20270102": {
+        "head": "4ea5fec7d96ad43e97364c6f7360c0499a9aac75",
+        "parents": [
+          "ee082cbdcdba3f4dcb9424f5ade32e5dc9e9be54"
+        ],
+        "subject": "feat(s3): add minimal real copywriting business workflow and R2 acceptance submission"
+      },
+      "plan-s1-s2-gate-briefing-20270102": {
+        "head": "e8dedb03c14f7dfafb6de3df4b73cbafd59cd421",
+        "parents": [
+          "4ea5fec7d96ad43e97364c6f7360c0499a9aac75"
+        ],
+        "subject": "docs(s3-gates): add S1/S2 founder decision briefing (read-only)"
+      },
+      "acceptance-s3-formal-20270102": {
+        "head": "dcb4b2857169cd4e352977a55bf21e5f4d2e527d",
+        "parents": [
+          "e8dedb03c14f7dfafb6de3df4b73cbafd59cd421"
+        ],
+        "subject": "docs(s3): record founder formal acceptance of S3 local/isolated scope and S5 entry"
+      },
+      "plan-s5-entry-decision-20270102": {
+        "head": "49cf89e3890542dee7d39e5ec1dab67beee4ac21",
+        "parents": [
+          "dcb4b2857169cd4e352977a55bf21e5f4d2e527d"
+        ],
+        "subject": "docs(s5): add founder decision request for S1 dependency, eight-department mapping and runtime scope"
+      },
+      "plan-s5-w4-readiness-20270102": {
+        "head": "b376b29ef057784dc5fba1b68f04b30d40d2f56f",
+        "parents": [
+          "49cf89e3890542dee7d39e5ec1dab67beee4ac21"
+        ],
+        "subject": "docs(s5): add S5-W4 readiness assessment and S5-6 test design"
+      },
+      "feat-s5-w4-mapping-check-20270102": {
+        "head": "fa18556841e01976eb69f1096d0ed9e7f49c8a0f",
+        "parents": [
+          "b376b29ef057784dc5fba1b68f04b30d40d2f56f"
+        ],
+        "subject": "feat(s5): add offline eight-department mapping completeness checker and evidence"
+      },
+      "test-s5-w4-org-baseline-20270102": {
+        "head": "e2d8e4789fe10117194ecd635f1003d4965874c1",
+        "parents": [
+          "fa18556841e01976eb69f1096d0ed9e7f49c8a0f"
+        ],
+        "subject": "test(s5): add S5-W4 organization baseline tests and evidence"
+      },
+      "test-s5-chain-baseline-20270102": {
+        "head": "ebb58cfe4b133dca45cbff0b7339395c2e5b1825",
+        "parents": [
+          "e2d8e4789fe10117194ecd635f1003d4965874c1"
+        ],
+        "subject": "test(s5): add existing task-chain and permission baseline test evidence"
+      },
+      "plan-s5-mapping-runtime-20270102": {
+        "head": "8e858dea6697eca4934448b9c665a6e26cf82183",
+        "parents": [
+          "ebb58cfe4b133dca45cbff0b7339395c2e5b1825"
+        ],
+        "subject": "docs(s5): submit five-department assessment, eight-department mapping and runtime plan"
+      }
+    }
+  },
+  "current_s5_status": {
+    "wbs_S5": "PARTIALLY_IMPLEMENTED_NOT_ACCEPTED",
+    "wbs_S5_W4": "PARTIALLY_IMPLEMENTED",
+    "formally_accepted": false,
+    "s5_pause_condition": "S5_PAUSED_PENDING_TECH_CENTER_CORE_ACCEPTANCE",
+    "latest_s5_baseline_branch": "plan-s5-mapping-runtime-20270102",
+    "latest_s5_baseline_commit": "8e858dea6697eca4934448b9c665a6e26cf82183",
+    "latest_s5_baseline_parent_commit": "ebb58cfe4b133dca45cbff0b7339395c2e5b1825",
+    "implementation_state": "mapping/runtime proposals submitted; new roles and routing/permission changes pending special approval; no S5 implementation started",
+    "mapping_status": {
+      "responsibility_subjects_confirmed_identity_only": [
+        "strategy",
+        "market_research",
+        "content_marketing"
+      ],
+      "responsibility_subjects_pending": [
+        "sales_customer_service",
+        "product_rd",
+        "operations",
+        "finance",
+        "hr_admin"
+      ],
+      "professional_executors_existing": [
+        "market_research",
+        "content_marketing"
+      ],
+      "professional_executors_missing": [
+        "strategy",
+        "sales_customer_service",
+        "product_rd",
+        "operations",
+        "finance",
+        "hr_admin"
+      ],
+      "proposed_ai_gm_interim_management_for_five": "PENDING_FOUNDER_CONFIRMATION",
+      "proposed_new_specialist_count": 6,
+      "proposed_new_heads_recommended": 0,
+      "mapping_written_as_confirmed": false
+    },
+    "pending_special_approvals": [
+      {
+        "id": "APP-S5-NEW-SPECIALIST-ROLES-01",
+        "topic": "approve 6 new professional specialists",
+        "status": "PENDING"
+      },
+      {
+        "id": "APP-S5-RESPONSIBILITY-ROUTING-01",
+        "topic": "approve narrow responsibility routing/assignment permission change",
+        "status": "PENDING"
+      },
+      {
+        "id": "CONFIRM-S5-MAPPING-01",
+        "topic": "confirm five-department management responsibility and complete 8-row mapping",
+        "status": "PENDING"
+      },
+      {
+        "id": "CONFIRM-S5-REAL-CALL-AND-APPROVAL-BOUNDARY-01",
+        "topic": "confirm controlled real-model test budget and awaiting_approval-only boundary",
+        "status": "PENDING"
+      }
+    ],
+    "known_defects_limitations_and_unfinished": [
+      "five department responsibility subjects not finally confirmed",
+      "six business departments lack qualified professional executors",
+      "AI GMs executive type currently excluded by manager plan/professional guard",
+      "S5 routing/permission proposals not implemented",
+      "S5 eight-department real runtime not implemented or end-to-end verified",
+      "no generic task human approval API; awaiting_approval boundary only",
+      "S5-W4 not accepted",
+      "S5 formal acceptance not granted"
+    ]
+  },
+  "baseline_evidence": [
+    {
+      "round": 19,
+      "name": "S5 eight-department offline mapping checker",
+      "branch": "feat-s5-w4-mapping-check-20270102",
+      "commit": "fa18556841e01976eb69f1096d0ed9e7f49c8a0f",
+      "result": "self-test 7/7; current draft NOT_READY (3 candidates/5 uncovered/8 pending)",
+      "rerun_this_round": false
+    },
+    {
+      "round": 21,
+      "name": "S5-W4 organization baseline tests",
+      "branch": "test-s5-w4-org-baseline-20270102",
+      "commit": "e2d8e4789fe10117194ecd635f1003d4965874c1",
+      "result": "4 tests / 4 passed / 0 failed",
+      "rerun_this_round": false
+    },
+    {
+      "round": 22,
+      "name": "S5 existing task-chain and permission baseline tests",
+      "branch": "test-s5-chain-baseline-20270102",
+      "commit": "ebb58cfe4b133dca45cbff0b7339395c2e5b1825",
+      "result": "7 tests / 7 passed / 0 failed",
+      "rerun_this_round": false
+    }
+  ],
+  "test_environment_state": {
+    "python": "3.13.18",
+    "pytest": "9.2.0",
+    "migration_head": "20261229_0003",
+    "test_postgres_image": "public.ecr.aws/docker/library/postgres@sha256:8b91ad9fee480dd9c050dd82285299bd6922db2a7cf19afb00fdb936ec561ce5",
+    "temp_test_containers_removed": true,
+    "temp_ports_released": [
+      55442,
+      55443
+    ],
+    "observed_listening_services_not_modified": [
+      {
+        "port": 8000,
+        "description": "existing API"
+      },
+      {
+        "port": 55433,
+        "description": "A1 local minimal runtime DB"
+      }
+    ],
+    "not_listening_services": [
+      5678,
+      5679
+    ],
+    "database_queried_this_round": false,
+    "services_started_stopped_or_modified_this_round": false,
+    "safe_env": {
+      ".env": {
+        "exists": true,
+        "APP_ENV": "development",
+        "DEEPSEEK_MODEL": "deepseek-flash",
+        "MODEL_LIVE_CALLS_ENABLED": "false",
+        "MODEL_TASK_BUDGET_USD": "0.00",
+        "MODEL_DAILY_BUDGET_CNY": "<unset>",
+        "TOOL_WORKSPACE_ROOT": "<unset>",
+        "TOOL_ALLOWED_BRANCH_PREFIXES": "<unset>"
+      },
+      "deploy/minimal/.env": {
+        "exists": true,
+        "APP_ENV": "production",
+        "MODEL_LIVE_CALLS_ENABLED": "false",
+        "MODEL_TASK_BUDGET_USD": "0.00",
+        "MODEL_DAILY_BUDGET_CNY": "<unset>",
+        "TOOL_WORKSPACE_ROOT": "<unset>"
+      },
+      "secret_values_recorded": false
+    }
+  },
+  "archive_and_files": {
+    "archive": {
+      "path": "docs/review/AIC001_S5_PAUSE_SNAPSHOT_01_20270102/AIC001_S5_LOCAL_PROGRESS_ARCHIVE_20270102.zip",
+      "bytes": 166250,
+      "sha256": "4be34222a0e93c312a14dc354f7e513bf87dab115098ed3d13b82db593ac735a",
+      "file_count": 41,
+      "uncompressed_bytes": 486725
+    },
+    "archive_manifest": {
+      "path": "docs/review/AIC001_S5_PAUSE_SNAPSHOT_01_20270102/AIC001_S5_PAUSE_ARCHIVE_MANIFEST_20270102.json",
+      "bytes": 10822,
+      "sha256": "d160713a702e67fb3b521f51e93f29a483615745ce1f0c2e4d2dd91771790dc0"
+    },
+    "worktree_status": {
+      "path": "docs/review/AIC001_S5_PAUSE_SNAPSHOT_01_20270102/AIC001_S5_PAUSE_WORKTREE_STATUS_20270102.txt",
+      "bytes": 28615,
+      "sha256": "9cf4cb0842afd3c23905295ca6506dce00fd31b626baa4d244e8a6b268385c39"
+    },
+    "pause_report": {
+      "path": "docs/review/AIC001_S5_PAUSE_SNAPSHOT_01_20270102/AIC001_S5_PAUSE_REPORT_20270102.md",
+      "bytes": 10248,
+      "sha256": "0886b1eb87ac9d2a8878f46cf7561e6b8b708853b72c907fc5d484cb52b0e39d"
+    },
+    "local_archive_scope": "Local S5 progress and supporting governance artifacts; excludes .env, keys, node_modules, venv and unrelated workspace files.",
+    "local_s5_files_count": 41
+  },
+  "resume_baseline_and_conditions": {
+    "resume_baseline_commit": "8e858dea6697eca4934448b9c665a6e26cf82183",
+    "resume_baseline_branch": "plan-s5-mapping-runtime-20270102",
+    "resume_conditions": [
+      "Technology Center T0 overall assessment and implementation plan reviewed/approved by founder",
+      "Technology Center T1 core architecture and organization capability completed necessary tests",
+      "Technology Center T2 core operating capability real end-to-end verified",
+      "Key security, permission, data integrity and budget controls checked",
+      "T2 formally accepted by founder",
+      "S5 pause snapshot and recovery baseline complete and verifiable"
+    ],
+    "resume_application_must_include": [
+      "pause baseline commit",
+      "current code differences",
+      "environment state",
+      "S5 unfinished tasks and founder-approved scope"
+    ],
+    "reuse_baselines": [
+      "round 19 mapping checker",
+      "round 21 organization baseline 4/4",
+      "round 22 chain/permission baseline 7/7"
+    ],
+    "no_s5_substantive_work_before_t2_founder_acceptance": true
+  },
+  "not_done_this_round": [
+    "no S5 product feature, role, agent, routing, assignment or execution change",
+    "no S5 architecture or database change",
+    "no production deployment or service change",
+    "no rollback or deletion of any existing S5 artifact",
+    "no test rerun",
+    "no real model call",
+    "no key access or secret value recorded",
+    "no WBS or acceptance status change"
+  ],
+  "recovery_environment_notes": {
+    "project_directory": "AI-Company under the local working repository",
+    "virtualenv": ".venv (Python 3.13.18)",
+    "test_command_examples_not_run": [
+      ".venv/bin/python -m pytest backend/tests/test_s5_organization_baseline.py -q -ra",
+      ".venv/bin/python -m pytest backend/tests/test_manager_api.py::test_organization_seed_is_idempotent backend/tests/test_specialists_api.py::test_specialist_catalog_seed_has_professional_roles -q -ra"
+    ],
+    "isolated_test_database_setup": "temporary PostgreSQL container + AI_COMPANY_TEST_DATABASE_URL (value not recorded) + alembic -c database/alembic.ini upgrade head",
+    "no_secret_values_recorded": true
+  },
+  "collected_at_utc": "2027-01-02T03:17:17+00:00"
+}

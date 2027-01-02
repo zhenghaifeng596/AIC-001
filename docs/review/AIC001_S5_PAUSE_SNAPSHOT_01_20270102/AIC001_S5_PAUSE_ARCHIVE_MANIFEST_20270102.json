@@ -1,0 +1,219 @@
+{
+  "schema_version": "aic001.s5.pause_archive_manifest/1.0",
+  "archive": {
+    "path": "docs/review/AIC001_S5_PAUSE_SNAPSHOT_01_20270102/AIC001_S5_LOCAL_PROGRESS_ARCHIVE_20270102.zip",
+    "bytes": 166250,
+    "sha256": "4be34222a0e93c312a14dc354f7e513bf87dab115098ed3d13b82db593ac735a",
+    "file_count": 41,
+    "uncompressed_bytes": 486725
+  },
+  "entries": [
+    {
+      "path": "backend/tests/test_s5_organization_baseline.py",
+      "bytes": 5945,
+      "sha256": "893170a682b10018683d870ac445142fb3e98162aa2d2e1a6f904500fc875835"
+    },
+    {
+      "path": "docs/review/AIC001_S1_S2_GATE_DECISION_BRIEFING_01_20270102/AIC001_S1_S2_GATE_DECISION_BRIEFING_EVIDENCE_20270102.json",
+      "bytes": 19091,
+      "sha256": "1bb51127a8e777fe5882bb72ce70d50cd942caac56d2114846d91d89037ae345"
+    },
+    {
+      "path": "docs/review/AIC001_S1_S2_GATE_DECISION_BRIEFING_01_20270102/AIC001_S1_S2_GATE_FOUNDER_DECISION_BRIEFING_20270102.md",
+      "bytes": 19428,
+      "sha256": "212d5aa73a6706a1d6923af6adebd6deb805e13044da95205e46fa6bfdb4488a"
+    },
+    {
+      "path": "docs/review/AIC001_S3_FORMAL_ACCEPTANCE_AND_S5_ENTRY_01_20270102/AIC001_S3_FORMAL_ACCEPTANCE_AND_S5_ENTRY_EVIDENCE_20270102.json",
+      "bytes": 19147,
+      "sha256": "38c2e772c1994c0c09d62674074ce61b3736101b2723198c05f18f835d88304b"
+    },
+    {
+      "path": "docs/review/AIC001_S3_FORMAL_ACCEPTANCE_AND_S5_ENTRY_01_20270102/AIC001_S3_FORMAL_ACCEPTANCE_AND_S5_ENTRY_RECORD_20270102.md",
+      "bytes": 13093,
+      "sha256": "f83c6dde9bd3a4d8137201a47ea0a89917e171ba8e0193829843c88c23dcfbb3"
+    },
+    {
+      "path": "docs/review/AIC001_S5_ENTRY_DECISION_REQUEST_01_20270102/AIC001_S5_EIGHT_DEPARTMENT_MAPPING_DRAFT_20270102.json",
+      "bytes": 13700,
+      "sha256": "7c8917c957a48df5b2a7b8098eea7d6f5e40ee6300fcb0ed15b067d93f5df746"
+    },
+    {
+      "path": "docs/review/AIC001_S5_ENTRY_DECISION_REQUEST_01_20270102/AIC001_S5_ENTRY_AND_RESPONSIBILITY_MAPPING_DECISION_REQUEST_20270102.md",
+      "bytes": 10311,
+      "sha256": "428e0ce1f4eac69c07c8def686a4529326743eac5a6207f8c49c499baa7cd745"
+    },
+    {
+      "path": "docs/review/AIC001_S5_EXISTING_TASK_CHAIN_BASELINE_TESTS_01_20270102/AIC001_S5_EXISTING_TASK_CHAIN_BASELINE_TESTS_JUNIT_20270102.xml",
+      "bytes": 1234,
+      "sha256": "47915f26fef0689bd44f4104f59bd01f58ff32230e45ccf3ebd6dc02a78a39d0"
+    },
+    {
+      "path": "docs/review/AIC001_S5_EXISTING_TASK_CHAIN_BASELINE_TESTS_01_20270102/AIC001_S5_EXISTING_TASK_CHAIN_BASELINE_TESTS_SHA256SUMS_20270102.txt",
+      "bytes": 1161,
+      "sha256": "ec0efea3930ffabe8fb9a6f4b91aba5a5cb8b3f8b0f24d228860870173379d73"
+    },
+    {
+      "path": "docs/review/AIC001_S5_EXISTING_TASK_CHAIN_BASELINE_TESTS_01_20270102/AIC001_S5_EXISTING_TASK_CHAIN_BASELINE_TEST_EVIDENCE_20270102.json",
+      "bytes": 12579,
+      "sha256": "e5e38ab8c3063360367a8754b9c09bd39734f38a87265c25130b4903c6a987e1"
+    },
+    {
+      "path": "docs/review/AIC001_S5_EXISTING_TASK_CHAIN_BASELINE_TESTS_01_20270102/AIC001_S5_EXISTING_TASK_CHAIN_BASELINE_TEST_LOG_20270102.txt",
+      "bytes": 80,
+      "sha256": "83a1593c5b5783693fe3006d1f6597bcb4f3a5968f23b59481ee09a0477f910a"
+    },
+    {
+      "path": "docs/review/AIC001_S5_EXISTING_TASK_CHAIN_BASELINE_TESTS_01_20270102/AIC001_S5_EXISTING_TASK_CHAIN_BASELINE_TEST_REPORT_20270102.md",
+      "bytes": 9504,
+      "sha256": "3a371850b7d9797b3bcbdb66b9a473127a1950aa56d526c89ae689f9aa7dfc4b"
+    },
+    {
+      "path": "docs/review/AIC001_S5_EXISTING_TASK_CHAIN_BASELINE_TESTS_01_20270102/source_snapshot/api/routes/manager.py",
+      "bytes": 1619,
+      "sha256": "4a102f1d9d48204af5fad182316f5fe9bc9a373ca9d3c422b09fa1332ca22866"
+    },
+    {
+      "path": "docs/review/AIC001_S5_EXISTING_TASK_CHAIN_BASELINE_TESTS_01_20270102/source_snapshot/api/routes/professional.py",
+      "bytes": 2267,
+      "sha256": "49e942959d72e93599a43c954e1c88a6793376f4e1334aced7b5923bf7543f76"
+    },
+    {
+      "path": "docs/review/AIC001_S5_EXISTING_TASK_CHAIN_BASELINE_TESTS_01_20270102/source_snapshot/services/manager.py",
+      "bytes": 37841,
+      "sha256": "d4aa9dd916f2ef0e43bf7e8623cc22a47c175d818232d6d871d9d423c7bcedc1"
+    },
+    {
+      "path": "docs/review/AIC001_S5_EXISTING_TASK_CHAIN_BASELINE_TESTS_01_20270102/source_snapshot/services/professional.py",
+      "bytes": 43914,
+      "sha256": "b7d1d92471dfb8be6d3d25b0838c83c3d971c678b6b55dfb593725c0d0118459"
+    },
+    {
+      "path": "docs/review/AIC001_S5_EXISTING_TASK_CHAIN_BASELINE_TESTS_01_20270102/source_snapshot/tests/test_manager_api.py",
+      "bytes": 23037,
+      "sha256": "e54dd2b806d7fb647c8390a337d57f3cfb6addd29aee2deb699d3940c6475aea"
+    },
+    {
+      "path": "docs/review/AIC001_S5_EXISTING_TASK_CHAIN_BASELINE_TESTS_01_20270102/source_snapshot/tests/test_specialists_api.py",
+      "bytes": 39131,
+      "sha256": "2bdf6d82ff38df89d970eeb32342d1dc909f8d614cc92ef5f3eeaac02746eb7c"
+    },
+    {
+      "path": "docs/review/AIC001_S5_MAPPING_AND_RUNTIME_PROPOSAL_01_20270102/AIC001_S5_EIGHT_DEPARTMENT_MAPPING_PROPOSAL_20270102.md",
+      "bytes": 11192,
+      "sha256": "b2f3f6677bb72fe20e42084e4a1a438958fe312df707442c8eb0ade7e335a1d3"
+    },
+    {
+      "path": "docs/review/AIC001_S5_MAPPING_AND_RUNTIME_PROPOSAL_01_20270102/AIC001_S5_FIVE_DEPARTMENT_CAPABILITY_ASSESSMENT_20270102.md",
+      "bytes": 13250,
+      "sha256": "0c8bb5da3c3fe5c9d1430f2e08411325a333648d9a769d8f6d4532eab787dd11"
+    },
+    {
+      "path": "docs/review/AIC001_S5_MAPPING_AND_RUNTIME_PROPOSAL_01_20270102/AIC001_S5_FOUNDER_DECISION_AND_STATUS_RECORD_20270102.md",
+      "bytes": 8124,
+      "sha256": "63e5af974048da41545de638b1d19ed23f703259973a7ddf0fdb421d63ae1b55"
+    },
+    {
+      "path": "docs/review/AIC001_S5_MAPPING_AND_RUNTIME_PROPOSAL_01_20270102/AIC001_S5_MAPPING_AND_RUNTIME_PLAN_EVIDENCE_20270102.json",
+      "bytes": 43791,
+      "sha256": "2a94d2d1b194216c23dd16d73b0c192594869d9cd0a559bdd0350e7078b3f903"
+    },
+    {
+      "path": "docs/review/AIC001_S5_MAPPING_AND_RUNTIME_PROPOSAL_01_20270102/AIC001_S5_MAPPING_AND_RUNTIME_PROPOSAL_SHA256SUMS_20270102.txt",
+      "bytes": 895,
+      "sha256": "47799f1ab65071d4db682fe04de33449095ee28a8ab86dc895ce226cdbb86cf2"
+    },
+    {
+      "path": "docs/review/AIC001_S5_MAPPING_AND_RUNTIME_PROPOSAL_01_20270102/AIC001_S5_RUNTIME_IMPLEMENTATION_PLAN_20270102.md",
+      "bytes": 20992,
+      "sha256": "b4f42796a8fd3e78a7e90a20ffa6b2ce508e9a88867a22c35e39978cdf6b006e"
+    },
+    {
+      "path": "docs/review/AIC001_S5_MAPPING_AND_RUNTIME_PROPOSAL_01_20270102/AIC001_S5_SPECIAL_APPROVAL_REQUEST_NEW_SPECIALIST_ROLES_20270102.md",
+      "bytes": 7109,
+      "sha256": "5e63c646f8655976931e089cd07c5e922a2811c96f7b738b12d79ac6b2ea5000"
+    },
+    {
+      "path": "docs/review/AIC001_S5_MAPPING_AND_RUNTIME_PROPOSAL_01_20270102/AIC001_S5_SPECIAL_APPROVAL_REQUEST_RESPONSIBILITY_ROUTING_20270102.md",
+      "bytes": 7720,
+      "sha256": "765e075f0cd2e587036fcdc73bfc084f6d54a19ebd0cc30217f5c0d7f3942c06"
+    },
+    {
+      "path": "docs/review/AIC001_S5_W4_MAPPING_CHECK_TOOL_01_20270102/AIC001_S5_W4_MAPPING_CHECK_DRAFT_REPORT_20270102.json",
+      "bytes": 2548,
+      "sha256": "e3cfbe63f5bd0ef167d0203ac386444758aff4307c1c0325a0003ad694809d6a"
+    },
+    {
+      "path": "docs/review/AIC001_S5_W4_MAPPING_CHECK_TOOL_01_20270102/AIC001_S5_W4_MAPPING_CHECK_SELF_TEST_20270102.json",
+      "bytes": 1389,
+      "sha256": "98dfc8c0e004731e0dfff2c2b992fdf1a2ffbf96df8586e8584e9f27082c34d6"
+    },
+    {
+      "path": "docs/review/AIC001_S5_W4_MAPPING_CHECK_TOOL_01_20270102/AIC001_S5_W4_MAPPING_CHECK_TOOL_README_20270102.md",
+      "bytes": 5535,
+      "sha256": "77eb2cd77635752855a502a74d7add1b1413d3acdffd647f01707a89d1ad5ad3"
+    },
+    {
+      "path": "docs/review/AIC001_S5_W4_MAPPING_CHECK_TOOL_01_20270102/AIC001_S5_W4_MAPPING_CHECK_VERIFICATION_20270102.json",
+      "bytes": 5754,
+      "sha256": "58e11a9cfdfde39f65739d2d9ca7767665e180a6f73042b96827a5c9dfe943d3"
+    },
+    {
+      "path": "docs/review/AIC001_S5_W4_ORGANIZATION_BASELINE_TESTS_01_20270102/AIC001_S5_W4_ORGANIZATION_BASELINE_TESTS_JUNIT_20270102.xml",
+      "bytes": 812,
+      "sha256": "79702dbcf240a1311c64827cde317ce0520cbca5419d1de462cc2d2f195c028e"
+    },
+    {
+      "path": "docs/review/AIC001_S5_W4_ORGANIZATION_BASELINE_TESTS_01_20270102/AIC001_S5_W4_ORGANIZATION_BASELINE_TESTS_SHA256SUMS_20270102.txt",
+      "bytes": 844,
+      "sha256": "d847a01863150f2f16e4c807aa8653bef538f4ea7f24133746ee9506e8344a17"
+    },
+    {
+      "path": "docs/review/AIC001_S5_W4_ORGANIZATION_BASELINE_TESTS_01_20270102/AIC001_S5_W4_ORGANIZATION_BASELINE_TEST_EVIDENCE_20270102.json",
+      "bytes": 10346,
+      "sha256": "84f7ede722873fe9ef2ef79927f475202a10d062e140dd5c23e50edf68bf03d7"
+    },
+    {
+      "path": "docs/review/AIC001_S5_W4_ORGANIZATION_BASELINE_TESTS_01_20270102/AIC001_S5_W4_ORGANIZATION_BASELINE_TEST_LOG_20270102.txt",
+      "bytes": 80,
+      "sha256": "c4b808d34f4db00b333696dec1f3a43a2887d8bfe0cb7af07a3cb98ff43a7830"
+    },
+    {
+      "path": "docs/review/AIC001_S5_W4_ORGANIZATION_BASELINE_TESTS_01_20270102/AIC001_S5_W4_ORGANIZATION_BASELINE_TEST_REPORT_20270102.md",
+      "bytes": 8699,
+      "sha256": "43ff193ba3ca425ddb34321d23494b9e351ad771fbb5353798514e1902b98d9a"
+    },
+    {
+      "path": "docs/review/AIC001_S5_W4_ORGANIZATION_BASELINE_TESTS_01_20270102/source_snapshot/services/organization.py",
+      "bytes": 5168,
+      "sha256": "9e6ecd02be3f48d6ab36ca0d6b313f6bf210103e4c0355f5e27c195b88178249"
+    },
+    {
+      "path": "docs/review/AIC001_S5_W4_ORGANIZATION_BASELINE_TESTS_01_20270102/source_snapshot/services/specialist_catalog.py",
+      "bytes": 7134,
+      "sha256": "dc82e787aa45c71b0d0fdc8f1ae8e2d0a110d174788bea2ec7da08f9606605a9"
+    },
+    {
+      "path": "docs/review/AIC001_S5_W4_ORGANIZATION_BASELINE_TESTS_01_20270102/source_snapshot/tests/test_s5_organization_baseline.py",
+      "bytes": 5945,
+      "sha256": "893170a682b10018683d870ac445142fb3e98162aa2d2e1a6f904500fc875835"
+    },
+    {
+      "path": "docs/review/AIC001_S5_W4_READINESS_AND_TEST_DESIGN_01_20270102/AIC001_S5_W4_READINESS_AND_TEST_DESIGN_20270102.md",
+      "bytes": 11802,
+      "sha256": "a0bee959ef732c6fa828904844bb14a29d8f36f49cdc90aefe4b49c5e1259304"
+    },
+    {
+      "path": "docs/review/AIC001_S5_W4_READINESS_AND_TEST_DESIGN_01_20270102/AIC001_S5_W4_TEST_MATRIX_DRAFT_20270102.json",
+      "bytes": 14680,
+      "sha256": "e6816b8173ba03a3190be9fe0983a1418640c041aac4c6b485e04ce724c0009b"
+    },
+    {
+      "path": "scripts/check_s5_department_mapping_v1.py",
+      "bytes": 19834,
+      "sha256": "f622e7a8d4b637eec3635a3566567f2d961102c5f7789307786d01bdee0ef5c3"
+    }
+  ],
+  "scope": "Local S5 progress and supporting governance artifacts; excludes .env, keys, node_modules, venv and unrelated workspace files.",
+  "created_at_utc": "2027-01-02T03:16:44+00:00"
+}

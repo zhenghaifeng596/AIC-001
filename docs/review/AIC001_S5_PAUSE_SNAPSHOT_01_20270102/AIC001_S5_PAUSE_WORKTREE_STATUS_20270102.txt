@@ -1,0 +1,428 @@
+AIC-001 S5 pause worktree snapshot
+collected_at_utc=2027-01-02T03:15:55Z
+local_outer_repo=parent working repository (relative paths below are relative to its root)
+local_branch=main
+local_head=c5babc514b0ad7b02c3e7bb6315f3913da36d859
+local_head_parent=54e2f736316af9679ae2159bbbc4aa2357e3ae8d
+staged_count=0
+tracked_modified=32
+untracked=343
+total_status=375
+tracked_diff_sha256=dd189006742decaf9f1258c6ed30181a87a42a8db4fa478100bbb54d18f27e88
+staged_diff_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+note=No files were staged during S5 work; no S5 product-code change was made; pre-existing dirty state is preserved and recorded.
+
+=== git status --porcelain=v1 (all non-ignored entries) ===
+ M AI-Company/README.md
+ M AI-Company/backend/src/ai_company/api/deps.py
+ M AI-Company/backend/src/ai_company/api/router.py
+ M AI-Company/backend/src/ai_company/api/routes/auth.py
+ M AI-Company/backend/src/ai_company/api/routes/health.py
+ M AI-Company/backend/src/ai_company/api/routes/tasks.py
+ M AI-Company/backend/src/ai_company/api/routes/users.py
+ M AI-Company/backend/src/ai_company/config.py
+ M AI-Company/backend/src/ai_company/db/models.py
+ M AI-Company/backend/src/ai_company/main.py
+ M AI-Company/backend/src/ai_company/schemas/auth.py
+ M AI-Company/backend/src/ai_company/schemas/logs.py
+ M AI-Company/backend/src/ai_company/schemas/manager.py
+ M AI-Company/backend/src/ai_company/schemas/specialists.py
+ M AI-Company/backend/src/ai_company/services/manager.py
+ M AI-Company/backend/src/ai_company/services/media.py
+ M AI-Company/backend/src/ai_company/services/professional.py
+ M AI-Company/backend/tests/test_api.py
+ M AI-Company/backend/tests/test_database_integration.py
+ M AI-Company/backend/tests/test_database_metadata.py
+ M AI-Company/backend/tests/test_manager_api.py
+ M AI-Company/backend/tests/test_specialists_api.py
+ M AI-Company/docs/DEVELOPMENT_PROGRESS.md
+ M AI-Company/docs/NEXT_ACTION.md
+ M AI-Company/docs/USER_ACTION_REQUIRED.md
+ M AI-Company/frontend/README.md
+ M AI-Company/frontend/src/App.css
+ M AI-Company/frontend/src/App.tsx
+ M AI-Company/frontend/src/appStatus.test.ts
+ M AI-Company/frontend/src/appStatus.ts
+ M AI-Company/frontend/vite.config.ts
+ M AI-Company/pyproject.toml
+?? .DS_Store
+?? AI-Company/backend/src/ai_company/api/routes/knowledge.py
+?? AI-Company/backend/src/ai_company/api/routes/model_budget.py
+?? AI-Company/backend/src/ai_company/api/routes/text_workflow.py
+?? AI-Company/backend/src/ai_company/schemas/knowledge.py
+?? AI-Company/backend/src/ai_company/schemas/knowledge_citations.py
+?? AI-Company/backend/src/ai_company/schemas/model_budget.py
+?? AI-Company/backend/src/ai_company/services/health_probes.py
+?? AI-Company/backend/src/ai_company/services/knowledge.py
+?? AI-Company/backend/src/ai_company/services/knowledge_extraction.py
+?? AI-Company/backend/src/ai_company/services/knowledge_model_citations.py
+?? AI-Company/backend/src/ai_company/services/knowledge_task_context.py
+?? AI-Company/backend/src/ai_company/services/model_budget.py
+?? AI-Company/backend/src/ai_company/services/text_workflow.py
+?? AI-Company/backend/src/ai_company/worker.py
+?? AI-Company/backend/tests/test_a2_worker.py
+?? AI-Company/backend/tests/test_a3_text_workflow.py
+?? AI-Company/backend/tests/test_a4_auth_permissions.py
+?? AI-Company/backend/tests/test_a4_model_budget.py
+?? AI-Company/backend/tests/test_a5_d5_7_readiness.py
+?? AI-Company/backend/tests/test_a5_health.py
+?? AI-Company/backend/tests/test_knowledge_agent_api.py
+?? AI-Company/backend/tests/test_knowledge_api.py
+?? AI-Company/backend/tests/test_knowledge_extraction.py
+?? AI-Company/backend/tests/test_knowledge_model_citations.py
+?? AI-Company/backend/tests/test_s5_organization_baseline.py
+?? AI-Company/backend/tests/test_step03_v2_compat.py
+?? AI-Company/database/migrations/versions/20261229_0003_a4_auth_model_budget.py
+?? AI-Company/deploy/minimal/
+?? AI-Company/docs/governance/
+?? AI-Company/docs/review/A3_MINIMAL_TEXT_WORKFLOW_EXECUTION_PLAN.md
+?? AI-Company/docs/review/AIC-001_V1_DAY01_DAILY_SUMMARY_20261226.md
+?? AI-Company/docs/review/AIC-001_V1_DAY01_READINESS_REPORT_20261226.md
+?? AI-Company/docs/review/AIC-001_V1_DAY01_READINESS_RESULTS_20261226.json
+?? AI-Company/docs/review/AIC-001_V1_NEXT_PHASE_20261226/
+?? AI-Company/docs/review/AIC001_A1_A3_PROTECTION_AUDIT_01_20261229/
+?? AI-Company/docs/review/AIC001_A1_MINIMAL_RUNTIME_01_20261229/
+?? AI-Company/docs/review/AIC001_A2_WORKER_TASK_LOOP_01_20261229/
+?? AI-Company/docs/review/AIC001_A3_MINIMAL_TEXT_WORKFLOW_01_20261229/
+?? AI-Company/docs/review/AIC001_A4_IMPLEMENTATION_01_20261229/
+?? AI-Company/docs/review/AIC001_A4_PLAN_01_20261229/
+?? AI-Company/docs/review/AIC001_A4_PLAN_02_20261229/
+?? AI-Company/docs/review/AIC001_A4_RUNTIME_INTEGRATION_I7_PLAN_01_20261229/
+?? AI-Company/docs/review/AIC001_A4_RUNTIME_INTEGRATION_PLAN_01_20261229/
+?? AI-Company/docs/review/AIC001_A4_RUNTIME_INTEGRATION_PLAN_02_20261229/
+?? AI-Company/docs/review/AIC001_A4_RUNTIME_INTEGRATION_STAGEA_01_20261229/
+?? AI-Company/docs/review/AIC001_A4_RUNTIME_INTEGRATION_STAGEB_01_20261229/
+?? AI-Company/docs/review/AIC001_A4_RUNTIME_INTEGRATION_STAGEB_PLAN_01_20261229/
+?? AI-Company/docs/review/AIC001_A4_RUNTIME_INTEGRATION_STAGEC_01_20261229/
+?? AI-Company/docs/review/AIC001_A4_RUNTIME_INTEGRATION_STAGEC_I6_01_20261229/
+?? AI-Company/docs/review/AIC001_A4_RUNTIME_INTEGRATION_STAGEC_PLAN_01_20261229/
+?? AI-Company/docs/review/AIC001_A4_RUNTIME_INTEGRATION_STAGEC_PLAN_02_20261229/
+?? AI-Company/docs/review/AIC001_A4_SHA256_FINAL_VERIFICATION_20261229/
+?? AI-Company/docs/review/AIC001_A5_BASIC_LOGGING_HEALTH_PLAN_01_20261229/
+?? AI-Company/docs/review/AIC001_A5_BASIC_LOGGING_HEALTH_PLAN_02_20261229/
+?? AI-Company/docs/review/AIC001_A5_D5_1_FINAL_ACCEPTANCE_REVIEW_01_20261229/
+?? AI-Company/docs/review/AIC001_A5_D5_1_IMPLEMENTATION_01_20261229/
+?? AI-Company/docs/review/AIC001_A5_D5_1_R1_CLEANUP_CORRECTION_IMPLEMENTATION_01_20261229/
+?? AI-Company/docs/review/AIC001_A5_D5_1_R1_CLEANUP_CORRECTION_PLAN_01_20261229/
+?? AI-Company/docs/review/AIC001_A5_D5_1_R1_R3_IMPLEMENTATION_01_20261229/
+?? AI-Company/docs/review/AIC001_A5_D5_1_R1_R3_READ_ONLY_SOURCE_REVIEW_01_20261229/
+?? AI-Company/docs/review/AIC001_A5_D5_1_R1_R3_REMEDIATION_PLAN_01_20261229/
+?? AI-Company/docs/review/AIC001_A5_D5_7_A_DATABASE_CREATION_01_20261229/
+?? AI-Company/docs/review/AIC001_A5_D5_7_B_MIGRATION_CONNECTION_PLAN_01_20261229/
+?? AI-Company/docs/review/AIC001_A5_D5_7_B_MIGRATION_IMPLEMENTATION_01_20261229/
+?? AI-Company/docs/review/AIC001_A5_D5_7_C1_C2_C3_REMEDIATION_PLANS_01_20261229/
+?? AI-Company/docs/review/AIC001_A5_D5_7_C1_R2_N04_IMPLEMENTATION_01_20261229/
+?? AI-Company/docs/review/AIC001_A5_D5_7_C1_TEST_SOURCE_IMPLEMENTATION_01_20261229/
+?? AI-Company/docs/review/AIC001_A5_D5_7_C2_R1_REVIEW_01_20261229/
+?? AI-Company/docs/review/AIC001_A5_D5_7_C2_R2_REVISION_01_20261229/
+?? AI-Company/docs/review/AIC001_A5_D5_7_C2_R3_IMPLEMENTATION_01_20261229/
+?? AI-Company/docs/review/AIC001_A5_D5_7_C2_R3_IMPLEMENTATION_BLOCKED_01_20261229/
+?? AI-Company/docs/review/AIC001_A5_D5_7_C2_R3_T05_BOUNDED_CLEANUP_CORRECTION_01_20261229/
+?? AI-Company/docs/review/AIC001_A5_D5_7_C2_R3_T05_DESIGN_01_20261229/
+?? AI-Company/docs/review/AIC001_A5_D5_7_C_TEST_PLAN_REVIEW_01_20261229/
+?? AI-Company/docs/review/AIC001_A5_D5_7_DATABASE_PREFLIGHT_01_20261229/
+?? AI-Company/docs/review/AIC001_A5_D5_7_P1_H01_CONNECTION_PATH_READONLY_REVIEW_01_20261230/
+?? AI-Company/docs/review/AIC001_A5_D5_7_P2_A_RESTRICTED_TEST_ROLE_PLAN_01_20261230/
+?? AI-Company/docs/review/AIC001_A5_D5_7_P2_B_RESTRICTED_TEST_ROLE_AUTH_HBA_PLAN_01_20261230/
+?? AI-Company/docs/review/AIC001_A5_D5_7_P2_C_PASSWORDLESS_DSN_CREDENTIAL_DELIVERY_PLAN_01_20261230/
+?? AI-Company/docs/review/AIC001_A5_D5_7_P2_D_INTEGRATED_SECURITY_IMPLEMENTATION_PLAN_01_20261230/
+?? AI-Company/docs/review/AIC001_A5_D5_7_PREEXEC_SECURITY_ENV_PLAN_01_20261230/
+?? AI-Company/docs/review/AIC001_A5_D5_7_S1_A_ROLE_PREFLIGHT_01_20261230/
+?? AI-Company/docs/review/AIC001_A5_D5_7_S1_ROLE_IMPLEMENTATION_01_20261230/
+?? AI-Company/docs/review/AIC001_A5_D5_7_S2_1_PUBLIC_TEMP_IMPLEMENTATION_01_20261230/
+?? AI-Company/docs/review/AIC001_A5_D5_7_S2_2_A_SCHEMA_ENUM_PLAN_01_20261230/
+?? AI-Company/docs/review/AIC001_A5_D5_7_S2_2_SCHEMA_ENUM_IMPLEMENTATION_01_20261230/
+?? AI-Company/docs/review/AIC001_A5_D5_7_S2_3_A5_CONNECT_IMPLEMENTATION_01_20261230/
+?? AI-Company/docs/review/AIC001_A5_D5_7_S2_3_A_CONNECT_PLAN_01_20261230/
+?? AI-Company/docs/review/AIC001_A5_D5_7_S2_3_FOUNDER_ACCEPTANCE_FINALIZATION_01_20261230/
+?? AI-Company/docs/review/AIC001_A5_D5_7_S2_3_FOUNDER_ACCEPTANCE_REVIEW_01_20261230/
+?? AI-Company/docs/review/AIC001_A5_D5_7_S2_3_PRE_IMPLEMENTATION_FINAL_READONLY_REVIEW_01_20261230/
+?? AI-Company/docs/review/AIC001_A5_D5_7_S2_4_1A_A2_IMPLEMENTATION_01_20261230/
+?? AI-Company/docs/review/AIC001_A5_D5_7_S2_4_1A_A2_PRE_EXECUTION_PREFLIGHT_01_20261230/
+?? AI-Company/docs/review/AIC001_A5_D5_7_S2_4_1B_A3_IMPLEMENTATION_01_20261230/
+?? AI-Company/docs/review/AIC001_A5_D5_7_S2_4_1B_A3_PRE_EXECUTION_PREFLIGHT_01_20261230/
+?? AI-Company/docs/review/AIC001_A5_D5_7_S2_4_1C_A4_MIGRATION_IMPLEMENTATION_01_20261230/
+?? AI-Company/docs/review/AIC001_A5_D5_7_S2_4_1C_A4_MIGRATION_PRE_EXECUTION_PREFLIGHT_01_20261230/
+?? AI-Company/docs/review/AIC001_A5_D5_7_S2_4_1D_A4_IMPLEMENTATION_01_20261230/
+?? AI-Company/docs/review/AIC001_A5_D5_7_S2_4_1D_A4_PRE_EXECUTION_PREFLIGHT_01_20261230/
+?? AI-Company/docs/review/AIC001_A5_D5_7_S2_4_2_AIC001_MIN_IMPLEMENTATION_01_20261230/
+?? AI-Company/docs/review/AIC001_A5_D5_7_S2_4_2_A_AIC001_MIN_PREFLIGHT_01_20261230/
+?? AI-Company/docs/review/AIC001_A5_D5_7_S2_4_3_A_POSTGRES_PREFLIGHT_01_20261230/
+?? AI-Company/docs/review/AIC001_A5_D5_7_S2_4_3_POSTGRES_IMPLEMENTATION_01_20261230/
+?? AI-Company/docs/review/AIC001_A5_D5_7_S2_4_4_ACCEPTANCE_AND_MAINLINE_FREEZE_01_20261230/
+?? AI-Company/docs/review/AIC001_A5_D5_7_S2_4_4_A_TEMPLATE1_PREFLIGHT_01_20261230/
+?? AI-Company/docs/review/AIC001_A5_D5_7_S2_4_4_DEFERRAL_AND_DEPENDENCY_REVIEW_01_20261230/
+?? AI-Company/docs/review/AIC001_A5_D5_7_S2_4_4_FOUNDER_ACCEPTANCE_AND_AN02_01_20261230/
+?? AI-Company/docs/review/AIC001_A5_D5_7_S2_4_4_FOUNDER_FINAL_RISK_DECISION_01_20261230/
+?? AI-Company/docs/review/AIC001_A5_D5_7_S2_4_4_FOUNDER_RISK_ACCEPTANCE_01_20261230/
+?? AI-Company/docs/review/AIC001_A5_D5_7_S2_4_4_FOUNDER_RISK_DECISION_01_20261230/
+?? AI-Company/docs/review/AIC001_A5_D5_7_S2_4_4_PRE_IMPLEMENTATION_FINAL_READONLY_REVIEW_01_20261230/
+?? AI-Company/docs/review/AIC001_A5_D5_7_S2_4_4_READONLY_DEPENDENCY_EVIDENCE_01_20261230/
+?? AI-Company/docs/review/AIC001_A5_D5_7_S2_4_4_READONLY_EVIDENCE_ACCEPTANCE_01_20261230/
+?? AI-Company/docs/review/AIC001_A5_D5_7_S2_4_4_RISK_DECISION_SUMMARY_FREEZE_01_20261230/
+?? AI-Company/docs/review/AIC001_A5_D5_7_S2_4_4_ROUTE_A_DECISION_AND_PLANNING_01_20261230/
+?? AI-Company/docs/review/AIC001_A5_D5_7_S2_4_4_TEMPLATE1_IMPLEMENTATION_01_20261230/
+?? AI-Company/docs/review/AIC001_A5_D5_7_S2_4_A_PUBLIC_CONNECT_PLAN_01_20261230/
+?? AI-Company/docs/review/AIC001_A5_D5_7_S2_A_DATABASE_PERMISSION_ISOLATION_PREFLIGHT_01_20261230/
+?? AI-Company/docs/review/AIC001_A5_D5_7_TEST_EXECUTION_01_20261229/
+?? AI-Company/docs/review/AIC001_A5_D5_7_TEST_EXECUTION_PLAN_02_20261229/
+?? AI-Company/docs/review/AIC001_A5_D5_7_TEST_PLAN_01_20261229/
+?? AI-Company/docs/review/AIC001_A5_D5_7_TEST_SOURCE_IMPLEMENTATION_01_20261229/
+?? AI-Company/docs/review/AIC001_A5_HEALTH_READY_ASYNC_MOCK_FIX_01_20270102/
+?? AI-Company/docs/review/AIC001_AUTONOMOUS_DEVELOPMENT_PROGRESS_HANDOFF_01_20261231/
+?? AI-Company/docs/review/AIC001_DATABASE_BACKUP_RESTORE_PLAN.md
+?? AI-Company/docs/review/AIC001_DEPLOYMENT_ARCHITECTURE_AND_IMPLEMENTATION_PLAN_01_20261229/
+?? AI-Company/docs/review/AIC001_DOCKER_DESKTOP_START_READONLY_01_20261229/
+?? AI-Company/docs/review/AIC001_EXTERNAL_1TB_DISK_DEPENDENCY_READONLY_CHECK_01_20261229/
+?? AI-Company/docs/review/AIC001_FINAL_PLANNING_01_20261231/
+?? AI-Company/docs/review/AIC001_FINAL_PLANNING_02_20261231/
+?? AI-Company/docs/review/AIC001_FINAL_PLANNING_02_REMEDIATION_01_20261231/
+?? AI-Company/docs/review/AIC001_FINAL_PLANNING_02_REVISION_01_20261231/
+?? AI-Company/docs/review/AIC001_FINAL_PLANNING_02_REVISION_02_20261231/
+?? AI-Company/docs/review/AIC001_FOLLOWUP_REMEDIATION_20270101/
+?? AI-Company/docs/review/AIC001_FOUNDER_APPROVAL_CHECKLIST.md
+?? AI-Company/docs/review/AIC001_G1_AP02A_ADMIN_READONLY_01_20261229/
+?? AI-Company/docs/review/AIC001_G1_APPROVAL_CROSSCHECK.md
+?? AI-Company/docs/review/AIC001_G1_APPROVAL_DELIVERABLES_SHA256SUMS.txt
+?? AI-Company/docs/review/AIC001_G1_APPROVAL_DEPENDENCIES.md
+?? AI-Company/docs/review/AIC001_G1_APPROVAL_DETAILS.md
+?? AI-Company/docs/review/AIC001_G1_APPROVAL_EVIDENCE_CHECKLIST.md
+?? AI-Company/docs/review/AIC001_G1_APPROVAL_PACKAGE_V1.0.md
+?? AI-Company/docs/review/AIC001_G1_APPROVAL_PACKAGE_V1.0_SHA256SUMS.txt
+?? AI-Company/docs/review/AIC001_G1_APPROVAL_PACKAGE_V1.0_STATE.json
+?? AI-Company/docs/review/AIC001_G1_APPROVAL_PACKAGE_V1.0_VERIFICATION_REPORT.md
+?? AI-Company/docs/review/AIC001_G1_APPROVAL_SUMMARY.md
+?? AI-Company/docs/review/AIC001_G1_EVIDENCE_STANDARD.md
+?? AI-Company/docs/review/AIC001_G1_FOUNDER_APPROVAL_MATRIX.md
+?? AI-Company/docs/review/AIC001_G1_FOUNDER_SIGNOFF_01_SHA256SUMS.txt
+?? AI-Company/docs/review/AIC001_G1_FOUNDER_SIGNOFF_01_VERIFICATION.json
+?? AI-Company/docs/review/AIC001_G1_FOUNDER_SIGNOFF_02_VERIFICATION.json
+?? AI-Company/docs/review/AIC001_G1_FOUNDER_SIGNOFF_03_VERIFICATION.json
+?? AI-Company/docs/review/AIC001_G1_FOUNDER_SIGNOFF_04_VERIFICATION.json
+?? AI-Company/docs/review/AIC001_G1_FOUNDER_SIGNOFF_05_VERIFICATION.json
+?? AI-Company/docs/review/AIC001_G1_FOUNDER_SIGNOFF_06_VERIFICATION.json
+?? AI-Company/docs/review/AIC001_G1_FOUNDER_SIGNOFF_07_VERIFICATION.json
+?? AI-Company/docs/review/AIC001_G1_FOUNDER_SIGNOFF_08_VERIFICATION.json
+?? AI-Company/docs/review/AIC001_G1_FOUNDER_SIGNOFF_09_VERIFICATION.json
+?? AI-Company/docs/review/AIC001_G1_FOUNDER_SIGNOFF_REGISTER.json
+?? AI-Company/docs/review/AIC001_G1_FOUNDER_SIGNOFF_REGISTER.md
+?? AI-Company/docs/review/AIC001_G1_FOUNDER_SIGNOFF_SHA256SUMS.txt
+?? AI-Company/docs/review/AIC001_G1_FOUNDER_SIGNOFF_VERIFICATION_RESULT.json
+?? AI-Company/docs/review/AIC001_G1_MANUAL_ACTIONS.md
+?? AI-Company/docs/review/AIC001_G1_READINESS_REVIEW_01_20261229/
+?? AI-Company/docs/review/AIC001_GITHUB_PUBLICIZATION_SECURITY_20270101/
+?? AI-Company/docs/review/AIC001_GITHUB_SECURITY_ENCRYPTION_ACCESS_20270101/
+?? AI-Company/docs/review/AIC001_HARNESS_CONTEXT_OPTIMIZATION_AUDIT_01_20261230/
+?? AI-Company/docs/review/AIC001_HARNESS_PLUGIN_TOOL_AUDIT_20261231/
+?? AI-Company/docs/review/AIC001_I7_CLOSURE_20261229/
+?? AI-Company/docs/review/AIC001_MAC_BOOT_AND_SERVICE_RECOVERY.md
+?? AI-Company/docs/review/AIC001_MINIMAL_EXECUTION_ROADMAP.md
+?? AI-Company/docs/review/AIC001_MONITORING_AND_ALERTING_PLAN.md
+?? AI-Company/docs/review/AIC001_PENDING_REVIEW_20270101/
+?? AI-Company/docs/review/AIC001_PRE_DEPLOY_READONLY_ASSET_INVENTORY_01_20261229/
+?? AI-Company/docs/review/AIC001_PROJECT_PROGRESS_AFTER_A1_ACCEPTANCE_20261229.md
+?? AI-Company/docs/review/AIC001_R4_ACCEPTANCE_AND_NEXT_STAGE_ROUTE_20270101/
+?? AI-Company/docs/review/AIC001_RECOVERY_IMPLEMENTATION_ROADMAP.md
+?? AI-Company/docs/review/AIC001_RECOVERY_IMPLEMENTATION_ROADMAP_V2.md
+?? AI-Company/docs/review/AIC001_RECOVERY_MANAGER_DESIGN.md
+?? AI-Company/docs/review/AIC001_RECOVERY_RISK_REGISTER.md
+?? AI-Company/docs/review/AIC001_RECOVERY_RISK_REGISTER_V2.md
+?? AI-Company/docs/review/AIC001_RECOVERY_ROADMAP_REVISION_02_VERIFICATION.json
+?? AI-Company/docs/review/AIC001_RECOVERY_ROADMAP_V2_DEPENDENCY_MAP.md
+?? AI-Company/docs/review/AIC001_RECOVERY_ROADMAP_V2_FOUNDER_APPROVAL_NOTES.md
+?? AI-Company/docs/review/AIC001_RECOVERY_ROADMAP_V2_REVISION_DIFF.md
+?? AI-Company/docs/review/AIC001_RECOVERY_ROADMAP_V2_SHA256SUMS.txt
+?? AI-Company/docs/review/AIC001_S0_S1_S2_EVIDENCE_PREPARATION_20270101/
+?? AI-Company/docs/review/AIC001_S1_S2_GATE_DECISION_BRIEFING_01_20270102/
+?? AI-Company/docs/review/AIC001_S2_FINAL_ACCEPTANCE_REVIEW_01_20261231/
+?? AI-Company/docs/review/AIC001_S3_ACCEPTANCE_R2_01_20270102/
+?? AI-Company/docs/review/AIC001_S3_FINAL_ACCEPTANCE_REVIEW_01_20261231/
+?? AI-Company/docs/review/AIC001_S3_FORMAL_ACCEPTANCE_AND_S5_ENTRY_01_20270102/
+?? AI-Company/docs/review/AIC001_S3_FORMAL_ACCEPTANCE_SUBMISSION_01_20270102/
+?? AI-Company/docs/review/AIC001_S3_N8N_RUNTIME_HEALTH_01_20261231/
+?? AI-Company/docs/review/AIC001_S3_N8N_WF10_AUTH_V2_01_20261231/
+?? AI-Company/docs/review/AIC001_S3_N8N_WF10_AUTH_V2_AUDITABLE_01_20261231/
+?? AI-Company/docs/review/AIC001_S3_N8N_WF10_AUTH_V2_HARDENED_01_20261231/
+?? AI-Company/docs/review/AIC001_S3_N8N_WF10_OPERATIONS_V3_CANDIDATE_01_20270102/
+?? AI-Company/docs/review/AIC001_S3_READINESS_ASSESSMENT_01_20270102/
+?? AI-Company/docs/review/AIC001_S4_FINAL_ACCEPTANCE_EVIDENCE_01_20270102/
+?? AI-Company/docs/review/AIC001_S4_FORMAL_ACCEPTANCE_AND_S3_ENTRY_01_20270102/
+?? AI-Company/docs/review/AIC001_S4_FRONTEND_E2E_01_20270102/
+?? AI-Company/docs/review/AIC001_S4_KNOWLEDGE_AGENT_INTEGRATION_01_20261231/
+?? AI-Company/docs/review/AIC001_S4_KNOWLEDGE_BACKEND_INCREMENT_01_20261231/
+?? AI-Company/docs/review/AIC001_S4_KNOWLEDGE_FRONTEND_01_20270101/
+?? AI-Company/docs/review/AIC001_S4_KNOWLEDGE_FULL_FLOW_INTEGRATION_01_20261231/
+?? AI-Company/docs/review/AIC001_S4_KNOWLEDGE_UPLOAD_EXTRACTION_01_20270101/
+?? AI-Company/docs/review/AIC001_S4_MODEL_CITATIONS_VERIFICATION_01_20270101/
+?? AI-Company/docs/review/AIC001_S4_SPECIAL_APPROVAL_OPTIONS_01_20270102/
+?? AI-Company/docs/review/AIC001_S5_ENTRY_DECISION_REQUEST_01_20270102/
+?? AI-Company/docs/review/AIC001_S5_EXISTING_TASK_CHAIN_BASELINE_TESTS_01_20270102/
+?? AI-Company/docs/review/AIC001_S5_MAPPING_AND_RUNTIME_PROPOSAL_01_20270102/
+?? AI-Company/docs/review/AIC001_S5_PAUSE_SNAPSHOT_01_20270102/
+?? AI-Company/docs/review/AIC001_S5_W4_MAPPING_CHECK_TOOL_01_20270102/
+?? AI-Company/docs/review/AIC001_S5_W4_ORGANIZATION_BASELINE_TESTS_01_20270102/
+?? AI-Company/docs/review/AIC001_S5_W4_READINESS_AND_TEST_DESIGN_01_20270102/
+?? AI-Company/docs/review/AIC001_SCOPE_RECONCILIATION_02_20261231/
+?? AI-Company/docs/review/AIC001_SCOPE_REVIEW_03_20261231/
+?? AI-Company/docs/review/AIC001_SR_G1_PREP_01_IMPLEMENTATION_PLAN.md
+?? AI-Company/docs/review/AIC001_SR_G1_PREP_01_SHA256SUMS.txt
+?? AI-Company/docs/review/AIC001_SR_PRECHECK_01_IMPLEMENTATION_PLAN.md
+?? AI-Company/docs/review/AIC001_STRICT_RECOVERY_ARCHITECTURE.md
+?? AI-Company/docs/review/AIC001_STRICT_RECOVERY_DELIVERABLES_SHA256SUMS.txt
+?? AI-Company/docs/review/AIC001_STRICT_RECOVERY_TEST_MATRIX.md
+?? AI-Company/docs/review/AIC001_TASK_RESUME_AND_IDEMPOTENCY.md
+?? AI-Company/docs/review/G1_APPROVAL_LEDGER.md
+?? AI-Company/docs/review/G1_APPROVAL_STATE.json
+?? AI-Company/docs/review/G1_A_LAYER_ACCEPTANCE_DECISION.md
+?? AI-Company/docs/review/G1_A_LAYER_ACCEPTANCE_REPORT.md
+?? AI-Company/docs/review/G1_B0_FORMAL_DB_BASELINE_STATUS.md
+?? AI-Company/docs/review/G1_B1_DATABASE_INTEGRITY_PLAN.md
+?? AI-Company/docs/review/G1_B1_DATABASE_INTEGRITY_PLAN_REVISED.md
+?? AI-Company/docs/review/G1_B2_DATABASE_ROLE_PLAN.md
+?? AI-Company/docs/review/G1_B2_DATABASE_ROLE_PLAN_REVISED.md
+?? AI-Company/docs/review/G1_B3_C2_STATE_MACHINE_DESIGN.md
+?? AI-Company/docs/review/G1_B3_S9_RISK_DECISION.md
+?? AI-Company/docs/review/G1_B4_PRODUCTION_READINESS.md
+?? AI-Company/docs/review/G1_B4_PRODUCTION_READINESS_REVISED.md
+?? AI-Company/docs/review/G1_B5_PERFORMANCE_MIGRATION_PLAN.md
+?? AI-Company/docs/review/G1_B5_PERFORMANCE_MIGRATION_PLAN_REVISED.md
+?? AI-Company/docs/review/G1_BN_01_ENVIRONMENT_IDENTITY_REPORT.md
+?? AI-Company/docs/review/G1_BN_01_FORMAL_DB_READONLY_BASELINE_REPORT.md
+?? AI-Company/docs/review/G1_B_LAYER_APPROVAL_REQUEST.md
+?? AI-Company/docs/review/G1_B_LAYER_COMPREHENSIVE_ACCEPTANCE_PLAN.md
+?? AI-Company/docs/review/G1_B_LAYER_DEPENDENCY_MAP.md
+?? AI-Company/docs/review/G1_B_LAYER_FOUNDER_APPROVAL_REQUEST.md
+?? AI-Company/docs/review/G1_B_LAYER_ISSUE_REGISTER.md
+?? AI-Company/docs/review/G1_B_LAYER_MASTER_ISSUE_REGISTER.md
+?? AI-Company/docs/review/G1_B_LAYER_NEXT_PREPARATION_SHA256SUMS.txt
+?? AI-Company/docs/review/G1_B_LAYER_PREPARATION_SHA256SUMS.txt
+?? AI-Company/docs/review/G1_B_LAYER_READINESS_REPORT.md
+?? AI-Company/docs/review/G1_LAYERED_ACCEPTANCE_PLAN.md
+?? AI-Company/docs/review/STEP_03_0003_CANDIDATE_DOWNGRADE.sql
+?? AI-Company/docs/review/STEP_03_0003_CANDIDATE_UPGRADE.sql
+?? AI-Company/docs/review/STEP_03_0003_MIGRATION_PREPARATION.md
+?? AI-Company/docs/review/STEP_03_C1_ISOLATION_VALIDATION.md
+?? AI-Company/docs/review/STEP_03_C1_REMEDIATION_PREPARATION_REPORT.md
+?? AI-Company/docs/review/STEP_03_DB_CONCURRENCY_ANALYSIS.md
+?? AI-Company/docs/review/STEP_03_DB_INTEGRITY_DESIGN.md
+?? AI-Company/docs/review/STEP_03_DB_INTEGRITY_DESIGN_V2.md
+?? AI-Company/docs/review/STEP_03_EVIDENCE_MANAGEMENT_POLICY.md
+?? AI-Company/docs/review/STEP_03_FINAL_READONLY_REAUDIT_REPORT.md
+?? AI-Company/docs/review/STEP_03_FINAL_READONLY_REAUDIT_RESULTS.json
+?? AI-Company/docs/review/STEP_03_FINAL_READONLY_REAUDIT_TEXT_HANDOFF.md
+?? AI-Company/docs/review/STEP_03_RESIDUAL_RISK_AND_ADMIN_AUDIT.md
+?? AI-Company/docs/review/STEP_03_ROLE_SEPARATION_DESIGN.md
+?? AI-Company/docs/review/STEP_03_S9_RESIDUAL_RISK_RECORD.md
+?? AI-Company/docs/review/STEP_03_V2_CODE_CHANGE_PREPARATION.md
+?? AI-Company/docs/review/STEP_03_V2_FINAL_EVIDENCE_REVIEW.md
+?? AI-Company/docs/review/STEP_03_V2_HANDOFF.json
+?? AI-Company/docs/review/STEP_03_V2_REPORT.md
+?? AI-Company/docs/review/STEP_03_V2_SESSION_STATE_20261224.json
+?? AI-Company/docs/review/STEP_03_V2_SESSION_STATE_20261224.md
+?? AI-Company/docs/review/STEP_03_V2_TEST_RESULTS.json
+?? AI-Company/docs/review/STEP_03_V2_TEXT_HANDOFF.md
+?? AI-Company/docs/review/evidence/AIC001_G1_AP02A_RESULT_20261229/
+?? AI-Company/docs/review/evidence/AIC001_G1_APPROVAL_01_20261226/
+?? AI-Company/docs/review/evidence/AIC001_G1_APPROVAL_FINAL_REVIEW_01_20261226/
+?? AI-Company/docs/review/evidence/AIC001_G1_FOUNDER_SIGNOFF_02_20261226/
+?? AI-Company/docs/review/evidence/AIC001_G1_FOUNDER_SIGNOFF_03_20261226/
+?? AI-Company/docs/review/evidence/AIC001_G1_FOUNDER_SIGNOFF_04_20261226/
+?? AI-Company/docs/review/evidence/AIC001_G1_FOUNDER_SIGNOFF_05_20261226/
+?? AI-Company/docs/review/evidence/AIC001_G1_FOUNDER_SIGNOFF_06_20261226/
+?? AI-Company/docs/review/evidence/AIC001_G1_FOUNDER_SIGNOFF_07_20261226/
+?? AI-Company/docs/review/evidence/AIC001_G1_FOUNDER_SIGNOFF_08_20261226/
+?? AI-Company/docs/review/evidence/AIC001_G1_FOUNDER_SIGNOFF_09_20261229/
+?? AI-Company/docs/review/evidence/AIC001_G1_FOUNDER_SIGNOFF_AP13_01_20261226/
+?? AI-Company/docs/review/evidence/AIC001_RECOVERY_ROADMAP_REVISION_02_20261226/
+?? AI-Company/docs/review/evidence/AIC001_SR_G1_PREP_01_20261226/
+?? AI-Company/docs/review/evidence/AIC001_SR_PRECHECK_01_20261226/
+?? AI-Company/docs/review/evidence/AIC001_STRICT_RECOVERY_20261226/
+?? AI-Company/docs/review/evidence/G1_A_LAYER_20261226/
+?? AI-Company/docs/review/evidence/G1_BN_01_20261226/
+?? AI-Company/docs/review/evidence/G1_BN_01_ENV_IDENTITY_20261226/
+?? AI-Company/docs/review/evidence/STEP_03_C1_EVIDENCE/
+?? AI-Company/docs/review/evidence/STEP_03_DB_CONCURRENCY_API_VS_DIRECT.json
+?? AI-Company/docs/review/evidence/STEP_03_DB_CONCURRENCY_COMPOSITE_FK.json
+?? AI-Company/docs/review/evidence/STEP_03_DB_CONCURRENCY_DEADLOCK.json
+?? AI-Company/docs/review/evidence/STEP_03_DB_CONCURRENCY_ENV.json
+?? AI-Company/docs/review/evidence/STEP_03_DB_CONCURRENCY_LAB_api_vs_direct.py
+?? AI-Company/docs/review/evidence/STEP_03_DB_CONCURRENCY_LAB_composite_fk.py
+?? AI-Company/docs/review/evidence/STEP_03_DB_CONCURRENCY_LAB_deadlock.py
+?? AI-Company/docs/review/evidence/STEP_03_DB_CONCURRENCY_LAB_option_b.py
+?? AI-Company/docs/review/evidence/STEP_03_DB_CONCURRENCY_LAB_pair_race.py
+?? AI-Company/docs/review/evidence/STEP_03_DB_CONCURRENCY_LAB_s9_skip.py
+?? AI-Company/docs/review/evidence/STEP_03_DB_CONCURRENCY_LAB_serializable.py
+?? AI-Company/docs/review/evidence/STEP_03_DB_CONCURRENCY_LAB_visibility.py
+?? AI-Company/docs/review/evidence/STEP_03_DB_CONCURRENCY_OPTION_B.json
+?? AI-Company/docs/review/evidence/STEP_03_DB_CONCURRENCY_PAIR_RACE.json
+?? AI-Company/docs/review/evidence/STEP_03_DB_CONCURRENCY_S9.json
+?? AI-Company/docs/review/evidence/STEP_03_DB_CONCURRENCY_SERIALIZABLE.json
+?? AI-Company/docs/review/evidence/STEP_03_DB_CONCURRENCY_SUMMARY.json
+?? AI-Company/docs/review/evidence/STEP_03_DB_CONCURRENCY_VISIBILITY.json
+?? AI-Company/docs/review/evidence/STEP_03_FINAL_READONLY_REAUDIT/
+?? AI-Company/docs/review/evidence/STEP_03_REMEDIATION_20261223T230123+0800/
+?? AI-Company/docs/review/evidence/STEP_03_V2/
+?? AI-Company/frontend/src/KnowledgeWorkspace.tsx
+?? AI-Company/frontend/src/knowledge.e2e.test.ts
+?? AI-Company/frontend/src/knowledge.test.ts
+?? AI-Company/frontend/src/knowledge.ts
+?? AI-Company/frontend/src/knowledgeApi.ts
+?? AI-Company/frontend/src/vite-env.d.ts
+?? AI-Company/scripts/check_n8n_business_task_logging_v1.py
+?? AI-Company/scripts/check_n8n_business_task_v1.py
+?? AI-Company/scripts/check_n8n_execution_logging_v22.py
+?? AI-Company/scripts/check_n8n_execution_retention_v21.py
+?? AI-Company/scripts/check_n8n_operations_report_logging_v3.py
+?? AI-Company/scripts/check_n8n_operations_report_v3.py
+?? AI-Company/scripts/check_n8n_runtime_health.py
+?? AI-Company/scripts/check_n8n_runtime_health_v2.py
+?? AI-Company/scripts/check_n8n_runtime_health_v2_auditable.py
+?? AI-Company/scripts/check_n8n_runtime_health_v2_hardened.py
+?? AI-Company/scripts/check_s5_department_mapping_v1.py
+?? AI-Company/scripts/security/
+?? AI-Company/workflows/n8n/
+?? AIC001_FINAL_PLANNING_02_REVIEW_EXPORT_20261231.zip
+?? AIC001_FINAL_PLANNING_02_REVIEW_EXPORT_20261231/
+?? AIC001_FINAL_PLANNING_02_REVISION_01_20261231_REVIEW_EXPORT.zip
+?? AIC001_FINAL_PLANNING_02_REVISION_01_20261231_REVIEW_EXPORT_STRUCTURED.zip
+?? AIC001_FINAL_PLANNING_02_REVISION_01_COMPLETE_REVIEW_BUNDLE.md
+?? "UR\345\214\205_\345\267\245\344\275\234\345\214\272/"
+?? "\345\233\272\345\256\211\346\235\245\345\272\267\351\203\2412027\345\271\264\346\226\260\346\230\245\345\271\264\344\274\232\347\255\226\345\210\222\346\241\210_\351\242\206\345\257\274\346\261\207\346\212\245\347\211\210.docx"
+?? "\345\233\272\345\256\211\346\235\245\345\272\267\351\203\2412027\345\271\264\346\226\260\346\230\245\345\271\264\344\274\232\347\255\226\345\210\222\346\241\210_\351\242\206\345\257\274\346\261\207\346\212\245\347\211\210.pdf"
+
+=== tracked diff stat (all pre-existing uncommitted modifications) ===
+ AI-Company/README.md                               |   5 +-
+ AI-Company/backend/src/ai_company/api/deps.py      |  12 +
+ AI-Company/backend/src/ai_company/api/router.py    |   4 +
+ .../backend/src/ai_company/api/routes/auth.py      |  80 +++-
+ .../backend/src/ai_company/api/routes/health.py    | 110 ++++-
+ .../backend/src/ai_company/api/routes/tasks.py     |  29 +-
+ .../backend/src/ai_company/api/routes/users.py     |  65 ++-
+ AI-Company/backend/src/ai_company/config.py        |  23 +
+ AI-Company/backend/src/ai_company/db/models.py     | 138 +++++-
+ AI-Company/backend/src/ai_company/main.py          |   4 +
+ AI-Company/backend/src/ai_company/schemas/auth.py  |  17 +-
+ AI-Company/backend/src/ai_company/schemas/logs.py  |  63 +++
+ .../backend/src/ai_company/schemas/manager.py      |  11 +
+ .../backend/src/ai_company/schemas/specialists.py  |  23 +-
+ .../backend/src/ai_company/services/manager.py     | 322 +++++++++++--
+ .../backend/src/ai_company/services/media.py       |  35 +-
+ .../src/ai_company/services/professional.py        | 373 ++++++++++++++-
+ AI-Company/backend/tests/test_api.py               |   4 +
+ .../backend/tests/test_database_integration.py     |  11 +-
+ AI-Company/backend/tests/test_database_metadata.py |  23 +-
+ AI-Company/backend/tests/test_manager_api.py       |  33 +-
+ AI-Company/backend/tests/test_specialists_api.py   |  53 +-
+ AI-Company/docs/DEVELOPMENT_PROGRESS.md            |  14 +-
+ AI-Company/docs/NEXT_ACTION.md                     |   2 +
+ AI-Company/docs/USER_ACTION_REQUIRED.md            |   4 +
+ AI-Company/frontend/README.md                      |  17 +-
+ AI-Company/frontend/src/App.css                    | 532 +++++++++++++++++++--
+ AI-Company/frontend/src/App.tsx                    |  30 +-
+ AI-Company/frontend/src/appStatus.test.ts          |   8 +-
+ AI-Company/frontend/src/appStatus.ts               |   8 +-
+ AI-Company/frontend/vite.config.ts                 |   8 +
+ AI-Company/pyproject.toml                          |   3 +
+ 32 files changed, 1880 insertions(+), 184 deletions(-)
+
+=== staged diff stat (empty) ===
