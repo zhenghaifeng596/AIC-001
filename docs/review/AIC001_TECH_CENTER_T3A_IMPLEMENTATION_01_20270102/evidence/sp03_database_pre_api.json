@@ -1,0 +1,123 @@
+{
+  "checks": {
+    "alembic_version": "20261229_0003",
+    "api_runtime_connection": "not_checked_until_api_started",
+    "application_table_count": 37,
+    "database_owner": "t3a_migrator",
+    "negative_ddl_checks": {
+      "alter_table_denied": true,
+      "create_role_denied": true,
+      "create_table_denied": true,
+      "create_temp_table_denied": true
+    },
+    "pg_hba_rules": [
+      {
+        "address": "",
+        "auth": "trust",
+        "database": "all",
+        "type": "local",
+        "user": "all"
+      },
+      {
+        "address": "127.0.0.1",
+        "auth": "scram-sha-256",
+        "database": "all",
+        "type": "host",
+        "user": "all"
+      },
+      {
+        "address": "::1",
+        "auth": "scram-sha-256",
+        "database": "all",
+        "type": "host",
+        "user": "all"
+      },
+      {
+        "address": "",
+        "auth": "trust",
+        "database": "replication",
+        "type": "local",
+        "user": "all"
+      },
+      {
+        "address": "127.0.0.1",
+        "auth": "scram-sha-256",
+        "database": "replication",
+        "type": "host",
+        "user": "all"
+      },
+      {
+        "address": "::1",
+        "auth": "scram-sha-256",
+        "database": "replication",
+        "type": "host",
+        "user": "all"
+      },
+      {
+        "address": "all",
+        "auth": "scram-sha-256",
+        "database": "all",
+        "type": "host",
+        "user": "all"
+      }
+    ],
+    "postgres_version": "PostgreSQL 18.7",
+    "privilege_matrix": {
+      "app_connect": "t",
+      "app_database_create": "f",
+      "app_database_temp": "f",
+      "app_schema_create": "f",
+      "app_schema_usage": "t",
+      "app_task_delete": "t",
+      "app_task_insert": "t",
+      "app_task_select": "t",
+      "app_task_truncate": "f",
+      "app_task_update": "t",
+      "backup_task_insert": "f",
+      "backup_task_select": "t"
+    },
+    "public_base_table_count": 38,
+    "public_schema_owner": "t3a_migrator",
+    "public_table_owners": [
+      {
+        "owner": "t3a_migrator",
+        "tables": 38
+      }
+    ],
+    "role_memberships": [
+      {
+        "granted": "pg_read_all_data",
+        "member": "t3a_backup"
+      }
+    ],
+    "roles": [
+      {
+        "canlogin": "t",
+        "createdb": "f",
+        "createrole": "f",
+        "inherit": "f",
+        "name": "t3a_app",
+        "superuser": "f"
+      },
+      {
+        "canlogin": "t",
+        "createdb": "f",
+        "createrole": "f",
+        "inherit": "t",
+        "name": "t3a_backup",
+        "superuser": "f"
+      },
+      {
+        "canlogin": "t",
+        "createdb": "f",
+        "createrole": "f",
+        "inherit": "f",
+        "name": "t3a_migrator",
+        "superuser": "f"
+      }
+    ],
+    "unapproved_platform_db_role_count": 0
+  },
+  "event": "t3a_database_privilege_check_completed",
+  "result": "PASS"
+}

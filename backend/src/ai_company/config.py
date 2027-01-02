@@ -21,7 +21,7 @@ class Settings(BaseSettings):
     )
 
     app_name: str = Field(default="AI-COMPANY", min_length=1, max_length=100)
-    app_env: Literal["development", "test", "production"] = "development"
+    app_env: Literal["development", "test", "staging", "production"] = "development"
     api_v1_prefix: str = "/api/v1"
     database_url: str
     jwt_secret: str = Field(min_length=32)

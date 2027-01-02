@@ -1,0 +1,68 @@
+T3-A DB role-init targeted retest after secret-scanner remediation
+===================================================================
+
+Date: 2027-01-02 (UTC)
+Script under test: deploy/t3a/db-init/01-roles.sh
+
+Reason for change
+-----------------
+The pre-commit fail-closed secret scanner blocked the original script at
+"CREATE ROLE ... PASSWORD :'migrator_password'" because the inline SQL pattern
+was classified as an assigned secret. That was a false positive (psql variable
+interpolation), but the scanner was not disabled. Role creation now uses
+psql format('%L', variable) with \gexec, so the password value is still
+quoted/passed without appearing on a command line and the SQL diagnostics are
+still suppressed on failure.
+
+Method (ephemeral, non-production, no existing T3-A or protected DB used)
+------------------------------------------------------------------------
+- Created a temporary container from the fixed PostgreSQL image and a temporary
+  named data volume (removed afterwards).
+- Used --network none, the new init-script directory mounted read-only, and the
+  existing T3-A runtime secrets mounted read-only solely to verify the same
+  password inputs. No secret values were printed.
+- Waited for "T3A database roles and least-privilege grants initialized" in
+  container logs, then queried role attributes, memberships and ownership,
+  exercised password login over TCP for all three roles, and ran a negative
+  CREATE TABLE as t3a_app.
+- Removed the temporary container and volume after the checks; no test objects
+  remained.
+
+Observed results
+----------------
+role_init_marker_found=1
+role attributes (rolname|super|createdb|createrole|inherit|login):
+  t3a_app      | f | f | f | f | t
+  t3a_backup   | f | f | f | t | t
+  t3a_migrator | f | f | f | f | t
+memberships:
+  t3a_backup member_of pg_read_all_data
+ownership:
+  database t3a owner=t3a_migrator
+  schema public owner=t3a_migrator
+password login smoke tests (no values printed):
+  t3a_migrator -> current_user=t3a_migrator
+  t3a_app      -> current_user=t3a_app
+  t3a_backup   -> current_user=t3a_backup
+negative DDL as t3a_app:
+  create_table_as_app_rc=1 (nonzero expected)
+  forbidden_table_count=0
+leftover test containers/volumes: none
+ROLE_INIT_RETEST_OK
+
+First retest attempt and correction
+-----------------------------------
+The first retest of the rewritten heredoc failed because the new explanatory
+comments inside the SQL heredoc used shell-style '#' instead of SQL '--'.
+They were corrected to SQL comments and the fresh database init retest then
+passed as recorded above. This only reached an ephemeral test container; the
+existing T3-A database/roles were never modified by the failed attempt.
+
+Effect on earlier T3-A acceptance evidence
+------------------------------------------
+This script is used only when a new PostgreSQL data directory is initialized.
+The existing T3-A DB data/roles were not changed. The 18-item runtime acceptance
+at 2027-01-02T13:27:18Z was recorded before this script refactor; a full
+runtime acceptance rerun on the final code and a fresh final stop state are
+recorded in the final runtime report referenced by the delivery documents.
+The temporary fresh-init test above covers the changed code path itself.

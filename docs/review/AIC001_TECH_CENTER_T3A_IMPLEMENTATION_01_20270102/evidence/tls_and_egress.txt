@@ -1,0 +1,12 @@
+=== TLS via container Python ===
+TLS1.3 OK TLSv1.3
+TLS1.2 OK TLSv1.2
+<string>:4: DeprecationWarning: ssl.TLSVersion.TLSv1_1 is deprecated
+TLS1.1 FAIL SSLError
+=== actual running Edge egress (wget rc; nonzero means blocked) ===
+internet_rc=1
+host_api_rc=1
+=== host TLS protocols (host curl SecureTransport/LibreSSL limitation) ===
+--tlsv1.2 --tls-max 1.2 -> http=200
+--tlsv1.3 -> http=000
+--tls-max 1.1 -> http=000

@@ -1,0 +1,7 @@
+ Container aic001-t3a-migrate-run-54aeae28a98d Creating
+ Container aic001-t3a-migrate-run-54aeae28a98d Created
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 20261223_0001, initial schema
+INFO  [alembic.runtime.migration] Running upgrade 20261223_0001 -> 20261223_0002, v3 media and tooling schema
+INFO  [alembic.runtime.migration] Running upgrade 20261223_0002 -> 20261229_0003, a4 auth model budget

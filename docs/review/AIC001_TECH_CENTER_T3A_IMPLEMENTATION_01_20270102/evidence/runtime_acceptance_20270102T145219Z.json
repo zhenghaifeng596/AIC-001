@@ -1,0 +1,365 @@
+{
+  "environment": "T3-A local isolated staging",
+  "event": "t3a_runtime_acceptance",
+  "finished_at": "2027-01-02T14:52:19.807830Z",
+  "results": [
+    {
+      "details": {
+        "frontend_assets_checked": {
+          "/assets/index-B_TZB0KR.js": 200,
+          "/assets/index-C8yF93XW.css": 200
+        },
+        "http_redirect_location": "https://127.0.0.1:8443/",
+        "http_redirect_status": 308,
+        "https_status": 200,
+        "security_headers": {
+          "content-security-policy": "default-src 'self'; connect-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self';",
+          "permissions-policy": "camera=(), microphone=(), geolocation=()",
+          "referrer-policy": "no-referrer",
+          "strict-transport-security": "max-age=3600",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY"
+        },
+        "tls_verified_with_t3a_ca": true
+      },
+      "duration_seconds": 0.019,
+      "id": "edge_tls_and_frontend",
+      "status": "PASS"
+    },
+    {
+      "details": {
+        "health": {
+          "database": "ok",
+          "environment": "staging",
+          "service": "AI-COMPANY",
+          "status": "ok",
+          "version": "0.1.0"
+        },
+        "live_status": "alive",
+        "ready_status": "ready",
+        "worker_required": false
+      },
+      "duration_seconds": 0.031,
+      "id": "api_health_environment",
+      "status": "PASS"
+    },
+    {
+      "details": {
+        "/docs": 404,
+        "/docs/": 404,
+        "/logs": {
+          "content_type": "text/html",
+          "status": 200
+        },
+        "/metrics": {
+          "content_type": "text/html",
+          "status": 200
+        },
+        "/openapi.json": 404,
+        "/redoc": 404
+      },
+      "duration_seconds": 0.022,
+      "id": "docs_and_ops_not_exposed",
+      "status": "PASS"
+    },
+    {
+      "details": {
+        "synthetic_founder_email": "t3a-founder@example.com",
+        "synthetic_knowledge_doc_count": 3,
+        "synthetic_task_count": 3,
+        "t2_approval_api_detail_code": "approval_api_disabled",
+        "t2_approval_api_disabled_status": 503
+      },
+      "duration_seconds": 0.176,
+      "id": "synthetic_auth_and_data",
+      "status": "PASS"
+    },
+    {
+      "details": {
+        "recovered": true,
+        "requests": 100,
+        "status_counts": {
+          "404": 41,
+          "429": 59
+        }
+      },
+      "duration_seconds": 3.21,
+      "id": "rate_limit",
+      "status": "PASS"
+    },
+    {
+      "details": {
+        "alembic_version": "20261229_0003",
+        "backup_id": "20270102T144806273760Z",
+        "backup_self_check": "passed_decrypt_and_pg_restore_list",
+        "ciphertext_bytes": 162912,
+        "synthetic_plaintext_not_in_ciphertext": true,
+        "table_count": 38,
+        "total_rows": 12
+      },
+      "duration_seconds": 0.768,
+      "id": "backup_on_demand",
+      "status": "PASS"
+    },
+    {
+      "details": {
+        "alertmanager_ready": true,
+        "backup_latest_attempt_success": true,
+        "backup_state_available": true,
+        "certificate_days_remaining": 89.93,
+        "configuration_checks": {
+          "alertmanager_config": "PASS",
+          "nginx_config": "PASS",
+          "prometheus_config": "PASS",
+          "prometheus_rule_tests": "PASS",
+          "prometheus_rules": "PASS"
+        },
+        "disk_probe_success": true,
+        "probe_success": {
+          "api-ready": 1.0,
+          "db-tcp": 1.0,
+          "edge-tls": 1.0
+        },
+        "prometheus_target_up": true
+      },
+      "duration_seconds": 11.09,
+      "id": "monitoring_baseline",
+      "status": "PASS"
+    },
+    {
+      "details": {
+        "driver": "json-file",
+        "earliest_marker_rotated_out": true,
+        "max_file": 3,
+        "max_size": "64k",
+        "newest_marker_retained": true,
+        "retained_log_bytes": 109494
+      },
+      "duration_seconds": 0.256,
+      "id": "log_rotation_behavior",
+      "status": "PASS"
+    },
+    {
+      "details": {
+        "api_json_lines": 66,
+        "api_log_lines": 66,
+        "api_non_json_lines": 0,
+        "credential_values_found_in_container_config": 0,
+        "credential_values_found_in_logs": 0,
+        "edge_json_lines": 120,
+        "edge_other_lines": 59
+      },
+      "duration_seconds": 0.92,
+      "id": "logs_and_secret_scan",
+      "status": "PASS"
+    },
+    {
+      "details": {
+        "alert_fired_and_delivered": "T3AApiNotReady",
+        "edge_maintenance_status": 503,
+        "fault": "stopped T3-A API container",
+        "recovery": "API restarted, Edge/API healthy, alert resolved"
+      },
+      "duration_seconds": 48.678,
+      "id": "api_outage",
+      "status": "PASS"
+    },
+    {
+      "details": {
+        "alerts_fired": [
+          "T3ADatabaseUnreachable",
+          "T3AApiNotReady",
+          "T3ABackupFailed"
+        ],
+        "backup_failed_as_expected_rc": 1,
+        "edge_ready_status": 503,
+        "fault": "stopped T3-A DB container",
+        "recovery": "DB restarted, API ready, on-demand backup succeeded and alerts resolved",
+        "recovery_backup_id": "20270102T145007349271Z"
+      },
+      "duration_seconds": 73.79,
+      "id": "database_outage_and_backup_failure",
+      "status": "PASS"
+    },
+    {
+      "details": {
+        "alert_fired_and_delivered": "T3AEdgeTLSUnavailable",
+        "fault": "stopped T3-A Edge container",
+        "https_unreachable_during_fault": true,
+        "recovery": "Edge restarted, HTTPS 200, alert resolved"
+      },
+      "duration_seconds": 47.212,
+      "id": "edge_outage",
+      "status": "PASS"
+    },
+    {
+      "details": {
+        "alert_fired_and_delivered": "T3AMonitoringTargetDown",
+        "fault": "stopped T3-A ops-exporter container",
+        "recovery": "exporter restarted, target up, alert resolved",
+        "sink_independent_of_exporter": true
+      },
+      "duration_seconds": 48.403,
+      "id": "monitoring_target_outage",
+      "status": "PASS"
+    },
+    {
+      "details": {
+        "alembic_version": "20261229_0003",
+        "api_runtime_current_user": "t3a_app",
+        "application_table_count": 37,
+        "database_owner": "t3a_migrator",
+        "negative_ddl_checks": {
+          "alter_table_denied": true,
+          "create_role_denied": true,
+          "create_table_denied": true,
+          "create_temp_table_denied": true
+        },
+        "pg_hba_rules": [
+          {
+            "address": "",
+            "auth": "trust",
+            "database": "all",
+            "type": "local",
+            "user": "all"
+          },
+          {
+            "address": "127.0.0.1",
+            "auth": "scram-sha-256",
+            "database": "all",
+            "type": "host",
+            "user": "all"
+          },
+          {
+            "address": "::1",
+            "auth": "scram-sha-256",
+            "database": "all",
+            "type": "host",
+            "user": "all"
+          },
+          {
+            "address": "",
+            "auth": "trust",
+            "database": "replication",
+            "type": "local",
+            "user": "all"
+          },
+          {
+            "address": "127.0.0.1",
+            "auth": "scram-sha-256",
+            "database": "replication",
+            "type": "host",
+            "user": "all"
+          },
+          {
+            "address": "::1",
+            "auth": "scram-sha-256",
+            "database": "replication",
+            "type": "host",
+            "user": "all"
+          },
+          {
+            "address": "all",
+            "auth": "scram-sha-256",
+            "database": "all",
+            "type": "host",
+            "user": "all"
+          }
+        ],
+        "postgres_version": "PostgreSQL 18.7",
+        "privilege_matrix": {
+          "app_connect": "t",
+          "app_database_create": "f",
+          "app_database_temp": "f",
+          "app_schema_create": "f",
+          "app_schema_usage": "t",
+          "app_task_delete": "t",
+          "app_task_insert": "t",
+          "app_task_select": "t",
+          "app_task_truncate": "f",
+          "app_task_update": "t",
+          "backup_task_insert": "f",
+          "backup_task_select": "t"
+        },
+        "public_base_table_count": 38,
+        "public_schema_owner": "t3a_migrator",
+        "result": "PASS",
+        "role_memberships": [
+          {
+            "granted": "pg_read_all_data",
+            "member": "t3a_backup"
+          }
+        ],
+        "role_names": [
+          "t3a_app",
+          "t3a_backup",
+          "t3a_migrator"
+        ]
+      },
+      "duration_seconds": 1.743,
+      "id": "database_privilege_invariants",
+      "status": "PASS"
+    },
+    {
+      "details": {
+        "bad_image_id": "sha256:a5782fb530b937b6a09ac02f060331ce8a640d05cecc6fcc7b1532bf9a327eea",
+        "bad_release_failed_startup": true,
+        "bad_release_health_status": "unreachable",
+        "fixture": "deploy/t3a/tests/rollback-bad-edge.Dockerfile",
+        "good_image_id": "sha256:0166a155470bb1a798071c096e00402608c7f8b95b0c65264a1547622710e931",
+        "rollback_health_restored": true,
+        "rollback_image_tag_restored": true
+      },
+      "duration_seconds": 13.004,
+      "id": "rollback_bad_edge_image",
+      "status": "PASS"
+    },
+    {
+      "details": {
+        "api_json_lines": 156,
+        "api_log_lines": 156,
+        "api_non_json_lines": 0,
+        "credential_values_found_in_container_config": 0,
+        "credential_values_found_in_logs": 0,
+        "edge_json_lines": 1,
+        "edge_other_lines": 0
+      },
+      "duration_seconds": 0.962,
+      "id": "logs_and_secret_scan_final",
+      "status": "PASS"
+    },
+    {
+      "details": {
+        "api_ready": true
+      },
+      "id": "final_api_readiness",
+      "status": "PASS"
+    },
+    {
+      "details": {
+        "after": {
+          "api_health_http": "200",
+          "api_pid": "36223",
+          "db_container_status": "running",
+          "db_proxy_pid": "30569"
+        },
+        "before": {
+          "api_health_http": "200",
+          "api_pid": "36223",
+          "db_container_status": "running",
+          "db_proxy_pid": "30569"
+        }
+      },
+      "id": "protected_services_unchanged",
+      "status": "PASS"
+    }
+  ],
+  "schema_version": 1,
+  "started_at": "2027-01-02T14:48:02.670620Z",
+  "summary": {
+    "failed": 0,
+    "passed": 18,
+    "total": 18
+  },
+  "total_duration_seconds": 257.137
+}

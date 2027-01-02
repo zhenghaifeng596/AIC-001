@@ -1,0 +1,117 @@
+groups:
+  - name: t3a-availability
+    rules:
+      - alert: T3AApiNotReady
+        expr: t3a_probe_success{component="api-ready"} == 0
+        for: 15s
+        labels:
+          severity: critical
+          component: api
+        annotations:
+          summary: "T3-A API readiness probe failed"
+          description: "The T3-A API /health/ready probe has been failing for 15 seconds."
+          runbook_url: "docs/review/AIC001_TECH_CENTER_T3A_IMPLEMENTATION_01_20270102/AIC001_TECH_CENTER_T3A_OPERATIONS_AND_MAINTENANCE_RUNBOOK_20270102.md#api-不可用"
+      - alert: T3ADatabaseUnreachable
+        expr: t3a_probe_success{component="db-tcp"} == 0
+        for: 15s
+        labels:
+          severity: critical
+          component: database
+        annotations:
+          summary: "T3-A PostgreSQL TCP probe failed"
+          description: "The T3-A PostgreSQL endpoint has not accepted a TCP connection for 15 seconds."
+          runbook_url: "docs/review/AIC001_TECH_CENTER_T3A_IMPLEMENTATION_01_20270102/AIC001_TECH_CENTER_T3A_OPERATIONS_AND_MAINTENANCE_RUNBOOK_20270102.md#数据库不可用"
+      - alert: T3AEdgeTLSUnavailable
+        expr: t3a_probe_success{component="edge-tls"} == 0
+        for: 15s
+        labels:
+          severity: critical
+          component: edge
+        annotations:
+          summary: "T3-A Edge TLS probe failed"
+          description: "The verified TLS health probe against the T3-A Edge failed for 15 seconds."
+          runbook_url: "docs/review/AIC001_TECH_CENTER_T3A_IMPLEMENTATION_01_20270102/AIC001_TECH_CENTER_T3A_OPERATIONS_AND_MAINTENANCE_RUNBOOK_20270102.md#edge-不可用或证书异常"
+      - alert: T3AMonitoringTargetDown
+        expr: up{job="t3a-exporter"} == 0
+        for: 30s
+        labels:
+          severity: critical
+          component: monitoring
+        annotations:
+          summary: "T3-A exporter target is down"
+          description: "Prometheus cannot scrape the T3-A exporter for 30 seconds."
+          runbook_url: "docs/review/AIC001_TECH_CENTER_T3A_IMPLEMENTATION_01_20270102/AIC001_TECH_CENTER_T3A_OPERATIONS_AND_MAINTENANCE_RUNBOOK_20270102.md#监控不可用"
+      - alert: T3AExporterProbeStale
+        expr: time() - t3a_last_probe_timestamp_seconds > 30
+        for: 1m
+        labels:
+          severity: warning
+          component: monitoring
+        annotations:
+          summary: "T3-A exporter probe cycle is stale"
+          description: "The exporter has not completed a probe cycle for more than 30 seconds."
+          runbook_url: "docs/review/AIC001_TECH_CENTER_T3A_IMPLEMENTATION_01_20270102/AIC001_TECH_CENTER_T3A_OPERATIONS_AND_MAINTENANCE_RUNBOOK_20270102.md#监控不可用"
+  - name: t3a-data-protection
+    rules:
+      - alert: T3ABackupFailed
+        expr: t3a_backup_state_available == 1 and t3a_backup_last_attempt_success == 0
+        for: 15s
+        labels:
+          severity: warning
+          component: backup
+        annotations:
+          summary: "T3-A backup attempt failed"
+          description: "The latest T3-A encrypted backup attempt did not complete its integrity checks."
+          runbook_url: "docs/review/AIC001_TECH_CENTER_T3A_IMPLEMENTATION_01_20270102/AIC001_TECH_CENTER_T3A_OPERATIONS_AND_MAINTENANCE_RUNBOOK_20270102.md#备份失败或过期"
+      - alert: T3ABackupStateMissing
+        expr: t3a_backup_state_available == 0
+        for: 10m
+        labels:
+          severity: warning
+          component: backup
+        annotations:
+          summary: "T3-A backup state is unavailable"
+          description: "The backup service has not published readable state for 10 minutes."
+          runbook_url: "docs/review/AIC001_TECH_CENTER_T3A_IMPLEMENTATION_01_20270102/AIC001_TECH_CENTER_T3A_OPERATIONS_AND_MAINTENANCE_RUNBOOK_20270102.md#备份失败或过期"
+      - alert: T3ABackupStale
+        expr: t3a_backup_last_success_timestamp_seconds > 0 and (time() - t3a_backup_last_success_timestamp_seconds) > 93600
+        for: 15m
+        labels:
+          severity: warning
+          component: backup
+        annotations:
+          summary: "T3-A successful backup is more than 26 hours old"
+          description: "The last successful T3-A backup is older than the 24-hour RPO target plus a 2-hour grace period."
+          runbook_url: "docs/review/AIC001_TECH_CENTER_T3A_IMPLEMENTATION_01_20270102/AIC001_TECH_CENTER_T3A_OPERATIONS_AND_MAINTENANCE_RUNBOOK_20270102.md#备份失败或过期"
+  - name: t3a-capacity-and-certificates
+    rules:
+      - alert: T3ACertificateExpirySoon
+        expr: t3a_certificate_days_remaining < 14
+        for: 1h
+        labels:
+          severity: warning
+          component: edge
+        annotations:
+          summary: "T3-A Edge certificate expires within 14 days"
+          description: "The T3-A locally issued Edge TLS certificate has fewer than 14 days remaining."
+          runbook_url: "docs/review/AIC001_TECH_CENTER_T3A_IMPLEMENTATION_01_20270102/AIC001_TECH_CENTER_T3A_OPERATIONS_AND_MAINTENANCE_RUNBOOK_20270102.md#edge-不可用或证书异常"
+      - alert: T3ADiskProbeFailed
+        expr: t3a_disk_probe_success == 0
+        for: 5m
+        labels:
+          severity: warning
+          component: storage
+        annotations:
+          summary: "T3-A backup-media disk probe failed"
+          description: "The exporter cannot inspect free space on the dedicated T3-A backup-media mount."
+          runbook_url: "docs/review/AIC001_TECH_CENTER_T3A_IMPLEMENTATION_01_20270102/AIC001_TECH_CENTER_T3A_OPERATIONS_AND_MAINTENANCE_RUNBOOK_20270102.md#磁盘空间不足"
+      - alert: T3ADiskSpaceLow
+        expr: t3a_disk_probe_success == 1 and ignoring(mount) ((t3a_disk_free_bytes / t3a_disk_size_bytes) < 0.10)
+        for: 1m
+        labels:
+          severity: warning
+          component: storage
+        annotations:
+          summary: "T3-A backup-media free space is below 10%"
+          description: "Free space on the dedicated T3-A backup-media filesystem is below 10%."
+          runbook_url: "docs/review/AIC001_TECH_CENTER_T3A_IMPLEMENTATION_01_20270102/AIC001_TECH_CENTER_T3A_OPERATIONS_AND_MAINTENANCE_RUNBOOK_20270102.md#磁盘空间不足"

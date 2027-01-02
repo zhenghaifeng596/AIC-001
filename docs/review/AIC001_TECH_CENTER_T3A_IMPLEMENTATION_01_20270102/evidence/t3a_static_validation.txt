@@ -1,0 +1,15 @@
+=== python compile ===
+py_compile_ok
+=== shell syntax ===
+sh_ok deploy/t3a/scripts/check-isolation.sh
+sh_ok deploy/t3a/scripts/compose.sh
+sh_ok deploy/t3a/scripts/provision-runtime.sh
+sh_ok deploy/t3a/scripts/restore-drill.sh
+sh_ok deploy/t3a/edge/edge-entrypoint.sh
+sh_ok deploy/t3a/db-init/01-roles.sh
+sh_ok deploy/t3a/api-entrypoint.sh
+=== compose config ===
+main_compose_config_ok
+restore_compose_config_ok
+=== JSON configs ===
+api_logging_json_ok

@@ -1,0 +1,93 @@
+name: aic001-t3a-restore
+
+x-logging: &t3a-logging
+  driver: json-file
+  options:
+    max-size: "5m"
+    max-file: "2"
+
+secrets:
+  restore_admin_password:
+    file: ${T3A_RUNTIME_DIR:?T3A_RUNTIME_DIR required}/secrets/restore_admin_password
+  restore_database_url:
+    file: ${T3A_RUNTIME_DIR:?T3A_RUNTIME_DIR required}/secrets/restore_database_url
+  backup_enc_key:
+    file: ${T3A_RUNTIME_DIR:?T3A_RUNTIME_DIR required}/secrets/backup_enc_key
+  backup_mac_key:
+    file: ${T3A_RUNTIME_DIR:?T3A_RUNTIME_DIR required}/secrets/backup_mac_key
+
+networks:
+  restore_internal:
+    internal: true
+
+volumes:
+  restore_dbdata:
+  restore_scratch:
+
+services:
+  restore-db:
+    image: public.ecr.aws/docker/library/postgres@sha256:8b91ad9fee480dd9c050dd82285299bd6922db2a7cf19afb00fdb936ec561ce5
+    restart: "no"
+    environment:
+      POSTGRES_USER: t3a_restore_admin
+      POSTGRES_DB: t3a_restore
+      POSTGRES_PASSWORD_FILE: /run/secrets/restore_admin_password
+      POSTGRES_HOST_AUTH_METHOD: scram-sha-256
+      POSTGRES_INITDB_ARGS: "--auth-host=scram-sha-256"
+    secrets:
+      - restore_admin_password
+    volumes:
+      - restore_dbdata:/var/lib/postgresql
+    networks:
+      - restore_internal
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U t3a_restore_admin -d t3a_restore"]
+      interval: 3s
+      timeout: 5s
+      retries: 30
+      start_period: 5s
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m,mode=1777
+      - /var/run/postgresql:rw,noexec,nosuid,size=16m,mode=1777
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 512m
+    cpus: 0.5
+    pids_limit: 128
+    logging: *t3a-logging
+
+  restore:
+    image: aic001-t3a-backup:local
+    restart: "no"
+    command:
+      - restore
+    environment:
+      T3A_RESTORE_BACKUP_ID: ${T3A_RESTORE_BACKUP_ID:?T3A_RESTORE_BACKUP_ID required}
+      T3A_RESTORE_DATABASE_URL_FILE: /run/secrets/restore_database_url
+      T3A_BACKUP_ENC_KEY_FILE: /run/secrets/backup_enc_key
+      T3A_BACKUP_MAC_KEY_FILE: /run/secrets/backup_mac_key
+      T3A_BACKUP_DIR: /backupmedia
+    secrets:
+      - restore_database_url
+      - backup_enc_key
+      - backup_mac_key
+    volumes:
+      - ${T3A_RUNTIME_DIR:?T3A_RUNTIME_DIR required}/backups:/backupmedia:ro
+      - restore_scratch:/var/lib/postgresql:ro
+    depends_on:
+      restore-db:
+        condition: service_healthy
+    networks:
+      - restore_internal
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=512m,mode=0700
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 384m
+    cpus: 0.5
+    pids_limit: 128
+    logging: *t3a-logging

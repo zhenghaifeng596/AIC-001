@@ -1,0 +1,209 @@
+rule_files:
+  - /etc/prometheus/alert-rules.yml
+
+evaluation_interval: 5s
+
+tests:
+  - name: api-not-ready-fires
+    interval: 5s
+    input_series:
+      - series: 't3a_probe_success{component="api-ready"}'
+        values: '0x8'
+    alert_rule_test:
+      - eval_time: 20s
+        alertname: T3AApiNotReady
+        exp_alerts:
+          - exp_labels:
+              severity: critical
+              component: api
+            exp_annotations:
+              summary: "T3-A API readiness probe failed"
+              description: "The T3-A API /health/ready probe has been failing for 15 seconds."
+              runbook_url: "docs/review/AIC001_TECH_CENTER_T3A_IMPLEMENTATION_01_20270102/AIC001_TECH_CENTER_T3A_OPERATIONS_AND_MAINTENANCE_RUNBOOK_20270102.md#api-不可用"
+
+  - name: healthy-api-does-not-fire
+    interval: 5s
+    input_series:
+      - series: 't3a_probe_success{component="api-ready"}'
+        values: '1x8'
+    alert_rule_test:
+      - eval_time: 30s
+        alertname: T3AApiNotReady
+        exp_alerts: []
+
+  - name: database-unreachable-fires
+    interval: 5s
+    input_series:
+      - series: 't3a_probe_success{component="db-tcp"}'
+        values: '0x8'
+    alert_rule_test:
+      - eval_time: 20s
+        alertname: T3ADatabaseUnreachable
+        exp_alerts:
+          - exp_labels:
+              severity: critical
+              component: database
+            exp_annotations:
+              summary: "T3-A PostgreSQL TCP probe failed"
+              description: "The T3-A PostgreSQL endpoint has not accepted a TCP connection for 15 seconds."
+              runbook_url: "docs/review/AIC001_TECH_CENTER_T3A_IMPLEMENTATION_01_20270102/AIC001_TECH_CENTER_T3A_OPERATIONS_AND_MAINTENANCE_RUNBOOK_20270102.md#数据库不可用"
+
+  - name: edge-tls-unavailable-fires
+    interval: 5s
+    input_series:
+      - series: 't3a_probe_success{component="edge-tls"}'
+        values: '0x8'
+    alert_rule_test:
+      - eval_time: 20s
+        alertname: T3AEdgeTLSUnavailable
+        exp_alerts:
+          - exp_labels:
+              severity: critical
+              component: edge
+            exp_annotations:
+              summary: "T3-A Edge TLS probe failed"
+              description: "The verified TLS health probe against the T3-A Edge failed for 15 seconds."
+              runbook_url: "docs/review/AIC001_TECH_CENTER_T3A_IMPLEMENTATION_01_20270102/AIC001_TECH_CENTER_T3A_OPERATIONS_AND_MAINTENANCE_RUNBOOK_20270102.md#edge-不可用或证书异常"
+
+  - name: monitoring-target-down-fires
+    interval: 5s
+    input_series:
+      - series: 'up{job="t3a-exporter"}'
+        values: '0x20'
+    alert_rule_test:
+      - eval_time: 45s
+        alertname: T3AMonitoringTargetDown
+        exp_alerts:
+          - exp_labels:
+              severity: critical
+              component: monitoring
+              job: t3a-exporter
+            exp_annotations:
+              summary: "T3-A exporter target is down"
+              description: "Prometheus cannot scrape the T3-A exporter for 30 seconds."
+              runbook_url: "docs/review/AIC001_TECH_CENTER_T3A_IMPLEMENTATION_01_20270102/AIC001_TECH_CENTER_T3A_OPERATIONS_AND_MAINTENANCE_RUNBOOK_20270102.md#监控不可用"
+
+  - name: exporter-probe-stale-fires
+    interval: 5s
+    input_series:
+      - series: 't3a_last_probe_timestamp_seconds'
+        values: '1x30'
+    alert_rule_test:
+      - eval_time: 120s
+        alertname: T3AExporterProbeStale
+        exp_alerts:
+          - exp_labels:
+              severity: warning
+              component: monitoring
+            exp_annotations:
+              summary: "T3-A exporter probe cycle is stale"
+              description: "The exporter has not completed a probe cycle for more than 30 seconds."
+              runbook_url: "docs/review/AIC001_TECH_CENTER_T3A_IMPLEMENTATION_01_20270102/AIC001_TECH_CENTER_T3A_OPERATIONS_AND_MAINTENANCE_RUNBOOK_20270102.md#监控不可用"
+
+  - name: backup-failed-fires
+    interval: 5s
+    input_series:
+      - series: 't3a_backup_state_available'
+        values: '1x8'
+      - series: 't3a_backup_last_attempt_success'
+        values: '0x8'
+    alert_rule_test:
+      - eval_time: 20s
+        alertname: T3ABackupFailed
+        exp_alerts:
+          - exp_labels:
+              severity: warning
+              component: backup
+            exp_annotations:
+              summary: "T3-A backup attempt failed"
+              description: "The latest T3-A encrypted backup attempt did not complete its integrity checks."
+              runbook_url: "docs/review/AIC001_TECH_CENTER_T3A_IMPLEMENTATION_01_20270102/AIC001_TECH_CENTER_T3A_OPERATIONS_AND_MAINTENANCE_RUNBOOK_20270102.md#备份失败或过期"
+
+  - name: backup-state-missing-fires
+    interval: 1m
+    input_series:
+      - series: 't3a_backup_state_available'
+        values: '0x12'
+    alert_rule_test:
+      - eval_time: 11m
+        alertname: T3ABackupStateMissing
+        exp_alerts:
+          - exp_labels:
+              severity: warning
+              component: backup
+            exp_annotations:
+              summary: "T3-A backup state is unavailable"
+              description: "The backup service has not published readable state for 10 minutes."
+              runbook_url: "docs/review/AIC001_TECH_CENTER_T3A_IMPLEMENTATION_01_20270102/AIC001_TECH_CENTER_T3A_OPERATIONS_AND_MAINTENANCE_RUNBOOK_20270102.md#备份失败或过期"
+
+  - name: backup-stale-fires
+    interval: 1m
+    input_series:
+      - series: 't3a_backup_last_success_timestamp_seconds'
+        values: '1x1626'
+    alert_rule_test:
+      - eval_time: 1620m
+        alertname: T3ABackupStale
+        exp_alerts:
+          - exp_labels:
+              severity: warning
+              component: backup
+            exp_annotations:
+              summary: "T3-A successful backup is more than 26 hours old"
+              description: "The last successful T3-A backup is older than the 24-hour RPO target plus a 2-hour grace period."
+              runbook_url: "docs/review/AIC001_TECH_CENTER_T3A_IMPLEMENTATION_01_20270102/AIC001_TECH_CENTER_T3A_OPERATIONS_AND_MAINTENANCE_RUNBOOK_20270102.md#备份失败或过期"
+
+  - name: certificate-expiry-soon-fires
+    interval: 1m
+    input_series:
+      - series: 't3a_certificate_days_remaining{component="edge-tls"}'
+        values: '5x62'
+    alert_rule_test:
+      - eval_time: 62m
+        alertname: T3ACertificateExpirySoon
+        exp_alerts:
+          - exp_labels:
+              severity: warning
+              component: edge
+            exp_annotations:
+              summary: "T3-A Edge certificate expires within 14 days"
+              description: "The T3-A locally issued Edge TLS certificate has fewer than 14 days remaining."
+              runbook_url: "docs/review/AIC001_TECH_CENTER_T3A_IMPLEMENTATION_01_20270102/AIC001_TECH_CENTER_T3A_OPERATIONS_AND_MAINTENANCE_RUNBOOK_20270102.md#edge-不可用或证书异常"
+
+  - name: disk-probe-failed-fires
+    interval: 1m
+    input_series:
+      - series: 't3a_disk_probe_success'
+        values: '0x7'
+    alert_rule_test:
+      - eval_time: 6m
+        alertname: T3ADiskProbeFailed
+        exp_alerts:
+          - exp_labels:
+              severity: warning
+              component: storage
+            exp_annotations:
+              summary: "T3-A backup-media disk probe failed"
+              description: "The exporter cannot inspect free space on the dedicated T3-A backup-media mount."
+              runbook_url: "docs/review/AIC001_TECH_CENTER_T3A_IMPLEMENTATION_01_20270102/AIC001_TECH_CENTER_T3A_OPERATIONS_AND_MAINTENANCE_RUNBOOK_20270102.md#磁盘空间不足"
+
+  - name: disk-space-low-fires
+    interval: 5s
+    input_series:
+      - series: 't3a_disk_probe_success'
+        values: '1x20'
+      - series: 't3a_disk_free_bytes{mount="/var/lib/t3a/backup-media"}'
+        values: '50x20'
+      - series: 't3a_disk_size_bytes{mount="/var/lib/t3a/backup-media"}'
+        values: '1000x20'
+    alert_rule_test:
+      - eval_time: 90s
+        alertname: T3ADiskSpaceLow
+        exp_alerts:
+          - exp_labels:
+              severity: warning
+              component: storage
+            exp_annotations:
+              summary: "T3-A backup-media free space is below 10%"
+              description: "Free space on the dedicated T3-A backup-media filesystem is below 10%."
+              runbook_url: "docs/review/AIC001_TECH_CENTER_T3A_IMPLEMENTATION_01_20270102/AIC001_TECH_CENTER_T3A_OPERATIONS_AND_MAINTENANCE_RUNBOOK_20270102.md#磁盘空间不足"

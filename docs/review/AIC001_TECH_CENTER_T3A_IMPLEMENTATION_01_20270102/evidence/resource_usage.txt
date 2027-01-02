@@ -1,0 +1,14 @@
+captured_at_utc=2027-01-02T14:10:39Z
+aic001-t3a-alert-sink-1|0.60%|21.17MiB / 96MiB|22.05%|1
+aic001-t3a-alertmanager-1|0.00%|18.45MiB / 192MiB|9.61%|12
+aic001-t3a-api-1|0.87%|79.04MiB / 512MiB|15.44%|4
+aic001-t3a-backup-1|0.01%|13.2MiB / 256MiB|5.15%|1
+aic001-t3a-db-1|0.76%|33.52MiB / 640MiB|5.24%|10
+aic001-t3a-edge-1|0.23%|14.21MiB / 128MiB|11.10%|15
+aic001-t3a-ops-exporter-1|0.66%|21.04MiB / 128MiB|16.44%|2
+aic001-t3a-prometheus-1|0.33%|27.7MiB / 384MiB|7.21%|11
+--- host disk ---
+Filesystem        Size    Used   Avail Capacity iused ifree %iused  Mounted on
+/dev/disk3s1s1   460Gi    13Gi   358Gi     4%    484k  3.8G    0%   /
+--- active alert count ---
+0

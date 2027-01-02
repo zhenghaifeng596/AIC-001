@@ -1,0 +1,28 @@
+RESTORE_PROJECT=aic001-t3a-restore-20270102-132728-20141
+RESTORE_SOURCE_BACKUP=20270102T132512207033Z
+RESTORE_TARGET=fresh restore-db container, fresh volume, fresh internal network
+STEP 1/3: start fresh restore-db
+ Network aic001-t3a-restore-20270102-132728-20141_restore_internal Creating
+ Volume aic001-t3a-restore-20270102-132728-20141_restore_dbdata Creating
+ Volume aic001-t3a-restore-20270102-132728-20141_restore_dbdata Created
+ Network aic001-t3a-restore-20270102-132728-20141_restore_internal Created
+ Container aic001-t3a-restore-20270102-132728-20141-restore-db-1 Creating
+ Container aic001-t3a-restore-20270102-132728-20141-restore-db-1 Created
+ Container aic001-t3a-restore-20270102-132728-20141-restore-db-1 Starting
+ Container aic001-t3a-restore-20270102-132728-20141-restore-db-1 Started
+STEP 2/3: decrypt, verify HMAC/checksums, restore and compare every table
+STEP 3/3: validate restore report and remove the disposable restore environment
+{"backup_id": "20270102T132512207033Z", "cleanup": "pending", "event": "t3a_restore_drill_completed", "project": "aic001-t3a-restore-20270102-132728-20141", "restore_report": {"alembic_version": "20261229_0003", "backup_id": "20270102T132512207033Z", "ciphertext_sha256_match": true, "duration_seconds": 0.692, "event": "t3a_restore_completed", "fingerprint_match": true, "hmac_verified": true, "plaintext_sha256_match": true, "restored_table_count": 38, "restored_total_rows": 12, "target_database": "t3a_restore"}, "rto_seconds_from_clean_project_to_verified_restore": 7.882, "source_backup_age_seconds_at_completion": 143.722, "source_backup_created_at": "2027-01-02T13:25:12.845101Z"}
+ Container aic001-t3a-restore-20270102-132728-20141-restore-db-1 Stopping
+ Container aic001-t3a-restore-20270102-132728-20141-restore-db-1 Stopped
+ Container aic001-t3a-restore-20270102-132728-20141-restore-db-1 Removing
+ Container aic001-t3a-restore-20270102-132728-20141-restore-db-1 Removed
+ Volume aic001-t3a-restore-20270102-132728-20141_restore_scratch Removing
+ Network aic001-t3a-restore-20270102-132728-20141_restore_internal Removing
+ Volume aic001-t3a-restore-20270102-132728-20141_restore_dbdata Removing
+ Volume aic001-t3a-restore-20270102-132728-20141_restore_scratch Removed
+ Volume aic001-t3a-restore-20270102-132728-20141_restore_dbdata Removed
+ Network aic001-t3a-restore-20270102-132728-20141_restore_internal Removed
+RESTORE_DRILL_COMPLETED
+restore_report=$T3A_RUNTIME_DIR/restore-drill-aic001-t3a-restore-20270102-132728-20141.json
+rto_seconds=7.882

@@ -1,0 +1,20 @@
+--- API (last 15) ---
+{"timestamp":"2027-01-02T14:10:06.381083Z","level":"INFO","logger":"uvicorn.access","message":"172.31.250.4:46778 - \"GET /api/v1/health/ready HTTP/1.1\" 200"}
+{"timestamp":"2027-01-02T14:10:07.592375Z","level":"INFO","logger":"uvicorn.access","message":"127.0.0.1:60398 - \"GET /api/v1/health/ready HTTP/1.1\" 200"}
+{"timestamp":"2027-01-02T14:10:11.402158Z","level":"INFO","logger":"uvicorn.access","message":"172.31.250.4:46782 - \"GET /api/v1/health/ready HTTP/1.1\" 200"}
+{"timestamp":"2027-01-02T14:10:12.753009Z","level":"INFO","logger":"uvicorn.access","message":"127.0.0.1:60410 - \"GET /api/v1/health/ready HTTP/1.1\" 200"}
+{"timestamp":"2027-01-02T14:10:16.429322Z","level":"INFO","logger":"uvicorn.access","message":"172.31.250.4:54368 - \"GET /api/v1/health/ready HTTP/1.1\" 200"}
+{"timestamp":"2027-01-02T14:10:17.916013Z","level":"INFO","logger":"uvicorn.access","message":"127.0.0.1:54848 - \"GET /api/v1/health/ready HTTP/1.1\" 200"}
+{"timestamp":"2027-01-02T14:10:21.460303Z","level":"INFO","logger":"uvicorn.access","message":"172.31.250.4:54382 - \"GET /api/v1/health/ready HTTP/1.1\" 200"}
+{"timestamp":"2027-01-02T14:10:23.069419Z","level":"INFO","logger":"uvicorn.access","message":"127.0.0.1:54854 - \"GET /api/v1/health/ready HTTP/1.1\" 200"}
+{"timestamp":"2027-01-02T14:10:26.486133Z","level":"INFO","logger":"uvicorn.access","message":"172.31.250.4:34524 - \"GET /api/v1/health/ready HTTP/1.1\" 200"}
+{"timestamp":"2027-01-02T14:10:28.220724Z","level":"INFO","logger":"uvicorn.access","message":"127.0.0.1:39556 - \"GET /api/v1/health/ready HTTP/1.1\" 200"}
+{"timestamp":"2027-01-02T14:10:31.508953Z","level":"INFO","logger":"uvicorn.access","message":"172.31.250.4:34538 - \"GET /api/v1/health/ready HTTP/1.1\" 200"}
+{"timestamp":"2027-01-02T14:10:33.374895Z","level":"INFO","logger":"uvicorn.access","message":"127.0.0.1:39564 - \"GET /api/v1/health/ready HTTP/1.1\" 200"}
+{"timestamp":"2027-01-02T14:10:36.531318Z","level":"INFO","logger":"uvicorn.access","message":"172.31.250.4:50164 - \"GET /api/v1/health/ready HTTP/1.1\" 200"}
+{"timestamp":"2027-01-02T14:10:38.540951Z","level":"INFO","logger":"uvicorn.access","message":"127.0.0.1:33940 - \"GET /api/v1/health/ready HTTP/1.1\" 200"}
+{"timestamp":"2027-01-02T14:10:41.557236Z","level":"INFO","logger":"uvicorn.access","message":"172.31.250.4:50176 - \"GET /api/v1/health/ready HTTP/1.1\" 200"}
+--- Edge (last 15) ---
+{"timestamp":"2027-01-02T13:27:10+00:00","remote_addr":"172.31.251.1","method":"GET","uri":"/api/v1/health","status":200,"body_bytes_sent":96,"request_time":0.014,"upstream_response_time":"0.014","host":"127.0.0.1","request_id":"6e9fe0decfae34cf7ad403874bd36bd5"}
+{"timestamp":"2027-01-02T13:27:18+00:00","remote_addr":"172.31.251.1","method":"GET","uri":"/api/v1/health/ready","status":200,"body_bytes_sent":282,"request_time":0.012,"upstream_response_time":"0.011","host":"127.0.0.1","request_id":"32044ab11e543b709710b1e437f13f62"}
+{"timestamp":"2027-01-02T14:06:29+00:00","remote_addr":"172.31.250.4","method":"","uri":"","status":400,"body_bytes_sent":150,"request_time":0.000,"upstream_response_time":"","host":"localhost","request_id":"ea75755c9f50f6b3abca0b2c61348cbc"}

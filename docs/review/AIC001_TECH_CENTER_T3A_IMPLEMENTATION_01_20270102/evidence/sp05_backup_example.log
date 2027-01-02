@@ -1,0 +1,2 @@
+{"backup_id":"20270102T131509730005Z","database":"t3a","event":"t3a_backup_started"}
+{"alembic_version":"20261229_0003","backup_id":"20270102T131509730005Z","ciphertext_bytes":162912,"duration_seconds":0.623,"encrypted_file":"t3a_backup_20270102T131509730005Z.dump.enc","event":"t3a_backup_completed","manifest_file":"t3a_backup_20270102T131509730005Z.manifest.json","plaintext_bytes":162890,"retention_removed":0,"table_count":38,"total_rows":12}

@@ -1,0 +1,48 @@
+T3-A security scanning tool attempts (2027-01-02 UTC)
+====================================================
+
+Goal
+----
+Attempt a complete container-image CVE scan for the T3-A images without
+creating an account, using paid services, or mounting the Docker Socket into
+any application container. These attempts did NOT produce a complete image
+CVE scan. The OSV distro-package substitute is recorded separately in
+osv-os-package-scan.json and osv-vulnerability-assessment.json.
+
+1. Docker Scout
+--------------
+Command attempted (local image, SARIF output):
+  docker scout cves --format sarif --output <tmp>/t3a-scout-api.sarif local://aic001-t3a-api:local
+Tool version: v1.28.0 (darwin/arm64)
+Result: exit 1. Output stated that Docker login with a Docker ID/email (or
+Docker Desktop login) is required. No Docker account was created or used.
+No SARIF report was produced. Coverage: none.
+
+2. Official Trivy v0.77.0 release binary
+----------------------------------------
+Source inspected: GitHub API release metadata for aquasecurity/trivy.
+Asset: trivy_0.77.0_macOS-ARM64.tar.gz (50,112,717 bytes).
+Attempts: direct GitHub release URL and then the GitHub API asset redirect
+with Accept: application/octet-stream. Downloads were extremely slow and
+timed out; the last timeout recorded 12,150,457 of 50,112,717 bytes after
+1,029,829 ms. The archive never extracted and Trivy was never executed.
+The incomplete runtime tools/trivy-0.77.0 directory (0-byte archive) is not
+evidence of a completed scan and may be removed during cleanup.
+
+3. Official GHCR Trivy image
+----------------------------
+Image: ghcr.io/aquasecurity/trivy:0.77.0
+The anonymous Docker manifest request succeeded, but the image pull stalled
+during layer downloads and was cancelled. No Trivy image is present locally
+after cleanup; no scan was run.
+
+4. Dependency-only audits that DID complete
+-------------------------------------------
+- npm production audit (frontend/package-lock.json): 0 vulnerabilities.
+  Evidence: dependency_scan_npm_production_audit.json.
+- pip-audit (deploy/t3a/requirements.lock, 33 dependencies): 0 known
+  vulnerabilities. Evidence: dependency_scan_pip_audit.json and .txt.
+
+These dependency audits do not cover the Debian/Alpine operating-system
+packages, statically linked binaries, or the minimal Prometheus/Alertmanager
+images. A complete image scan remains outstanding.

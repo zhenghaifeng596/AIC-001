@@ -1,0 +1,9 @@
+provisioned_at_utc=2027-01-02T13:13:53Z
+runtime_dir=$T3A_RUNTIME_DIR
+tls_ca_sha256=1072bedfe414570779a98a6f9ee2b0f1239fe53a369e4f00fd16142c5fb79673
+tls_edge_cert_sha256=f44300f4683d0a66cba825c9d2cb995cd343a0de4aba0def6aca735680b8aa0e
+tls_edge_not_after=Apr  2 13:13:53 2027 GMT
+tls_key_algorithm=RSA
+tls_extensions=SKI+AKI+serverAuth+SAN
+t3a_runtime=independent
+retired_kept_in=secrets/retired-20270102-ec-certificates,secrets/retired-20270102-rsa-missing-aki

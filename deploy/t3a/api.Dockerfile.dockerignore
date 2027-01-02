@@ -1,0 +1,16 @@
+.git
+.gitignore
+.venv
+**/__pycache__
+**/*.py[cod]
+**/.pytest_cache
+**/.ruff_cache
+frontend
+docs
+backups
+logs
+node_modules
+dist
+deploy/t3a/backup.Dockerfile
+deploy/t3a/ops.Dockerfile
+deploy/t3a/edge.Dockerfile

@@ -1,0 +1,37 @@
+T3-A final runtime state after final-code acceptance and stop
+=============================================================
+compiled_at_utc=2027-01-02T14:53:08Z
+final_code_runtime_acceptance_report=runtime-acceptance-20270102T145219Z.json (18/18)
+
+Pre-stop observations (confirmed before final compose down):
+pre_stop_long_running_services=8 (db,api,edge,ops-exporter,alert-sink,backup,prometheus,alertmanager); migrate exited 0
+pre_stop_health=db/api/edge/ops-exporter/alert-sink healthy; backup/prometheus/alertmanager running (no healthcheck)
+pre_stop_https_health_http=200
+pre_stop_prometheus_target_up=True
+pre_stop_active_alerts=0 (Alertmanager active-alert query returned [])
+
+Stop:
+command=deploy/t3a/scripts/compose.sh down
+compose_down_exit_code=0
+volume_deletion_flag_used=false (-v NOT used)
+t3a_containers_remaining=0
+t3a_networks_remaining=0
+restore_project_containers_remaining=0
+port_8080=closed
+port_8443=closed
+t3a_named_volumes_retained=aic001-t3a-alertmanager-data-20270102,aic001-t3a-backup-scratch-20270102,aic001-t3a-backup-state-20270102,aic001-t3a-dbdata-20270102,aic001-t3a-prometheus-data-20270102
+encrypted_backup_manifests_retained=7
+runtime_secrets_retained=true
+retired_certificate_archives_retained=true
+
+Protected services (read-only checks):
+old_api_8000=Python 36223; http=200
+old_db_proxy_55433=com.docke 30569
+old_db_container=ff1d25b17852f4857e503e49492067f16e7514fd8955b3152563a755832c10d2 running healthy
+goal_protected=goal-bc73001c-92e1-4355-89ea-7f7c7b635d46; phase=paused; activation=disarmed; revision=23; roundsStarted=23; maxGoalRounds=24
+scheduled_tasks=0
+goal_modified=false
+
+Files retained in runtime directory:
+secrets/, backups/, runtime-acceptance reports, restore-drill report
+Do not print, commit, or copy private runtime secrets into Git.

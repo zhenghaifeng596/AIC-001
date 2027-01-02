@@ -1,0 +1,421 @@
+name: aic001-t3a
+
+x-logging: &t3a-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+secrets:
+  postgres_admin_password:
+    file: ${T3A_RUNTIME_DIR:?T3A_RUNTIME_DIR required}/secrets/postgres_admin_password
+  t3a_migrator_password:
+    file: ${T3A_RUNTIME_DIR:?T3A_RUNTIME_DIR required}/secrets/t3a_migrator_password
+  t3a_app_password:
+    file: ${T3A_RUNTIME_DIR:?T3A_RUNTIME_DIR required}/secrets/t3a_app_password
+  t3a_backup_password:
+    file: ${T3A_RUNTIME_DIR:?T3A_RUNTIME_DIR required}/secrets/t3a_backup_password
+  database_url_app:
+    file: ${T3A_RUNTIME_DIR:?T3A_RUNTIME_DIR required}/secrets/database_url_app
+  database_url_migrator:
+    file: ${T3A_RUNTIME_DIR:?T3A_RUNTIME_DIR required}/secrets/database_url_migrator
+  database_url_backup:
+    file: ${T3A_RUNTIME_DIR:?T3A_RUNTIME_DIR required}/secrets/database_url_backup
+  jwt_secret:
+    file: ${T3A_RUNTIME_DIR:?T3A_RUNTIME_DIR required}/secrets/jwt_secret
+  backup_enc_key:
+    file: ${T3A_RUNTIME_DIR:?T3A_RUNTIME_DIR required}/secrets/backup_enc_key
+  backup_mac_key:
+    file: ${T3A_RUNTIME_DIR:?T3A_RUNTIME_DIR required}/secrets/backup_mac_key
+  tls_ca_cert:
+    file: ${T3A_RUNTIME_DIR:?T3A_RUNTIME_DIR required}/secrets/tls_ca_cert
+  tls_edge_fullchain:
+    file: ${T3A_RUNTIME_DIR:?T3A_RUNTIME_DIR required}/secrets/tls_edge_fullchain
+  tls_edge_key:
+    file: ${T3A_RUNTIME_DIR:?T3A_RUNTIME_DIR required}/secrets/tls_edge_key
+
+configs:
+  prometheus_config:
+    file: ./monitoring/prometheus.yml
+  t3a_alert_rules:
+    file: ./monitoring/alert-rules.yml
+  t3a_alert_rules_test:
+    file: ./monitoring/alert-rules.test.yml
+  alertmanager_config:
+    file: ./monitoring/alertmanager.yml
+
+networks:
+  backend:
+    name: aic001-t3a-internal-20270102
+    internal: true
+    ipam:
+      config:
+        - subnet: 172.31.250.0/24
+  ingress:
+    name: aic001-t3a-ingress-20270102
+    driver: bridge
+    driver_opts:
+      com.docker.network.bridge.enable_ip_masquerade: "false"
+    ipam:
+      config:
+        - subnet: 172.31.251.0/24
+
+volumes:
+  dbdata:
+    name: aic001-t3a-dbdata-20270102
+  backup_state:
+    name: aic001-t3a-backup-state-20270102
+  backup_scratch:
+    name: aic001-t3a-backup-scratch-20270102
+  prometheus_data:
+    name: aic001-t3a-prometheus-data-20270102
+  alertmanager_data:
+    name: aic001-t3a-alertmanager-data-20270102
+
+services:
+  db:
+    image: public.ecr.aws/docker/library/postgres@sha256:8b91ad9fee480dd9c050dd82285299bd6922db2a7cf19afb00fdb936ec561ce5
+    restart: unless-stopped
+    command:
+      - postgres
+      - -c
+      - log_destination=stderr
+      - -c
+      - logging_collector=off
+      - -c
+      - log_connections=off
+      - -c
+      - log_disconnections=off
+      - -c
+      - log_min_duration_statement=1000
+    environment:
+      POSTGRES_USER: t3a_admin
+      POSTGRES_DB: t3a
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_admin_password
+      POSTGRES_HOST_AUTH_METHOD: scram-sha-256
+      POSTGRES_INITDB_ARGS: "--auth-host=scram-sha-256"
+    secrets:
+      - postgres_admin_password
+      - t3a_migrator_password
+      - t3a_app_password
+      - t3a_backup_password
+    volumes:
+      - dbdata:/var/lib/postgresql
+      - ./db-init:/docker-entrypoint-initdb.d:ro
+    networks:
+      - backend
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U t3a_admin -d t3a"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 10s
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m,mode=1777
+      - /var/run/postgresql:rw,noexec,nosuid,size=16m,mode=1777
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 640m
+    cpus: 1.0
+    pids_limit: 128
+    shm_size: 128m
+    stop_grace_period: 30s
+    logging: *t3a-logging
+
+  migrate:
+    image: aic001-t3a-api:local
+    restart: "no"
+    depends_on:
+      db:
+        condition: service_healthy
+    entrypoint: ["/usr/local/bin/t3a-api-entrypoint"]
+    command: ["migrate"]
+    secrets:
+      - database_url_migrator
+    networks:
+      - backend
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m,mode=1777
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 512m
+    cpus: 0.5
+    pids_limit: 128
+    logging: *t3a-logging
+
+  api:
+    build:
+      context: ../..
+      dockerfile: deploy/t3a/api.Dockerfile
+    image: aic001-t3a-api:local
+    restart: unless-stopped
+    init: true
+    depends_on:
+      db:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    environment:
+      APP_NAME: AI-COMPANY
+      APP_ENV: staging
+      MODEL_LIVE_CALLS_ENABLED: "false"
+      MODEL_TASK_BUDGET_USD: "0.00"
+      MODEL_DAILY_BUDGET_CNY: "0.00"
+      WORKER_REQUIRED: "false"
+      T2_RUNTIME_ENABLED: "false"
+      T2_TOOL_LOOP_ENABLED: "false"
+      T2_SANDBOX_ENABLED: "false"
+    secrets:
+      - database_url_app
+      - jwt_secret
+    networks:
+      - backend
+    expose:
+      - "8000"
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health/ready', timeout=3).read()",
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 15s
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m,mode=1777
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 512m
+    cpus: 1.0
+    pids_limit: 256
+    stop_grace_period: 20s
+    logging: *t3a-logging
+
+  edge:
+    build:
+      context: ../..
+      dockerfile: deploy/t3a/edge.Dockerfile
+    image: aic001-t3a-edge:local
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8443:10443"
+      - "127.0.0.1:8080:10080"
+    secrets:
+      - tls_ca_cert
+      - tls_edge_fullchain
+      - tls_edge_key
+    networks:
+      - backend
+      - ingress
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m,mode=1777
+      - /tmp/t3a-logs:rw,noexec,nosuid,size=16m,mode=1777
+      - /run:rw,noexec,nosuid,size=16m,mode=0755
+    cap_drop:
+      - ALL
+    cap_add:
+      - NET_ADMIN
+      - SETUID
+      - SETGID
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "wget -q -O - http://127.0.0.1:10080/healthz | grep -q '^ok$'",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    mem_limit: 128m
+    cpus: 0.5
+    pids_limit: 128
+    stop_grace_period: 15s
+    logging: *t3a-logging
+
+  ops-exporter:
+    build:
+      context: ../..
+      dockerfile: deploy/t3a/ops.Dockerfile
+    image: aic001-t3a-ops:local
+    restart: unless-stopped
+    secrets:
+      - tls_ca_cert
+    volumes:
+      - backup_state:/var/lib/t3a/backup-state:ro
+      - ${T3A_RUNTIME_DIR:?T3A_RUNTIME_DIR required}/backups:/var/lib/t3a/backup-media:ro
+    networks:
+      - backend
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=16m,mode=1777
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:9100/healthz', timeout=3).read()",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 5s
+    mem_limit: 128m
+    cpus: 0.25
+    pids_limit: 64
+    logging: *t3a-logging
+
+  alert-sink:
+    image: aic001-t3a-ops:local
+    restart: unless-stopped
+    environment:
+      T3A_OPS_ROLE: alert-sink
+    networks:
+      - backend
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=16m,mode=1777
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:9100/healthz', timeout=3).read()",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 5s
+    mem_limit: 96m
+    cpus: 0.25
+    pids_limit: 64
+    logging: *t3a-logging
+
+  backup:
+    build:
+      context: ../..
+      dockerfile: deploy/t3a/backup.Dockerfile
+    image: aic001-t3a-backup:local
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    environment:
+      T3A_BACKUP_INTERVAL_SECONDS: "86400"
+      T3A_BACKUP_INITIAL_DELAY_SECONDS: "30"
+      T3A_BACKUP_RETENTION: "7"
+      T3A_BACKUP_DIR: /backupmedia
+      T3A_BACKUP_STATE_DIR: /var/lib/t3a/backup-state
+    secrets:
+      - database_url_backup
+      - backup_enc_key
+      - backup_mac_key
+    volumes:
+      - ${T3A_RUNTIME_DIR:?T3A_RUNTIME_DIR required}/backups:/backupmedia
+      - backup_state:/var/lib/t3a/backup-state
+      - backup_scratch:/var/lib/postgresql:ro
+    networks:
+      - backend
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=512m,mode=0700
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 256m
+    cpus: 0.5
+    pids_limit: 128
+    logging: *t3a-logging
+
+  prometheus:
+    image: quay.io/prometheus/prometheus:v3.8.0@sha256:d936808bdea528155c0154a922cd42fd75716b8bb7ba302641350f9f3eaeba09
+    restart: unless-stopped
+    depends_on:
+      ops-exporter:
+        condition: service_healthy
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --storage.tsdb.retention.time=7d
+      - --web.listen-address=0.0.0.0:9090
+    configs:
+      - source: prometheus_config
+        target: /etc/prometheus/prometheus.yml
+      - source: t3a_alert_rules
+        target: /etc/prometheus/alert-rules.yml
+      - source: t3a_alert_rules_test
+        target: /etc/prometheus/alert-rules.test.yml
+    volumes:
+      - prometheus_data:/prometheus
+    networks:
+      - backend
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m,mode=1777
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 384m
+    cpus: 0.5
+    pids_limit: 256
+    logging: *t3a-logging
+
+  alertmanager:
+    image: quay.io/prometheus/alertmanager:v0.28.1@sha256:27c475db5fb156cab31d5c18a4251ac7ed567746a2483ff264516437a39b15ba
+    restart: unless-stopped
+    depends_on:
+      alert-sink:
+        condition: service_healthy
+    command:
+      - --config.file=/etc/alertmanager/alertmanager.yml
+      - --storage.path=/alertmanager
+      - --web.listen-address=0.0.0.0:9093
+      - --cluster.listen-address=
+    configs:
+      - source: alertmanager_config
+        target: /etc/alertmanager/alertmanager.yml
+    volumes:
+      - alertmanager_data:/alertmanager
+    networks:
+      - backend
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=32m,mode=1777
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 192m
+    cpus: 0.25
+    pids_limit: 128
+    logging: *t3a-logging

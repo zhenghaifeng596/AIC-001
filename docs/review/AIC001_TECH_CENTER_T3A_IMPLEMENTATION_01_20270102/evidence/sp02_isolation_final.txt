@@ -1,0 +1,17 @@
+compose_and_container_isolation_checks=PASS
+t3a_containers=alert-sink,alertmanager,api,backup,db,edge,migrate,ops-exporter,prometheus
+published_ports=127.0.0.1:8080->edge:10080,127.0.0.1:8443->edge:10443
+no_docker_socket_no_privileged_no_host_namespace=YES
+root_filesystem_read_only=YES
+runtime_networks=internal-only+edge-only-ingress
+internal_network_probe={"host_docker_internal_8000": "blocked", "internet_dns_443": "blocked", "internet_ip_443": "blocked"}
+ingress_egress_is_tested_on_the_actual_Edge_image_with_its_output_firewall
+internet_egress_blocked=YES
+host_gateway_probe_recorded=YES
+ Container aic001-t3a-edge-run-89d0074faf2f Creating
+ Container aic001-t3a-edge-run-89d0074faf2f Created
+INTERNET_EGRESS=BLOCKED
+HOST_ACCESS=BLOCKED
+API_DNS=OK
+EDGE_EGRESS_CHECK=PASS
+ISOLATION_CHECKS=PASS
