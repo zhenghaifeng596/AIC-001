@@ -1,0 +1,326 @@
+{
+  "schema_version": "aic001.s5.entry_and_responsibility_mapping_decision_request/1.0",
+  "request_id": "AIC001-S5-ENTRY-AND-RESPONSIBILITY-MAPPING-DECISION-REQUEST-20270102",
+  "date": "2027-01-02",
+  "timezone": "Asia/Shanghai",
+  "project_id": "AIC-001",
+  "nature": "FOUNDER_DECISION_REQUEST_ONLY",
+  "status": "PENDING_FOUNDER_DECISIONS_ON_S1_DEPENDENCY_RESPONSIBILITY_MAPPING_AND_RUNTIME_SCOPE",
+  "s5_formal_acceptance_claimed": false,
+  "basis": {
+    "founder_s3_acceptance_point_8": "后续按既定路线推进 S5、S6、S7 和 DOC0",
+    "s3_formal_acceptance_record": "docs/review/AIC001_S3_FORMAL_ACCEPTANCE_AND_S5_ENTRY_01_20270102/AIC001_S3_FORMAL_ACCEPTANCE_AND_S5_ENTRY_RECORD_20270102.md",
+    "wbs_snapshot": {
+      "path": "docs/review/AIC001_FINAL_PLANNING_02_REMEDIATION_01_20261231/AIC001_FINAL_UNIFIED_WBS.json",
+      "sha256": "a90717cd8c9f266c645518fa306aeb1500b197e4379e31e78df4478430e7a4ab",
+      "S5": "PARTIALLY_IMPLEMENTED_NOT_ACCEPTED",
+      "S5-W4": "PARTIALLY_IMPLEMENTED",
+      "S1": "MAPPING_PENDING_FOUNDER_CONFIRMATION",
+      "S5_dependencies": [
+        "S1"
+      ],
+      "s5_founder_approval_required": true,
+      "s5_independent_review_required": true
+    }
+  },
+  "seeded_organization": {
+    "source_files": [
+      "backend/src/ai_company/services/organization.py",
+      "backend/src/ai_company/services/specialist_catalog.py"
+    ],
+    "runtime_database_checked": false,
+    "departments_total": 11,
+    "business_departments": [
+      "strategy",
+      "market_research",
+      "content_marketing",
+      "sales_customer_service",
+      "product_rd",
+      "operations",
+      "finance",
+      "hr_admin"
+    ],
+    "support_centers": [
+      "technology_automation",
+      "data_knowledge",
+      "security_quality"
+    ],
+    "agents_total": 11,
+    "agents": {
+      "executive": [
+        "ai-general-manager"
+      ],
+      "department_heads": [
+        "head-market-research",
+        "head-content-marketing",
+        "head-technology-automation"
+      ],
+      "specialists": [
+        "specialist-market-research",
+        "specialist-content-planning",
+        "specialist-copywriting",
+        "specialist-image-video",
+        "specialist-technology-planning",
+        "specialist-automation-engineering",
+        "specialist-quality-review"
+      ]
+    }
+  },
+  "mapping_draft": [
+    {
+      "department_id": "strategy",
+      "department_name": "战略与管理部",
+      "current_seed_candidate": {
+        "slug": "ai-general-manager",
+        "name": "AI总经理",
+        "source_basis": "agent_type=executive; seed department_id=strategy"
+      },
+      "current_mapping_status": "CANDIDATE_ONLY_PENDING_FOUNDER_CONFIRMATION",
+      "founder_confirmation": "PENDING",
+      "proposed_minimal_assignment": {
+        "slug": "ai-general-manager",
+        "name": "AI总经理",
+        "status": "SUGGESTION_ONLY_NOT_CONFIRMED",
+        "note": "需确认其作为全公司执行角色是否正式承担该部门责任及边界"
+      }
+    },
+    {
+      "department_id": "market_research",
+      "department_name": "市场研究部",
+      "current_seed_candidate": {
+        "slug": "head-market-research",
+        "name": "市场研究部主管",
+        "source_basis": "agent_type=department_head; seed department_id=market_research"
+      },
+      "current_mapping_status": "CANDIDATE_ONLY_PENDING_FOUNDER_CONFIRMATION",
+      "founder_confirmation": "PENDING",
+      "proposed_minimal_assignment": {
+        "slug": "head-market-research",
+        "name": "市场研究部主管",
+        "status": "SUGGESTION_ONLY_NOT_CONFIRMED",
+        "note": "确认责任主体身份、范围、权限"
+      }
+    },
+    {
+      "department_id": "content_marketing",
+      "department_name": "内容营销部",
+      "current_seed_candidate": {
+        "slug": "head-content-marketing",
+        "name": "内容营销部主管",
+        "source_basis": "agent_type=department_head; seed department_id=content_marketing"
+      },
+      "current_mapping_status": "CANDIDATE_ONLY_PENDING_FOUNDER_CONFIRMATION",
+      "founder_confirmation": "PENDING",
+      "proposed_minimal_assignment": {
+        "slug": "head-content-marketing",
+        "name": "内容营销部主管",
+        "status": "SUGGESTION_ONLY_NOT_CONFIRMED",
+        "note": "确认责任主体身份、范围、权限"
+      }
+    },
+    {
+      "department_id": "sales_customer_service",
+      "department_name": "销售与客服部",
+      "current_seed_candidate": null,
+      "current_mapping_status": "NOT_COVERED_PENDING_FOUNDER_DECISION",
+      "founder_confirmation": "PENDING",
+      "proposed_minimal_assignment": {
+        "slug": "ai-general-manager",
+        "name": "AI总经理",
+        "status": "SUGGESTION_ONLY_NOT_CONFIRMED",
+        "note": "SUGGESTION_ONLY: interim concurrent responsibility; founder may specify another existing agent or approve new role"
+      }
+    },
+    {
+      "department_id": "product_rd",
+      "department_name": "产品研发部",
+      "current_seed_candidate": null,
+      "current_mapping_status": "NOT_COVERED_PENDING_FOUNDER_DECISION",
+      "founder_confirmation": "PENDING",
+      "proposed_minimal_assignment": {
+        "slug": "head-technology-automation",
+        "name": "技术部主管",
+        "status": "SUGGESTION_ONLY_NOT_CONFIRMED",
+        "note": "SUGGESTION_ONLY: cross-center concurrent responsibility; founder must explicitly approve or specify another existing agent or approve new role"
+      }
+    },
+    {
+      "department_id": "operations",
+      "department_name": "运营管理部",
+      "current_seed_candidate": null,
+      "current_mapping_status": "NOT_COVERED_PENDING_FOUNDER_DECISION",
+      "founder_confirmation": "PENDING",
+      "proposed_minimal_assignment": {
+        "slug": "ai-general-manager",
+        "name": "AI总经理",
+        "status": "SUGGESTION_ONLY_NOT_CONFIRMED",
+        "note": "SUGGESTION_ONLY: interim concurrent responsibility"
+      }
+    },
+    {
+      "department_id": "finance",
+      "department_name": "财务分析部",
+      "current_seed_candidate": null,
+      "current_mapping_status": "NOT_COVERED_PENDING_FOUNDER_DECISION",
+      "founder_confirmation": "PENDING",
+      "proposed_minimal_assignment": {
+        "slug": "ai-general-manager",
+        "name": "AI总经理",
+        "status": "SUGGESTION_ONLY_NOT_CONFIRMED",
+        "note": "SUGGESTION_ONLY: interim concurrent responsibility"
+      }
+    },
+    {
+      "department_id": "hr_admin",
+      "department_name": "行政人事部",
+      "current_seed_candidate": null,
+      "current_mapping_status": "NOT_COVERED_PENDING_FOUNDER_DECISION",
+      "founder_confirmation": "PENDING",
+      "proposed_minimal_assignment": {
+        "slug": "ai-general-manager",
+        "name": "AI总经理",
+        "status": "SUGGESTION_ONLY_NOT_CONFIRMED",
+        "note": "SUGGESTION_ONLY: interim concurrent responsibility"
+      }
+    }
+  ],
+  "mapping_acceptance_rule": "八部门全部有明确责任主体并记录后才满足最低组织映射验收；候选或未解决项的部门不得计为已映射；须创始人确认，不默认新增5名主管或额外专业角色。",
+  "runtime_routing_finding": {
+    "source": "backend/src/ai_company/services/manager.py",
+    "task_executor_department_codes": [
+      "market_research",
+      "content_marketing",
+      "technology_automation"
+    ],
+    "plan_requires_department_head": true,
+    "business_departments_plan_available": [
+      "market_research",
+      "content_marketing"
+    ],
+    "business_departments_not_plan_available": [
+      "strategy",
+      "sales_customer_service",
+      "product_rd",
+      "operations",
+      "finance",
+      "hr_admin"
+    ],
+    "support_center_plan_available": [
+      "technology_automation"
+    ],
+    "note": "Current manager planning only routes to departments that both have a department_head agent and are in TASK_EXECUTOR_DEPARTMENT_CODES. Among the eight business departments only market_research and content_marketing qualify. Summary and quality review paths exist in code and have historical S2 evidence; not rerun this round."
+  },
+  "decisions_requested": [
+    {
+      "decision_id": "D-S5-01",
+      "topic": "S1 dependency applicability to S5",
+      "options": {
+        "A": "explicitly allow S1 historical mapping as non-blocking for S5 formal acceptance (S1 remains not formally accepted)",
+        "B": "require S1 formal acceptance before S5 formal acceptance",
+        "C": "defer S5 acceptance"
+      },
+      "note": "The founder S1 non-blocking decision was explicitly for the S3 acceptance; it does not automatically extend to S5."
+    },
+    {
+      "decision_id": "D-S5-02",
+      "topic": "eight-department responsibility mapping",
+      "requests": [
+        "confirm strategy -> AI general manager, market_research -> head-market-research, content_marketing -> head-content-marketing, or adjust",
+        "choose for five uncovered departments: A reuse existing agents (no new roles; confirm or modify suggested mapping), B approve new roles (separate approval, re-estimation), or C defer"
+      ]
+    },
+    {
+      "decision_id": "D-S5-03",
+      "topic": "S5 runtime scope interpretation",
+      "options": {
+        "A": "minimal: 8/8 mapping confirmed + existing task chain runnable in currently executable departments (e.g. market_research/content_marketing); no requirement that all eight business departments are directly plan-routable",
+        "B": "all eight business departments must be plan-routable and executable; requires additional implementation and possibly new roles or routing changes, with scope/time/budget re-estimation"
+      }
+    },
+    {
+      "decision_id": "D-S5-04",
+      "topic": "preparation work before the above decisions",
+      "request": "Confirm whether Harness may continue read-only assessment, mapping materials and test design/preparation without new roles, routing changes, database permission changes or acceptance status changes; or pause until decisions."
+    }
+  ],
+  "recommended_minimal_path": [
+    "D-S5-01 A: explicitly allow S1 mapping non-blocking for S5 (S1 still not formally accepted).",
+    "D-S5-02 A: confirm three candidates and reuse existing agents for the five uncovered departments per founder-confirmed mapping; no new roles.",
+    "D-S5-03 A: minimal runtime scope: 8/8 mapping + existing task chain runnable + permission/audit/tests.",
+    "Then Harness implements mapping records/configuration and necessary tests within authorization, prepares S5-6 formal test set, submits for independent review, and founder decides S5 acceptance."
+  ],
+  "state_changes_made": [],
+  "not_executed": {
+    "tests_run": false,
+    "live_model_calls": 0,
+    "database_queries": false,
+    "service_operations": false,
+    "wbs_modified": false,
+    "organization_seed_modified": false,
+    "task_routing_modified": false,
+    "departments_or_agents_created": false,
+    "acceptance_status_changed": false
+  },
+  "referenced_evidence": [
+    {
+      "path": "docs/review/AIC001_S3_FORMAL_ACCEPTANCE_AND_S5_ENTRY_01_20270102/AIC001_S3_FORMAL_ACCEPTANCE_AND_S5_ENTRY_RECORD_20270102.md",
+      "sha256": "f83c6dde9bd3a4d8137201a47ea0a89917e171ba8e0193829843c88c23dcfbb3",
+      "bytes": 13093,
+      "role": "S3 formal acceptance and S5 entry record (founder decision)"
+    },
+    {
+      "path": "docs/review/AIC001_FINAL_PLANNING_02_REMEDIATION_01_20261231/AIC001_FINAL_UNIFIED_WBS.json",
+      "sha256": "a90717cd8c9f266c645518fa306aeb1500b197e4379e31e78df4478430e7a4ab",
+      "bytes": 164733,
+      "role": "R4 WBS S5/S5-W4 status and mapping template"
+    },
+    {
+      "path": "docs/review/AIC001_FINAL_PLANNING_02_REMEDIATION_01_20261231/AIC001_ACCEPTANCE_CRITERIA.md",
+      "sha256": "2029d34780488f5f315eff7a7270234ec575ff39891a22a3e951d8b0f45e6a0e",
+      "bytes": 29661,
+      "role": "S5 acceptance criteria section 6/6.1"
+    },
+    {
+      "path": "backend/src/ai_company/services/organization.py",
+      "sha256": "9e6ecd02be3f48d6ab36ca0d6b313f6bf210103e4c0355f5e27c195b88178249",
+      "bytes": 5168,
+      "role": "organization seed source (read-only)",
+      "present_in_public_repo": false
+    },
+    {
+      "path": "backend/src/ai_company/services/specialist_catalog.py",
+      "sha256": "dc82e787aa45c71b0d0fdc8f1ae8e2d0a110d174788bea2ec7da08f9606605a9",
+      "bytes": 7134,
+      "role": "specialist catalog and task executor department codes (read-only)",
+      "present_in_public_repo": false
+    },
+    {
+      "path": "backend/src/ai_company/services/manager.py",
+      "sha256": "d4aa9dd916f2ef0e43bf7e8623cc22a47c175d818232d6d871d9d423c7bcedc1",
+      "bytes": 37841,
+      "role": "manager planning department routing source (read-only)",
+      "present_in_public_repo": false
+    }
+  ],
+  "collected_at_utc": "2027-01-02T02:22:42+00:00",
+  "public_repo_accessibility": {
+    "checked_refs": [
+      "main",
+      "review-s3-acceptance-r2-20270102",
+      "acceptance-s3-formal-20270102"
+    ],
+    "backend_source_present_in_public_repo": false,
+    "checked_paths": [
+      "backend/src/ai_company/services/organization.py",
+      "backend/src/ai_company/services/manager.py",
+      "backend/tests"
+    ],
+    "r2_tree_top_level": [
+      "README.md",
+      "docs",
+      "scripts",
+      "workflows"
+    ],
+    "note": "The public AIC-001 repository branches do not contain backend source (GitHub Contents API 404; R2 tree top-level has only README.md, docs, scripts, workflows). Source facts in this request were read locally; independent review that needs direct source access requires a separate decision on publication or controlled access."
+  }
+}
