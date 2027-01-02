@@ -26,6 +26,13 @@ class ManagerSubtask(BaseModel):
     priority: int = Field(ge=1, le=5)
     expected_output: str = Field(min_length=1, max_length=1000)
     acceptance_criteria: list[str] = Field(min_length=1, max_length=8)
+    # T1: design-only technical-center subtasks must bind to an explicitly
+    # available service from the technology-center catalogue.  Other
+    # departments must leave this unset.
+    technology_service_id: str | None = Field(
+        default=None,
+        pattern=r"^TC-SVC-[A-Z0-9][A-Z0-9-]{1,31}$",
+    )
 
     @field_validator("acceptance_criteria")
     @classmethod

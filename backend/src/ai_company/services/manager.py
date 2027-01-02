@@ -63,6 +63,13 @@ from ai_company.services.model_budget import (
 from ai_company.services.organization import GENERAL_MANAGER_SLUG
 from ai_company.services.specialist_catalog import TASK_EXECUTOR_DEPARTMENT_CODES
 from ai_company.services.tasks import add_task_log, is_media_workflow_task, next_task_number
+from ai_company.services.technology_center import (
+    TECHNOLOGY_CENTER_DEPARTMENT_CODE,
+    TECHNOLOGY_CENTER_POLICY_VERSION,
+    get_technology_service,
+    manager_planning_context,
+    validate_technology_service_assignment,
+)
 
 
 class ManagerError(RuntimeError):
@@ -228,6 +235,9 @@ def _plan_request(
                 "quote": "从对应 content_excerpt 逐字摘录的原文",
             }
         ]
+    technology_context = (
+        manager_planning_context() if TECHNOLOGY_CENTER_DEPARTMENT_CODE in available else None
+    )
     system_prompt = (
         "你是 AI-COMPANY 的 AI 总经理。你的职责只有：理解用户任务、制定目标、"
         "把任务拆成 1 到 "
@@ -249,6 +259,16 @@ def _plan_request(
         )
     else:
         system_prompt += "\n没有提供 knowledge_context 时不要返回非空的 knowledge_citations。"
+    if technology_context is not None:
+        system_prompt += (
+            "\n技术中心 T1 只可提供下述可用服务目录中的设计类服务。"
+            "上述“不要添加额外字段”的唯一例外是：当子任务 department_code="
+            "technology_automation 时，必须额外包含 "
+            "technology_service_id 字段，且取值只能来自 available_services；"
+            "其他部门子任务不得包含该字段。"
+            "不得把代码实现、真实工具执行、n8n 配置、部署、数据库/权限/密钥、采购或对外发布"
+            "分配给技术中心。"
+        )
     user_prompt = (
         "请为以下任务制定执行计划，并只输出 JSON object。\n"
         "<available_departments_json>"
@@ -262,6 +282,12 @@ def _plan_request(
             "\n<knowledge_context_json>"
             + json.dumps(knowledge_context, ensure_ascii=False)
             + "</knowledge_context_json>"
+        )
+    if technology_context is not None:
+        user_prompt += (
+            "\n<technology_center_services_json>"
+            + json.dumps(technology_context, ensure_ascii=False)
+            + "</technology_center_services_json>"
         )
     return ModelRequest(
         model=settings.deepseek_model,
@@ -655,6 +681,14 @@ class ManagerService:
             )
             if unknown:
                 raise ManagerOutputInvalid("计划引用了不可用部门")
+            try:
+                for subtask in plan.subtasks:
+                    validate_technology_service_assignment(
+                        subtask.department_code,
+                        subtask.technology_service_id,
+                    )
+            except ValueError as exc:
+                raise ManagerOutputInvalid(str(exc)) from exc
         except ManagerOutputInvalid as exc:
             # The API response may still have billed tokens; record them before failing.
             _, call_info = _record_usage(
@@ -710,6 +744,17 @@ class ManagerService:
                 child_input_data["knowledge_doc_ids"] = [
                     str(document.id) for document in knowledge_documents
                 ]
+            if subtask.technology_service_id is not None:
+                service = get_technology_service(subtask.technology_service_id)
+                child_input_data["technology_service"] = {
+                    "service_id": service["service_id"],
+                    "name": service["name"],
+                    "owner_agent_slug": service["owner_agent_slug"],
+                    "executor_specialist_slug": service["executor_specialist_slug"],
+                    "output_type": service["output_type"],
+                    "status": service["status"],
+                    "policy_version": TECHNOLOGY_CENTER_POLICY_VERSION,
+                }
             child = Task(
                 task_number=next_task_number(db, self.settings.task_number_timezone),
                 title=subtask.title,
@@ -730,6 +775,14 @@ class ManagerService:
             )
             db.add(child)
             db.flush()
+            assignment_details: dict[str, Any] = {
+                "parent_task_id": str(task.id),
+                "manager_subtask_key": subtask.key,
+                "department_code": subtask.department_code,
+                "assigned_agent_id": str(head.id),
+            }
+            if subtask.technology_service_id is not None:
+                assignment_details["technology_service_id"] = subtask.technology_service_id
             add_task_log(
                 db,
                 task_id=child.id,
@@ -737,12 +790,7 @@ class ManagerService:
                 event_type="manager.subtask_assigned",
                 message=f"AI 总经理将子任务分配给 {head.name}",
                 to_status=TaskStatus.assigned,
-                details={
-                    "parent_task_id": str(task.id),
-                    "manager_subtask_key": subtask.key,
-                    "department_code": subtask.department_code,
-                    "assigned_agent_id": str(head.id),
-                },
+                details=assignment_details,
             )
             children.append(child)
 

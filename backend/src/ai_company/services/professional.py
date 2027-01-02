@@ -62,6 +62,7 @@ from ai_company.services.specialist_catalog import (
     get_definition_by_kind,
 )
 from ai_company.services.tasks import add_task_log, is_media_workflow_task
+from ai_company.services.technology_center import get_technology_service
 
 QUALITY_REVIEW_KIND = "quality_review"
 
@@ -100,6 +101,10 @@ class SpecialistInvalidState(ProfessionalAgentError):
 
 class SpecialistDepartmentMismatch(ProfessionalAgentError):
     code = "specialist_department_mismatch"
+
+
+class SpecialistServiceAssignmentMismatch(ProfessionalAgentError):
+    code = "specialist_service_assignment_mismatch"
 
 
 class SpecialistInputTooLarge(ProfessionalAgentError):
@@ -514,6 +519,25 @@ class SpecialistService:
                 raise SpecialistInvalidState("任务当前负责人不是本部门的有效智能体")
         else:
             raise SpecialistInvalidState("任务尚未分配给部门主管，不能直接执行")
+        technology_service = task.input_data.get("technology_service")
+        if technology_service is not None:
+            try:
+                if not isinstance(technology_service, dict):
+                    raise ValueError("invalid binding")
+                service_id = technology_service.get("service_id")
+                expected_executor = technology_service.get("executor_specialist_slug")
+                if not isinstance(service_id, str) or not isinstance(expected_executor, str):
+                    raise ValueError("invalid binding")
+                service = get_technology_service(service_id, active_only=True)
+                if (
+                    expected_executor != service["executor_specialist_slug"]
+                    or definition.slug != expected_executor
+                ):
+                    raise SpecialistServiceAssignmentMismatch(
+                        "该技术中心服务任务仅允许由服务目录绑定的执行角色运行"
+                    )
+            except ValueError as exc:
+                raise SpecialistInvalidState("技术中心服务任务绑定信息无效") from exc
         previous_specialist = task.extra_data.get("specialist_run")
         if (
             isinstance(previous_specialist, dict)
