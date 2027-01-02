@@ -1,0 +1,451 @@
+{
+  "schema_version": "aic001.tech_center_t3_plan_evidence/1.0",
+  "plan_id": "AIC001-TECH-CENTER-T3-PLAN-20270102",
+  "project": "AIC-001",
+  "date": "2027-01-02",
+  "timezone": "Asia/Shanghai",
+  "collected_at_utc": "2027-01-02T11:17:54+00:00",
+  "plan_status": "T3_PLAN_PREPARED_FOR_SUBMISSION — T3_NOT_AUTHORIZED — T3_NOT_STARTED — T3_NOT_ACCEPTED — S5_PAUSED",
+  "plan_branch": "plan-tech-center-t3-20270102",
+  "plan_base_commit": "9df79f724a4c2f654e7d6f9f209d439563348cfa",
+  "plan_commit": null,
+  "plan_commit_note": "Plan commit SHA is assigned by the repository after this evidence index is committed; it is intentionally not self-referenced here.",
+  "nature": "T3 implementation plan preparation only; not T3 implementation, not production deployment, not T3 acceptance.",
+  "authority": {
+    "basis": "Founder T3 plan-preparation instruction dated 2027-01-02; T2 formal acceptance confirmed by founder in that instruction; T0/T1/T2 accepted route; T0 T3 conditional role/special-approval/acceptance description.",
+    "scope": "Read-only inspection, T3 architecture/plans, special-approval identification, implementation authorization application, evidence/index; no T3 implementation.",
+    "allowed_actions": "Read-only code/config/docs/infra inspection; design; plan; tests/acceptance design; special-approval identification; independent GitHub plan branch/evidence.",
+    "prohibited_actions_executed": "No cloud purchase/creation; no production deployment; no service start/stop/modify; no production DB/auth/HBA change; no secret read/print/modify/rotate; no production tool execution; no irreversible data operation; no S5/auto-task restore; no T3 implementation; no T4 start."
+  },
+  "t2_baseline": {
+    "formal_acceptance": "FOUNDER_CONFIRMED_FORMAL_ACCEPTANCE_IN_20270102_INSTRUCTION",
+    "repository_acceptance_commit": null,
+    "repository_acceptance_branch_found": false,
+    "repository_acceptance_record_gap": true,
+    "t2_latest_code_baseline_commit": "9df79f724a4c2f654e7d6f9f209d439563348cfa",
+    "t2_fix_commit": "037768141a8c2f74091f32137b1f59db09179c13",
+    "t2_implementation_commit": "92e538d8e0473976b276fe59b23bcec78773b2d9",
+    "t2_original_implementation_branch": "tech-center-t2-implementation-20270102",
+    "t2_original_implementation_head": "bd506a6eaf7137c2a07b6c78a419783a1f2db859",
+    "t2_authorization_commit": "c17b4628e1f6c901269ddfe319f3201044987a59",
+    "t1_acceptance_commit": "a7664afab444d775a846a0f45d1cc944d662c53e",
+    "note": "T2 formal acceptance is treated as confirmed by the founder instruction. A separate T2 acceptance branch/commit was not found among the 30 remote branches inspected at plan preparation; this plan does not fabricate one and does not modify T2 records."
+  },
+  "read_only_inspection": {
+    "date": "2027-01-02",
+    "timezone": "Asia/Shanghai",
+    "local_workstation": {
+      "os": "macOS 27.0",
+      "arch": "arm64",
+      "cpu_count": 10,
+      "memory_bytes": 17179869184,
+      "available_disk": "about 361 GB"
+    },
+    "docker": {
+      "client": "29.10.2",
+      "server": "29.10.2",
+      "compose": "v5.8.1"
+    },
+    "containers_running": [
+      {
+        "name": "aic001-minimal-db-1",
+        "image_id": "8b91ad9fee48",
+        "postgres": "18.7",
+        "published": "127.0.0.1:55433->5432/tcp",
+        "restart": "unless-stopped"
+      }
+    ],
+    "local_api": {
+      "type": "host-side uvicorn, not containerized",
+      "port": "127.0.0.1:8000",
+      "started_approx": "about 4 days before inspection",
+      "routes": 39,
+      "operations": 45,
+      "health_full": 200,
+      "health_live": 404,
+      "health_ready": 404,
+      "environment_label": "production (local minimal runtime label only)",
+      "baseline_code_routes": 49,
+      "baseline_code_operations": 59
+    },
+    "local_database": {
+      "application_db": "aic001_min",
+      "alembic_head": "20261229_0003",
+      "public_tables_including_alembic_version": 38,
+      "application_model_tables": 37,
+      "postgres": "18.7",
+      "application_volume": "aic001-minimal-dbdata-20261229",
+      "other_databases_seen": 5
+    },
+    "local_docker_volumes_total": 81,
+    "local_backups": {
+      "file_count": 17,
+      "size_kb_observed": 1856,
+      "kind": "source/review archive tarballs",
+      "database_dump_found": false,
+      "restore_evidence_found": false
+    },
+    "local_env": {
+      "variable_names_count": 19,
+      "values_read": false,
+      "contains": "DeepSeek API key, JWT secret, DB URL, model settings",
+      "cloud_credentials_or_t3_flags_observed": false
+    },
+    "n8n": {
+      "listening_5678": false,
+      "listening_5679": false,
+      "running_containers_observed": false
+    },
+    "worker": {
+      "production_worker_observed": false,
+      "a2_worker": "minimal test-only loop; no heartbeat writer/lease/crash recovery"
+    },
+    "repository": {
+      "visibility": "public",
+      "default_branch": "main",
+      "remote_branch_count_at_plan_preparation": 30,
+      "t2_acceptance_branch_found": false,
+      "t3_plan_branch_preexisting": false,
+      "github_actions_workflow_in_branch_observed": false,
+      "scripts_security_in_branch_observed": false
+    },
+    "cloud_production": {
+      "evidence_of_cloud_production": false,
+      "domain_tls_evidence": false,
+      "paid_monitoring_backup_evidence": false,
+      "production_database_evidence": false
+    },
+    "t3_implementation_tests_executed": false,
+    "t3_implementation_deployments_executed": false,
+    "no_secret_values_read": true,
+    "no_service_or_database_changes_made": true
+  },
+  "runtime_baseline_notes": {
+    "t3_baseline_code": "FastAPI/SQLAlchemy/Alembic/PostgreSQL 18/Docker Compose/Vite; 37 model tables; Alembic 20261229_0003; 49 paths/59 operations; health/live/ready in code; T2 approval consume transaction fix included.",
+    "running_local_api_is_stale": "The running host uvicorn is older than the T2 baseline and must not be used as T3 acceptance/deployment evidence.",
+    "current_local_is_not_formal_production": "The local A1 minimal runtime (even with APP_ENV=production label) is loopback-only, without domain/TLS/production DB/backups/monitoring, and is not evidence of formal production deployment."
+  },
+  "classification": {
+    "existing_verified": [
+      "T2 accepted code baseline 9df79f7 (49 paths/59 operations; 37 model tables; Alembic head)",
+      "FastAPI/PostgreSQL/Vite/Docker Compose assets",
+      "health endpoints in code (full/live/ready)",
+      "JWT/Argon2/login throttle",
+      "ModelUsage/ModelBudget daily CNY guard",
+      "TaskLog/Approval/ModelUsage audit",
+      "knowledge audit JSON to stderr",
+      "T2 local sandbox and Docker image",
+      "existing local PostgreSQL 18.7 container and application DB at head",
+      "T2 formal acceptance confirmed by founder"
+    ],
+    "existing_not_production_verified": [
+      "running host uvicorn old version (39/45; live/ready 404)",
+      "deploy/minimal API container not running in inspection",
+      "no cloud/production/domain/TLS",
+      "no DB backup/restore evidence",
+      "no central logs/metrics/alerts",
+      "no CI/image/dependency scanning",
+      "DB superuser/owner risk; no least privilege/secret manager",
+      "no production worker; no heartbeat writer"
+    ],
+    "designed_not_implemented": [
+      "T3-A local/Linux staging reference stack (Edge/API/Web/PostgreSQL/Backup/Observability)",
+      "T3-B cloud staging",
+      "T3-C production",
+      "deployment/release/rollback pipeline",
+      "backup/restore/validation",
+      "monitoring/logging/alerting/runbooks",
+      "security/network/secret/DB least privilege hardening",
+      "cost/budget governance",
+      "T3 test/acceptance evidence",
+      "CI/supply-chain gates"
+    ],
+    "requires_founder_approval": [
+      "T3-APR-01 T3-A implementation authorization",
+      "TC-APR-06 tech-platform-operations conditional role",
+      "TC-APR-07 cloud/production/paid infr/DB/keys/services",
+      "T3-APR-02 cloud provider/region/budget",
+      "T3-APR-03 production data migration",
+      "T3-APR-04 production model/automation enablement/budget",
+      "T3-APR-05 mainland ICP/legal/data residency/cross-border",
+      "T3-APR-06 Secret Manager/KMS/backup keys/rotation",
+      "T3-APR-07 monitoring/alert/log retention/paid notifications",
+      "T3-APR-08 MFA/SSO/admin access/auth changes",
+      "production worker/n8n/S5 (not requested; keep paused)"
+    ],
+    "unresolved_risks": [
+      "R-T3-01 no T2 acceptance repository record",
+      "R-T3-02 running API stale/version mismatch",
+      "R-T3-03 no DB backup/restore/drill",
+      "R-T3-04 no cloud/production/domain/TLS/paid monitoring",
+      "R-T3-05 no CI/supply-chain scanning",
+      "R-T3-06 no central logs/metrics/alerts",
+      "R-T3-07 no MFA/general rate limit/CORS/TrustedHost; docs exposure",
+      "R-T3-08 DB superuser/least privilege/HBA not implemented",
+      "R-T3-09 worker heartbeat/lease/recovery missing; no production worker",
+      "R-T3-10 T2 sandbox/Docker Socket production risk",
+      "R-T3-11 mainland ICP/legal/data residency/cross-border unresolved",
+      "R-T3-12 secrets in local .env/no secret manager/KMS/rotation",
+      "R-T3-13 no joint infra+model daily cost cap; cost overrun risk",
+      "R-T3-14 single-node/no HA/RPO/RTO decisions",
+      "R-T3-15 supply chain/dependency/image patch risk",
+      "R-T3-16 deploy/migration rollback/data compatibility risk",
+      "R-T3-17 local/test data contaminating production risk",
+      "R-T3-18 logs/backups containing sensitive data risk",
+      "R-T3-19 single-founder bus factor",
+      "R-T3-20 cloud price/promo/vendor change risk",
+      "R-T3-21 vendor lock-in/migration risk",
+      "R-T3-22 scope creep/n8n/S5/worker/T2 production",
+      "R-T3-23 public-repo/evidence leakage risk"
+    ]
+  },
+  "special_authorizations": [
+    {
+      "id": "T3-APR-01",
+      "subject": "T3-A local/isolated staging implementation authorization",
+      "status": "SUBMITTED_NOT_GRANTED",
+      "requested_scope": "T3-2..T3-7; no cloud/paid/production",
+      "note": "Application submitted; no implementation started."
+    },
+    {
+      "id": "TC-APR-06",
+      "subject": "conditional tech-platform-operations role",
+      "status": "REQUESTED_SEPARATE_DECISION_NOT_GRANTED",
+      "requested_scope": "one role plus minimal diagnostic tools; no automation/security roles",
+      "note": "Not created; T3-A can be prepared directly by founder/Harness if role not approved."
+    },
+    {
+      "id": "TC-APR-07",
+      "subject": "cloud/production/paid infrastructure, services, production DB/keys, backups/monitoring",
+      "status": "NOT_REQUESTED_NOW",
+      "note": "Separate application required before T3-B/C."
+    },
+    {
+      "id": "T3-APR-02",
+      "subject": "cloud provider/region/account and monthly budget",
+      "status": "NOT_REQUESTED_NOW"
+    },
+    {
+      "id": "T3-APR-03",
+      "subject": "production data migration/local history import and cross-border data",
+      "status": "NOT_REQUESTED_NOW"
+    },
+    {
+      "id": "T3-APR-04",
+      "subject": "production real model/automation enablement and budget/provider key",
+      "status": "NOT_REQUESTED_NOW"
+    },
+    {
+      "id": "T3-APR-05",
+      "subject": "mainland ICP/legal/data residency/cross-border",
+      "status": "NOT_REQUESTED_NOW"
+    },
+    {
+      "id": "T3-APR-06",
+      "subject": "Secret Manager/KMS/backup encryption keys/rotation",
+      "status": "NOT_REQUESTED_NOW"
+    },
+    {
+      "id": "T3-APR-07",
+      "subject": "production monitoring/alert/log retention/paid notifications",
+      "status": "NOT_REQUESTED_NOW"
+    },
+    {
+      "id": "T3-APR-08",
+      "subject": "MFA/SSO/VPN/admin access/auth changes",
+      "status": "NOT_REQUESTED_NOW"
+    },
+    {
+      "id": "T3-APR-09",
+      "subject": "production worker/n8n/S5 auto task",
+      "status": "NOT_REQUESTED_MUST_REMAIN_PAUSED"
+    }
+  ],
+  "budget_proposal": {
+    "normal_total_cap_cny_per_day": "100.00",
+    "t3_a_new_cloud_cost_cny_month": "0",
+    "t3_b_single_region_monthly_infra_cap_cny_proposal": "600 (about 20/day)",
+    "t3_b_model_automation_daily_cap_cny_proposal": "20 (controlled test)",
+    "t3_c_single_region_monthly_infra_cap_cny_proposal": "900 (about 30/day)",
+    "t3_c_model_automation_daily_cap_cny_proposal": "70",
+    "dual_region_monthly_infra_cap_cny_proposal": "1800 (about 60/day)",
+    "dual_region_model_automation_daily_cap_cny_proposal": "40",
+    "note": "All are proposals, not granted budgets; vendor quotes required; no purchase now. Public price references are indicative, not quotes. No new paid service/resource was created."
+  },
+  "non_actions": [
+    "no T3 implementation",
+    "no code/config/database changes",
+    "no cloud resource purchase/creation",
+    "no production deployment",
+    "no service start/stop",
+    "no production DB/auth/HBA changes",
+    "no secret value read/printed/modified/rotated",
+    "no production tool execution",
+    "no irreversible data operation",
+    "no S5 restore",
+    "no original automatic task restore/closure/deletion",
+    "no T4 start",
+    "no new roles created",
+    "no new paid service"
+  ],
+  "protected_state": {
+    "s5": "S5_PAUSED_PENDING_TECH_CENTER_CORE_ACCEPTANCE — NOT_RESUMED",
+    "goal_id": "goal-bc73001c-92e1-4355-89ea-7f7c7b635d46",
+    "goal_phase": "paused",
+    "goal_activation": "disarmed",
+    "goal_revision": 23,
+    "rounds_started": 23,
+    "max_goal_rounds": 24,
+    "scheduled_tasks": 0,
+    "t4": "NOT_STARTED",
+    "t3": "NOT_AUTHORIZED_NOT_STARTED"
+  },
+  "pending": [
+    "ChatGPT independent review of T3 plan",
+    "Founder decision on T3-APR-01 T3-A implementation authorization",
+    "Founder separate decision on TC-APR-06 role",
+    "Founder decision on T3 formal acceptance scope (recommended T3-A)",
+    "Founder decision whether to record T2 acceptance commit",
+    "Separate future TC-APR-07/T3-APR-02..08 applications for cloud/production/mainland/DB/keys/monitoring/admin"
+  ],
+  "self_check": {
+    "read_only_inspection_only": true,
+    "no_t3_implementation_started": true,
+    "no_t3_deployments_or_tests_executed": true,
+    "no_secret_values_read": true,
+    "t2_evidence_and_branches_unchanged_by_plan": true,
+    "no_cloud_or_paid_resources_created": true,
+    "no_t4_or_s5_restore": true,
+    "documents_classified_E_N_D_A_R": true,
+    "deliverables_present": 12,
+    "link_check": "118 relative links checked, 0 broken",
+    "sha256_manifest": "AIC001_TECH_CENTER_T3_SHA256SUMS_20270102.txt",
+    "t3_formal_acceptance": false,
+    "plan_submission_status": "plan files prepared; remote plan branch/commit to be created; not a T3 acceptance",
+    "link_check_broken": 0,
+    "document_count": 13,
+    "evidence_index_included_in_sha256sums": true,
+    "secret_scan": "PASS: 15 files scanned, 0 findings (local fail-closed scanner; no secret values)",
+    "sensitive_string_scan": "PASS: no local hostname/absolute user path/secret assignment patterns found"
+  },
+  "deliverables": [
+    {
+      "file": "AIC001_TECH_CENTER_T3_CURRENT_STATE_ASSESSMENT_20270102.md",
+      "sha256": "ca29515fac4952d5fd8e5aa17a2839e54955ee53be1aa693eb72ad2bf9d028fd",
+      "bytes": 17852,
+      "number": 1,
+      "title": "T3 现状评估报告",
+      "status": "DESIGNED_NOT_IMPLEMENTED_PLAN_DOCUMENT"
+    },
+    {
+      "file": "AIC001_TECH_CENTER_T3_INFRASTRUCTURE_ARCHITECTURE_20270102.md",
+      "sha256": "dab94a67208e28dd73f39cef16cd535dcaa34c59e1333800980cc86e9660ea26",
+      "bytes": 17492,
+      "number": 2,
+      "title": "T3 总体基础设施架构设计",
+      "status": "DESIGNED_NOT_IMPLEMENTED_PLAN_DOCUMENT"
+    },
+    {
+      "file": "AIC001_TECH_CENTER_T3_LOCAL_AND_CLOUD_ENVIRONMENTS_20270102.md",
+      "sha256": "651f8fb1ef75d6beca4ddf6f400343024bfd2fb66065ef05d8f65c781127efeb",
+      "bytes": 13132,
+      "number": 3,
+      "title": "本地开发与云端运行环境设计",
+      "status": "DESIGNED_NOT_IMPLEMENTED_PLAN_DOCUMENT"
+    },
+    {
+      "file": "AIC001_TECH_CENTER_T3_DEPLOYMENT_AND_ROLLBACK_PLAN_20270102.md",
+      "sha256": "ce02b6a704c0ca9ec30a07bb68920b06e1e60c2c4b65bfda2384fe83b1cd7af6",
+      "bytes": 12344,
+      "number": 4,
+      "title": "正式部署和版本回滚方案",
+      "status": "DESIGNED_NOT_IMPLEMENTED_PLAN_DOCUMENT"
+    },
+    {
+      "file": "AIC001_TECH_CENTER_T3_MONITORING_LOGGING_ALERTING_AND_INCIDENT_RESPONSE_20270102.md",
+      "sha256": "1596e0b80afe4a033b8ec4330099798e1a53ac48ecf4a3ce5d13131fb22600ed",
+      "bytes": 13406,
+      "number": 5,
+      "title": "监控、日志、告警和故障处理方案",
+      "status": "DESIGNED_NOT_IMPLEMENTED_PLAN_DOCUMENT"
+    },
+    {
+      "file": "AIC001_TECH_CENTER_T3_BACKUP_RECOVERY_AND_VALIDATION_PLAN_20270102.md",
+      "sha256": "b663a996dec5c913a825485fc73ec211e9b64dccdde5e91a3530382724a20f5b",
+      "bytes": 12085,
+      "number": 6,
+      "title": "数据备份、恢复和恢复验证方案",
+      "status": "DESIGNED_NOT_IMPLEMENTED_PLAN_DOCUMENT"
+    },
+    {
+      "file": "AIC001_TECH_CENTER_T3_SECURITY_PERMISSIONS_AND_CREDENTIALS_PLAN_20270102.md",
+      "sha256": "5e1ddd2cf052bbf559f2992e18d3ec2fd9ef17ce821b0fafd1c1b4d764d6b44d",
+      "bytes": 15116,
+      "number": 7,
+      "title": "安全、权限和凭证管理方案",
+      "status": "DESIGNED_NOT_IMPLEMENTED_PLAN_DOCUMENT"
+    },
+    {
+      "file": "AIC001_TECH_CENTER_T3_COST_BUDGET_AND_PROTECTION_PLAN_20270102.md",
+      "sha256": "6b87c6b79e8721349ba818587280de843e374403ba16f6270f6cb706fcd6a4cf",
+      "bytes": 13233,
+      "number": 8,
+      "title": "成本预算及费用保护方案",
+      "status": "DESIGNED_NOT_IMPLEMENTED_PLAN_DOCUMENT"
+    },
+    {
+      "file": "AIC001_TECH_CENTER_T3_IMPLEMENTATION_PHASES_AND_DEPENDENCIES_20270102.md",
+      "sha256": "7d817a28ef0a57582fcb3f651c4dbc42970304b9e4757db76c85da7b0a32c8bb",
+      "bytes": 15008,
+      "number": 9,
+      "title": "T3 实施阶段拆解及依赖关系",
+      "status": "DESIGNED_NOT_IMPLEMENTED_PLAN_DOCUMENT"
+    },
+    {
+      "file": "AIC001_TECH_CENTER_T3_RISKS_AND_SPECIAL_AUTHORIZATION_REGISTER_20270102.md",
+      "sha256": "616daa9a3978b4e0d93fcc415f295b59346d41acfb87e017587ae3c45a59caf1",
+      "bytes": 12365,
+      "number": 10,
+      "title": "风险清单及专项授权申请清单",
+      "status": "DESIGNED_NOT_IMPLEMENTED_PLAN_DOCUMENT"
+    },
+    {
+      "file": "AIC001_TECH_CENTER_T3_TEST_PLAN_AND_FORMAL_ACCEPTANCE_CRITERIA_20270102.md",
+      "sha256": "80a0ba4babf02aaeb595b2a7e9778e9df0ab44ac164a24950470ee4ad3ad8ef5",
+      "bytes": 17309,
+      "number": 11,
+      "title": "T3 完整测试计划和正式验收标准",
+      "status": "DESIGNED_NOT_IMPLEMENTED_PLAN_DOCUMENT"
+    },
+    {
+      "number": 12,
+      "title": "机器可读证据索引及 SHA256 校验清单",
+      "files": [
+        "AIC001_TECH_CENTER_T3_EVIDENCE_INDEX_20270102.json",
+        "AIC001_TECH_CENTER_T3_SHA256SUMS_20270102.txt"
+      ],
+      "status": "EVIDENCE_INDEX_AND_CHECKSUMS",
+      "note": "The checksum manifest includes this evidence index; the evidence index intentionally does not hash itself."
+    }
+  ],
+  "supporting_files": [
+    {
+      "key": "plan_index",
+      "title": "T3 方案总索引",
+      "file": "AIC001_TECH_CENTER_T3_PLAN_INDEX_20270102.md",
+      "sha256": "9530bf874e57192d0f6d12b42c7ed06b677654d52398e95cbe545630a4e35f62",
+      "bytes": 12204
+    },
+    {
+      "key": "implementation_authorization_application",
+      "title": "T3 实施授权申请",
+      "file": "AIC001_TECH_CENTER_T3_IMPLEMENTATION_AUTHORIZATION_APPLICATION_20270102.md",
+      "sha256": "064ce5ba4da760e148ad7841fc12a7807aaf924d4cbf5532173cc29bee801f08",
+      "bytes": 8976
+    }
+  ],
+  "hashed_files_excluded_here": [
+    "AIC001_TECH_CENTER_T3_EVIDENCE_INDEX_20270102.json",
+    "AIC001_TECH_CENTER_T3_SHA256SUMS_20270102.txt"
+  ]
+}
