@@ -104,6 +104,12 @@ def seed_default_organization(
     for definition in SPECIALIST_DEFINITIONS:
         if definition.slug in agents_by_slug:
             continue
+        if definition.kind == "quality_review":
+            max_calls_per_task = 5
+        elif definition.kind in {"technology_implementation", "technology_qa"}:
+            max_calls_per_task = 10
+        else:
+            max_calls_per_task = 2
         agent = Agent(
             name=definition.name,
             slug=definition.slug,
@@ -117,7 +123,7 @@ def seed_default_organization(
                 f"{definition.guidance}"
             ),
             settings={"specialist_kind": definition.kind, "schema_version": 1},
-            max_calls_per_task=5 if definition.kind == "quality_review" else 2,
+            max_calls_per_task=max_calls_per_task,
         )
         db.add(agent)
         agents_by_slug[definition.slug] = agent

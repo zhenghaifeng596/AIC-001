@@ -27,6 +27,7 @@ from ai_company.services.tool_gateway import (
     validate_grant_for_tool,
 )
 from ai_company.tooling import TechCenterToolkit
+from ai_company.tooling.sandbox import build_sandbox_runner
 from ai_company.tooling.workspace import WorkspaceViolation
 
 router = APIRouter(prefix="/tools", tags=["tools"])
@@ -154,7 +155,7 @@ def execute_tool(
         raise HTTPException(status_code=404, detail="任务不存在")
     toolkit = _require_toolkit(settings)
     agent = db.get(Agent, payload.agent_id)
-    gateway = ToolGateway(db, toolkit)
+    gateway = ToolGateway(db, toolkit, build_sandbox_runner(settings))
     try:
         execution = gateway.execute(
             user=current_user,

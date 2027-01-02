@@ -516,10 +516,12 @@ def test_specialist_catalog_seed_has_professional_roles(
             "image_video",
             "technology_planning",
             "automation_engineering",
+            "technology_implementation",
+            "technology_qa",
             "quality_review",
         }
         assert all(item["output_type"] for item in items)
-        assert len(items) == 7
+        assert len(items) == 9
 
 
 def test_market_specialist_success_persists_output_usage_and_audit(

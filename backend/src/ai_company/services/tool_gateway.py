@@ -20,9 +20,14 @@ from ai_company.schemas.tools import (
     ToolGrantPermissions,
     ToolName,
 )
+from ai_company.services.technology_center import (
+    T2_TOOL_NAMES_BY_ROLE,
+    is_t2_execution_slug,
+)
 from ai_company.tooling import TechCenterToolkit
 from ai_company.tooling.commands import CommandDenied
 from ai_company.tooling.gitops import GitOperationError
+from ai_company.tooling.sandbox import DockerSandboxRunner, SandboxError
 from ai_company.tooling.workspace import WorkspaceViolation
 
 
@@ -195,9 +200,18 @@ class ToolGateway:
     implemented by TechCenterToolkit; there is no shell-string or network tool.
     """
 
-    def __init__(self, db: Session, toolkit: TechCenterToolkit) -> None:
+    def __init__(
+        self,
+        db: Session,
+        toolkit: TechCenterToolkit,
+        sandbox_runner: DockerSandboxRunner | None = None,
+        *,
+        allow_t2_agents: bool = False,
+    ) -> None:
         self.db = db
         self.toolkit = toolkit
+        self.sandbox_runner = sandbox_runner
+        self.allow_t2_agents = allow_t2_agents
 
     def _record(
         self,
@@ -356,6 +370,20 @@ class ToolGateway:
             return self._deny(
                 **base, code="task_not_executable", message="任务当前状态不允许执行工具"
             )
+        if is_t2_execution_slug(agent.slug) and not self.allow_t2_agents:
+            return self._deny(
+                **base,
+                code="t2_loop_required",
+                message="T2 技术角色只能通过受控技术任务工具循环使用工具",
+            )
+        if is_t2_execution_slug(agent.slug) and tool_name not in T2_TOOL_NAMES_BY_ROLE.get(
+            agent.slug, ()
+        ):
+            return self._deny(
+                **base,
+                code="t2_role_tool_not_allowed",
+                message="该工具不在当前 T2 技术角色获批的工具范围内",
+            )
         grant = self.db.scalar(
             select(AgentTool).where(
                 AgentTool.agent_id == agent.id,
@@ -402,7 +430,9 @@ class ToolGateway:
 
         started_monotonic = time.monotonic()
         try:
-            result_summary, exit_code, success = self._dispatch(tool_name, parsed, policy)
+            result_summary, exit_code, success = self._dispatch(
+                tool_name, parsed, policy, agent=agent
+            )
             error_code = None if success else "tool_execution_failed"
             error_message = None if success else "工具执行返回非成功结果"
         except (ToolPermissionDenied, CommandDenied, WorkspaceViolation, GitOperationError) as exc:
@@ -483,7 +513,12 @@ class ToolGateway:
             self._validate_branch(policy)
 
     def _dispatch(
-        self, tool_name: str, parsed: BaseModel, policy: ToolGrantPermissions
+        self,
+        tool_name: str,
+        parsed: BaseModel,
+        policy: ToolGrantPermissions,
+        *,
+        agent: Agent | None,
     ) -> tuple[dict[str, Any], int | None, bool]:
         if tool_name == "repo.read":
             assert isinstance(parsed, RepoReadArguments)
@@ -519,6 +554,37 @@ class ToolGateway:
                 if parsed.timeout_seconds is not None
                 else policy.max_timeout_seconds,
             )
+            if agent is not None and is_t2_execution_slug(agent.slug):
+                if self.sandbox_runner is None:
+                    raise ToolPermissionDenied(
+                        "sandbox_required",
+                        "T2 技术角色运行测试必须启用并配置隔离沙箱",
+                    )
+                try:
+                    sandbox_result = self.sandbox_runner.run_tests(
+                        self.toolkit.workspace.root,
+                        parsed.paths,
+                        timeout_seconds=timeout,
+                    )
+                except SandboxError as exc:
+                    raise ToolPermissionDenied(
+                        "sandbox_unavailable",
+                        f"T2 隔离沙箱不可用：{exc}",
+                    ) from exc
+                summary = {
+                    "paths": parsed.paths,
+                    "returncode": sandbox_result.returncode,
+                    "stdout": sandbox_result.stdout,
+                    "stderr": sandbox_result.stderr,
+                    "timed_out": sandbox_result.timed_out,
+                    "duration_ms": sandbox_result.duration_ms,
+                    "sandbox": sandbox_result.sandbox,
+                }
+                return (
+                    summary,
+                    sandbox_result.returncode,
+                    sandbox_result.returncode == 0 and not sandbox_result.timed_out,
+                )
             result = self.toolkit.run_tests(parsed.paths, timeout_seconds=timeout)
             summary = {
                 "paths": parsed.paths,

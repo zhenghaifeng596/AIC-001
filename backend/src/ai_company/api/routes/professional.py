@@ -23,6 +23,8 @@ from ai_company.services.professional import (
     SpecialistService,
 )
 from ai_company.services.specialist_catalog import catalog_infos
+from ai_company.services.technology_center import is_t2_execution_slug
+from ai_company.services.technology_execution import TechnologyExecutionService
 
 router = APIRouter(tags=["professional-agents"])
 
@@ -57,6 +59,10 @@ def run_specialist(
     provider: ModelProviderDep,
 ) -> SpecialistRunResponse:
     try:
+        if is_t2_execution_slug(payload.specialist_slug):
+            return TechnologyExecutionService(db, settings, provider).run_task(
+                task_id, payload, current_user
+            )
         return SpecialistService(db, settings, provider).run_task(task_id, payload, current_user)
     except ProfessionalAgentError as exc:
         raise _professional_http_error(exc) from exc

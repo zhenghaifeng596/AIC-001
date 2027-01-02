@@ -52,6 +52,25 @@ class Settings(BaseSettings):
     # V3 tool gateway: explicit, dedicated sandbox workspace. Unset means tool
     # execution is disabled; never default this to the project source tree.
     tool_workspace_root: str | None = None
+    # T2 technology-center runtime. All T2 capabilities are disabled by default.
+    # These flags are enabled only in the founder-approved local/isolated T2
+    # environment. The application never supplies default tool grants or a
+    # default workspace.
+    t2_runtime_enabled: bool = False
+    t2_tool_loop_enabled: bool = False
+    t2_sandbox_enabled: bool = False
+    t2_sandbox_image: str | None = None
+    t2_sandbox_image_id: str | None = None
+    t2_sandbox_cpus: float = Field(default=1.0, ge=0.1, le=4.0)
+    t2_sandbox_memory_mb: int = Field(default=256, ge=64, le=4096)
+    t2_sandbox_pids_limit: int = Field(default=64, ge=8, le=512)
+    t2_sandbox_tmpfs_mb: int = Field(default=32, ge=1, le=512)
+    t2_sandbox_max_concurrent: int = Field(default=1, ge=1, le=4)
+    t2_sandbox_max_exec_seconds: int = Field(default=60, ge=1, le=600)
+    t2_tool_loop_max_model_calls_per_task: int = Field(default=10, ge=1, le=20)
+    t2_tool_loop_max_tool_calls_per_task: int = Field(default=20, ge=1, le=50)
+    t2_tool_loop_timeout_seconds: int = Field(default=300, ge=10, le=900)
+    t2_tool_result_max_chars: int = Field(default=8000, ge=500, le=20000)
     # A5 D5-1: health/readiness settings only. The worker heartbeat is written
     # by D5-4 (not part of this change); this package only reads it.
     worker_required: bool = False

@@ -146,7 +146,7 @@ def test_technology_solution_flow_reuses_task_chain_and_stops_at_approval_bounda
             "executor_specialist_slug": "specialist-technology-planning",
             "output_type": "technical_plan",
             "status": "AVAILABLE_T1_DESIGN_ONLY",
-            "policy_version": "2027-01-02.t1",
+            "policy_version": "2027-01-02.t2",
         }
         assert len(provider.requests) == 1
         system_prompt = provider.requests[0].messages[0].content
@@ -194,14 +194,16 @@ def test_technology_solution_flow_reuses_task_chain_and_stops_at_approval_bounda
         assert len(provider.requests) == 4
 
         members = _tech_center_members(api_engine)
-        assert len(members) == 3
+        assert len(members) == 5
         assert {member.slug for member in members} == {
             "head-technology-automation",
             "specialist-technology-planning",
             "specialist-automation-engineering",
+            "tech-software-engineer",
+            "tech-qa-engineer",
         }
         with Session(api_engine) as session:
-            assert session.scalar(select(func.count()).select_from(Agent)) == 11
+            assert session.scalar(select(func.count()).select_from(Agent)) == 13
             assert session.scalar(select(func.count()).select_from(AgentTool)) == 0
             assert session.scalar(select(func.count()).select_from(Approval)) == 0
             assert session.scalar(select(func.count()).select_from(Output)) == 1

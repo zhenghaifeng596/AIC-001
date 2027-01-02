@@ -136,11 +136,11 @@ def test_default_seed_roster_is_complete_and_idempotent(api_engine: Engine) -> N
     expected_heads = {slug for _, _, slug in MVP_DEPARTMENT_HEADS}
     expected_specialists = {definition.slug for definition in SPECIALIST_DEFINITIONS}
     assert first.created_departments == 11
-    assert first.created_agents == 11
-    assert len(first_agents) == 11
+    assert first.created_agents == 13
+    assert len(first_agents) == 13
     assert set(first_agents) == {GENERAL_MANAGER_SLUG} | expected_heads | expected_specialists
     assert len(expected_heads) == 3
-    assert len(expected_specialists) == 7
+    assert len(expected_specialists) == 9
     expected_execution_specialists = {
         definition.slug
         for definition in SPECIALIST_DEFINITIONS
@@ -151,7 +151,7 @@ def test_default_seed_roster_is_complete_and_idempotent(api_engine: Engine) -> N
         for definition in SPECIALIST_DEFINITIONS
         if definition.agent_type == "reviewer"
     }
-    assert len(expected_execution_specialists) == 6
+    assert len(expected_execution_specialists) == 8
     assert len(expected_reviewers) == 1
     assert {
         slug for slug, agent in first_agents.items() if agent.agent_type == "department_head"

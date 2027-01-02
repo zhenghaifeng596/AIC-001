@@ -265,13 +265,13 @@ def test_organization_seed_is_idempotent(api_engine: Engine) -> None:
         second = seed_default_organization(session, model_name="deepseek-flash")
         session.commit()
         assert first.total_departments == 11
-        assert first.total_agents == 11
+        assert first.total_agents == 13
         assert first.created_departments == 11
-        assert first.created_agents == 11
+        assert first.created_agents == 13
         assert second.created_departments == 0
         assert second.created_agents == 0
         assert second.general_manager_id == first.general_manager_id
-        assert len(first.specialist_slugs) == 7
+        assert len(first.specialist_slugs) == 9
         assert (
             session.scalar(select(Agent).where(Agent.slug == GENERAL_MANAGER_SLUG)).name
             == "AI总经理"

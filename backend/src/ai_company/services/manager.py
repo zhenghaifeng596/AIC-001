@@ -236,7 +236,9 @@ def _plan_request(
             }
         ]
     technology_context = (
-        manager_planning_context() if TECHNOLOGY_CENTER_DEPARTMENT_CODE in available else None
+        manager_planning_context(include_t2=settings.t2_runtime_enabled)
+        if TECHNOLOGY_CENTER_DEPARTMENT_CODE in available
+        else None
     )
     system_prompt = (
         "你是 AI-COMPANY 的 AI 总经理。你的职责只有：理解用户任务、制定目标、"
@@ -261,13 +263,13 @@ def _plan_request(
         system_prompt += "\n没有提供 knowledge_context 时不要返回非空的 knowledge_citations。"
     if technology_context is not None:
         system_prompt += (
-            "\n技术中心 T1 只可提供下述可用服务目录中的设计类服务。"
+            "\n技术中心只可提供下述 available_services 中的服务，必须遵守每项服务的边界。"
             "上述“不要添加额外字段”的唯一例外是：当子任务 department_code="
             "technology_automation 时，必须额外包含 "
             "technology_service_id 字段，且取值只能来自 available_services；"
             "其他部门子任务不得包含该字段。"
-            "不得把代码实现、真实工具执行、n8n 配置、部署、数据库/权限/密钥、采购或对外发布"
-            "分配给技术中心。"
+            "不得分配目录之外或未批准的动作；尤其不得分配 n8n 配置、部署、数据库/权限/密钥、"
+            "采购、对外发布或 T3/T4 服务。"
         )
     user_prompt = (
         "请为以下任务制定执行计划，并只输出 JSON object。\n"
@@ -686,6 +688,7 @@ class ManagerService:
                     validate_technology_service_assignment(
                         subtask.department_code,
                         subtask.technology_service_id,
+                        include_t2=self.settings.t2_runtime_enabled,
                     )
             except ValueError as exc:
                 raise ManagerOutputInvalid(str(exc)) from exc

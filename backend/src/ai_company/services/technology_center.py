@@ -15,6 +15,8 @@ TECHNOLOGY_CENTER_DEPARTMENT_CODE = "technology_automation"
 TECHNOLOGY_CENTER_HEAD_SLUG = "head-technology-automation"
 TECHNOLOGY_PLANNING_SPECIALIST_SLUG = "specialist-technology-planning"
 AUTOMATION_ENGINEERING_SPECIALIST_SLUG = "specialist-automation-engineering"
+TECH_SOFTWARE_ENGINEER_SLUG = "tech-software-engineer"
+TECH_QA_ENGINEER_SLUG = "tech-qa-engineer"
 QUALITY_REVIEW_SPECIALIST_SLUG = "specialist-quality-review"
 GENERAL_MANAGER_SLUG = "ai-general-manager"
 
@@ -22,14 +24,50 @@ TECHNOLOGY_CENTER_MEMBER_SLUGS = (
     TECHNOLOGY_CENTER_HEAD_SLUG,
     TECHNOLOGY_PLANNING_SPECIALIST_SLUG,
     AUTOMATION_ENGINEERING_SPECIALIST_SLUG,
+    TECH_SOFTWARE_ENGINEER_SLUG,
+    TECH_QA_ENGINEER_SLUG,
 )
 TECHNOLOGY_CENTER_ROLE_COUNT = len(TECHNOLOGY_CENTER_MEMBER_SLUGS)
-TECHNOLOGY_CENTER_POLICY_VERSION = "2027-01-02.t1"
+TECHNOLOGY_CENTER_POLICY_VERSION = "2027-01-02.t2"
+T2_EXECUTION_ROLE_SLUGS = frozenset({TECH_SOFTWARE_ENGINEER_SLUG, TECH_QA_ENGINEER_SLUG})
+T2_TOOL_NAMES_BY_ROLE = {
+    TECH_SOFTWARE_ENGINEER_SLUG: (
+        "repo.read",
+        "repo.write",
+        "tests.run",
+        "git.status",
+        "git.diff",
+        "git.current_branch",
+        "git.create_branch",
+        "git.stage",
+        "git.commit",
+    ),
+    TECH_QA_ENGINEER_SLUG: (
+        "repo.read",
+        "tests.run",
+        "git.status",
+        "git.diff",
+        "git.current_branch",
+    ),
+}
+
+
+def is_t2_execution_slug(slug: str) -> bool:
+    return slug in T2_EXECUTION_ROLE_SLUGS
+
 
 SERVICE_AVAILABLE_T1 = "AVAILABLE_T1_DESIGN_ONLY"
+SERVICE_AVAILABLE_T2 = "AVAILABLE_T2_ISOLATED"
 SERVICE_PLANNED = "PLANNED_NOT_AVAILABLE"
 AUTOMATION_SERVICE_ID = "TC-SVC-02"
 TECHNICAL_SOLUTION_SERVICE_ID = "TC-SVC-01"
+IMPLEMENTATION_SERVICE_ID = "TC-SVC-03"
+QA_SERVICE_ID = "TC-SVC-04"
+T1_ACTIVE_TECHNOLOGY_SERVICE_IDS = (
+    TECHNICAL_SOLUTION_SERVICE_ID,
+    AUTOMATION_SERVICE_ID,
+)
+T2_ACTIVE_TECHNOLOGY_SERVICE_IDS = (IMPLEMENTATION_SERVICE_ID, QA_SERVICE_ID)
 
 BUSINESS_DEPARTMENT_CODES = (
     "strategy",
@@ -56,12 +94,12 @@ TECHNOLOGY_CENTER_ROLES = (
             "跟踪任务、质量审核与人工审批边界，并向需求发起人反馈结果。"
         ),
         "authority": (
-            "可通过现有专业执行入口由任务所有者触发本中心专业角色；"
-            "不能自主调用模型、工具、子进程或部署；不拥有数据库、权限、密钥或采购权限。"
+            "T2 批准后，本中心服务仍由任务所有者通过现有专业执行入口触发绑定的专业角色；"
+            "主管不能自主调用模型、工具、子进程或部署；不拥有数据库、权限、密钥或采购权限。"
         ),
         "not_allowed": (
-            "不新增强制分派 API 权限，不创建技术执行角色，不写入生产数据，不配置 n8n，"
-            "不授予 AgentTool，不批准自身或他人的对外发布/付款。"
+            "不创建额外角色/部门/技术总监，不写入生产数据，不配置 n8n，不授予 AgentTool，"
+            "不批准自身或他人的对外发布/付款，不绕过人工审批。"
         ),
     },
     {
@@ -86,6 +124,40 @@ TECHNOLOGY_CENTER_ROLES = (
         "authority": "只输出自动化设计；不配置 n8n、不访问外部系统、不执行部署或通知。",
         "not_allowed": "不宣称已完成集成、执行或自动化运行，不绕过人工审批。",
     },
+    {
+        "slug": TECH_SOFTWARE_ENGINEER_SLUG,
+        "name": "技术开发工程智能体",
+        "agent_type": "specialist",
+        "t2_responsibility": (
+            "在批准的 TC-SVC-03 服务中，于 T2 隔离工作区进行代码实现和工程测试，"
+            "调用经批准的代码/测试/Git 工具，按受控模型—工具循环形成实现结果。"
+        ),
+        "authority": (
+            "仅在 T2 隔离环境、专用工作区、显式 AgentTool 授权和批准的受限分支中使用工具；"
+            "模型调用由宿主受控服务发起，代码测试在隔离容器中执行。"
+        ),
+        "not_allowed": (
+            "不 push/merge/部署，不修改生产数据/数据库/认证/HBA，不读取密钥或 .env，"
+            "不访问未批准网络，不写入 main，不自我 QA，不代替人工审批。"
+        ),
+    },
+    {
+        "slug": TECH_QA_ENGINEER_SLUG,
+        "name": "技术质量验证智能体",
+        "agent_type": "specialist",
+        "t2_responsibility": (
+            "在批准的 TC-SVC-04 服务中独立读取代码、运行测试和检查结果，"
+            "出具技术 QA 结论；不修改产品代码，不自我批准。"
+        ),
+        "authority": (
+            "仅在 T2 隔离环境、专用工作区与显式 AgentTool 授权下使用代码读取/测试/Git 只读工具；"
+            "代码测试在隔离容器中执行。"
+        ),
+        "not_allowed": (
+            "不写代码/不提交/不 push/不部署，不访问生产数据/数据库/密钥/未批准网络，"
+            "不代替人工审批，不声称测试未实际通过的结果为 pass。"
+        ),
+    },
 )
 
 TECHNOLOGY_RESPONSIBILITIES = (
@@ -94,8 +166,11 @@ TECHNOLOGY_RESPONSIBILITIES = (
         "name": "AI 系统研发与维护",
         "t1_status": "DESIGN_ONLY",
         "t1_scope": "技术方案、架构候选、实现准备与验证设计；不编写或运行代码、不部署。",
-        "active_service_ids": (TECHNICAL_SOLUTION_SERVICE_ID,),
-        "future_roles": ("tech-software-engineer（T2 建议，未创建、未获批）",),
+        "active_service_ids": (
+            TECHNICAL_SOLUTION_SERVICE_ID,
+            IMPLEMENTATION_SERVICE_ID,
+        ),
+        "future_roles": ("tech-software-engineer（T2，TC-APR-01 已批准）",),
         "target_stage": "T2",
     },
     {
@@ -148,8 +223,8 @@ TECHNOLOGY_RESPONSIBILITIES = (
             "技术安全/质量方案、风险与人工审批项；通用质量审核不等于独立技术 QA，"
             "技术上不运行代码或工具。"
         ),
-        "active_service_ids": (TECHNICAL_SOLUTION_SERVICE_ID,),
-        "future_roles": ("tech-qa-engineer（T2 建议，未创建、未获批）；独立技术安全角色另行申请",),
+        "active_service_ids": (TECHNICAL_SOLUTION_SERVICE_ID, QA_SERVICE_ID),
+        "future_roles": ("tech-qa-engineer（T2，TC-APR-01 已批准）；独立技术安全角色另行申请",),
         "target_stage": "T2/T3",
     },
 )
@@ -217,25 +292,66 @@ ACTIVE_TECHNOLOGY_SERVICES = (
             "不执行部署或声称流程已上线",
         ),
     },
+    {
+        "service_id": IMPLEMENTATION_SERVICE_ID,
+        "name": "软件实现与维护",
+        "status": SERVICE_AVAILABLE_T2,
+        "target_stage": "T2",
+        "owner_agent_slug": TECHNOLOGY_CENTER_HEAD_SLUG,
+        "executor_specialist_slug": TECH_SOFTWARE_ENGINEER_SLUG,
+        "output_type": "technology_implementation_result",
+        "requires_qa_service_id": QA_SERVICE_ID,
+        "accepts": "在 T2 隔离环境内，对小型临时代码库进行批准范围内的实现、测试和修复。",
+        "required_inputs": (
+            "明确的实现目标与验收条件",
+            "允许修改的路径/分支",
+            "现有代码与测试入口",
+            "不得触碰的生产/敏感数据边界",
+            "T2 沙箱与预算限制",
+        ),
+        "deliverables": (
+            "实际代码/测试变更记录",
+            "真实测试运行结果",
+            "实现说明、限制与后续动作",
+            "TaskLog/ToolExecution/ModelUsage 审计",
+        ),
+        "boundaries": (
+            "仅在 T2 专用工作区/批准分支和显式 AgentTool 授权内使用 9 个既有安全工具",
+            "代码测试仅在隔离容器执行，网络默认禁用",
+            "不 push/merge/部署，不写生产数据库/密钥/.env",
+            "不自我 QA、不自我批准，必须由独立 QA 验证",
+        ),
+    },
+    {
+        "service_id": QA_SERVICE_ID,
+        "name": "独立技术测试与质量验证",
+        "status": SERVICE_AVAILABLE_T2,
+        "target_stage": "T2",
+        "owner_agent_slug": TECHNOLOGY_CENTER_HEAD_SLUG,
+        "executor_specialist_slug": TECH_QA_ENGINEER_SLUG,
+        "output_type": "technology_qa_result",
+        "accepts": "对 T2 技术实现结果进行独立读取、测试运行和技术 QA。",
+        "required_inputs": (
+            "待验证的实现任务/Output",
+            "测试范围与验收条件",
+            "只读代码/测试/Git 状态权限",
+            "T2 隔离沙箱与预算限制",
+        ),
+        "deliverables": (
+            "独立 QA 结论（pass/fail）",
+            "实际测试检查与结果",
+            "阻断问题、限制和证据",
+        ),
+        "boundaries": (
+            "只读代码、运行测试、读取 Git 状态/差异；不改代码、不暂存/提交",
+            "不读取密钥/.env，不访问生产数据或未批准网络",
+            "不自我批准、不代替人工审批",
+            "不得把测试未实际通过的结果写为 pass",
+        ),
+    },
 )
 
 PLANNED_TECHNOLOGY_SERVICES = (
-    {
-        "service_id": "TC-SVC-03",
-        "name": "软件实现与维护",
-        "status": SERVICE_PLANNED,
-        "target_stage": "T2",
-        "blocking_approvals": ("TC-APR-01", "TC-APR-03", "TC-APR-04", "TC-APR-05"),
-        "note": "需获批技术执行角色、受控工具编排、隔离和模型预算；当前不可受理为执行服务。",
-    },
-    {
-        "service_id": "TC-SVC-04",
-        "name": "独立技术测试与质量验证",
-        "status": SERVICE_PLANNED,
-        "target_stage": "T2",
-        "blocking_approvals": ("TC-APR-01", "TC-APR-03", "TC-APR-04", "TC-APR-05"),
-        "note": "独立技术 QA 角色未创建；通用质量审核不能替代技术 QA。",
-    },
     {
         "service_id": "TC-SVC-05",
         "name": "平台运行与运维",
@@ -269,19 +385,25 @@ ACTIVE_TECHNOLOGY_SERVICE_IDS = tuple(
 _SERVICE_BY_ID = {service["service_id"]: service for service in TECHNOLOGY_SERVICE_CATALOG}
 
 
-def get_technology_service(service_id: str, *, active_only: bool = True) -> dict[str, Any]:
+def get_technology_service(
+    service_id: str, *, active_only: bool = True, include_t2: bool = True
+) -> dict[str, Any]:
     service = _SERVICE_BY_ID.get(service_id)
     if service is None:
         raise ValueError(f"未知技术服务: {service_id}")
-    if active_only and service["status"] != SERVICE_AVAILABLE_T1:
-        raise ValueError(f"技术服务当前不可用: {service_id}")
+    if active_only:
+        available_statuses = {SERVICE_AVAILABLE_T1}
+        if include_t2:
+            available_statuses.add(SERVICE_AVAILABLE_T2)
+        if service["status"] not in available_statuses:
+            raise ValueError(f"技术服务当前不可用: {service_id}")
     return service
 
 
 def validate_technology_service_assignment(
-    department_code: str, service_id: str | None
+    department_code: str, service_id: str | None, *, include_t2: bool = True
 ) -> dict[str, Any] | None:
-    """Validate how a planned subtask binds to the T1 technology service catalogue."""
+    """Validate how a planned subtask binds to the active technology service catalogue."""
 
     if department_code != TECHNOLOGY_CENTER_DEPARTMENT_CODE:
         if service_id is not None:
@@ -289,12 +411,17 @@ def validate_technology_service_assignment(
         return None
     if service_id is None:
         raise ValueError("technology_automation 子任务必须填写 technology_service_id")
-    return get_technology_service(service_id, active_only=True)
+    return get_technology_service(service_id, active_only=True, include_t2=include_t2)
 
 
-def manager_planning_context() -> dict[str, Any]:
+def manager_planning_context(*, include_t2: bool = True) -> dict[str, Any]:
     """Return the compact catalogue that the AI general manager may use when planning."""
 
+    services = [
+        service
+        for service in ACTIVE_TECHNOLOGY_SERVICES
+        if include_t2 or service["status"] != SERVICE_AVAILABLE_T2
+    ]
     return {
         "catalog_version": TECHNOLOGY_CENTER_POLICY_VERSION,
         "department_code": TECHNOLOGY_CENTER_DEPARTMENT_CODE,
@@ -302,8 +429,10 @@ def manager_planning_context() -> dict[str, Any]:
         "routing_rules": (
             "仅当任务确属技术服务目录时分配给技术中心；该部门子任务必须包含 technology_service_id，"
             "且只能选择下列 available_services；其他部门子任务不得包含该字段。"
-            "不得把代码实现、真实工具执行、n8n 配置、部署、生产数据库/权限/密钥、采购或对外发布"
-            "分配给 T1 技术中心。"
+            "涉及代码实现的任务应同时规划独立的 TC-SVC-04 技术 QA 子任务；"
+            "TC-SVC-03/04 仅在 T2 本地隔离环境、批准角色与安全边界内可用。"
+            "不得把 n8n 配置、部署、生产数据库/权限/密钥、采购、对外发布或 T3/T4 服务"
+            "分配给当前技术中心。"
         ),
         "available_services": [
             {
@@ -313,8 +442,9 @@ def manager_planning_context() -> dict[str, Any]:
                 "executor_specialist_slug": service["executor_specialist_slug"],
                 "scope": service["deliverables"],
                 "not_included": service["boundaries"],
+                "requires_qa_service_id": service.get("requires_qa_service_id"),
             }
-            for service in ACTIVE_TECHNOLOGY_SERVICES
+            for service in services
         ],
     }
 
@@ -353,6 +483,20 @@ RACI_ROLES = (
         "kind": "agent",
         "agent_slug": AUTOMATION_ENGINEERING_SPECIALIST_SLUG,
         "scope": "自动化流程设计；不配置或执行流程。",
+    },
+    {
+        "role_id": "technology_software_engineer",
+        "name": "技术开发工程智能体",
+        "kind": "agent",
+        "agent_slug": TECH_SOFTWARE_ENGINEER_SLUG,
+        "scope": "T2 服务绑定代码实现与工程测试；仅在隔离工作区/批准工具/容器内执行。",
+    },
+    {
+        "role_id": "technology_qa_engineer",
+        "name": "技术质量验证智能体",
+        "kind": "agent",
+        "agent_slug": TECH_QA_ENGINEER_SLUG,
+        "scope": "T2 独立技术读取、测试与 QA；不修改代码、不自我批准。",
     },
     {
         "role_id": "quality_review_specialist",
@@ -533,15 +677,33 @@ RACI_RESPONSIBILITIES = (
         consulted=("technology_center_head", "quality_review_specialist"),
         informed=("ai_general_manager",),
     ),
+    _raci(
+        "TC-P13",
+        "受控技术实现与工程测试（T2 隔离）",
+        "T2_OPERATING",
+        accountable="technology_center_head",
+        responsible=("technology_software_engineer",),
+        consulted=("technology_planning_specialist",),
+        informed=("ai_general_manager", "quality_review_specialist"),
+    ),
+    _raci(
+        "TC-P14",
+        "独立技术 QA 验证（T2 隔离）",
+        "T2_OPERATING",
+        accountable="technology_qa_engineer",
+        responsible=("technology_qa_engineer",),
+        consulted=("quality_review_specialist",),
+        informed=("requester", "ai_general_manager"),
+    ),
 )
 
 RACI_RESPONSIBILITY_CAPABILITIES = (
     _raci(
         "TC-C01",
-        "AI 系统研发与维护（T1 设计）",
-        "T1_DESIGN_ONLY",
+        "AI 系统研发与维护（T1 设计＋T2 隔离实现）",
+        "T2_OPERATING",
         accountable="technology_center_head",
-        responsible=("technology_planning_specialist",),
+        responsible=("technology_planning_specialist", "technology_software_engineer"),
         consulted=("ai_general_manager",),
         informed=("quality_review_specialist",),
     ),
@@ -583,10 +745,10 @@ RACI_RESPONSIBILITY_CAPABILITIES = (
     ),
     _raci(
         "TC-C06",
-        "技术安全与质量保障（T1 设计）",
-        "T1_DESIGN_ONLY",
+        "技术安全与质量保障（T1 设计＋T2 独立 QA）",
+        "T2_OPERATING",
         accountable="technology_center_head",
-        responsible=("technology_planning_specialist",),
+        responsible=("technology_planning_specialist", "technology_qa_engineer"),
         consulted=("quality_review_specialist", "ai_general_manager"),
         informed=("human_approver",),
     ),
@@ -740,42 +902,61 @@ BUSINESS_SERVICE_MATRIX = tuple(
     for department in BUSINESS_DEPARTMENTS
 )
 
-T1_NOT_AUTHORIZED_ACTIONS = (
-    "新增或启用技术执行智能体（TC-APR-01 未批）",
-    "启用工具工作区、创建 AgentTool 授权、执行真实工具或不受控子进程",
-    "启用 LLM 工具调用循环或使用真实模型执行 T1/T2 任务",
-    "修改 OS/容器网络、出网策略或生产防火墙",
-    "修改数据库结构、权限、认证、HBA 或生产迁移",
-    "启停既有服务、生产部署或修改仓库可见性/访问/分支保护",
-    "读取、删除、轮换或转移密钥凭证",
-    "新增付费服务、云资源或突破预算",
-    "恢复 S5 或恢复原持续自动任务",
+T2_STILL_PROHIBITED_ACTIONS = (
+    "新增 T3/T4 条件角色、技术总监、平台运维/安全角色或额外部门",
+    "生产/云基础设施、既有生产服务启停、生产部署或外部系统操作",
+    "数据库结构/权限/认证/HBA 修改或生产迁移",
+    "读取、打印、提交、删除、轮换或转移密钥/凭证",
+    "真实 n8n 工作流配置/执行、对外发布、新增付费服务",
+    "工具绕过 ToolGateway、任意 shell/网络、Docker Socket 或未授权网络访问",
+    "自动 push/merge、写 main/未授权分支或修改仓库可见性/访问/分支保护",
+    "恢复 S5 或恢复、关闭、删除原持续自动任务",
 )
+# Backward-compatible name for callers that still import the T1 symbol. Its
+# contents now reflect what remains prohibited after the T2 special approvals.
+T1_NOT_AUTHORIZED_ACTIONS = T2_STILL_PROHIBITED_ACTIONS
 
 
 def validate_technology_center_policy() -> None:
-    """Fail closed if the T1 machine-readable policy becomes internally inconsistent."""
+    """Fail closed if the machine-readable T1/T2 policy becomes inconsistent."""
 
     if len(BUSINESS_DEPARTMENTS) != 8:
         raise ValueError("T1 service matrix must cover eight business departments")
-    if len(TECHNOLOGY_CENTER_MEMBER_SLUGS) != 3:
-        raise ValueError("T1 technology center must have exactly its three existing roles")
+    if len(TECHNOLOGY_CENTER_MEMBER_SLUGS) != 5:
+        raise ValueError("T2 technology center must have exactly the five approved roles")
     if tuple(service["service_id"] for service in ACTIVE_TECHNOLOGY_SERVICES) != (
         TECHNICAL_SOLUTION_SERVICE_ID,
         AUTOMATION_SERVICE_ID,
+        IMPLEMENTATION_SERVICE_ID,
+        QA_SERVICE_ID,
     ):
-        raise ValueError("T1 must expose exactly the two approved design services")
+        raise ValueError("T2 must expose exactly the four active services")
+    if tuple(item["service_id"] for item in PLANNED_TECHNOLOGY_SERVICES) != (
+        "TC-SVC-05",
+        "TC-SVC-06",
+        "TC-SVC-07",
+    ):
+        raise ValueError("T3 service catalogue changed unexpectedly")
     if len(ACTIVE_TECHNOLOGY_SERVICE_IDS) != len(set(ACTIVE_TECHNOLOGY_SERVICE_IDS)):
         raise ValueError("duplicate active service id")
     if len(_SERVICE_BY_ID) != len(TECHNOLOGY_SERVICE_CATALOG):
         raise ValueError("duplicate technology service id")
     for service in ACTIVE_TECHNOLOGY_SERVICES:
-        if service["status"] != SERVICE_AVAILABLE_T1:
+        if service["status"] not in {SERVICE_AVAILABLE_T1, SERVICE_AVAILABLE_T2}:
             raise ValueError("active service has wrong status")
         if service["owner_agent_slug"] not in TECHNOLOGY_CENTER_MEMBER_SLUGS:
             raise ValueError("active service owner is not a technology center member")
         if service["executor_specialist_slug"] not in TECHNOLOGY_CENTER_MEMBER_SLUGS:
             raise ValueError("active service executor is not a technology center member")
+    expected_executors = {
+        TECHNICAL_SOLUTION_SERVICE_ID: TECHNOLOGY_PLANNING_SPECIALIST_SLUG,
+        AUTOMATION_SERVICE_ID: AUTOMATION_ENGINEERING_SPECIALIST_SLUG,
+        IMPLEMENTATION_SERVICE_ID: TECH_SOFTWARE_ENGINEER_SLUG,
+        QA_SERVICE_ID: TECH_QA_ENGINEER_SLUG,
+    }
+    for service in ACTIVE_TECHNOLOGY_SERVICES:
+        if service["executor_specialist_slug"] != expected_executors[service["service_id"]]:
+            raise ValueError("active service executor does not match the approved role")
     if len(TECHNOLOGY_RESPONSIBILITIES) != 6:
         raise ValueError("T1 must cover exactly six technology responsibilities")
     responsibility_ids = {item["id"] for item in TECHNOLOGY_RESPONSIBILITIES}

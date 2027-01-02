@@ -4,6 +4,7 @@ from fastapi import APIRouter
 
 from ai_company.api.routes import (
     agents,
+    approvals,
     auth,
     health,
     knowledge,
@@ -18,6 +19,7 @@ from ai_company.api.routes import (
 )
 
 api_router = APIRouter()
+api_router.include_router(approvals.router)
 api_router.include_router(auth.router)
 api_router.include_router(users.router)
 api_router.include_router(agents.router)

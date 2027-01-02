@@ -6,8 +6,8 @@ from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
-from ai_company.schemas.manager import ModelCallRead
 from ai_company.schemas.knowledge_citations import ModelKnowledgeCitation
+from ai_company.schemas.manager import ModelCallRead
 from ai_company.schemas.tasks import TaskRead
 
 EvidenceStatus = Literal["task_input", "assumption"]
@@ -299,6 +299,66 @@ class AutomationDesignResult(SpecialistResultStrict):
     @classmethod
     def text_lists_nonempty(cls, value: list[str], info: Any) -> list[str]:
         return _nonempty_items(value, str(info.field_name))
+
+
+class TechnologyImplementationChange(SpecialistStrict):
+    path: str = Field(min_length=1, max_length=500)
+    change_summary: str = Field(min_length=1, max_length=1000)
+
+
+class TechnologyTestOutcome(SpecialistStrict):
+    paths: list[str] = Field(min_length=1, max_length=8)
+    outcome: Literal["passed", "failed", "not_run"]
+    note: str = Field(min_length=1, max_length=1000)
+
+    @field_validator("paths")
+    @classmethod
+    def paths_nonempty(cls, value: list[str]) -> list[str]:
+        return _nonempty_items(value, "paths")
+
+
+class TechnologyImplementationResult(SpecialistResultStrict):
+    summary: str = Field(min_length=1, max_length=1500)
+    approach: str = Field(min_length=1, max_length=2000)
+    changes: list[TechnologyImplementationChange] = Field(min_length=1, max_length=30)
+    tests: list[TechnologyTestOutcome] = Field(min_length=1, max_length=20)
+    limitations: list[str] = Field(default_factory=list, max_length=10)
+    next_steps: list[str] = Field(default_factory=list, max_length=10)
+    requires_human_approval: bool = True
+
+    @field_validator("limitations", "next_steps")
+    @classmethod
+    def text_lists_nonempty(cls, value: list[str], info: Any) -> list[str]:
+        return _nonempty_items(value, str(info.field_name))
+
+
+class TechnologyQaCheck(SpecialistStrict):
+    name: str = Field(min_length=1, max_length=160)
+    method: Literal["tests.run", "repo.read", "git.diff", "other"]
+    outcome: Literal["passed", "failed", "not_run"]
+    detail: str = Field(min_length=1, max_length=1500)
+
+
+class TechnologyQaResult(SpecialistResultStrict):
+    summary: str = Field(min_length=1, max_length=1500)
+    verdict: Literal["pass", "fail"]
+    checks: list[TechnologyQaCheck] = Field(min_length=1, max_length=20)
+    blocking_issues: list[str] = Field(default_factory=list, max_length=10)
+    limitations: list[str] = Field(default_factory=list, max_length=10)
+    requires_human_approval: bool = True
+
+    @field_validator("blocking_issues", "limitations")
+    @classmethod
+    def text_lists_nonempty(cls, value: list[str], info: Any) -> list[str]:
+        return _nonempty_items(value, str(info.field_name))
+
+    @model_validator(mode="after")
+    def pass_has_no_blockers(self) -> TechnologyQaResult:
+        if self.verdict == "pass" and self.blocking_issues:
+            raise ValueError("passing QA cannot have blocking issues")
+        if self.verdict == "pass" and not self.requires_human_approval:
+            raise ValueError("passing QA must still require human approval")
+        return self
 
 
 class QualityDimension(SpecialistStrict):

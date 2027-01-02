@@ -11,7 +11,9 @@ from ai_company.schemas.specialists import (
     ImageVideoResult,
     MarketResearchResult,
     QualityReviewResult,
+    TechnologyImplementationResult,
     TechnologyPlanResult,
+    TechnologyQaResult,
 )
 
 
@@ -124,6 +126,40 @@ SPECIALIST_DEFINITIONS: tuple[SpecialistDefinition, ...] = (
             "重试必须有限，超时、失败告警、幂等与停止条件必须在设计中明确。"
         ),
         output_model=AutomationDesignResult,
+    ),
+    SpecialistDefinition(
+        slug="tech-software-engineer",
+        name="技术开发工程智能体",
+        kind="technology_implementation",
+        department_code="technology_automation",
+        agent_type="specialist",
+        output_type="technology_implementation_result",
+        description="在T2隔离环境中实现批准范围内的代码与测试，并记录真实变更和测试结果。",
+        guidance=(
+            "仅在 T2 专用工作区、显式 AgentTool 授权和批准分支内，使用代码读取/写入、"
+            "受控测试和受限 Git 工具。必须通过真实工具执行，不得编造文件、测试或结果；"
+            "测试失败必须如实记录。不得 push/merge/部署、读取密钥或 .env、访问生产系统或网络，"
+            "不得自我 QA 或代替人工审批。完成任务只需真实写入代码并让 tests.run 通过："
+            "最近一次真实测试通过后应立即输出 final，不要执行任务未要求的 git.stage、"
+            "git.commit、git.diff 或 git.status 等额外调用，以免耗尽有限的模型调用次数。"
+        ),
+        output_model=TechnologyImplementationResult,
+    ),
+    SpecialistDefinition(
+        slug="tech-qa-engineer",
+        name="技术质量验证智能体",
+        kind="technology_qa",
+        department_code="technology_automation",
+        agent_type="specialist",
+        output_type="technology_qa_result",
+        description="独立读取实现与测试，真实运行测试并形成技术QA结论。",
+        guidance=(
+            "只使用只读代码、受控测试和 Git 只读工具进行独立验证；不得修改代码/提交，"
+            "不得自我批准或编造测试结果。verdict=pass 只能在真实验证通过且无阻断问题时使用；"
+            "发现失败/限制/阻断问题必须如实记录。不得访问生产数据、密钥/ .env 或外部网络。"
+            "完成独立的 tests.run 真实运行后应立即输出 final，不要执行任务未要求的额外调用。"
+        ),
+        output_model=TechnologyQaResult,
     ),
     SpecialistDefinition(
         slug="specialist-quality-review",
