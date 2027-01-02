@@ -1,0 +1,58 @@
+{
+  "schema_version": "aic001.tech_center_t2_state/1.0",
+  "state_id": "AIC001-TECH-CENTER-T2-IMPLEMENTATION-STATE-20270102",
+  "project": "AIC-001",
+  "date": "2027-01-02",
+  "timezone": "Asia/Shanghai",
+  "collected_at_utc": "2027-01-02T10:14:50+00:00",
+  "branch": "tech-center-t2-implementation-20270102",
+  "implementation_commit": "92e538d8e0473976b276fe59b23bcec78773b2d9",
+  "test_followup_commit": "18bccfa70b7fabf46a6bd32f0aebdd0c63c5c998",
+  "parent_authorization_commit": "c17b4628e1f6c901269ddfe319f3201044987a59",
+  "status": "T2_IMPLEMENTATION_SUBMITTED_PENDING_INDEPENDENT_REVIEW_AND_FOUNDER_FORMAL_ACCEPTANCE — T2_NOT_ACCEPTED",
+  "tests": {
+    "non_live": {
+      "total": 91,
+      "passed": 91,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "duration_seconds": 23.472
+    },
+    "live": {
+      "total": 2,
+      "passed": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "duration_seconds": 29.967
+    }
+  },
+  "real_e2e": "RT-01 real DeepSeek success and RT-02 real DeepSeek tool denial; see evidence JSON and live evidence files",
+  "budget": {
+    "single_task_cap_usd": "0.50",
+    "t2_test_day_cap_cny": "20.00",
+    "final_two_runs_usd": "0.009217",
+    "final_two_runs_cny": "0.081117",
+    "conservative_cumulative_upper_bound_cny": "8.242838"
+  },
+  "cleanup": {
+    "test_db_container_removed": true,
+    "sandbox_containers_after": 0,
+    "temp_workspaces_removed": true
+  },
+  "protected_state": {
+    "s5": "S5_PAUSED_PENDING_TECH_CENTER_CORE_ACCEPTANCE — NOT_RESUMED",
+    "goal_phase": "paused",
+    "goal_activation": "disarmed",
+    "goal_revision": 23,
+    "rounds_started": 23,
+    "max_goal_rounds": 24,
+    "scheduled_tasks": 0
+  },
+  "pending": [
+    "ChatGPT independent review",
+    "founder T2 formal acceptance"
+  ],
+  "stopped_after_delivery": true
+}

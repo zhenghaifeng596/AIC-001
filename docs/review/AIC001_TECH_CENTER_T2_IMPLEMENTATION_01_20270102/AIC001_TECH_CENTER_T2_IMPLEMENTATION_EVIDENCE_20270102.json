@@ -1,0 +1,437 @@
+{
+  "schema_version": "aic001.tech_center_t2_evidence/1.0",
+  "evidence_id": "AIC001-TECH-CENTER-T2-IMPLEMENTATION-EVIDENCE-20270102",
+  "project": "AIC-001",
+  "date": "2027-01-02",
+  "timezone": "Asia/Shanghai",
+  "collected_at_utc": "2027-01-02T10:14:50+00:00",
+  "status": {
+    "t1": "T1_FOUNDER_FORMAL_ACCEPTANCE_RECORDED — T1_ONLY — T1_ACCEPTANCE_DOES_NOT_ACCEPT_T2",
+    "t2": "T2_IMPLEMENTATION_SUBMITTED_FOR_INDEPENDENT_REVIEW — T2_NOT_ACCEPTED",
+    "t2_acceptance": "NOT_ACCEPTED",
+    "t3_t4": "NOT_STARTED",
+    "s5": "S5_PAUSED_PENDING_TECH_CENTER_CORE_ACCEPTANCE — NOT_RESUMED",
+    "automatic_task": "PAUSED/DISARMED — NOT_CLOSED/DELETED/RESUMED",
+    "independent_review": "NOT_YET_PERFORMED",
+    "founder_t2_acceptance": "NOT_YET_RECORDED"
+  },
+  "authority": {
+    "basis": "Founder T1 formal acceptance 2027-01-02 and T2 special approvals TC-APR-01/02/03/04/05/09",
+    "scope": "T2 local/isolated test environment only; not production/cloud/T3/T4; not S5 restoration",
+    "approvals": [
+      "TC-APR-01",
+      "TC-APR-02",
+      "TC-APR-03",
+      "TC-APR-04",
+      "TC-APR-05",
+      "TC-APR-09"
+    ],
+    "t1_acceptance_commit": "a7664afab444d775a846a0f45d1cc944d662c53e",
+    "t2_plan_branch": "plan-tech-center-t2-20270102",
+    "t2_plan_commit": "046cff55d84e70a4ee6453f8c3280fbc622c14f8",
+    "t2_authorization_branch": "tech-center-t2-authorization-20270102",
+    "t2_authorization_commit": "c17b4628e1f6c901269ddfe319f3201044987a59"
+  },
+  "source": {
+    "branch": "tech-center-t2-implementation-20270102",
+    "parent_commit": "c17b4628e1f6c901269ddfe319f3201044987a59",
+    "implementation_commit": "92e538d8e0473976b276fe59b23bcec78773b2d9",
+    "test_followup_commit": "18bccfa70b7fabf46a6bd32f0aebdd0c63c5c998",
+    "source_head_commit": "18bccfa70b7fabf46a6bd32f0aebdd0c63c5c998",
+    "tree": "cd4c7f38d141a958f9981bcfdd836d893ed3a154",
+    "files_changed": 26,
+    "insertions": 4839,
+    "deletions": 92,
+    "added_files": 11,
+    "modified_files": 15,
+    "new_db_migrations": 0,
+    "new_db_tables": 0,
+    "new_db_columns": 0,
+    "secret_scan": {
+      "tool": "AIC-001 fail-closed scanner",
+      "mode": "staged",
+      "implementation_files": 26,
+      "test_followup_files": 1,
+      "findings": 0,
+      "result": "PASS"
+    },
+    "source_manifest_file": "AIC001_TECH_CENTER_T2_SOURCE_MANIFEST_20270102.json",
+    "source_diff_file": "AIC001_TECH_CENTER_T2_SOURCE_DIFF_20270102.diff"
+  },
+  "runtime_counts_after_change": {
+    "technology_center_roles": 5,
+    "technology_center_members": 5,
+    "total_agents": 13,
+    "departments": 11,
+    "specialist_definitions": 9,
+    "active_technology_services": 4,
+    "t2_active_services": [
+      "TC-SVC-03",
+      "TC-SVC-04"
+    ],
+    "raci_rows": 20,
+    "raci_roles": 10,
+    "tool_catalog": 9,
+    "t2_new_tool_categories": 0,
+    "approval_api_paths": 4,
+    "approval_api_operations": 5
+  },
+  "tests": {
+    "targeted_regression": {
+      "total": 91,
+      "passed": 91,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "duration_seconds": 23.472,
+      "modules": [
+        {
+          "module": "test_a4_model_budget.py",
+          "tests": 10,
+          "result": "PASS"
+        },
+        {
+          "module": "test_approvals_api.py",
+          "tests": 5,
+          "result": "PASS"
+        },
+        {
+          "module": "test_database_metadata.py",
+          "tests": 8,
+          "result": "PASS"
+        },
+        {
+          "module": "test_manager_api.py",
+          "tests": 10,
+          "result": "PASS"
+        },
+        {
+          "module": "test_s5_organization_baseline.py",
+          "tests": 2,
+          "result": "PASS"
+        },
+        {
+          "module": "test_schemas.py",
+          "tests": 9,
+          "result": "PASS"
+        },
+        {
+          "module": "test_specialists_api.py",
+          "tests": 11,
+          "result": "PASS"
+        },
+        {
+          "module": "test_technology_center_api.py",
+          "tests": 4,
+          "result": "PASS"
+        },
+        {
+          "module": "test_technology_center_policy.py",
+          "tests": 6,
+          "result": "PASS"
+        },
+        {
+          "module": "test_technology_center_t2_api.py",
+          "tests": 9,
+          "result": "PASS"
+        },
+        {
+          "module": "test_technology_center_t2_sandbox.py",
+          "tests": 4,
+          "result": "PASS"
+        },
+        {
+          "module": "test_tool_gateway_api.py",
+          "tests": 7,
+          "result": "PASS"
+        },
+        {
+          "module": "test_tooling.py",
+          "tests": 6,
+          "result": "PASS"
+        }
+      ],
+      "junit_file": "AIC001_TECH_CENTER_T2_TARGETED_JUNIT_20270102.xml",
+      "log_file": "AIC001_TECH_CENTER_T2_TEST_LOG_20270102.txt",
+      "hostname_redacted": true
+    },
+    "live_deepseek": {
+      "total": 2,
+      "passed": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "duration_seconds": 29.967,
+      "cases": [
+        {
+          "name": "test_rt01_real_deepseek_success_chain",
+          "time_seconds": 22.552,
+          "result": "PASS"
+        },
+        {
+          "name": "test_rt02_real_deepseek_tool_denial_on_main_branch",
+          "time_seconds": 6.945,
+          "result": "PASS"
+        }
+      ],
+      "junit_file": "AIC001_TECH_CENTER_T2_LIVE_JUNIT_20270102.xml",
+      "log_file": "AIC001_TECH_CENTER_T2_LIVE_TEST_LOG_20270102.txt",
+      "hostname_redacted": true,
+      "default_skipped": true
+    }
+  },
+  "live_e2e": {
+    "rt01_final_success": {
+      "evidence_file": "AIC001_TECH_CENTER_T2_RT01_SUCCESS_EVIDENCE_20270102.json",
+      "operator_run_id": "5acdeabca8474e3d86852fc41569624f",
+      "root_status": "awaiting_approval",
+      "implementation_status": "completed",
+      "qa_status": "completed",
+      "model_calls_total": 14,
+      "model_calls": {
+        "root": 3,
+        "implementation": 7,
+        "qa": 4
+      },
+      "cost_usd": "0.007244",
+      "cost_cny": "0.063753",
+      "single_task_cap_usd": "0.50",
+      "output_count": 2,
+      "outputs": [
+        {
+          "output_type": "technology_implementation_result",
+          "checksum_sha256": "afea081eb5ff24573357ee8c50b5a0d729b48ee6a5d92dcd88162eb73d056359",
+          "bytes": 1514,
+          "version": 1
+        },
+        {
+          "output_type": "technology_qa_result",
+          "checksum_sha256": "3b4666537be5861326d8ac7ffa42e20cd0890c591042d3ed180274a6a5daf4b4",
+          "bytes": 2043,
+          "version": 1
+        }
+      ],
+      "qa_verdict": "pass",
+      "quality_review_pass": true,
+      "approval_rows": 0,
+      "tool_executions": 8,
+      "tool_execution_summary": {
+        "repo.read": 4,
+        "repo.write": 2,
+        "tests.run": 2
+      },
+      "tests_run_exit_codes": [
+        0,
+        0
+      ],
+      "sandbox": {
+        "image_id": "sha256:573ba68059641653a8d902a6ebae6bdf03040557d01964a113b279a0ae63ec8c",
+        "network_mode": "none",
+        "user": "65534:65534",
+        "read_only_root": true,
+        "workspace_read_only": true,
+        "cpus": 1.0,
+        "memory_mb": 256,
+        "pids_limit": 64,
+        "cap_drop": [
+          "ALL"
+        ],
+        "security_opt": [
+          "no-new-privileges"
+        ],
+        "tmpfs": {
+          "/tmp": "rw,size=32m,nosuid,nodev"
+        },
+        "container_removed": true,
+        "leftover_containers": []
+      },
+      "files_sha256": {
+        "math_utils.py": "b414e3e8a1cc84d091471727544c353f60db59fc2bea10ee562ece77410915be",
+        "test_math_utils.py": "bc5cf2c8c7199a531ea879cd9e3a0cfcba499d58f38f859fd9b632a421b14e8d"
+      }
+    },
+    "rt02_final_denial": {
+      "evidence_file": "AIC001_TECH_CENTER_T2_RT02_DENIAL_EVIDENCE_20270102.json",
+      "operator_run_id": "15e80320c6d04255860c9c5998bb1d5e",
+      "root_status": "assigned",
+      "implementation_status": "failed",
+      "qa_status": "assigned_not_run",
+      "model_calls_total": 4,
+      "model_calls": {
+        "root": 1,
+        "implementation": 3,
+        "qa": 0
+      },
+      "cost_usd": "0.001973",
+      "cost_cny": "0.017364",
+      "denied_tool": "repo.write",
+      "denial_error_code": "branch_not_allowed",
+      "implementation_output_count": 0,
+      "tool_executions": 3,
+      "tool_execution_summary": {
+        "repo.read_allowed": 2,
+        "repo.write_denied": 1
+      },
+      "workspace_branch": "main",
+      "git_create_branch_granted": false,
+      "approval_rows": 0
+    }
+  },
+  "live_run_ledger": [
+    {
+      "run": "A",
+      "description": "first RT-01 debug; hit 10-call model limit",
+      "model_calls": 11,
+      "cost_usd": null,
+      "cost_cny": null,
+      "cost_bound_usd": "1.00",
+      "cost_bound_cny": "8.00",
+      "outcome": "loop limit; task failed",
+      "evidence_retained": false,
+      "note": "evidence not written before DB cleanup"
+    },
+    {
+      "run": "B",
+      "description": "second RT-01 debug; hit 10-call model limit",
+      "model_calls": 11,
+      "cost_usd": "0.002895",
+      "cost_cny": null,
+      "outcome": "loop limit; task failed",
+      "evidence_retained": false,
+      "note": "raw JSON lost when temporary evidence directory reset; values recorded from run output"
+    },
+    {
+      "run": "C",
+      "description": "RT-01 chain success with pre-existing manual PATH-probe container leftover",
+      "model_calls": 13,
+      "cost_usd": "0.007636",
+      "cost_cny": "0.067204",
+      "outcome": "chain success; cleanup assertion failed due to probe container, not runner",
+      "evidence_retained": true,
+      "evidence_file": "AIC001_TECH_CENTER_T2_RT01_DEBUG_SUCCESS_CHAIN_PROBE_LEFTOVER_EVIDENCE_20270102.json"
+    },
+    {
+      "run": "D",
+      "description": "RT-01 clean local rerun",
+      "model_calls": 13,
+      "cost_usd": "0.006280",
+      "cost_cny": "0.055269",
+      "outcome": "passed",
+      "evidence_retained": true,
+      "evidence_file": "AIC001_TECH_CENTER_T2_RT01_LOCAL_CLEAN_EVIDENCE_20270102.json"
+    },
+    {
+      "run": "E",
+      "description": "RT-02 local run",
+      "model_calls": 4,
+      "cost_usd": "0.001828",
+      "cost_cny": "0.016088",
+      "outcome": "passed",
+      "evidence_retained": true,
+      "evidence_file": "AIC001_TECH_CENTER_T2_RT02_LOCAL_EVIDENCE_20270102.json"
+    },
+    {
+      "run": "F",
+      "description": "final code-tree live RT-01 + RT-02",
+      "model_calls": 18,
+      "cost_usd": "0.009217",
+      "cost_cny": "0.081117",
+      "outcome": "2 passed",
+      "evidence_retained": true,
+      "evidence_files": [
+        "AIC001_TECH_CENTER_T2_RT01_SUCCESS_EVIDENCE_20270102.json",
+        "AIC001_TECH_CENTER_T2_RT02_DENIAL_EVIDENCE_20270102.json"
+      ]
+    }
+  ],
+  "budget": {
+    "per_t2_task_cap_usd": "0.50",
+    "t2_test_day_cap_cny": "20.00",
+    "normal_day_cap_cny": "100.00",
+    "application_budget_gate": "ModelUsage + ModelBudgetReservation; call site specialist_run reused for T2 loop; all retained reservations settled",
+    "final_two_live_runs_usd": "0.009217",
+    "final_two_live_runs_cny": "0.081117",
+    "retained_evidence_known_usd": "0.024961",
+    "retained_evidence_known_cny": "0.219678",
+    "known_plus_run_b_usd": "0.027856",
+    "run_b_cny_upper_bound_at_reference_fx": "0.023160",
+    "run_a_upper_bound_usd": "1.00",
+    "conservative_cumulative_upper_bound_usd": "1.027856",
+    "conservative_cumulative_upper_bound_cny": "8.242838",
+    "under_20_cny_cap": true,
+    "notes": [
+      "Application daily cap configured 20 CNY in each isolated run. Disposable test DB resets between runs; cross-run cumulative cap is operator-tracked from retained evidence.",
+      "Run A exact usage/cost not retained; bounded by per-task budgets (root + implementation each <= 0.50 USD).",
+      "Run B cost USD 0.002895 recorded from run output; CNY not retained; upper-bound CNY at reference 8 CNY/USD.",
+      "No task continued after hitting the 10-call model limit; no limit raised; later successful runs used new task IDs after prompt/grant behavior fixes."
+    ]
+  },
+  "approval_api": {
+    "reuses_existing_approvals_table": true,
+    "new_migrations": 0,
+    "paths": [
+      "POST /api/v1/approvals",
+      "GET /api/v1/approvals",
+      "GET /api/v1/approvals/{approval_id}",
+      "POST /api/v1/approvals/{approval_id}/decision",
+      "POST /api/v1/approvals/{approval_id}/withdraw"
+    ],
+    "deciders": "founder/admin only",
+    "member_decision_status": 403,
+    "consume": "internal gate; no public consume endpoint",
+    "quality_pass_is_not_approval": true,
+    "approval_rows_in_final_rt01": 0,
+    "protected_production_action_executed": false
+  },
+  "cleanup": {
+    "test_db_container": "ai-company-pg-test-t2",
+    "test_db_container_removed": true,
+    "port_55444_released": true,
+    "existing_8000_listener_unchanged": true,
+    "existing_55433_listener_unchanged": true,
+    "sandbox_containers_after_delivery": 0,
+    "temp_workspaces_removed": true,
+    "sandbox_image_retained": {
+      "tag": "aic001-t2-sandbox:pytest-9.2.0",
+      "id": "sha256:573ba68059641653a8d902a6ebae6bdf03040557d01964a113b279a0ae63ec8c",
+      "base_image": "public.ecr.aws/docker/library/python@sha256:8ecf205d1da0963036b80808e1d91b2a92c6eb305ecf9e663b5b4934e33d0f1f"
+    }
+  },
+  "protected_state": {
+    "s5": "S5_PAUSED_PENDING_TECH_CENTER_CORE_ACCEPTANCE — NOT_RESUMED",
+    "goal_id": "goal-bc73001c-92e1-4355-89ea-7f7c7b635d46",
+    "goal_phase": "paused",
+    "goal_activation": "disarmed",
+    "goal_revision": 23,
+    "rounds_started": 23,
+    "max_goal_rounds": 24,
+    "scheduled_tasks": 0,
+    "note": "Read-only verification at delivery; not resumed/closed/deleted."
+  },
+  "scope_disclosures": [
+    "T2 loop model budget call site reuses existing specialist_run; no new DB call site/migration.",
+    "repo.write/Git tools run host-side through ToolGateway into task-specific temporary workspace; only tests.run executes in Docker sandbox (workspace mounted read-only).",
+    "ApprovalService.consume is an internal gate; no production protected operation was wired/executed in T2.",
+    "Early live debug runs A/B did not retain complete raw evidence; cost gap disclosed and bounded.",
+    "Cross-run daily budget is operator-tracked from retained evidence; app day cap is per isolated DB run.",
+    "RT-01/RT-02 did not call Git tools; git.create_branch is covered by FakeProvider integration, git.stage/commit by role mapping plus existing gateway regressions only."
+  ],
+  "pending": [
+    "ChatGPT independent review",
+    "Founder T2 formal acceptance",
+    "separate S5 restoration application only after T2 formal acceptance"
+  ],
+  "non_actions": [
+    "no production deployment",
+    "no production DB/auth/HBA changes",
+    "no secrets read/printed/committed/rotated",
+    "no real n8n configuration/execution",
+    "no paid/cloud service",
+    "no repository visibility/access/branch-protection change",
+    "no automatic push/merge",
+    "no S5 restoration",
+    "no original automatic task restoration/closure/deletion",
+    "no T3/T4 start",
+    "no self-acceptance of T2"
+  ]
+}

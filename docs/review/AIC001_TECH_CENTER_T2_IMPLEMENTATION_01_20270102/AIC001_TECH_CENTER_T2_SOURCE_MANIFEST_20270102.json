@@ -1,0 +1,174 @@
+{
+  "schema_version": "aic001.tech_center_t2_source_manifest/1.0",
+  "manifest_id": "AIC001-TECH-CENTER-T2-SOURCE-MANIFEST-20270102",
+  "project": "AIC-001",
+  "date": "2027-01-02",
+  "timezone": "Asia/Shanghai",
+  "branch": "tech-center-t2-implementation-20270102",
+  "parent_authorization_commit": "c17b4628e1f6c901269ddfe319f3201044987a59",
+  "implementation_commit": "92e538d8e0473976b276fe59b23bcec78773b2d9",
+  "source_head_commit": "18bccfa70b7fabf46a6bd32f0aebdd0c63c5c998",
+  "tree": "cd4c7f38d141a958f9981bcfdd836d893ed3a154",
+  "file_count": 26,
+  "total_bytes": 416101,
+  "added_count": 11,
+  "modified_count": 15,
+  "files": [
+    {
+      "path": "backend/src/ai_company/api/router.py",
+      "status": "modified",
+      "bytes": 844,
+      "sha256": "d4596ce7ece7d1d67112eb7f14d124ebc9e26a5194b4efb905947ebb702a1ea9"
+    },
+    {
+      "path": "backend/src/ai_company/api/routes/approvals.py",
+      "status": "added",
+      "bytes": 3488,
+      "sha256": "7f0b797e45a92badad0a078d6bb94a5fb6d55245226d7eb27de72dfd47ff6f87"
+    },
+    {
+      "path": "backend/src/ai_company/api/routes/professional.py",
+      "status": "modified",
+      "bytes": 2617,
+      "sha256": "47f7c6c956df3ad9feea2264e1371e2a096361b3b61a0f920a6915b374c0850f"
+    },
+    {
+      "path": "backend/src/ai_company/api/routes/tools.py",
+      "status": "modified",
+      "bytes": 7244,
+      "sha256": "70a0bbc7bd24663fc170b9d423df87eed1fc8c0c52694dc82cb5ed43b7799b9c"
+    },
+    {
+      "path": "backend/src/ai_company/config.py",
+      "status": "modified",
+      "bytes": 7141,
+      "sha256": "a435981994d920d95d15a8701092327efb956cf1ea4bb8170998f37bb06cf15b"
+    },
+    {
+      "path": "backend/src/ai_company/schemas/approvals.py",
+      "status": "added",
+      "bytes": 1563,
+      "sha256": "297523f760b93fe4b23be07fb68a698ebbc2c2e2cc604540689617d24ac6fa11"
+    },
+    {
+      "path": "backend/src/ai_company/schemas/specialists.py",
+      "status": "modified",
+      "bytes": 17144,
+      "sha256": "613b71009bb89988b9280c38957b89b1794fe1388bc63abddf495093da314bf0"
+    },
+    {
+      "path": "backend/src/ai_company/services/approvals.py",
+      "status": "added",
+      "bytes": 20118,
+      "sha256": "469c05e48f666a5b84bbbdd33cb5e721e34d36030fd2fa60efe5681e4d59d951"
+    },
+    {
+      "path": "backend/src/ai_company/services/manager.py",
+      "status": "modified",
+      "bytes": 40454,
+      "sha256": "95514cb3cad1c039a9d9cc3e393a44ace374db7666cc2a88bb56003dc599ca83"
+    },
+    {
+      "path": "backend/src/ai_company/services/organization.py",
+      "status": "modified",
+      "bytes": 5387,
+      "sha256": "becdf004507475f186953f4c1df2979e8cdc92061a2238719e73feae14bde820"
+    },
+    {
+      "path": "backend/src/ai_company/services/specialist_catalog.py",
+      "status": "modified",
+      "bytes": 9340,
+      "sha256": "76d882e7e7e81afcfbaa4956c6de6e8e3a253eec61e3e33ee15a6746fb9b92cd"
+    },
+    {
+      "path": "backend/src/ai_company/services/technology_center.py",
+      "status": "modified",
+      "bytes": 42646,
+      "sha256": "63a1644c305d7b9c319c88d12308a01dfc7b815fe6bc1966d42998acda893cf7"
+    },
+    {
+      "path": "backend/src/ai_company/services/technology_execution.py",
+      "status": "added",
+      "bytes": 43864,
+      "sha256": "5386dfa4fca3ff48cc976aa56e09e33c81d509db7e76cc49871406235f09e547"
+    },
+    {
+      "path": "backend/src/ai_company/services/tool_gateway.py",
+      "status": "modified",
+      "bytes": 24055,
+      "sha256": "857a763a258f4f3ad634b2acdd355727540a7b5476e62b86764445b8e8469361"
+    },
+    {
+      "path": "backend/src/ai_company/tooling/sandbox.py",
+      "status": "added",
+      "bytes": 13993,
+      "sha256": "8d1a92a5fe91adbceafb625862bf8f94e8856b1bce5ef9182a1c3674c17e391d"
+    },
+    {
+      "path": "backend/tests/t2_test_support.py",
+      "status": "added",
+      "bytes": 9777,
+      "sha256": "f74ba8ef7f81e875214f9066dd090e1c74ec639bcd93b75a496cef02e97961d8"
+    },
+    {
+      "path": "backend/tests/test_approvals_api.py",
+      "status": "added",
+      "bytes": 13195,
+      "sha256": "dae042e988c470e512988d63c2f3daea580b996cfa7ba11524d505a5e1d018e9"
+    },
+    {
+      "path": "backend/tests/test_manager_api.py",
+      "status": "modified",
+      "bytes": 23037,
+      "sha256": "ebe884d2ea61942b01271d23b7469888e2836f9c608745fe1d57e81e7be25669"
+    },
+    {
+      "path": "backend/tests/test_s5_organization_baseline.py",
+      "status": "modified",
+      "bytes": 5945,
+      "sha256": "780b10471f7e1ec06117024001251f47261966de636d088f6db906ff45545d97"
+    },
+    {
+      "path": "backend/tests/test_specialists_api.py",
+      "status": "modified",
+      "bytes": 39201,
+      "sha256": "69cc2da6afbbf96af54cb3d9c38abb5b0916a6c604c4061884c8ffa3aed03351"
+    },
+    {
+      "path": "backend/tests/test_technology_center_api.py",
+      "status": "modified",
+      "bytes": 13373,
+      "sha256": "5681d24a146df61218511f6b74022222272678d3df77909ec2c42c4e2cfa1d95"
+    },
+    {
+      "path": "backend/tests/test_technology_center_policy.py",
+      "status": "modified",
+      "bytes": 9073,
+      "sha256": "a424ebd0813b4cb70ebcd37e3ba7c031651ed4e1bd6da09fc22f43feca4a70d1"
+    },
+    {
+      "path": "backend/tests/test_technology_center_t2_api.py",
+      "status": "added",
+      "bytes": 27930,
+      "sha256": "1b98bf61499655a734412b11b70ff62fb3f25dde9695062b0098377f99434bca"
+    },
+    {
+      "path": "backend/tests/test_technology_center_t2_live.py",
+      "status": "added",
+      "bytes": 29173,
+      "sha256": "509acf1445a68c69e73ae38bcd43755dfad766f5473d74f647a3c0d0a31bcb53"
+    },
+    {
+      "path": "backend/tests/test_technology_center_t2_sandbox.py",
+      "status": "added",
+      "bytes": 4900,
+      "sha256": "263888a7b1c60e57a6fef269f1209fc6f541e5203981e1ae92b3c8858d0dbbd9"
+    },
+    {
+      "path": "deploy/t2-sandbox/Dockerfile",
+      "status": "added",
+      "bytes": 599,
+      "sha256": "6162e05e880cbd3ab2eeb02acf74ae2d51fa0be928bc187956db3cb765c1fb75"
+    }
+  ]
+}

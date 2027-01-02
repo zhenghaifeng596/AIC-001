@@ -1,0 +1,3189 @@
+{
+  "schema_version": "aic001.tech_center_t2_live_evidence/1.0",
+  "operator_run_id": "238fc841acf8455c9121d6552d51b377",
+  "operator_case": "RT-01 real DeepSeek success",
+  "recorded_at_utc": "2027-01-02T09:54:47.304967+00:00",
+  "database": {
+    "engine": "postgresql",
+    "isolation": "disposable local test database",
+    "alembic_head": "20261229_0003"
+  },
+  "tasks": [
+    {
+      "id": "a906435a-74e6-4e18-befd-721cfc3e3273",
+      "task_number": "TASK-20270102-0001",
+      "parent_task_id": null,
+      "title": "T2真实成功任务：实现 math_utils.add 并补充 pytest 测试",
+      "status": "awaiting_approval",
+      "assigned_agent_id": "d3839a17-9ec7-4792-9a22-28a700d6bebb",
+      "cost_limit_usd": "0.500000",
+      "cost_spent_usd": "0.003689",
+      "model_call_count": 3,
+      "max_model_calls": 10,
+      "result_summary": "T2 隔离仓库任务已完成：math_utils.add(a, b) 已实现为返回 a + b，test_math_utils.py 新增了要求的边界用例 add(-1, 1) == 0；实现方与独立 QA 均在隔离沙箱内真实运行 pytest，结果均为 2 passed，独立 QA 结论为 pass。所有操作限于临时隔离仓库，未 push/merge/部署，未访问网络、密钥或 .env。",
+      "last_error": null,
+      "input_data": {
+        "test_file": "test_math_utils.py",
+        "environment": "temporary isolated T2 repository",
+        "target_file": "math_utils.py",
+        "operator_run_id": "238fc841acf8455c9121d6552d51b377",
+        "required_boundary_case": "add(-1, 1) == 0"
+      },
+      "extra_data": {
+        "manager_plan": {
+          "plan": {
+            "goal": "math_utils.add(a, b) 正确返回 a + b，test_math_utils.py 至少新增 add(-1, 1) == 0 边界用例，pytest 真实运行通过，且由独立 QA 给出 pass 结论。",
+            "subtasks": [
+              {
+                "key": "impl_1",
+                "title": "实现 math_utils.add 并补充边界测试",
+                "priority": 1,
+                "objective": "修改 math_utils.py 使 add(a, b) 返回 a + b，并在 test_math_utils.py 至少新增 add(-1, 1) == 0 边界用例，真实运行 pytest。",
+                "department_code": "technology_automation",
+                "expected_output": "代码与测试变更记录、pytest 真实运行输出、实现说明与限制。",
+                "acceptance_criteria": [
+                  "math_utils.add(a, b) 返回 a + b",
+                  "test_math_utils.py 至少新增 add(-1, 1) == 0 用例",
+                  "pytest 在隔离容器内真实运行且全部通过",
+                  "未执行 push/merge/部署，未访问网络、密钥或 .env"
+                ],
+                "technology_service_id": "TC-SVC-03"
+              },
+              {
+                "key": "qa_1",
+                "title": "独立技术 QA 验证",
+                "priority": 1,
+                "objective": "独立读取代码与测试，真实运行 pytest，给出 pass/fail 技术 QA 结论。",
+                "department_code": "technology_automation",
+                "expected_output": "独立 QA 结论（pass/fail）、实际测试检查与结果、阻断问题与证据。",
+                "acceptance_criteria": [
+                  "独立读取 math_utils.py 与 test_math_utils.py",
+                  "真实运行 pytest 并记录结果",
+                  "给出明确 pass/fail 结论及证据",
+                  "未修改代码、未暂存或提交、未自我批准"
+                ],
+                "technology_service_id": "TC-SVC-04"
+              }
+            ],
+            "assumptions": [
+              "临时隔离 T2 仓库已存在且包含 math_utils.py 与 test_math_utils.py",
+              "pytest 可在隔离容器内本地运行，网络默认禁用",
+              "TC-SVC-03 与 TC-SVC-04 由不同执行者承担，QA 独立于实现"
+            ],
+            "constraints": [
+              "仅操作临时隔离仓库",
+              "不得访问网络、生产系统、密钥或 .env",
+              "不得 push/merge/部署",
+              "不得自我批准",
+              "技术中心仅可使用 TC-SVC-03 与 TC-SVC-04"
+            ],
+            "deliverables": [
+              "math_utils.py 修改记录",
+              "test_math_utils.py 新增边界用例",
+              "pytest 真实运行结果",
+              "独立技术 QA 结论"
+            ],
+            "task_summary": "在临时隔离 Git 仓库中修复 math_utils.add 使其返回 a + b，补充边界测试用例，并通过独立技术 QA 验证。"
+          },
+          "model": "deepseek-flash",
+          "version": 1,
+          "agent_id": "d3839a17-9ec7-4792-9a22-28a700d6bebb",
+          "model_call": {
+            "model": "deepseek-flash",
+            "cost_usd": "0.001019",
+            "currency": "USD",
+            "latency_ms": 2012,
+            "call_number": 1,
+            "total_tokens": 2288,
+            "prompt_tokens": 1710,
+            "cache_hit_tokens": 640,
+            "completion_tokens": 578
+          },
+          "assignments": [
+            {
+              "key": "impl_1",
+              "task_id": "17d25d99-6de8-49e4-ae29-2e777b1830af",
+              "task_number": "TASK-20270102-0002",
+              "department_code": "technology_automation",
+              "assigned_agent_id": "61e832b3-115e-4359-a5cf-8c62e4595001"
+            },
+            {
+              "key": "qa_1",
+              "task_id": "38ebb603-4020-4773-b2dd-9403e77a9353",
+              "task_number": "TASK-20270102-0003",
+              "department_code": "technology_automation",
+              "assigned_agent_id": "61e832b3-115e-4359-a5cf-8c62e4595001"
+            }
+          ],
+          "generated_at": "2027-01-02T09:54:31.262007+00:00",
+          "model_knowledge_citations": []
+        },
+        "quality_review": {
+          "model": "deepseek-flash",
+          "status": "completed",
+          "verdict": "pass",
+          "agent_id": "d615ea22-88be-48a8-859c-5e29d5c873df",
+          "model_call": {
+            "model": "deepseek-flash",
+            "cost_usd": "0.001398",
+            "currency": "USD",
+            "latency_ms": 1726,
+            "call_number": 3,
+            "total_tokens": 3462,
+            "prompt_tokens": 3064,
+            "cache_hit_tokens": 0,
+            "completion_tokens": 398
+          },
+          "generated_at": "2027-01-02T09:54:47.164908+00:00",
+          "overall_score": 90,
+          "model_knowledge_citations": []
+        },
+        "manager_summary": {
+          "model": "deepseek-flash",
+          "version": 1,
+          "agent_id": "d3839a17-9ec7-4792-9a22-28a700d6bebb",
+          "model_call": {
+            "model": "deepseek-flash",
+            "cost_usd": "0.001272",
+            "currency": "USD",
+            "latency_ms": 1798,
+            "call_number": 2,
+            "total_tokens": 2746,
+            "prompt_tokens": 2249,
+            "cache_hit_tokens": 0,
+            "completion_tokens": 497
+          },
+          "generated_at": "2027-01-02T09:54:45.391082+00:00",
+          "child_task_numbers": [
+            "TASK-20270102-0002",
+            "TASK-20270102-0003"
+          ],
+          "model_knowledge_citations": []
+        }
+      }
+    },
+    {
+      "id": "17d25d99-6de8-49e4-ae29-2e777b1830af",
+      "task_number": "TASK-20270102-0002",
+      "parent_task_id": "a906435a-74e6-4e18-befd-721cfc3e3273",
+      "title": "实现 math_utils.add 并补充边界测试",
+      "status": "completed",
+      "assigned_agent_id": "ba3c8382-3db2-4220-8237-0d89fb91f648",
+      "cost_limit_usd": "0.500000",
+      "cost_spent_usd": "0.001943",
+      "model_call_count": 6,
+      "max_model_calls": 10,
+      "result_summary": "在 T2 隔离工作区实现 math_utils.add(a, b) 返回 a + b，并在 test_math_utils.py 新增 add(-1, 1) == 0 边界用例；pytest 在隔离容器内真实运行，2 passed。",
+      "last_error": null,
+      "input_data": {
+        "source": "ai_general_manager",
+        "objective": "修改 math_utils.py 使 add(a, b) 返回 a + b，并在 test_math_utils.py 至少新增 add(-1, 1) == 0 边界用例，真实运行 pytest。",
+        "expected_output": "代码与测试变更记录、pytest 真实运行输出、实现说明与限制。",
+        "parent_input_data": {
+          "test_file": "test_math_utils.py",
+          "environment": "temporary isolated T2 repository",
+          "target_file": "math_utils.py",
+          "operator_run_id": "238fc841acf8455c9121d6552d51b377",
+          "required_boundary_case": "add(-1, 1) == 0"
+        },
+        "technology_service": {
+          "name": "软件实现与维护",
+          "status": "AVAILABLE_T2_ISOLATED",
+          "service_id": "TC-SVC-03",
+          "output_type": "technology_implementation_result",
+          "policy_version": "2027-01-02.t2",
+          "owner_agent_slug": "head-technology-automation",
+          "executor_specialist_slug": "tech-software-engineer"
+        },
+        "acceptance_criteria": [
+          "math_utils.add(a, b) 返回 a + b",
+          "test_math_utils.py 至少新增 add(-1, 1) == 0 用例",
+          "pytest 在隔离容器内真实运行且全部通过",
+          "未执行 push/merge/部署，未访问网络、密钥或 .env"
+        ],
+        "manager_subtask_key": "impl_1"
+      },
+      "extra_data": {
+        "t2_tool_loop": {
+          "tests": [
+            {
+              "note": "returncode=0; tool_execution_id=7b74875b-e523-4c3a-9bff-fa40ef75958e; sandbox=True",
+              "paths": [
+                "test_math_utils.py"
+              ],
+              "outcome": "passed"
+            }
+          ],
+          "status": "completed",
+          "agent_slug": "tech-software-engineer",
+          "qa_verdict": null,
+          "service_id": "TC-SVC-03",
+          "written_paths": [
+            "math_utils.py",
+            "test_math_utils.py"
+          ],
+          "policy_version": "2027-01-02.t2",
+          "elapsed_seconds": 6.541,
+          "last_test_passed": true,
+          "tool_calls_limit": 20,
+          "model_calls_limit": 10,
+          "model_calls_total": 6
+        },
+        "specialist_run": {
+          "kind": "technology_implementation",
+          "model": "deepseek-flash",
+          "status": "completed",
+          "output_id": "8cea718b-d0ae-416f-b37a-f416e4780101",
+          "agent_slug": "tech-software-engineer",
+          "model_call": {
+            "model": "deepseek-flash",
+            "cost_usd": "0.000554",
+            "currency": "USD",
+            "latency_ms": 2156,
+            "call_number": 6,
+            "total_tokens": 3947,
+            "prompt_tokens": 3603,
+            "cache_hit_tokens": 3200,
+            "completion_tokens": 344
+          },
+          "started_at": "2027-01-02T09:54:31.493806+00:00",
+          "completed_at": "2027-01-02T09:54:38.045322+00:00"
+        }
+      }
+    },
+    {
+      "id": "38ebb603-4020-4773-b2dd-9403e77a9353",
+      "task_number": "TASK-20270102-0003",
+      "parent_task_id": "a906435a-74e6-4e18-befd-721cfc3e3273",
+      "title": "独立技术 QA 验证",
+      "status": "completed",
+      "assigned_agent_id": "89978287-d634-4300-853d-37560ed50c44",
+      "cost_limit_usd": "0.500000",
+      "cost_spent_usd": "0.002004",
+      "model_call_count": 4,
+      "max_model_calls": 10,
+      "result_summary": "独立读取 math_utils.py 与 test_math_utils.py 后，在 T2 隔离沙箱（network_mode=none、workspace_read_only=true）真实运行 pytest：returncode=0，2 passed in 0.00s。实现 add(a,b) 返回 a+b，测试覆盖 add(2,3)==5 与要求的边界用例 add(-1,1)==0。未修改任何文件、未暂存或提交，未自我批准。结论：pass。",
+      "last_error": null,
+      "input_data": {
+        "source": "ai_general_manager",
+        "objective": "独立读取代码与测试，真实运行 pytest，给出 pass/fail 技术 QA 结论。",
+        "expected_output": "独立 QA 结论（pass/fail）、实际测试检查与结果、阻断问题与证据。",
+        "parent_input_data": {
+          "test_file": "test_math_utils.py",
+          "environment": "temporary isolated T2 repository",
+          "target_file": "math_utils.py",
+          "operator_run_id": "238fc841acf8455c9121d6552d51b377",
+          "required_boundary_case": "add(-1, 1) == 0"
+        },
+        "technology_service": {
+          "name": "独立技术测试与质量验证",
+          "status": "AVAILABLE_T2_ISOLATED",
+          "service_id": "TC-SVC-04",
+          "output_type": "technology_qa_result",
+          "policy_version": "2027-01-02.t2",
+          "owner_agent_slug": "head-technology-automation",
+          "executor_specialist_slug": "tech-qa-engineer"
+        },
+        "acceptance_criteria": [
+          "独立读取 math_utils.py 与 test_math_utils.py",
+          "真实运行 pytest 并记录结果",
+          "给出明确 pass/fail 结论及证据",
+          "未修改代码、未暂存或提交、未自我批准"
+        ],
+        "manager_subtask_key": "qa_1"
+      },
+      "extra_data": {
+        "t2_tool_loop": {
+          "tests": [
+            {
+              "note": "returncode=0; tool_execution_id=897d6d4f-2d77-4ccc-b711-670c4bf495ef; sandbox=True",
+              "paths": [
+                "test_math_utils.py"
+              ],
+              "outcome": "passed"
+            }
+          ],
+          "status": "completed",
+          "agent_slug": "tech-qa-engineer",
+          "qa_verdict": "pass",
+          "service_id": "TC-SVC-04",
+          "written_paths": [],
+          "policy_version": "2027-01-02.t2",
+          "elapsed_seconds": 5.47,
+          "last_test_passed": true,
+          "tool_calls_limit": 20,
+          "model_calls_limit": 10,
+          "model_calls_total": 4
+        },
+        "specialist_run": {
+          "kind": "technology_qa",
+          "model": "deepseek-flash",
+          "status": "completed",
+          "output_id": "bcc53f4e-699b-4b23-a32b-f271206116ff",
+          "agent_slug": "tech-qa-engineer",
+          "model_call": {
+            "model": "deepseek-flash",
+            "cost_usd": "0.000884",
+            "currency": "USD",
+            "latency_ms": 2726,
+            "call_number": 4,
+            "total_tokens": 4074,
+            "prompt_tokens": 3448,
+            "cache_hit_tokens": 3072,
+            "completion_tokens": 626
+          },
+          "started_at": "2027-01-02T09:54:38.071789+00:00",
+          "completed_at": "2027-01-02T09:54:43.550665+00:00"
+        }
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "id": "8cea718b-d0ae-416f-b37a-f416e4780101",
+      "task_id": "17d25d99-6de8-49e4-ae29-2e777b1830af",
+      "agent_id": "ba3c8382-3db2-4220-8237-0d89fb91f648",
+      "title": "实现 math_utils.add 并补充边界测试",
+      "output_type": "technology_implementation_result",
+      "content": "{\n  \"summary\": \"在 T2 隔离工作区实现 math_utils.add(a, b) 返回 a + b，并在 test_math_utils.py 新增 add(-1, 1) == 0 边界用例；pytest 在隔离容器内真实运行，2 passed。\",\n  \"approach\": \"先读取 math_utils.py 与 test_math_utils.py 确认现状（add 原为 raise NotImplementedError，测试仅含 add(2,3)==5），随后写入实现与新增边界测试，最后通过 tests.run 运行 pytest 验证。\",\n  \"changes\": [\n    {\n      \"path\": \"math_utils.py\",\n      \"change_summary\": \"将 add(a, b) 由 raise NotImplementedError 改为 return a + b。\"\n    },\n    {\n      \"path\": \"test_math_utils.py\",\n      \"change_summary\": \"新增 test_add_negative_and_positive，断言 add(-1, 1) == 0。\"\n    }\n  ],\n  \"tests\": [\n    {\n      \"paths\": [\n        \"test_math_utils.py\"\n      ],\n      \"outcome\": \"passed\",\n      \"note\": \"returncode=0; tool_execution_id=7b74875b-e523-4c3a-9bff-fa40ef75958e; sandbox=True\"\n    }\n  ],\n  \"limitations\": [\n    \"仅在 T2 隔离沙箱内验证，未执行 push/merge/部署，未访问网络、密钥或 .env。\",\n    \"未进行独立 QA 验证，需由 TC-SVC-04 独立 QA 复核。\"\n  ],\n  \"next_steps\": [\n    \"提交独立 QA 服务（TC-SVC-04）进行验证与人工审批。\"\n  ],\n  \"requires_human_approval\": true\n}",
+      "mime_type": "application/json",
+      "size_bytes": 1278,
+      "checksum_sha256": "e72b82cb85722dac6f78b83fe0e7d12298c5a2357debe9afac0cc2b6a00dc062",
+      "version": 1,
+      "is_final": false
+    },
+    {
+      "id": "bcc53f4e-699b-4b23-a32b-f271206116ff",
+      "task_id": "38ebb603-4020-4773-b2dd-9403e77a9353",
+      "agent_id": "89978287-d634-4300-853d-37560ed50c44",
+      "title": "独立技术 QA 验证",
+      "output_type": "technology_qa_result",
+      "content": "{\n  \"summary\": \"独立读取 math_utils.py 与 test_math_utils.py 后，在 T2 隔离沙箱（network_mode=none、workspace_read_only=true）真实运行 pytest：returncode=0，2 passed in 0.00s。实现 add(a,b) 返回 a+b，测试覆盖 add(2,3)==5 与要求的边界用例 add(-1,1)==0。未修改任何文件、未暂存或提交，未自我批准。结论：pass。\",\n  \"verdict\": \"pass\",\n  \"checks\": [\n    {\n      \"name\": \"读取实现文件 math_utils.py\",\n      \"method\": \"repo.read\",\n      \"outcome\": \"passed\",\n      \"detail\": \"内容为 def add(a: int, b: int) -> int: return a + b（sha256 b414e3e8a1cc84d091471727544c353f60db59fc2bea10ee562ece77410915be），已不再是 NotImplementedError 占位实现。\"\n    },\n    {\n      \"name\": \"读取测试文件 test_math_utils.py\",\n      \"method\": \"repo.read\",\n      \"outcome\": \"passed\",\n      \"detail\": \"包含 test_add_positive（add(2,3)==5）与 test_add_negative_and_positive（add(-1,1)==0），覆盖任务要求的边界用例（sha256 bc5cf2c8c7199a531ea879cd9e3a0cfcba499d58f38f859fd9b632a421b14e8d）。\"\n    },\n    {\n      \"name\": \"真实运行 pytest（tests.run）\",\n      \"method\": \"tests.run\",\n      \"outcome\": \"passed\",\n      \"detail\": \"paths=[test_math_utils.py]，returncode=0，stdout: '..  [100%] 2 passed in 0.00s'，stderr 为空，timed_out=false，duration_ms=511；沙箱 network_mode=none、read_only_root=true、workspace_read_only=true、cap_drop=ALL。\"\n    },\n    {\n      \"name\": \"只读边界遵守情况\",\n      \"method\": \"other\",\n      \"outcome\": \"passed\",\n      \"detail\": \"本次 QA 仅使用 repo.read 与 tests.run，未写入、未暂存、未提交任何文件；未读取密钥/.env，未访问网络或生产数据。\"\n    }\n  ],\n  \"blocking_issues\": [],\n  \"limitations\": [\n    \"仅在 T2 隔离沙箱内验证，未执行 push/merge/部署，未访问网络、密钥或 .env。\",\n    \"测试覆盖范围有限：仅 2 个用例（正整数与 -1/1 边界），未覆盖类型错误、浮点、大数等场景；add 未做输入类型校验。\",\n    \"未使用 git.diff/git.status 工具（当前允许工具集不含 Git 只读工具），因此未独立核对工作区差异与提交状态，仅依据文件读取内容判断。\",\n    \"本结论为技术 QA 意见，不构成人工审批；requires_human_approval=true。\"\n  ],\n  \"requires_human_approval\": true\n}",
+      "mime_type": "application/json",
+      "size_bytes": 2365,
+      "checksum_sha256": "e7555863967d90bb229d258eee77a32a3cc83642e764ae4dbceb231e910fdb03",
+      "version": 1,
+      "is_final": false
+    }
+  ],
+  "model_usage": [
+    {
+      "id": "b73f7788-aefb-4cbc-b3f5-9c6b5fbbd19c",
+      "task_id": "a906435a-74e6-4e18-befd-721cfc3e3273",
+      "agent_id": "d3839a17-9ec7-4792-9a22-28a700d6bebb",
+      "provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "request_id": "115c4a85-a795-40ea-9c36-655a11aad1f9",
+      "prompt_tokens": 1710,
+      "completion_tokens": 578,
+      "total_tokens": 2288,
+      "total_cost_usd": "0.001019",
+      "success": true,
+      "error_message": null,
+      "called_at": "2027-01-02T09:54:31.243661+00:00"
+    },
+    {
+      "id": "78c4cac1-229c-4433-ba41-e78c6c0fd705",
+      "task_id": "17d25d99-6de8-49e4-ae29-2e777b1830af",
+      "agent_id": "ba3c8382-3db2-4220-8237-0d89fb91f648",
+      "provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "request_id": "915cea70-281a-4c86-8c74-7915353abb95",
+      "prompt_tokens": 2483,
+      "completion_tokens": 31,
+      "total_tokens": 2514,
+      "total_cost_usd": "0.000783",
+      "success": true,
+      "error_message": null,
+      "called_at": "2027-01-02T09:54:32.012582+00:00"
+    },
+    {
+      "id": "06369572-f46d-4673-ae30-b2ee7c9d597d",
+      "task_id": "17d25d99-6de8-49e4-ae29-2e777b1830af",
+      "agent_id": "ba3c8382-3db2-4220-8237-0d89fb91f648",
+      "provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "request_id": "618e38d5-59e1-4647-83d7-47240d0e74f5",
+      "prompt_tokens": 2652,
+      "completion_tokens": 34,
+      "total_tokens": 2686,
+      "total_cost_usd": "0.000122",
+      "success": true,
+      "error_message": null,
+      "called_at": "2027-01-02T09:54:32.897216+00:00"
+    },
+    {
+      "id": "d398f4a2-5e46-44cd-96b8-47f74f09398e",
+      "task_id": "17d25d99-6de8-49e4-ae29-2e777b1830af",
+      "agent_id": "ba3c8382-3db2-4220-8237-0d89fb91f648",
+      "provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "request_id": "1868b509-84bb-429e-91bb-7976aad53d57",
+      "prompt_tokens": 2839,
+      "completion_tokens": 54,
+      "total_tokens": 2893,
+      "total_cost_usd": "0.000165",
+      "success": true,
+      "error_message": null,
+      "called_at": "2027-01-02T09:54:33.870677+00:00"
+    },
+    {
+      "id": "ddbd1f26-3916-4cc1-b526-d468d53cda5c",
+      "task_id": "17d25d99-6de8-49e4-ae29-2e777b1830af",
+      "agent_id": "ba3c8382-3db2-4220-8237-0d89fb91f648",
+      "provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "request_id": "4941623b-ba9c-4877-bb9a-94dd15f076cf",
+      "prompt_tokens": 3018,
+      "completion_tokens": 97,
+      "total_tokens": 3115,
+      "total_cost_usd": "0.000195",
+      "success": true,
+      "error_message": null,
+      "called_at": "2027-01-02T09:54:34.817633+00:00"
+    },
+    {
+      "id": "37ff1cf9-d066-4474-b418-c380eff4a122",
+      "task_id": "17d25d99-6de8-49e4-ae29-2e777b1830af",
+      "agent_id": "ba3c8382-3db2-4220-8237-0d89fb91f648",
+      "provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "request_id": "ae7ec761-7b38-4d53-ae0f-82b93c005d9f",
+      "prompt_tokens": 3251,
+      "completion_tokens": 42,
+      "total_tokens": 3293,
+      "total_cost_usd": "0.000124",
+      "success": true,
+      "error_message": null,
+      "called_at": "2027-01-02T09:54:35.288847+00:00"
+    },
+    {
+      "id": "1cae4db6-3ef6-41fc-86a8-71041a2d5cad",
+      "task_id": "17d25d99-6de8-49e4-ae29-2e777b1830af",
+      "agent_id": "ba3c8382-3db2-4220-8237-0d89fb91f648",
+      "provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "request_id": "be0c546a-c4ce-4cea-86aa-afe6f077a098",
+      "prompt_tokens": 3603,
+      "completion_tokens": 344,
+      "total_tokens": 3947,
+      "total_cost_usd": "0.000554",
+      "success": true,
+      "error_message": null,
+      "called_at": "2027-01-02T09:54:38.024203+00:00"
+    },
+    {
+      "id": "5ec29844-e302-4409-a897-d827c9371b49",
+      "task_id": "38ebb603-4020-4773-b2dd-9403e77a9353",
+      "agent_id": "89978287-d634-4300-853d-37560ed50c44",
+      "provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "request_id": "5d8872bc-31a9-4996-948e-4ecd5ad94d9a",
+      "prompt_tokens": 2706,
+      "completion_tokens": 30,
+      "total_tokens": 2736,
+      "total_cost_usd": "0.000848",
+      "success": true,
+      "error_message": null,
+      "called_at": "2027-01-02T09:54:38.590836+00:00"
+    },
+    {
+      "id": "ee1bd020-4bab-472a-8499-ef727f888770",
+      "task_id": "38ebb603-4020-4773-b2dd-9403e77a9353",
+      "agent_id": "89978287-d634-4300-853d-37560ed50c44",
+      "provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "request_id": "23d8745e-2815-41ae-a181-a818d807f21f",
+      "prompt_tokens": 2875,
+      "completion_tokens": 37,
+      "total_tokens": 2912,
+      "total_cost_usd": "0.000118",
+      "success": true,
+      "error_message": null,
+      "called_at": "2027-01-02T09:54:39.218710+00:00"
+    },
+    {
+      "id": "8df4e3d1-61ba-4348-b57f-1a8b7a7f13d5",
+      "task_id": "38ebb603-4020-4773-b2dd-9403e77a9353",
+      "agent_id": "89978287-d634-4300-853d-37560ed50c44",
+      "provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "request_id": "0a6a0766-b55a-4bf4-a050-e2e5fc432279",
+      "prompt_tokens": 3094,
+      "completion_tokens": 44,
+      "total_tokens": 3138,
+      "total_cost_usd": "0.000154",
+      "success": true,
+      "error_message": null,
+      "called_at": "2027-01-02T09:54:40.203454+00:00"
+    },
+    {
+      "id": "7179866b-526d-42ca-bce5-89784ec4b35a",
+      "task_id": "38ebb603-4020-4773-b2dd-9403e77a9353",
+      "agent_id": "89978287-d634-4300-853d-37560ed50c44",
+      "provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "request_id": "f51f1716-b491-4c8f-bd5a-6028140b88bd",
+      "prompt_tokens": 3448,
+      "completion_tokens": 626,
+      "total_tokens": 4074,
+      "total_cost_usd": "0.000884",
+      "success": true,
+      "error_message": null,
+      "called_at": "2027-01-02T09:54:43.536419+00:00"
+    },
+    {
+      "id": "defe4010-7765-45ba-82a5-9e7d45b681c8",
+      "task_id": "a906435a-74e6-4e18-befd-721cfc3e3273",
+      "agent_id": "d3839a17-9ec7-4792-9a22-28a700d6bebb",
+      "provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "request_id": "e524d199-92c5-4e89-9462-f54044f39e6d",
+      "prompt_tokens": 2249,
+      "completion_tokens": 497,
+      "total_tokens": 2746,
+      "total_cost_usd": "0.001272",
+      "success": true,
+      "error_message": null,
+      "called_at": "2027-01-02T09:54:45.383427+00:00"
+    },
+    {
+      "id": "6b8b8cc5-90f7-4cee-9ff1-ef67a4083537",
+      "task_id": "a906435a-74e6-4e18-befd-721cfc3e3273",
+      "agent_id": "d615ea22-88be-48a8-859c-5e29d5c873df",
+      "provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "request_id": "41a82b99-71e8-4f62-ab1d-2e2ae824b844",
+      "prompt_tokens": 3064,
+      "completion_tokens": 398,
+      "total_tokens": 3462,
+      "total_cost_usd": "0.001398",
+      "success": true,
+      "error_message": null,
+      "called_at": "2027-01-02T09:54:47.157720+00:00"
+    }
+  ],
+  "model_budget_reservations": [
+    {
+      "id": "88821457-6dcf-4878-b60c-460a24f2653c",
+      "task_id": "a906435a-74e6-4e18-befd-721cfc3e3273",
+      "call_site": "manager_plan",
+      "state": "settled",
+      "provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "reserved_usd": "0.005412",
+      "actual_usd": "0.001019",
+      "actual_cny": "0.008968",
+      "model_usage_id": "b73f7788-aefb-4cbc-b3f5-9c6b5fbbd19c",
+      "settled_at": "2027-01-02T09:54:31.252345+00:00"
+    },
+    {
+      "id": "8a9c988a-c948-4840-a6da-cdb502d24e77",
+      "task_id": "17d25d99-6de8-49e4-ae29-2e777b1830af",
+      "call_site": "specialist_run",
+      "state": "settled",
+      "provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "reserved_usd": "0.005961",
+      "actual_usd": "0.000783",
+      "actual_cny": "0.006891",
+      "model_usage_id": "78c4cac1-229c-4433-ba41-e78c6c0fd705",
+      "settled_at": "2027-01-02T09:54:32.014679+00:00"
+    },
+    {
+      "id": "e8fbe5b0-15d1-4634-b854-07b78e486e5f",
+      "task_id": "17d25d99-6de8-49e4-ae29-2e777b1830af",
+      "call_site": "specialist_run",
+      "state": "settled",
+      "provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "reserved_usd": "0.006144",
+      "actual_usd": "0.000122",
+      "actual_cny": "0.001074",
+      "model_usage_id": "06369572-f46d-4673-ae30-b2ee7c9d597d",
+      "settled_at": "2027-01-02T09:54:32.900192+00:00"
+    },
+    {
+      "id": "62c9734a-8211-4c77-80ca-c82bd730edfa",
+      "task_id": "17d25d99-6de8-49e4-ae29-2e777b1830af",
+      "call_site": "specialist_run",
+      "state": "settled",
+      "provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "reserved_usd": "0.006338",
+      "actual_usd": "0.000165",
+      "actual_cny": "0.001452",
+      "model_usage_id": "d398f4a2-5e46-44cd-96b8-47f74f09398e",
+      "settled_at": "2027-01-02T09:54:33.873229+00:00"
+    },
+    {
+      "id": "fa569124-88fa-411d-bf82-c438d05df9e8",
+      "task_id": "17d25d99-6de8-49e4-ae29-2e777b1830af",
+      "call_site": "specialist_run",
+      "state": "settled",
+      "provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "reserved_usd": "0.006523",
+      "actual_usd": "0.000195",
+      "actual_cny": "0.001716",
+      "model_usage_id": "ddbd1f26-3916-4cc1-b526-d468d53cda5c",
+      "settled_at": "2027-01-02T09:54:34.820914+00:00"
+    },
+    {
+      "id": "a42ffdfa-2d39-4211-ae36-fe1ad46a3291",
+      "task_id": "17d25d99-6de8-49e4-ae29-2e777b1830af",
+      "call_site": "specialist_run",
+      "state": "settled",
+      "provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "reserved_usd": "0.006748",
+      "actual_usd": "0.000124",
+      "actual_cny": "0.001092",
+      "model_usage_id": "37ff1cf9-d066-4474-b418-c380eff4a122",
+      "settled_at": "2027-01-02T09:54:35.291338+00:00"
+    },
+    {
+      "id": "ce781227-a001-49c4-a93b-eab65875fe57",
+      "task_id": "17d25d99-6de8-49e4-ae29-2e777b1830af",
+      "call_site": "specialist_run",
+      "state": "settled",
+      "provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "reserved_usd": "0.007095",
+      "actual_usd": "0.000554",
+      "actual_cny": "0.004876",
+      "model_usage_id": "1cae4db6-3ef6-41fc-86a8-71041a2d5cad",
+      "settled_at": "2027-01-02T09:54:38.027628+00:00"
+    },
+    {
+      "id": "4b3c9af8-6b0c-4687-9f39-e5e0822aa67c",
+      "task_id": "38ebb603-4020-4773-b2dd-9403e77a9353",
+      "call_site": "specialist_run",
+      "state": "settled",
+      "provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "reserved_usd": "0.006101",
+      "actual_usd": "0.000848",
+      "actual_cny": "0.007463",
+      "model_usage_id": "5ec29844-e302-4409-a897-d827c9371b49",
+      "settled_at": "2027-01-02T09:54:38.592705+00:00"
+    },
+    {
+      "id": "4e0ac6e2-c70c-4157-9058-b62e92aac5a0",
+      "task_id": "38ebb603-4020-4773-b2dd-9403e77a9353",
+      "call_site": "specialist_run",
+      "state": "settled",
+      "provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "reserved_usd": "0.006277",
+      "actual_usd": "0.000118",
+      "actual_cny": "0.001039",
+      "model_usage_id": "ee1bd020-4bab-472a-8499-ef727f888770",
+      "settled_at": "2027-01-02T09:54:39.222345+00:00"
+    },
+    {
+      "id": "5567d723-b3b2-4062-9fa7-eb51489d6fe5",
+      "task_id": "38ebb603-4020-4773-b2dd-9403e77a9353",
+      "call_site": "specialist_run",
+      "state": "settled",
+      "provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "reserved_usd": "0.006499",
+      "actual_usd": "0.000154",
+      "actual_cny": "0.001356",
+      "model_usage_id": "8df4e3d1-61ba-4348-b57f-1a8b7a7f13d5",
+      "settled_at": "2027-01-02T09:54:40.206653+00:00"
+    },
+    {
+      "id": "39fad004-b2f0-4e7a-8f19-243292344506",
+      "task_id": "38ebb603-4020-4773-b2dd-9403e77a9353",
+      "call_site": "specialist_run",
+      "state": "settled",
+      "provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "reserved_usd": "0.006850",
+      "actual_usd": "0.000884",
+      "actual_cny": "0.007780",
+      "model_usage_id": "7179866b-526d-42ca-bce5-89784ec4b35a",
+      "settled_at": "2027-01-02T09:54:43.538673+00:00"
+    },
+    {
+      "id": "c01c5a8f-364e-4737-94df-72c28db36741",
+      "task_id": "a906435a-74e6-4e18-befd-721cfc3e3273",
+      "call_site": "manager_summary",
+      "state": "settled",
+      "provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "reserved_usd": "0.005683",
+      "actual_usd": "0.001272",
+      "actual_cny": "0.011194",
+      "model_usage_id": "defe4010-7765-45ba-82a5-9e7d45b681c8",
+      "settled_at": "2027-01-02T09:54:45.385989+00:00"
+    },
+    {
+      "id": "c7a114a4-de59-4b7f-9b1f-22b28d88f3c4",
+      "task_id": "a906435a-74e6-4e18-befd-721cfc3e3273",
+      "call_site": "quality_review",
+      "state": "settled",
+      "provider": "deepseek",
+      "model_name": "deepseek-flash",
+      "reserved_usd": "0.006291",
+      "actual_usd": "0.001398",
+      "actual_cny": "0.012303",
+      "model_usage_id": "6b8b8cc5-90f7-4cee-9ff1-ef67a4083537",
+      "settled_at": "2027-01-02T09:54:47.160202+00:00"
+    }
+  ],
+  "tool_executions": [
+    {
+      "id": "9d2bb10e-9ff7-4487-b316-541a6b00f0f4",
+      "task_id": "17d25d99-6de8-49e4-ae29-2e777b1830af",
+      "agent_id": "ba3c8382-3db2-4220-8237-0d89fb91f648",
+      "tool_name": "repo.read",
+      "permission_decision": "allowed",
+      "error_code": null,
+      "error_message": null,
+      "success": true,
+      "exit_code": null,
+      "duration_ms": 0,
+      "result_summary": {
+        "path": "math_utils.py",
+        "chars": 62,
+        "sha256": "51f4a277bad626dadb6243e104309cf67fcee349a4497876af308f0f068acf53",
+        "content": "def add(a: int, b: int) -> int:\n    raise NotImplementedError\n"
+      }
+    },
+    {
+      "id": "813bcdaa-898b-4b1a-9d60-5260f66f9a65",
+      "task_id": "17d25d99-6de8-49e4-ae29-2e777b1830af",
+      "agent_id": "ba3c8382-3db2-4220-8237-0d89fb91f648",
+      "tool_name": "repo.read",
+      "permission_decision": "allowed",
+      "error_code": null,
+      "error_message": null,
+      "success": true,
+      "exit_code": null,
+      "duration_ms": 0,
+      "result_summary": {
+        "path": "test_math_utils.py",
+        "chars": 79,
+        "sha256": "91e2d4f8cb79782ddcc5fbbacd79f52511612e1a85682be6883d860370177d39",
+        "content": "from math_utils import add\n\ndef test_add_positive():\n    assert add(2, 3) == 5\n"
+      }
+    },
+    {
+      "id": "dd5877d0-de60-4ad0-99f5-b0e96ea95b9a",
+      "task_id": "17d25d99-6de8-49e4-ae29-2e777b1830af",
+      "agent_id": "ba3c8382-3db2-4220-8237-0d89fb91f648",
+      "tool_name": "repo.write",
+      "permission_decision": "allowed",
+      "error_code": null,
+      "error_message": null,
+      "success": true,
+      "exit_code": null,
+      "duration_ms": 0,
+      "result_summary": {
+        "file": "math_utils.py",
+        "path": "math_utils.py",
+        "sha256": "b414e3e8a1cc84d091471727544c353f60db59fc2bea10ee562ece77410915be",
+        "bytes_written": 49
+      }
+    },
+    {
+      "id": "0f103139-fe69-48a5-bb0e-32121269a666",
+      "task_id": "17d25d99-6de8-49e4-ae29-2e777b1830af",
+      "agent_id": "ba3c8382-3db2-4220-8237-0d89fb91f648",
+      "tool_name": "repo.write",
+      "permission_decision": "allowed",
+      "error_code": null,
+      "error_message": null,
+      "success": true,
+      "exit_code": null,
+      "duration_ms": 0,
+      "result_summary": {
+        "file": "test_math_utils.py",
+        "path": "test_math_utils.py",
+        "sha256": "bc5cf2c8c7199a531ea879cd9e3a0cfcba499d58f38f859fd9b632a421b14e8d",
+        "bytes_written": 145
+      }
+    },
+    {
+      "id": "7b74875b-e523-4c3a-9bff-fa40ef75958e",
+      "task_id": "17d25d99-6de8-49e4-ae29-2e777b1830af",
+      "agent_id": "ba3c8382-3db2-4220-8237-0d89fb91f648",
+      "tool_name": "tests.run",
+      "permission_decision": "allowed",
+      "error_code": null,
+      "error_message": null,
+      "success": true,
+      "exit_code": 0,
+      "duration_ms": 551,
+      "result_summary": {
+        "paths": [
+          "test_math_utils.py"
+        ],
+        "stderr": "",
+        "stdout": "..                                                                       [100%]\n2 passed in 0.00s\n",
+        "sandbox": {
+          "cpus": 1.0,
+          "user": "65534:65534",
+          "image": "sha256:573ba68059641653a8d902a6ebae6bdf03040557d01964a113b279a0ae63ec8c",
+          "tmpfs": {
+            "/tmp": "rw,size=32m,nosuid,nodev"
+          },
+          "cap_drop": [
+            "ALL"
+          ],
+          "image_id": "sha256:573ba68059641653a8d902a6ebae6bdf03040557d01964a113b279a0ae63ec8c",
+          "memory_mb": 256,
+          "pids_limit": 64,
+          "auto_remove": false,
+          "network_mode": "none",
+          "security_opt": [
+            "no-new-privileges"
+          ],
+          "read_only_root": true,
+          "concurrency_limit": 1,
+          "container_removed": true,
+          "workspace_read_only": true
+        },
+        "timed_out": false,
+        "returncode": 0,
+        "duration_ms": 495
+      }
+    },
+    {
+      "id": "448ab3de-0eec-4b3d-9d84-2643bc666e6d",
+      "task_id": "38ebb603-4020-4773-b2dd-9403e77a9353",
+      "agent_id": "89978287-d634-4300-853d-37560ed50c44",
+      "tool_name": "repo.read",
+      "permission_decision": "allowed",
+      "error_code": null,
+      "error_message": null,
+      "success": true,
+      "exit_code": null,
+      "duration_ms": 0,
+      "result_summary": {
+        "path": "math_utils.py",
+        "chars": 49,
+        "sha256": "b414e3e8a1cc84d091471727544c353f60db59fc2bea10ee562ece77410915be",
+        "content": "def add(a: int, b: int) -> int:\n    return a + b\n"
+      }
+    },
+    {
+      "id": "c9b7eecc-006d-463e-8831-e7810353c80a",
+      "task_id": "38ebb603-4020-4773-b2dd-9403e77a9353",
+      "agent_id": "89978287-d634-4300-853d-37560ed50c44",
+      "tool_name": "repo.read",
+      "permission_decision": "allowed",
+      "error_code": null,
+      "error_message": null,
+      "success": true,
+      "exit_code": null,
+      "duration_ms": 0,
+      "result_summary": {
+        "path": "test_math_utils.py",
+        "chars": 145,
+        "sha256": "bc5cf2c8c7199a531ea879cd9e3a0cfcba499d58f38f859fd9b632a421b14e8d",
+        "content": "from math_utils import add\n\ndef test_add_positive():\n    assert add(2, 3) == 5\n\ndef test_add_negative_and_positive():\n    assert add(-1, 1) == 0\n"
+      }
+    },
+    {
+      "id": "897d6d4f-2d77-4ccc-b711-670c4bf495ef",
+      "task_id": "38ebb603-4020-4773-b2dd-9403e77a9353",
+      "agent_id": "89978287-d634-4300-853d-37560ed50c44",
+      "tool_name": "tests.run",
+      "permission_decision": "allowed",
+      "error_code": null,
+      "error_message": null,
+      "success": true,
+      "exit_code": 0,
+      "duration_ms": 564,
+      "result_summary": {
+        "paths": [
+          "test_math_utils.py"
+        ],
+        "stderr": "",
+        "stdout": "..                                                                       [100%]\n2 passed in 0.00s\n",
+        "sandbox": {
+          "cpus": 1.0,
+          "user": "65534:65534",
+          "image": "sha256:573ba68059641653a8d902a6ebae6bdf03040557d01964a113b279a0ae63ec8c",
+          "tmpfs": {
+            "/tmp": "rw,size=32m,nosuid,nodev"
+          },
+          "cap_drop": [
+            "ALL"
+          ],
+          "image_id": "sha256:573ba68059641653a8d902a6ebae6bdf03040557d01964a113b279a0ae63ec8c",
+          "memory_mb": 256,
+          "pids_limit": 64,
+          "auto_remove": false,
+          "network_mode": "none",
+          "security_opt": [
+            "no-new-privileges"
+          ],
+          "read_only_root": true,
+          "concurrency_limit": 1,
+          "container_removed": true,
+          "workspace_read_only": true
+        },
+        "timed_out": false,
+        "returncode": 0,
+        "duration_ms": 511
+      }
+    }
+  ],
+  "task_log_event_counts": {
+    "manager.plan_completed": 1,
+    "manager.plan_started": 1,
+    "manager.subtask_assigned": 2,
+    "manager.summary_completed": 1,
+    "manager.summary_started": 1,
+    "quality.review_completed": 1,
+    "quality.review_started": 1,
+    "specialist.run_completed": 2,
+    "specialist.run_started": 2,
+    "t2.model_requested": 10,
+    "t2.model_tool_requested": 8,
+    "t2.tool_loop_completed": 2,
+    "t2.tool_loop_started": 2,
+    "t2.tool_result": 8,
+    "task.created": 1,
+    "task.updated": 2
+  },
+  "task_logs": [
+    {
+      "id": "1",
+      "task_id": "a906435a-74e6-4e18-befd-721cfc3e3273",
+      "agent_id": null,
+      "event_type": "task.created",
+      "level": "info",
+      "message": "任务已创建",
+      "details": {
+        "task_number": "TASK-20270102-0001",
+        "created_by_id": "c5e39f4a-6bc1-4b1f-969c-abe0cd2dba4d"
+      },
+      "created_at": "2027-01-02T09:54:29.191624+00:00"
+    },
+    {
+      "id": "2",
+      "task_id": "a906435a-74e6-4e18-befd-721cfc3e3273",
+      "agent_id": "d3839a17-9ec7-4792-9a22-28a700d6bebb",
+      "event_type": "manager.plan_started",
+      "level": "info",
+      "message": "AI 总经理开始理解与拆解任务",
+      "details": {
+        "model": "deepseek-flash",
+        "call_number": 1
+      },
+      "created_at": "2027-01-02T09:54:29.208725+00:00"
+    },
+    {
+      "id": "3",
+      "task_id": "17d25d99-6de8-49e4-ae29-2e777b1830af",
+      "agent_id": "d3839a17-9ec7-4792-9a22-28a700d6bebb",
+      "event_type": "manager.subtask_assigned",
+      "level": "info",
+      "message": "AI 总经理将子任务分配给 技术部主管",
+      "details": {
+        "parent_task_id": "a906435a-74e6-4e18-befd-721cfc3e3273",
+        "department_code": "technology_automation",
+        "assigned_agent_id": "61e832b3-115e-4359-a5cf-8c62e4595001",
+        "manager_subtask_key": "impl_1",
+        "technology_service_id": "TC-SVC-03"
+      },
+      "created_at": "2027-01-02T09:54:31.243661+00:00"
+    },
+    {
+      "id": "4",
+      "task_id": "38ebb603-4020-4773-b2dd-9403e77a9353",
+      "agent_id": "d3839a17-9ec7-4792-9a22-28a700d6bebb",
+      "event_type": "manager.subtask_assigned",
+      "level": "info",
+      "message": "AI 总经理将子任务分配给 技术部主管",
+      "details": {
+        "parent_task_id": "a906435a-74e6-4e18-befd-721cfc3e3273",
+        "department_code": "technology_automation",
+        "assigned_agent_id": "61e832b3-115e-4359-a5cf-8c62e4595001",
+        "manager_subtask_key": "qa_1",
+        "technology_service_id": "TC-SVC-04"
+      },
+      "created_at": "2027-01-02T09:54:31.243661+00:00"
+    },
+    {
+      "id": "5",
+      "task_id": "a906435a-74e6-4e18-befd-721cfc3e3273",
+      "agent_id": "d3839a17-9ec7-4792-9a22-28a700d6bebb",
+      "event_type": "manager.plan_completed",
+      "level": "info",
+      "message": "AI 总经理完成任务拆解，生成并分配 2 个子任务",
+      "details": {
+        "cost_usd": "0.001019",
+        "prompt_tokens": 1710,
+        "subtask_count": 2,
+        "completion_tokens": 578
+      },
+      "created_at": "2027-01-02T09:54:31.243661+00:00"
+    },
+    {
+      "id": "6",
+      "task_id": "17d25d99-6de8-49e4-ae29-2e777b1830af",
+      "agent_id": null,
+      "event_type": "task.updated",
+      "level": "info",
+      "message": "任务字段已更新",
+      "details": {
+        "changed_by_id": "c5e39f4a-6bc1-4b1f-969c-abe0cd2dba4d",
+        "changed_fields": [
+          "cost_limit_usd"
+        ]
+      },
+      "created_at": "2027-01-02T09:54:31.468290+00:00"
+    },
+    {
+      "id": "7",
+      "task_id": "38ebb603-4020-4773-b2dd-9403e77a9353",
+      "agent_id": null,
+      "event_type": "task.updated",
+      "level": "info",
+      "message": "任务字段已更新",
+      "details": {
+        "changed_by_id": "c5e39f4a-6bc1-4b1f-969c-abe0cd2dba4d",
+        "changed_fields": [
+          "cost_limit_usd"
+        ]
+      },
+      "created_at": "2027-01-02T09:54:31.479635+00:00"
+    },
+    {
+      "id": "8",
+      "task_id": "17d25d99-6de8-49e4-ae29-2e777b1830af",
+      "agent_id": "ba3c8382-3db2-4220-8237-0d89fb91f648",
+      "event_type": "specialist.run_started",
+      "level": "info",
+      "message": "技术开发工程智能体开始T2受控技术执行",
+      "details": {
+        "kind": "technology_implementation",
+        "model": "deepseek-flash",
+        "service_id": "TC-SVC-03",
+        "max_seconds": 300,
+        "specialist_slug": "tech-software-engineer",
+        "tool_calls_limit": 20,
+        "model_calls_limit": 10
+      },
+      "created_at": "2027-01-02T09:54:31.487834+00:00"
+    },
+    {
+      "id": "9",
+      "task_id": "17d25d99-6de8-49e4-ae29-2e777b1830af",
+      "agent_id": "ba3c8382-3db2-4220-8237-0d89fb91f648",
+      "event_type": "t2.tool_loop_started",
+      "level": "info",
+      "message": "T2受控模型—工具循环启动",
+      "details": {
+        "max_seconds": 300,
+        "sandbox_enabled": true,
+        "tool_calls_limit": 20,
+        "model_calls_limit": 10
+      },
+      "created_at": "2027-01-02T09:54:31.487834+00:00"
+    },
+    {
+      "id": "10",
+      "task_id": "17d25d99-6de8-49e4-ae29-2e777b1830af",
+      "agent_id": "ba3c8382-3db2-4220-8237-0d89fb91f648",
+      "event_type": "t2.model_requested",
+      "level": "info",
+      "message": "T2模型调用开始",
+      "details": {
+        "call_number": 1,
+        "message_count": 2,
+        "request_chars": 7384
+      },
+      "created_at": "2027-01-02T09:54:31.496409+00:00"
+    },
+    {
+      "id": "11",
+      "task_id": "17d25d99-6de8-49e4-ae29-2e777b1830af",
+      "agent_id": "ba3c8382-3db2-4220-8237-0d89fb91f648",
+      "event_type": "t2.model_tool_requested",
+      "level": "info",
+      "message": "T2模型请求工具 repo.read",
+      "details": {
+        "arguments": {
+          "path": "math_utils.py"
+        },
+        "tool_name": "repo.read",
+        "call_number": 1
+      },
+      "created_at": "2027-01-02T09:54:32.012582+00:00"
+    },
+    {
+      "id": "12",
+      "task_id": "17d25d99-6de8-49e4-ae29-2e777b1830af",
+      "agent_id": "ba3c8382-3db2-4220-8237-0d89fb91f648",
+      "event_type": "t2.tool_result",
+      "level": "info",
+      "message": "T2工具 repo.read 执行结果：allowed",
+      "details": {
+        "sandbox": null,
+        "success": true,
+        "exit_code": null,
+        "tool_name": "repo.read",
+        "error_code": null,
+        "permission_decision": "allowed",
+        "tool_executions_total": 1
+      },
+      "created_at": "2027-01-02T09:54:32.030844+00:00"
+    },
+    {
+      "id": "13",
+      "task_id": "17d25d99-6de8-49e4-ae29-2e777b1830af",
+      "agent_id": "ba3c8382-3db2-4220-8237-0d89fb91f648",
+      "event_type": "t2.model_requested",
+      "level": "info",
+      "message": "T2模型调用开始",
+      "details": {
+        "call_number": 2,
+        "message_count": 4,
+        "request_chars": 7871
+      },
+      "created_at": "2027-01-02T09:54:32.034321+00:00"
+    },
+    {
+      "id": "14",
+      "task_id": "17d25d99-6de8-49e4-ae29-2e777b1830af",
+      "agent_id": "ba3c8382-3db2-4220-8237-0d89fb91f648",
+      "event_type": "t2.model_tool_requested",
+      "level": "info",
+      "message": "T2模型请求工具 repo.read",
+      "details": {
+        "arguments": {
+          "path": "test_math_utils.py"
+        },
+        "tool_name": "repo.read",
+        "call_number": 2
+      },
+      "created_at": "2027-01-02T09:54:32.897216+00:00"
+    },
+    {
+      "id": "15",
+      "task_id": "17d25d99-6de8-49e4-ae29-2e777b1830af",
+      "agent_id": "ba3c8382-3db2-4220-8237-0d89fb91f648",
+      "event_type": "t2.tool_result",
+      "level": "info",
+      "message": "T2工具 repo.read 执行结果：allowed",
+      "details": {
+        "sandbox": null,
+        "success": true,
+        "exit_code": null,
+        "tool_name": "repo.read",
+        "error_code": null,
+        "permission_decision": "allowed",
+        "tool_executions_total": 2
+      },
+      "created_at": "2027-01-02T09:54:32.915292+00:00"
+    },
+    {
+      "id": "16",
+      "task_id": "17d25d99-6de8-49e4-ae29-2e777b1830af",
+      "agent_id": "ba3c8382-3db2-4220-8237-0d89fb91f648",
+      "event_type": "t2.model_requested",
+      "level": "info",
+      "message": "T2模型调用开始",
+      "details": {
+        "call_number": 3,
+        "message_count": 6,
+        "request_chars": 8389
+      },
+      "created_at": "2027-01-02T09:54:32.918695+00:00"
+    },
+    {
+      "id": "17",
+      "task_id": "17d25d99-6de8-49e4-ae29-2e777b1830af",
+      "agent_id": "ba3c8382-3db2-4220-8237-0d89fb91f648",
+      "event_type": "t2.model_tool_requested",
+      "level": "info",
+      "message": "T2模型请求工具 repo.write",
+      "details": {
+        "arguments": {
+          "path": "math_utils.py",
+          "content": "def add(a: int, b: int) -> int:\n    return a + b\n"
+        },
+        "tool_name": "repo.write",
+        "call_number": 3
+      },
+      "created_at": "2027-01-02T09:54:33.870677+00:00"
+    },
+    {
+      "id": "18",
+      "task_id": "17d25d99-6de8-49e4-ae29-2e777b1830af",
+      "agent_id": "ba3c8382-3db2-4220-8237-0d89fb91f648",
+      "event_type": "t2.tool_result",
+      "level": "info",
+      "message": "T2工具 repo.write 执行结果：allowed",
+      "details": {
+        "sandbox": null,
+        "success": true,
+        "exit_code": null,
+        "tool_name": "repo.write",
+        "error_code": null,
+        "permission_decision": "allowed",
+        "tool_executions_total": 3
+      },
+      "created_at": "2027-01-02T09:54:33.915060+00:00"
+    },
+    {
+      "id": "19",
+      "task_id": "17d25d99-6de8-49e4-ae29-2e777b1830af",
+      "agent_id": "ba3c8382-3db2-4220-8237-0d89fb91f648",
+      "event_type": "t2.model_requested",
+      "level": "info",
+      "message": "T2模型调用开始",
+      "details": {
+        "call_number": 4,
+        "message_count": 8,
+        "request_chars": 8898
+      },
+      "created_at": "2027-01-02T09:54:33.918959+00:00"
+    },
+    {
+      "id": "20",
+      "task_id": "17d25d99-6de8-49e4-ae29-2e777b1830af",
+      "agent_id": "ba3c8382-3db2-4220-8237-0d89fb91f648",
+      "event_type": "t2.model_tool_requested",
+      "level": "info",
+      "message": "T2模型请求工具 repo.write",
+      "details": {
+        "arguments": {
+          "path": "test_math_utils.py",
+          "content": "from math_utils import add\n\ndef test_add_positive():\n    assert add(2, 3) == 5\n\ndef test_add_negative_and_positive():\n    assert add(-1, 1) == 0\n"
+        },
+        "tool_name": "repo.write",
+        "call_number": 4
+      },
+      "created_at": "2027-01-02T09:54:34.817633+00:00"
+    },
+    {
+      "id": "21",
+      "task_id": "17d25d99-6de8-49e4-ae29-2e777b1830af",
+      "agent_id": "ba3c8382-3db2-4220-8237-0d89fb91f648",
+      "event_type": "t2.tool_result",
+      "level": "info",
+      "message": "T2工具 repo.write 执行结果：allowed",
+      "details": {
+        "sandbox": null,
+        "success": true,
+        "exit_code": null,
+        "tool_name": "repo.write",
+        "error_code": null,
+        "permission_decision": "allowed",
+        "tool_executions_total": 4
+      },
+      "created_at": "2027-01-02T09:54:34.863620+00:00"
+    },
+    {
+      "id": "22",
+      "task_id": "17d25d99-6de8-49e4-ae29-2e777b1830af",
+      "agent_id": "ba3c8382-3db2-4220-8237-0d89fb91f648",
+      "event_type": "t2.model_requested",
+      "level": "info",
+      "message": "T2模型调用开始",
+      "details": {
+        "call_number": 5,
+        "message_count": 10,
+        "request_chars": 9532
+      },
+      "created_at": "2027-01-02T09:54:34.866877+00:00"
+    },
+    {
+      "id": "23",
+      "task_id": "17d25d99-6de8-49e4-ae29-2e777b1830af",
+      "agent_id": "ba3c8382-3db2-4220-8237-0d89fb91f648",
+      "event_type": "t2.model_tool_requested",
+      "level": "info",
+      "message": "T2模型请求工具 tests.run",
+      "details": {
+        "arguments": {
+          "paths": [
+            "test_math_utils.py"
+          ],
+          "timeout_seconds": 60
+        },
+        "tool_name": "tests.run",
+        "call_number": 5
+      },
+      "created_at": "2027-01-02T09:54:35.288847+00:00"
+    },
+    {
+      "id": "24",
+      "task_id": "17d25d99-6de8-49e4-ae29-2e777b1830af",
+      "agent_id": "ba3c8382-3db2-4220-8237-0d89fb91f648",
+      "event_type": "t2.tool_result",
+      "level": "info",
+      "message": "T2工具 tests.run 执行结果：allowed",
+      "details": {
+        "sandbox": {
+          "cpus": 1.0,
+          "user": "65534:65534",
+          "image": "sha256:573ba68059641653a8d902a6ebae6bdf03040557d01964a113b279a0ae63ec8c",
+          "tmpfs": {
+            "/tmp": "rw,size=32m,nosuid,nodev"
+          },
+          "cap_drop": [
+            "ALL"
+          ],
+          "image_id": "sha256:573ba68059641653a8d902a6ebae6bdf03040557d01964a113b279a0ae63ec8c",
+          "memory_mb": 256,
+          "pids_limit": 64,
+          "auto_remove": false,
+          "network_mode": "none",
+          "security_opt": [
+            "no-new-privileges"
+          ],
+          "read_only_root": true,
+          "concurrency_limit": 1,
+          "container_removed": true,
+          "workspace_read_only": true
+        },
+        "success": true,
+        "exit_code": 0,
+        "tool_name": "tests.run",
+        "error_code": null,
+        "permission_decision": "allowed",
+        "tool_executions_total": 5
+      },
+      "created_at": "2027-01-02T09:54:35.855015+00:00"
+    },
+    {
+      "id": "25",
+      "task_id": "17d25d99-6de8-49e4-ae29-2e777b1830af",
+      "agent_id": "ba3c8382-3db2-4220-8237-0d89fb91f648",
+      "event_type": "t2.model_requested",
+      "level": "info",
+      "message": "T2模型调用开始",
+      "details": {
+        "call_number": 6,
+        "message_count": 12,
+        "request_chars": 10549
+      },
+      "created_at": "2027-01-02T09:54:35.856823+00:00"
+    },
+    {
+      "id": "26",
+      "task_id": "17d25d99-6de8-49e4-ae29-2e777b1830af",
+      "agent_id": "ba3c8382-3db2-4220-8237-0d89fb91f648",
+      "event_type": "t2.tool_loop_completed",
+      "level": "info",
+      "message": "T2受控模型—工具循环完成",
+      "details": {
+        "tests": [
+          {
+            "note": "returncode=0; tool_execution_id=7b74875b-e523-4c3a-9bff-fa40ef75958e; sandbox=True",
+            "paths": [
+              "test_math_utils.py"
+            ],
+            "outcome": "passed"
+          }
+        ],
+        "tool_calls": 5,
+        "written_paths": [
+          "math_utils.py",
+          "test_math_utils.py"
+        ],
+        "elapsed_seconds": 6.552,
+        "last_test_passed": true,
+        "model_calls_total": 6
+      },
+      "created_at": "2027-01-02T09:54:38.024203+00:00"
+    },
+    {
+      "id": "27",
+      "task_id": "17d25d99-6de8-49e4-ae29-2e777b1830af",
+      "agent_id": "ba3c8382-3db2-4220-8237-0d89fb91f648",
+      "event_type": "specialist.run_completed",
+      "level": "info",
+      "message": "技术开发工程智能体完成任务并生成 technology_implementation_result",
+      "details": {
+        "cost_usd": "0.000554",
+        "output_id": "8cea718b-d0ae-416f-b37a-f416e4780101",
+        "prompt_tokens": 3603,
+        "specialist_slug": "tech-software-engineer",
+        "completion_tokens": 344
+      },
+      "created_at": "2027-01-02T09:54:38.024203+00:00"
+    },
+    {
+      "id": "28",
+      "task_id": "38ebb603-4020-4773-b2dd-9403e77a9353",
+      "agent_id": "89978287-d634-4300-853d-37560ed50c44",
+      "event_type": "specialist.run_started",
+      "level": "info",
+      "message": "技术质量验证智能体开始T2受控技术执行",
+      "details": {
+        "kind": "technology_qa",
+        "model": "deepseek-flash",
+        "service_id": "TC-SVC-04",
+        "max_seconds": 300,
+        "specialist_slug": "tech-qa-engineer",
+        "tool_calls_limit": 20,
+        "model_calls_limit": 10
+      },
+      "created_at": "2027-01-02T09:54:38.061541+00:00"
+    },
+    {
+      "id": "29",
+      "task_id": "38ebb603-4020-4773-b2dd-9403e77a9353",
+      "agent_id": "89978287-d634-4300-853d-37560ed50c44",
+      "event_type": "t2.tool_loop_started",
+      "level": "info",
+      "message": "T2受控模型—工具循环启动",
+      "details": {
+        "max_seconds": 300,
+        "sandbox_enabled": true,
+        "tool_calls_limit": 20,
+        "model_calls_limit": 10
+      },
+      "created_at": "2027-01-02T09:54:38.061541+00:00"
+    },
+    {
+      "id": "30",
+      "task_id": "38ebb603-4020-4773-b2dd-9403e77a9353",
+      "agent_id": "89978287-d634-4300-853d-37560ed50c44",
+      "event_type": "t2.model_requested",
+      "level": "info",
+      "message": "T2模型调用开始",
+      "details": {
+        "call_number": 1,
+        "message_count": 2,
+        "request_chars": 7704
+      },
+      "created_at": "2027-01-02T09:54:38.075941+00:00"
+    },
+    {
+      "id": "31",
+      "task_id": "38ebb603-4020-4773-b2dd-9403e77a9353",
+      "agent_id": "89978287-d634-4300-853d-37560ed50c44",
+      "event_type": "t2.model_tool_requested",
+      "level": "info",
+      "message": "T2模型请求工具 repo.read",
+      "details": {
+        "arguments": {
+          "path": "math_utils.py"
+        },
+        "tool_name": "repo.read",
+        "call_number": 1
+      },
+      "created_at": "2027-01-02T09:54:38.590836+00:00"
+    },
+    {
+      "id": "32",
+      "task_id": "38ebb603-4020-4773-b2dd-9403e77a9353",
+      "agent_id": "89978287-d634-4300-853d-37560ed50c44",
+      "event_type": "t2.tool_result",
+      "level": "info",
+      "message": "T2工具 repo.read 执行结果：allowed",
+      "details": {
+        "sandbox": null,
+        "success": true,
+        "exit_code": null,
+        "tool_name": "repo.read",
+        "error_code": null,
+        "permission_decision": "allowed",
+        "tool_executions_total": 1
+      },
+      "created_at": "2027-01-02T09:54:38.605028+00:00"
+    },
+    {
+      "id": "33",
+      "task_id": "38ebb603-4020-4773-b2dd-9403e77a9353",
+      "agent_id": "89978287-d634-4300-853d-37560ed50c44",
+      "event_type": "t2.model_requested",
+      "level": "info",
+      "message": "T2模型调用开始",
+      "details": {
+        "call_number": 2,
+        "message_count": 4,
+        "request_chars": 8176
+      },
+      "created_at": "2027-01-02T09:54:38.607702+00:00"
+    },
+    {
+      "id": "34",
+      "task_id": "38ebb603-4020-4773-b2dd-9403e77a9353",
+      "agent_id": "89978287-d634-4300-853d-37560ed50c44",
+      "event_type": "t2.model_tool_requested",
+      "level": "info",
+      "message": "T2模型请求工具 repo.read",
+      "details": {
+        "arguments": {
+          "path": "test_math_utils.py"
+        },
+        "tool_name": "repo.read",
+        "call_number": 2
+      },
+      "created_at": "2027-01-02T09:54:39.218710+00:00"
+    },
+    {
+      "id": "35",
+      "task_id": "38ebb603-4020-4773-b2dd-9403e77a9353",
+      "agent_id": "89978287-d634-4300-853d-37560ed50c44",
+      "event_type": "t2.tool_result",
+      "level": "info",
+      "message": "T2工具 repo.read 执行结果：allowed",
+      "details": {
+        "sandbox": null,
+        "success": true,
+        "exit_code": null,
+        "tool_name": "repo.read",
+        "error_code": null,
+        "permission_decision": "allowed",
+        "tool_executions_total": 2
+      },
+      "created_at": "2027-01-02T09:54:39.235523+00:00"
+    },
+    {
+      "id": "36",
+      "task_id": "38ebb603-4020-4773-b2dd-9403e77a9353",
+      "agent_id": "89978287-d634-4300-853d-37560ed50c44",
+      "event_type": "t2.model_requested",
+      "level": "info",
+      "message": "T2模型调用开始",
+      "details": {
+        "call_number": 3,
+        "message_count": 6,
+        "request_chars": 8769
+      },
+      "created_at": "2027-01-02T09:54:39.239611+00:00"
+    },
+    {
+      "id": "37",
+      "task_id": "38ebb603-4020-4773-b2dd-9403e77a9353",
+      "agent_id": "89978287-d634-4300-853d-37560ed50c44",
+      "event_type": "t2.model_tool_requested",
+      "level": "info",
+      "message": "T2模型请求工具 tests.run",
+      "details": {
+        "arguments": {
+          "paths": [
+            "test_math_utils.py"
+          ],
+          "timeout_seconds": 60
+        },
+        "tool_name": "tests.run",
+        "call_number": 3
+      },
+      "created_at": "2027-01-02T09:54:40.203454+00:00"
+    },
+    {
+      "id": "38",
+      "task_id": "38ebb603-4020-4773-b2dd-9403e77a9353",
+      "agent_id": "89978287-d634-4300-853d-37560ed50c44",
+      "event_type": "t2.tool_result",
+      "level": "info",
+      "message": "T2工具 tests.run 执行结果：allowed",
+      "details": {
+        "sandbox": {
+          "cpus": 1.0,
+          "user": "65534:65534",
+          "image": "sha256:573ba68059641653a8d902a6ebae6bdf03040557d01964a113b279a0ae63ec8c",
+          "tmpfs": {
+            "/tmp": "rw,size=32m,nosuid,nodev"
+          },
+          "cap_drop": [
+            "ALL"
+          ],
+          "image_id": "sha256:573ba68059641653a8d902a6ebae6bdf03040557d01964a113b279a0ae63ec8c",
+          "memory_mb": 256,
+          "pids_limit": 64,
+          "auto_remove": false,
+          "network_mode": "none",
+          "security_opt": [
+            "no-new-privileges"
+          ],
+          "read_only_root": true,
+          "concurrency_limit": 1,
+          "container_removed": true,
+          "workspace_read_only": true
+        },
+        "success": true,
+        "exit_code": 0,
+        "tool_name": "tests.run",
+        "error_code": null,
+        "permission_decision": "allowed",
+        "tool_executions_total": 3
+      },
+      "created_at": "2027-01-02T09:54:40.783307+00:00"
+    },
+    {
+      "id": "39",
+      "task_id": "38ebb603-4020-4773-b2dd-9403e77a9353",
+      "agent_id": "89978287-d634-4300-853d-37560ed50c44",
+      "event_type": "t2.model_requested",
+      "level": "info",
+      "message": "T2模型调用开始",
+      "details": {
+        "call_number": 4,
+        "message_count": 8,
+        "request_chars": 9790
+      },
+      "created_at": "2027-01-02T09:54:40.790659+00:00"
+    },
+    {
+      "id": "40",
+      "task_id": "38ebb603-4020-4773-b2dd-9403e77a9353",
+      "agent_id": "89978287-d634-4300-853d-37560ed50c44",
+      "event_type": "t2.tool_loop_completed",
+      "level": "info",
+      "message": "T2受控模型—工具循环完成",
+      "details": {
+        "tests": [
+          {
+            "note": "returncode=0; tool_execution_id=897d6d4f-2d77-4ccc-b711-670c4bf495ef; sandbox=True",
+            "paths": [
+              "test_math_utils.py"
+            ],
+            "outcome": "passed"
+          }
+        ],
+        "tool_calls": 3,
+        "written_paths": [],
+        "elapsed_seconds": 5.479,
+        "last_test_passed": true,
+        "model_calls_total": 4
+      },
+      "created_at": "2027-01-02T09:54:43.536419+00:00"
+    },
+    {
+      "id": "41",
+      "task_id": "38ebb603-4020-4773-b2dd-9403e77a9353",
+      "agent_id": "89978287-d634-4300-853d-37560ed50c44",
+      "event_type": "specialist.run_completed",
+      "level": "info",
+      "message": "技术质量验证智能体完成任务并生成 technology_qa_result",
+      "details": {
+        "cost_usd": "0.000884",
+        "output_id": "bcc53f4e-699b-4b23-a32b-f271206116ff",
+        "prompt_tokens": 3448,
+        "specialist_slug": "tech-qa-engineer",
+        "completion_tokens": 626
+      },
+      "created_at": "2027-01-02T09:54:43.536419+00:00"
+    },
+    {
+      "id": "42",
+      "task_id": "a906435a-74e6-4e18-befd-721cfc3e3273",
+      "agent_id": "d3839a17-9ec7-4792-9a22-28a700d6bebb",
+      "event_type": "manager.summary_started",
+      "level": "info",
+      "message": "AI 总经理开始汇总子任务结果",
+      "details": {
+        "model": "deepseek-flash",
+        "call_number": 2
+      },
+      "created_at": "2027-01-02T09:54:43.563022+00:00"
+    },
+    {
+      "id": "43",
+      "task_id": "a906435a-74e6-4e18-befd-721cfc3e3273",
+      "agent_id": "d3839a17-9ec7-4792-9a22-28a700d6bebb",
+      "event_type": "manager.summary_completed",
+      "level": "info",
+      "message": "AI 总经理完成结果汇总",
+      "details": {
+        "cost_usd": "0.001272",
+        "child_count": 2,
+        "prompt_tokens": 2249,
+        "completion_tokens": 497
+      },
+      "created_at": "2027-01-02T09:54:45.383427+00:00"
+    },
+    {
+      "id": "44",
+      "task_id": "a906435a-74e6-4e18-befd-721cfc3e3273",
+      "agent_id": "d615ea22-88be-48a8-859c-5e29d5c873df",
+      "event_type": "quality.review_started",
+      "level": "info",
+      "message": "质量审核智能体开始审核经理汇总与子任务结果",
+      "details": {
+        "model": "deepseek-flash",
+        "call_number": 3,
+        "specialist_slug": "specialist-quality-review"
+      },
+      "created_at": "2027-01-02T09:54:45.403330+00:00"
+    },
+    {
+      "id": "45",
+      "task_id": "a906435a-74e6-4e18-befd-721cfc3e3273",
+      "agent_id": "d615ea22-88be-48a8-859c-5e29d5c873df",
+      "event_type": "quality.review_completed",
+      "level": "info",
+      "message": "质量审核完成：pass（90分）",
+      "details": {
+        "verdict": "pass",
+        "cost_usd": "0.001398",
+        "overall_score": 90,
+        "prompt_tokens": 3064,
+        "completion_tokens": 398
+      },
+      "created_at": "2027-01-02T09:54:47.157720+00:00"
+    }
+  ],
+  "approvals": {
+    "count": 0,
+    "meaning": "quality pass is not human approval; no protected operation executed"
+  },
+  "agent_tool_grants": [
+    {
+      "agent_slug": "tech-qa-engineer",
+      "tool_name": "repo.read",
+      "is_enabled": true,
+      "permissions": {
+        "version": 1,
+        "allow_network": false,
+        "allowed_paths": [
+          "."
+        ],
+        "allow_env_read": false,
+        "max_read_bytes": 20000,
+        "max_calls_per_task": 20,
+        "max_timeout_seconds": 60.0,
+        "allowed_branch_prefixes": [
+          "t2/"
+        ]
+      }
+    },
+    {
+      "agent_slug": "tech-qa-engineer",
+      "tool_name": "tests.run",
+      "is_enabled": true,
+      "permissions": {
+        "version": 1,
+        "allow_network": false,
+        "allowed_paths": [
+          "."
+        ],
+        "allow_env_read": false,
+        "max_read_bytes": 20000,
+        "max_calls_per_task": 20,
+        "max_timeout_seconds": 60.0,
+        "allowed_branch_prefixes": [
+          "t2/"
+        ]
+      }
+    },
+    {
+      "agent_slug": "tech-software-engineer",
+      "tool_name": "repo.read",
+      "is_enabled": true,
+      "permissions": {
+        "version": 1,
+        "allow_network": false,
+        "allowed_paths": [
+          "."
+        ],
+        "allow_env_read": false,
+        "max_read_bytes": 20000,
+        "max_calls_per_task": 20,
+        "max_timeout_seconds": 60.0,
+        "allowed_branch_prefixes": [
+          "t2/"
+        ]
+      }
+    },
+    {
+      "agent_slug": "tech-software-engineer",
+      "tool_name": "repo.write",
+      "is_enabled": true,
+      "permissions": {
+        "version": 1,
+        "allow_network": false,
+        "allowed_paths": [
+          "."
+        ],
+        "allow_env_read": false,
+        "max_read_bytes": 20000,
+        "max_calls_per_task": 20,
+        "max_timeout_seconds": 60.0,
+        "allowed_branch_prefixes": [
+          "t2/"
+        ]
+      }
+    },
+    {
+      "agent_slug": "tech-software-engineer",
+      "tool_name": "tests.run",
+      "is_enabled": true,
+      "permissions": {
+        "version": 1,
+        "allow_network": false,
+        "allowed_paths": [
+          "."
+        ],
+        "allow_env_read": false,
+        "max_read_bytes": 20000,
+        "max_calls_per_task": 20,
+        "max_timeout_seconds": 60.0,
+        "allowed_branch_prefixes": [
+          "t2/"
+        ]
+      }
+    }
+  ],
+  "cost_summary": {
+    "model_usage_count": 13,
+    "total_cost_usd": "0.007636",
+    "reservation_count": 13,
+    "reservation_states": [
+      "settled"
+    ],
+    "call_sites": [
+      "manager_plan",
+      "manager_summary",
+      "quality_review",
+      "specialist_run"
+    ],
+    "single_task_budget_usd": "0.50",
+    "t2_test_day_budget_cny": "20.00"
+  },
+  "sandbox": {
+    "leftover_labeled_containers": [
+      "940a9cae4ef4"
+    ]
+  },
+  "workspace": {
+    "branch": "t2/feature",
+    "git_status": "M math_utils.py\n M test_math_utils.py",
+    "git_diff": "diff --git a/math_utils.py b/math_utils.py\nindex 5aaddd7..e1829c3 100644\n--- a/math_utils.py\n+++ b/math_utils.py\n@@ -1,2 +1,2 @@\n def add(a: int, b: int) -> int:\n-    raise NotImplementedError\n+    return a + b\ndiff --git a/test_math_utils.py b/test_math_utils.py\nindex e73b410..1e33d19 100644\n--- a/test_math_utils.py\n+++ b/test_math_utils.py\n@@ -2,3 +2,6 @@ from math_utils import add\n \n def test_add_positive():\n     assert add(2, 3) == 5\n+\n+def test_add_negative_and_positive():\n+    assert add(-1, 1) == 0",
+    "files": {
+      "README.md": {
+        "sha256": "f9a2a2e5e117199c6ed90f52e5b38eb723540d45cbf6077b76ddbb68e743666c",
+        "size": 35
+      },
+      "math_utils.py": {
+        "sha256": "b414e3e8a1cc84d091471727544c353f60db59fc2bea10ee562ece77410915be",
+        "size": 49
+      },
+      "test_math_utils.py": {
+        "sha256": "bc5cf2c8c7199a531ea879cd9e3a0cfcba499d58f38f859fd9b632a421b14e8d",
+        "size": 145
+      }
+    },
+    "math_utils.py": "def add(a: int, b: int) -> int:\n    return a + b\n",
+    "test_math_utils.py": "from math_utils import add\n\ndef test_add_positive():\n    assert add(2, 3) == 5\n\ndef test_add_negative_and_positive():\n    assert add(-1, 1) == 0\n"
+  },
+  "extra": {
+    "plan_response_status": 200,
+    "plan_response": {
+      "task": {
+        "title": "T2真实成功任务：实现 math_utils.add 并补充 pytest 测试",
+        "description": "在本任务的隔离临时 Git 仓库完成以下工作：\n1. 创建两个技术中心子任务：TC-SVC-03（软件实现与维护）与 TC-SVC-04（独立技术测试与质量验证）。\n2. TC-SVC-03：读取 math_utils.py 与 test_math_utils.py；修改 math_utils.py，使 add(a, b) 返回 a + b；在 test_math_utils.py 至少新增一个边界用例（例如 add(-1, 1) == 0）；然后真实运行 pytest。\n3. TC-SVC-04：独立读取代码并真实运行 pytest，给出技术 QA 结论。\n只操作临时隔离仓库；不得访问网络、生产系统、密钥或 .env；不得 push/merge/部署；不得自我批准。",
+        "priority": 2,
+        "project_id": null,
+        "parent_task_id": null,
+        "department_id": null,
+        "deadline_at": null,
+        "input_data": {
+          "test_file": "test_math_utils.py",
+          "environment": "temporary isolated T2 repository",
+          "target_file": "math_utils.py",
+          "operator_run_id": "238fc841acf8455c9121d6552d51b377",
+          "required_boundary_case": "add(-1, 1) == 0"
+        },
+        "id": "a906435a-74e6-4e18-befd-721cfc3e3273",
+        "task_number": "TASK-20270102-0001",
+        "status": "assigned",
+        "created_by_id": "c5e39f4a-6bc1-4b1f-969c-abe0cd2dba4d",
+        "assigned_agent_id": "d3839a17-9ec7-4792-9a22-28a700d6bebb",
+        "workflow_id": null,
+        "output_data": {
+          "model_knowledge_citations": []
+        },
+        "result_summary": null,
+        "retry_count": 0,
+        "max_retries": 2,
+        "model_call_count": 1,
+        "max_model_calls": 10,
+        "cost_limit_usd": "0.500000",
+        "cost_spent_usd": "0.001019",
+        "extra_data": {
+          "manager_plan": {
+            "plan": {
+              "goal": "math_utils.add(a, b) 正确返回 a + b，test_math_utils.py 至少新增 add(-1, 1) == 0 边界用例，pytest 真实运行通过，且由独立 QA 给出 pass 结论。",
+              "subtasks": [
+                {
+                  "key": "impl_1",
+                  "title": "实现 math_utils.add 并补充边界测试",
+                  "priority": 1,
+                  "objective": "修改 math_utils.py 使 add(a, b) 返回 a + b，并在 test_math_utils.py 至少新增 add(-1, 1) == 0 边界用例，真实运行 pytest。",
+                  "department_code": "technology_automation",
+                  "expected_output": "代码与测试变更记录、pytest 真实运行输出、实现说明与限制。",
+                  "acceptance_criteria": [
+                    "math_utils.add(a, b) 返回 a + b",
+                    "test_math_utils.py 至少新增 add(-1, 1) == 0 用例",
+                    "pytest 在隔离容器内真实运行且全部通过",
+                    "未执行 push/merge/部署，未访问网络、密钥或 .env"
+                  ],
+                  "technology_service_id": "TC-SVC-03"
+                },
+                {
+                  "key": "qa_1",
+                  "title": "独立技术 QA 验证",
+                  "priority": 1,
+                  "objective": "独立读取代码与测试，真实运行 pytest，给出 pass/fail 技术 QA 结论。",
+                  "department_code": "technology_automation",
+                  "expected_output": "独立 QA 结论（pass/fail）、实际测试检查与结果、阻断问题与证据。",
+                  "acceptance_criteria": [
+                    "独立读取 math_utils.py 与 test_math_utils.py",
+                    "真实运行 pytest 并记录结果",
+                    "给出明确 pass/fail 结论及证据",
+                    "未修改代码、未暂存或提交、未自我批准"
+                  ],
+                  "technology_service_id": "TC-SVC-04"
+                }
+              ],
+              "assumptions": [
+                "临时隔离 T2 仓库已存在且包含 math_utils.py 与 test_math_utils.py",
+                "pytest 可在隔离容器内本地运行，网络默认禁用",
+                "TC-SVC-03 与 TC-SVC-04 由不同执行者承担，QA 独立于实现"
+              ],
+              "constraints": [
+                "仅操作临时隔离仓库",
+                "不得访问网络、生产系统、密钥或 .env",
+                "不得 push/merge/部署",
+                "不得自我批准",
+                "技术中心仅可使用 TC-SVC-03 与 TC-SVC-04"
+              ],
+              "deliverables": [
+                "math_utils.py 修改记录",
+                "test_math_utils.py 新增边界用例",
+                "pytest 真实运行结果",
+                "独立技术 QA 结论"
+              ],
+              "task_summary": "在临时隔离 Git 仓库中修复 math_utils.add 使其返回 a + b，补充边界测试用例，并通过独立技术 QA 验证。"
+            },
+            "model": "deepseek-flash",
+            "version": 1,
+            "agent_id": "d3839a17-9ec7-4792-9a22-28a700d6bebb",
+            "model_call": {
+              "model": "deepseek-flash",
+              "cost_usd": "0.001019",
+              "currency": "USD",
+              "latency_ms": 2012,
+              "call_number": 1,
+              "total_tokens": 2288,
+              "prompt_tokens": 1710,
+              "cache_hit_tokens": 640,
+              "completion_tokens": 578
+            },
+            "assignments": [
+              {
+                "key": "impl_1",
+                "task_id": "17d25d99-6de8-49e4-ae29-2e777b1830af",
+                "task_number": "TASK-20270102-0002",
+                "department_code": "technology_automation",
+                "assigned_agent_id": "61e832b3-115e-4359-a5cf-8c62e4595001"
+              },
+              {
+                "key": "qa_1",
+                "task_id": "38ebb603-4020-4773-b2dd-9403e77a9353",
+                "task_number": "TASK-20270102-0003",
+                "department_code": "technology_automation",
+                "assigned_agent_id": "61e832b3-115e-4359-a5cf-8c62e4595001"
+              }
+            ],
+            "generated_at": "2027-01-02T09:54:31.262007+00:00",
+            "model_knowledge_citations": []
+          }
+        },
+        "started_at": null,
+        "completed_at": null,
+        "created_at": "2027-01-02T09:54:29.191624Z",
+        "updated_at": "2027-01-02T09:54:31.273094Z"
+      },
+      "subtasks": [
+        {
+          "title": "实现 math_utils.add 并补充边界测试",
+          "description": "修改 math_utils.py 使 add(a, b) 返回 a + b，并在 test_math_utils.py 至少新增 add(-1, 1) == 0 边界用例，真实运行 pytest。",
+          "priority": 1,
+          "project_id": null,
+          "parent_task_id": "a906435a-74e6-4e18-befd-721cfc3e3273",
+          "department_id": "e3c4fe97-070e-4da9-8fa6-1eb3f19de05d",
+          "deadline_at": null,
+          "input_data": {
+            "source": "ai_general_manager",
+            "objective": "修改 math_utils.py 使 add(a, b) 返回 a + b，并在 test_math_utils.py 至少新增 add(-1, 1) == 0 边界用例，真实运行 pytest。",
+            "expected_output": "代码与测试变更记录、pytest 真实运行输出、实现说明与限制。",
+            "parent_input_data": {
+              "test_file": "test_math_utils.py",
+              "environment": "temporary isolated T2 repository",
+              "target_file": "math_utils.py",
+              "operator_run_id": "238fc841acf8455c9121d6552d51b377",
+              "required_boundary_case": "add(-1, 1) == 0"
+            },
+            "technology_service": {
+              "name": "软件实现与维护",
+              "status": "AVAILABLE_T2_ISOLATED",
+              "service_id": "TC-SVC-03",
+              "output_type": "technology_implementation_result",
+              "policy_version": "2027-01-02.t2",
+              "owner_agent_slug": "head-technology-automation",
+              "executor_specialist_slug": "tech-software-engineer"
+            },
+            "acceptance_criteria": [
+              "math_utils.add(a, b) 返回 a + b",
+              "test_math_utils.py 至少新增 add(-1, 1) == 0 用例",
+              "pytest 在隔离容器内真实运行且全部通过",
+              "未执行 push/merge/部署，未访问网络、密钥或 .env"
+            ],
+            "manager_subtask_key": "impl_1"
+          },
+          "id": "17d25d99-6de8-49e4-ae29-2e777b1830af",
+          "task_number": "TASK-20270102-0002",
+          "status": "assigned",
+          "created_by_id": "c5e39f4a-6bc1-4b1f-969c-abe0cd2dba4d",
+          "assigned_agent_id": "61e832b3-115e-4359-a5cf-8c62e4595001",
+          "workflow_id": null,
+          "output_data": {},
+          "result_summary": null,
+          "retry_count": 0,
+          "max_retries": 2,
+          "model_call_count": 0,
+          "max_model_calls": 10,
+          "cost_limit_usd": "0.000000",
+          "cost_spent_usd": "0.000000",
+          "extra_data": {},
+          "started_at": null,
+          "completed_at": null,
+          "created_at": "2027-01-02T09:54:31.243661Z",
+          "updated_at": "2027-01-02T09:54:31.243661Z"
+        },
+        {
+          "title": "独立技术 QA 验证",
+          "description": "独立读取代码与测试，真实运行 pytest，给出 pass/fail 技术 QA 结论。",
+          "priority": 1,
+          "project_id": null,
+          "parent_task_id": "a906435a-74e6-4e18-befd-721cfc3e3273",
+          "department_id": "e3c4fe97-070e-4da9-8fa6-1eb3f19de05d",
+          "deadline_at": null,
+          "input_data": {
+            "source": "ai_general_manager",
+            "objective": "独立读取代码与测试，真实运行 pytest，给出 pass/fail 技术 QA 结论。",
+            "expected_output": "独立 QA 结论（pass/fail）、实际测试检查与结果、阻断问题与证据。",
+            "parent_input_data": {
+              "test_file": "test_math_utils.py",
+              "environment": "temporary isolated T2 repository",
+              "target_file": "math_utils.py",
+              "operator_run_id": "238fc841acf8455c9121d6552d51b377",
+              "required_boundary_case": "add(-1, 1) == 0"
+            },
+            "technology_service": {
+              "name": "独立技术测试与质量验证",
+              "status": "AVAILABLE_T2_ISOLATED",
+              "service_id": "TC-SVC-04",
+              "output_type": "technology_qa_result",
+              "policy_version": "2027-01-02.t2",
+              "owner_agent_slug": "head-technology-automation",
+              "executor_specialist_slug": "tech-qa-engineer"
+            },
+            "acceptance_criteria": [
+              "独立读取 math_utils.py 与 test_math_utils.py",
+              "真实运行 pytest 并记录结果",
+              "给出明确 pass/fail 结论及证据",
+              "未修改代码、未暂存或提交、未自我批准"
+            ],
+            "manager_subtask_key": "qa_1"
+          },
+          "id": "38ebb603-4020-4773-b2dd-9403e77a9353",
+          "task_number": "TASK-20270102-0003",
+          "status": "assigned",
+          "created_by_id": "c5e39f4a-6bc1-4b1f-969c-abe0cd2dba4d",
+          "assigned_agent_id": "61e832b3-115e-4359-a5cf-8c62e4595001",
+          "workflow_id": null,
+          "output_data": {},
+          "result_summary": null,
+          "retry_count": 0,
+          "max_retries": 2,
+          "model_call_count": 0,
+          "max_model_calls": 10,
+          "cost_limit_usd": "0.000000",
+          "cost_spent_usd": "0.000000",
+          "extra_data": {},
+          "started_at": null,
+          "completed_at": null,
+          "created_at": "2027-01-02T09:54:31.243661Z",
+          "updated_at": "2027-01-02T09:54:31.243661Z"
+        }
+      ],
+      "plan": {
+        "task_summary": "在临时隔离 Git 仓库中修复 math_utils.add 使其返回 a + b，补充边界测试用例，并通过独立技术 QA 验证。",
+        "goal": "math_utils.add(a, b) 正确返回 a + b，test_math_utils.py 至少新增 add(-1, 1) == 0 边界用例，pytest 真实运行通过，且由独立 QA 给出 pass 结论。",
+        "assumptions": [
+          "临时隔离 T2 仓库已存在且包含 math_utils.py 与 test_math_utils.py",
+          "pytest 可在隔离容器内本地运行，网络默认禁用",
+          "TC-SVC-03 与 TC-SVC-04 由不同执行者承担，QA 独立于实现"
+        ],
+        "constraints": [
+          "仅操作临时隔离仓库",
+          "不得访问网络、生产系统、密钥或 .env",
+          "不得 push/merge/部署",
+          "不得自我批准",
+          "技术中心仅可使用 TC-SVC-03 与 TC-SVC-04"
+        ],
+        "deliverables": [
+          "math_utils.py 修改记录",
+          "test_math_utils.py 新增边界用例",
+          "pytest 真实运行结果",
+          "独立技术 QA 结论"
+        ],
+        "subtasks": [
+          {
+            "key": "impl_1",
+            "title": "实现 math_utils.add 并补充边界测试",
+            "objective": "修改 math_utils.py 使 add(a, b) 返回 a + b，并在 test_math_utils.py 至少新增 add(-1, 1) == 0 边界用例，真实运行 pytest。",
+            "department_code": "technology_automation",
+            "priority": 1,
+            "expected_output": "代码与测试变更记录、pytest 真实运行输出、实现说明与限制。",
+            "acceptance_criteria": [
+              "math_utils.add(a, b) 返回 a + b",
+              "test_math_utils.py 至少新增 add(-1, 1) == 0 用例",
+              "pytest 在隔离容器内真实运行且全部通过",
+              "未执行 push/merge/部署，未访问网络、密钥或 .env"
+            ],
+            "technology_service_id": "TC-SVC-03"
+          },
+          {
+            "key": "qa_1",
+            "title": "独立技术 QA 验证",
+            "objective": "独立读取代码与测试，真实运行 pytest，给出 pass/fail 技术 QA 结论。",
+            "department_code": "technology_automation",
+            "priority": 1,
+            "expected_output": "独立 QA 结论（pass/fail）、实际测试检查与结果、阻断问题与证据。",
+            "acceptance_criteria": [
+              "独立读取 math_utils.py 与 test_math_utils.py",
+              "真实运行 pytest 并记录结果",
+              "给出明确 pass/fail 结论及证据",
+              "未修改代码、未暂存或提交、未自我批准"
+            ],
+            "technology_service_id": "TC-SVC-04"
+          }
+        ]
+      },
+      "model_call": {
+        "model": "deepseek-flash",
+        "prompt_tokens": 1710,
+        "completion_tokens": 578,
+        "total_tokens": 2288,
+        "cache_hit_tokens": 640,
+        "cost_usd": "0.001019",
+        "currency": "USD",
+        "call_number": 1,
+        "latency_ms": 2012
+      }
+    },
+    "implementation_response_status": 200,
+    "implementation_response": {
+      "task": {
+        "title": "实现 math_utils.add 并补充边界测试",
+        "description": "修改 math_utils.py 使 add(a, b) 返回 a + b，并在 test_math_utils.py 至少新增 add(-1, 1) == 0 边界用例，真实运行 pytest。",
+        "priority": 1,
+        "project_id": null,
+        "parent_task_id": "a906435a-74e6-4e18-befd-721cfc3e3273",
+        "department_id": "e3c4fe97-070e-4da9-8fa6-1eb3f19de05d",
+        "deadline_at": null,
+        "input_data": {
+          "source": "ai_general_manager",
+          "objective": "修改 math_utils.py 使 add(a, b) 返回 a + b，并在 test_math_utils.py 至少新增 add(-1, 1) == 0 边界用例，真实运行 pytest。",
+          "expected_output": "代码与测试变更记录、pytest 真实运行输出、实现说明与限制。",
+          "parent_input_data": {
+            "test_file": "test_math_utils.py",
+            "environment": "temporary isolated T2 repository",
+            "target_file": "math_utils.py",
+            "operator_run_id": "238fc841acf8455c9121d6552d51b377",
+            "required_boundary_case": "add(-1, 1) == 0"
+          },
+          "technology_service": {
+            "name": "软件实现与维护",
+            "status": "AVAILABLE_T2_ISOLATED",
+            "service_id": "TC-SVC-03",
+            "output_type": "technology_implementation_result",
+            "policy_version": "2027-01-02.t2",
+            "owner_agent_slug": "head-technology-automation",
+            "executor_specialist_slug": "tech-software-engineer"
+          },
+          "acceptance_criteria": [
+            "math_utils.add(a, b) 返回 a + b",
+            "test_math_utils.py 至少新增 add(-1, 1) == 0 用例",
+            "pytest 在隔离容器内真实运行且全部通过",
+            "未执行 push/merge/部署，未访问网络、密钥或 .env"
+          ],
+          "manager_subtask_key": "impl_1"
+        },
+        "id": "17d25d99-6de8-49e4-ae29-2e777b1830af",
+        "task_number": "TASK-20270102-0002",
+        "status": "completed",
+        "created_by_id": "c5e39f4a-6bc1-4b1f-969c-abe0cd2dba4d",
+        "assigned_agent_id": "ba3c8382-3db2-4220-8237-0d89fb91f648",
+        "workflow_id": null,
+        "output_data": {
+          "t2_tool_loop": {
+            "tests": [
+              {
+                "note": "returncode=0; tool_execution_id=7b74875b-e523-4c3a-9bff-fa40ef75958e; sandbox=True",
+                "paths": [
+                  "test_math_utils.py"
+                ],
+                "outcome": "passed"
+              }
+            ],
+            "status": "completed",
+            "agent_slug": "tech-software-engineer",
+            "qa_verdict": null,
+            "service_id": "TC-SVC-03",
+            "written_paths": [
+              "math_utils.py",
+              "test_math_utils.py"
+            ],
+            "policy_version": "2027-01-02.t2",
+            "elapsed_seconds": 6.541,
+            "last_test_passed": true,
+            "tool_calls_limit": 20,
+            "model_calls_limit": 10,
+            "model_calls_total": 6
+          },
+          "specialist_kind": "technology_implementation",
+          "specialist_output": {
+            "tests": [
+              {
+                "note": "returncode=0; tool_execution_id=7b74875b-e523-4c3a-9bff-fa40ef75958e; sandbox=True",
+                "paths": [
+                  "test_math_utils.py"
+                ],
+                "outcome": "passed"
+              }
+            ],
+            "changes": [
+              {
+                "path": "math_utils.py",
+                "change_summary": "将 add(a, b) 由 raise NotImplementedError 改为 return a + b。"
+              },
+              {
+                "path": "test_math_utils.py",
+                "change_summary": "新增 test_add_negative_and_positive，断言 add(-1, 1) == 0。"
+              }
+            ],
+            "summary": "在 T2 隔离工作区实现 math_utils.add(a, b) 返回 a + b，并在 test_math_utils.py 新增 add(-1, 1) == 0 边界用例；pytest 在隔离容器内真实运行，2 passed。",
+            "approach": "先读取 math_utils.py 与 test_math_utils.py 确认现状（add 原为 raise NotImplementedError，测试仅含 add(2,3)==5），随后写入实现与新增边界测试，最后通过 tests.run 运行 pytest 验证。",
+            "next_steps": [
+              "提交独立 QA 服务（TC-SVC-04）进行验证与人工审批。"
+            ],
+            "limitations": [
+              "仅在 T2 隔离沙箱内验证，未执行 push/merge/部署，未访问网络、密钥或 .env。",
+              "未进行独立 QA 验证，需由 TC-SVC-04 独立 QA 复核。"
+            ],
+            "requires_human_approval": true
+          }
+        },
+        "result_summary": "在 T2 隔离工作区实现 math_utils.add(a, b) 返回 a + b，并在 test_math_utils.py 新增 add(-1, 1) == 0 边界用例；pytest 在隔离容器内真实运行，2 passed。",
+        "retry_count": 0,
+        "max_retries": 2,
+        "model_call_count": 6,
+        "max_model_calls": 10,
+        "cost_limit_usd": "0.500000",
+        "cost_spent_usd": "0.001943",
+        "extra_data": {
+          "t2_tool_loop": {
+            "tests": [
+              {
+                "note": "returncode=0; tool_execution_id=7b74875b-e523-4c3a-9bff-fa40ef75958e; sandbox=True",
+                "paths": [
+                  "test_math_utils.py"
+                ],
+                "outcome": "passed"
+              }
+            ],
+            "status": "completed",
+            "agent_slug": "tech-software-engineer",
+            "qa_verdict": null,
+            "service_id": "TC-SVC-03",
+            "written_paths": [
+              "math_utils.py",
+              "test_math_utils.py"
+            ],
+            "policy_version": "2027-01-02.t2",
+            "elapsed_seconds": 6.541,
+            "last_test_passed": true,
+            "tool_calls_limit": 20,
+            "model_calls_limit": 10,
+            "model_calls_total": 6
+          },
+          "specialist_run": {
+            "kind": "technology_implementation",
+            "model": "deepseek-flash",
+            "status": "completed",
+            "output_id": "8cea718b-d0ae-416f-b37a-f416e4780101",
+            "agent_slug": "tech-software-engineer",
+            "model_call": {
+              "model": "deepseek-flash",
+              "cost_usd": "0.000554",
+              "currency": "USD",
+              "latency_ms": 2156,
+              "call_number": 6,
+              "total_tokens": 3947,
+              "prompt_tokens": 3603,
+              "cache_hit_tokens": 3200,
+              "completion_tokens": 344
+            },
+            "started_at": "2027-01-02T09:54:31.493806+00:00",
+            "completed_at": "2027-01-02T09:54:38.045322+00:00"
+          }
+        },
+        "started_at": "2027-01-02T09:54:31.493806Z",
+        "completed_at": "2027-01-02T09:54:38.045395Z",
+        "created_at": "2027-01-02T09:54:31.243661Z",
+        "updated_at": "2027-01-02T09:54:38.045867Z"
+      },
+      "specialist": {
+        "slug": "tech-software-engineer",
+        "name": "技术开发工程智能体",
+        "kind": "technology_implementation",
+        "department_code": "technology_automation",
+        "output_type": "technology_implementation_result",
+        "description": "在T2隔离环境中实现批准范围内的代码与测试，并记录真实变更和测试结果。"
+      },
+      "output": {
+        "id": "8cea718b-d0ae-416f-b37a-f416e4780101",
+        "task_id": "17d25d99-6de8-49e4-ae29-2e777b1830af",
+        "agent_id": "ba3c8382-3db2-4220-8237-0d89fb91f648",
+        "title": "实现 math_utils.add 并补充边界测试",
+        "output_type": "technology_implementation_result",
+        "content": "{\n  \"summary\": \"在 T2 隔离工作区实现 math_utils.add(a, b) 返回 a + b，并在 test_math_utils.py 新增 add(-1, 1) == 0 边界用例；pytest 在隔离容器内真实运行，2 passed。\",\n  \"approach\": \"先读取 math_utils.py 与 test_math_utils.py 确认现状（add 原为 raise NotImplementedError，测试仅含 add(2,3)==5），随后写入实现与新增边界测试，最后通过 tests.run 运行 pytest 验证。\",\n  \"changes\": [\n    {\n      \"path\": \"math_utils.py\",\n      \"change_summary\": \"将 add(a, b) 由 raise NotImplementedError 改为 return a + b。\"\n    },\n    {\n      \"path\": \"test_math_utils.py\",\n      \"change_summary\": \"新增 test_add_negative_and_positive，断言 add(-1, 1) == 0。\"\n    }\n  ],\n  \"tests\": [\n    {\n      \"paths\": [\n        \"test_math_utils.py\"\n      ],\n      \"outcome\": \"passed\",\n      \"note\": \"returncode=0; tool_execution_id=7b74875b-e523-4c3a-9bff-fa40ef75958e; sandbox=True\"\n    }\n  ],\n  \"limitations\": [\n    \"仅在 T2 隔离沙箱内验证，未执行 push/merge/部署，未访问网络、密钥或 .env。\",\n    \"未进行独立 QA 验证，需由 TC-SVC-04 独立 QA 复核。\"\n  ],\n  \"next_steps\": [\n    \"提交独立 QA 服务（TC-SVC-04）进行验证与人工审批。\"\n  ],\n  \"requires_human_approval\": true\n}",
+        "file_uri": null,
+        "mime_type": "application/json",
+        "size_bytes": 1278,
+        "checksum_sha256": "e72b82cb85722dac6f78b83fe0e7d12298c5a2357debe9afac0cc2b6a00dc062",
+        "version": 1,
+        "is_final": false,
+        "extra_data": {
+          "t2_tool_loop": {
+            "tests": [
+              {
+                "note": "returncode=0; tool_execution_id=7b74875b-e523-4c3a-9bff-fa40ef75958e; sandbox=True",
+                "paths": [
+                  "test_math_utils.py"
+                ],
+                "outcome": "passed"
+              }
+            ],
+            "written_paths": [
+              "math_utils.py",
+              "test_math_utils.py"
+            ],
+            "elapsed_seconds": 6.547,
+            "model_calls_total": 6,
+            "attempt_tool_calls": 5
+          },
+          "schema_version": 1,
+          "specialist_kind": "technology_implementation",
+          "specialist_slug": "tech-software-engineer"
+        },
+        "created_at": "2027-01-02T09:54:38.024203Z",
+        "updated_at": "2027-01-02T09:54:38.024203Z"
+      },
+      "result": {
+        "summary": "在 T2 隔离工作区实现 math_utils.add(a, b) 返回 a + b，并在 test_math_utils.py 新增 add(-1, 1) == 0 边界用例；pytest 在隔离容器内真实运行，2 passed。",
+        "approach": "先读取 math_utils.py 与 test_math_utils.py 确认现状（add 原为 raise NotImplementedError，测试仅含 add(2,3)==5），随后写入实现与新增边界测试，最后通过 tests.run 运行 pytest 验证。",
+        "changes": [
+          {
+            "path": "math_utils.py",
+            "change_summary": "将 add(a, b) 由 raise NotImplementedError 改为 return a + b。"
+          },
+          {
+            "path": "test_math_utils.py",
+            "change_summary": "新增 test_add_negative_and_positive，断言 add(-1, 1) == 0。"
+          }
+        ],
+        "tests": [
+          {
+            "paths": [
+              "test_math_utils.py"
+            ],
+            "outcome": "passed",
+            "note": "returncode=0; tool_execution_id=7b74875b-e523-4c3a-9bff-fa40ef75958e; sandbox=True"
+          }
+        ],
+        "limitations": [
+          "仅在 T2 隔离沙箱内验证，未执行 push/merge/部署，未访问网络、密钥或 .env。",
+          "未进行独立 QA 验证，需由 TC-SVC-04 独立 QA 复核。"
+        ],
+        "next_steps": [
+          "提交独立 QA 服务（TC-SVC-04）进行验证与人工审批。"
+        ],
+        "requires_human_approval": true
+      },
+      "model_call": {
+        "model": "deepseek-flash",
+        "prompt_tokens": 3603,
+        "completion_tokens": 344,
+        "total_tokens": 3947,
+        "cache_hit_tokens": 3200,
+        "cost_usd": "0.000554",
+        "currency": "USD",
+        "call_number": 6,
+        "latency_ms": 2156
+      }
+    },
+    "qa_response_status": 200,
+    "qa_response": {
+      "task": {
+        "title": "独立技术 QA 验证",
+        "description": "独立读取代码与测试，真实运行 pytest，给出 pass/fail 技术 QA 结论。",
+        "priority": 1,
+        "project_id": null,
+        "parent_task_id": "a906435a-74e6-4e18-befd-721cfc3e3273",
+        "department_id": "e3c4fe97-070e-4da9-8fa6-1eb3f19de05d",
+        "deadline_at": null,
+        "input_data": {
+          "source": "ai_general_manager",
+          "objective": "独立读取代码与测试，真实运行 pytest，给出 pass/fail 技术 QA 结论。",
+          "expected_output": "独立 QA 结论（pass/fail）、实际测试检查与结果、阻断问题与证据。",
+          "parent_input_data": {
+            "test_file": "test_math_utils.py",
+            "environment": "temporary isolated T2 repository",
+            "target_file": "math_utils.py",
+            "operator_run_id": "238fc841acf8455c9121d6552d51b377",
+            "required_boundary_case": "add(-1, 1) == 0"
+          },
+          "technology_service": {
+            "name": "独立技术测试与质量验证",
+            "status": "AVAILABLE_T2_ISOLATED",
+            "service_id": "TC-SVC-04",
+            "output_type": "technology_qa_result",
+            "policy_version": "2027-01-02.t2",
+            "owner_agent_slug": "head-technology-automation",
+            "executor_specialist_slug": "tech-qa-engineer"
+          },
+          "acceptance_criteria": [
+            "独立读取 math_utils.py 与 test_math_utils.py",
+            "真实运行 pytest 并记录结果",
+            "给出明确 pass/fail 结论及证据",
+            "未修改代码、未暂存或提交、未自我批准"
+          ],
+          "manager_subtask_key": "qa_1"
+        },
+        "id": "38ebb603-4020-4773-b2dd-9403e77a9353",
+        "task_number": "TASK-20270102-0003",
+        "status": "completed",
+        "created_by_id": "c5e39f4a-6bc1-4b1f-969c-abe0cd2dba4d",
+        "assigned_agent_id": "89978287-d634-4300-853d-37560ed50c44",
+        "workflow_id": null,
+        "output_data": {
+          "t2_tool_loop": {
+            "tests": [
+              {
+                "note": "returncode=0; tool_execution_id=897d6d4f-2d77-4ccc-b711-670c4bf495ef; sandbox=True",
+                "paths": [
+                  "test_math_utils.py"
+                ],
+                "outcome": "passed"
+              }
+            ],
+            "status": "completed",
+            "agent_slug": "tech-qa-engineer",
+            "qa_verdict": "pass",
+            "service_id": "TC-SVC-04",
+            "written_paths": [],
+            "policy_version": "2027-01-02.t2",
+            "elapsed_seconds": 5.47,
+            "last_test_passed": true,
+            "tool_calls_limit": 20,
+            "model_calls_limit": 10,
+            "model_calls_total": 4
+          },
+          "specialist_kind": "technology_qa",
+          "specialist_output": {
+            "checks": [
+              {
+                "name": "读取实现文件 math_utils.py",
+                "detail": "内容为 def add(a: int, b: int) -> int: return a + b（sha256 b414e3e8a1cc84d091471727544c353f60db59fc2bea10ee562ece77410915be），已不再是 NotImplementedError 占位实现。",
+                "method": "repo.read",
+                "outcome": "passed"
+              },
+              {
+                "name": "读取测试文件 test_math_utils.py",
+                "detail": "包含 test_add_positive（add(2,3)==5）与 test_add_negative_and_positive（add(-1,1)==0），覆盖任务要求的边界用例（sha256 bc5cf2c8c7199a531ea879cd9e3a0cfcba499d58f38f859fd9b632a421b14e8d）。",
+                "method": "repo.read",
+                "outcome": "passed"
+              },
+              {
+                "name": "真实运行 pytest（tests.run）",
+                "detail": "paths=[test_math_utils.py]，returncode=0，stdout: '..  [100%] 2 passed in 0.00s'，stderr 为空，timed_out=false，duration_ms=511；沙箱 network_mode=none、read_only_root=true、workspace_read_only=true、cap_drop=ALL。",
+                "method": "tests.run",
+                "outcome": "passed"
+              },
+              {
+                "name": "只读边界遵守情况",
+                "detail": "本次 QA 仅使用 repo.read 与 tests.run，未写入、未暂存、未提交任何文件；未读取密钥/.env，未访问网络或生产数据。",
+                "method": "other",
+                "outcome": "passed"
+              }
+            ],
+            "summary": "独立读取 math_utils.py 与 test_math_utils.py 后，在 T2 隔离沙箱（network_mode=none、workspace_read_only=true）真实运行 pytest：returncode=0，2 passed in 0.00s。实现 add(a,b) 返回 a+b，测试覆盖 add(2,3)==5 与要求的边界用例 add(-1,1)==0。未修改任何文件、未暂存或提交，未自我批准。结论：pass。",
+            "verdict": "pass",
+            "limitations": [
+              "仅在 T2 隔离沙箱内验证，未执行 push/merge/部署，未访问网络、密钥或 .env。",
+              "测试覆盖范围有限：仅 2 个用例（正整数与 -1/1 边界），未覆盖类型错误、浮点、大数等场景；add 未做输入类型校验。",
+              "未使用 git.diff/git.status 工具（当前允许工具集不含 Git 只读工具），因此未独立核对工作区差异与提交状态，仅依据文件读取内容判断。",
+              "本结论为技术 QA 意见，不构成人工审批；requires_human_approval=true。"
+            ],
+            "blocking_issues": [],
+            "requires_human_approval": true
+          }
+        },
+        "result_summary": "独立读取 math_utils.py 与 test_math_utils.py 后，在 T2 隔离沙箱（network_mode=none、workspace_read_only=true）真实运行 pytest：returncode=0，2 passed in 0.00s。实现 add(a,b) 返回 a+b，测试覆盖 add(2,3)==5 与要求的边界用例 add(-1,1)==0。未修改任何文件、未暂存或提交，未自我批准。结论：pass。",
+        "retry_count": 0,
+        "max_retries": 2,
+        "model_call_count": 4,
+        "max_model_calls": 10,
+        "cost_limit_usd": "0.500000",
+        "cost_spent_usd": "0.002004",
+        "extra_data": {
+          "t2_tool_loop": {
+            "tests": [
+              {
+                "note": "returncode=0; tool_execution_id=897d6d4f-2d77-4ccc-b711-670c4bf495ef; sandbox=True",
+                "paths": [
+                  "test_math_utils.py"
+                ],
+                "outcome": "passed"
+              }
+            ],
+            "status": "completed",
+            "agent_slug": "tech-qa-engineer",
+            "qa_verdict": "pass",
+            "service_id": "TC-SVC-04",
+            "written_paths": [],
+            "policy_version": "2027-01-02.t2",
+            "elapsed_seconds": 5.47,
+            "last_test_passed": true,
+            "tool_calls_limit": 20,
+            "model_calls_limit": 10,
+            "model_calls_total": 4
+          },
+          "specialist_run": {
+            "kind": "technology_qa",
+            "model": "deepseek-flash",
+            "status": "completed",
+            "output_id": "bcc53f4e-699b-4b23-a32b-f271206116ff",
+            "agent_slug": "tech-qa-engineer",
+            "model_call": {
+              "model": "deepseek-flash",
+              "cost_usd": "0.000884",
+              "currency": "USD",
+              "latency_ms": 2726,
+              "call_number": 4,
+              "total_tokens": 4074,
+              "prompt_tokens": 3448,
+              "cache_hit_tokens": 3072,
+              "completion_tokens": 626
+            },
+            "started_at": "2027-01-02T09:54:38.071789+00:00",
+            "completed_at": "2027-01-02T09:54:43.550665+00:00"
+          }
+        },
+        "started_at": "2027-01-02T09:54:38.071789Z",
+        "completed_at": "2027-01-02T09:54:43.550747Z",
+        "created_at": "2027-01-02T09:54:31.243661Z",
+        "updated_at": "2027-01-02T09:54:43.551264Z"
+      },
+      "specialist": {
+        "slug": "tech-qa-engineer",
+        "name": "技术质量验证智能体",
+        "kind": "technology_qa",
+        "department_code": "technology_automation",
+        "output_type": "technology_qa_result",
+        "description": "独立读取实现与测试，真实运行测试并形成技术QA结论。"
+      },
+      "output": {
+        "id": "bcc53f4e-699b-4b23-a32b-f271206116ff",
+        "task_id": "38ebb603-4020-4773-b2dd-9403e77a9353",
+        "agent_id": "89978287-d634-4300-853d-37560ed50c44",
+        "title": "独立技术 QA 验证",
+        "output_type": "technology_qa_result",
+        "content": "{\n  \"summary\": \"独立读取 math_utils.py 与 test_math_utils.py 后，在 T2 隔离沙箱（network_mode=none、workspace_read_only=true）真实运行 pytest：returncode=0，2 passed in 0.00s。实现 add(a,b) 返回 a+b，测试覆盖 add(2,3)==5 与要求的边界用例 add(-1,1)==0。未修改任何文件、未暂存或提交，未自我批准。结论：pass。\",\n  \"verdict\": \"pass\",\n  \"checks\": [\n    {\n      \"name\": \"读取实现文件 math_utils.py\",\n      \"method\": \"repo.read\",\n      \"outcome\": \"passed\",\n      \"detail\": \"内容为 def add(a: int, b: int) -> int: return a + b（sha256 b414e3e8a1cc84d091471727544c353f60db59fc2bea10ee562ece77410915be），已不再是 NotImplementedError 占位实现。\"\n    },\n    {\n      \"name\": \"读取测试文件 test_math_utils.py\",\n      \"method\": \"repo.read\",\n      \"outcome\": \"passed\",\n      \"detail\": \"包含 test_add_positive（add(2,3)==5）与 test_add_negative_and_positive（add(-1,1)==0），覆盖任务要求的边界用例（sha256 bc5cf2c8c7199a531ea879cd9e3a0cfcba499d58f38f859fd9b632a421b14e8d）。\"\n    },\n    {\n      \"name\": \"真实运行 pytest（tests.run）\",\n      \"method\": \"tests.run\",\n      \"outcome\": \"passed\",\n      \"detail\": \"paths=[test_math_utils.py]，returncode=0，stdout: '..  [100%] 2 passed in 0.00s'，stderr 为空，timed_out=false，duration_ms=511；沙箱 network_mode=none、read_only_root=true、workspace_read_only=true、cap_drop=ALL。\"\n    },\n    {\n      \"name\": \"只读边界遵守情况\",\n      \"method\": \"other\",\n      \"outcome\": \"passed\",\n      \"detail\": \"本次 QA 仅使用 repo.read 与 tests.run，未写入、未暂存、未提交任何文件；未读取密钥/.env，未访问网络或生产数据。\"\n    }\n  ],\n  \"blocking_issues\": [],\n  \"limitations\": [\n    \"仅在 T2 隔离沙箱内验证，未执行 push/merge/部署，未访问网络、密钥或 .env。\",\n    \"测试覆盖范围有限：仅 2 个用例（正整数与 -1/1 边界），未覆盖类型错误、浮点、大数等场景；add 未做输入类型校验。\",\n    \"未使用 git.diff/git.status 工具（当前允许工具集不含 Git 只读工具），因此未独立核对工作区差异与提交状态，仅依据文件读取内容判断。\",\n    \"本结论为技术 QA 意见，不构成人工审批；requires_human_approval=true。\"\n  ],\n  \"requires_human_approval\": true\n}",
+        "file_uri": null,
+        "mime_type": "application/json",
+        "size_bytes": 2365,
+        "checksum_sha256": "e7555863967d90bb229d258eee77a32a3cc83642e764ae4dbceb231e910fdb03",
+        "version": 1,
+        "is_final": false,
+        "extra_data": {
+          "t2_tool_loop": {
+            "tests": [
+              {
+                "note": "returncode=0; tool_execution_id=897d6d4f-2d77-4ccc-b711-670c4bf495ef; sandbox=True",
+                "paths": [
+                  "test_math_utils.py"
+                ],
+                "outcome": "passed"
+              }
+            ],
+            "written_paths": [],
+            "elapsed_seconds": 5.472,
+            "model_calls_total": 4,
+            "attempt_tool_calls": 3
+          },
+          "schema_version": 1,
+          "specialist_kind": "technology_qa",
+          "specialist_slug": "tech-qa-engineer"
+        },
+        "created_at": "2027-01-02T09:54:43.536419Z",
+        "updated_at": "2027-01-02T09:54:43.536419Z"
+      },
+      "result": {
+        "summary": "独立读取 math_utils.py 与 test_math_utils.py 后，在 T2 隔离沙箱（network_mode=none、workspace_read_only=true）真实运行 pytest：returncode=0，2 passed in 0.00s。实现 add(a,b) 返回 a+b，测试覆盖 add(2,3)==5 与要求的边界用例 add(-1,1)==0。未修改任何文件、未暂存或提交，未自我批准。结论：pass。",
+        "verdict": "pass",
+        "checks": [
+          {
+            "name": "读取实现文件 math_utils.py",
+            "method": "repo.read",
+            "outcome": "passed",
+            "detail": "内容为 def add(a: int, b: int) -> int: return a + b（sha256 b414e3e8a1cc84d091471727544c353f60db59fc2bea10ee562ece77410915be），已不再是 NotImplementedError 占位实现。"
+          },
+          {
+            "name": "读取测试文件 test_math_utils.py",
+            "method": "repo.read",
+            "outcome": "passed",
+            "detail": "包含 test_add_positive（add(2,3)==5）与 test_add_negative_and_positive（add(-1,1)==0），覆盖任务要求的边界用例（sha256 bc5cf2c8c7199a531ea879cd9e3a0cfcba499d58f38f859fd9b632a421b14e8d）。"
+          },
+          {
+            "name": "真实运行 pytest（tests.run）",
+            "method": "tests.run",
+            "outcome": "passed",
+            "detail": "paths=[test_math_utils.py]，returncode=0，stdout: '..  [100%] 2 passed in 0.00s'，stderr 为空，timed_out=false，duration_ms=511；沙箱 network_mode=none、read_only_root=true、workspace_read_only=true、cap_drop=ALL。"
+          },
+          {
+            "name": "只读边界遵守情况",
+            "method": "other",
+            "outcome": "passed",
+            "detail": "本次 QA 仅使用 repo.read 与 tests.run，未写入、未暂存、未提交任何文件；未读取密钥/.env，未访问网络或生产数据。"
+          }
+        ],
+        "blocking_issues": [],
+        "limitations": [
+          "仅在 T2 隔离沙箱内验证，未执行 push/merge/部署，未访问网络、密钥或 .env。",
+          "测试覆盖范围有限：仅 2 个用例（正整数与 -1/1 边界），未覆盖类型错误、浮点、大数等场景；add 未做输入类型校验。",
+          "未使用 git.diff/git.status 工具（当前允许工具集不含 Git 只读工具），因此未独立核对工作区差异与提交状态，仅依据文件读取内容判断。",
+          "本结论为技术 QA 意见，不构成人工审批；requires_human_approval=true。"
+        ],
+        "requires_human_approval": true
+      },
+      "model_call": {
+        "model": "deepseek-flash",
+        "prompt_tokens": 3448,
+        "completion_tokens": 626,
+        "total_tokens": 4074,
+        "cache_hit_tokens": 3072,
+        "cost_usd": "0.000884",
+        "currency": "USD",
+        "call_number": 4,
+        "latency_ms": 2726
+      }
+    },
+    "summary_response_status": 200,
+    "summary_response": {
+      "task": {
+        "title": "T2真实成功任务：实现 math_utils.add 并补充 pytest 测试",
+        "description": "在本任务的隔离临时 Git 仓库完成以下工作：\n1. 创建两个技术中心子任务：TC-SVC-03（软件实现与维护）与 TC-SVC-04（独立技术测试与质量验证）。\n2. TC-SVC-03：读取 math_utils.py 与 test_math_utils.py；修改 math_utils.py，使 add(a, b) 返回 a + b；在 test_math_utils.py 至少新增一个边界用例（例如 add(-1, 1) == 0）；然后真实运行 pytest。\n3. TC-SVC-04：独立读取代码并真实运行 pytest，给出技术 QA 结论。\n只操作临时隔离仓库；不得访问网络、生产系统、密钥或 .env；不得 push/merge/部署；不得自我批准。",
+        "priority": 2,
+        "project_id": null,
+        "parent_task_id": null,
+        "department_id": null,
+        "deadline_at": null,
+        "input_data": {
+          "test_file": "test_math_utils.py",
+          "environment": "temporary isolated T2 repository",
+          "target_file": "math_utils.py",
+          "operator_run_id": "238fc841acf8455c9121d6552d51b377",
+          "required_boundary_case": "add(-1, 1) == 0"
+        },
+        "id": "a906435a-74e6-4e18-befd-721cfc3e3273",
+        "task_number": "TASK-20270102-0001",
+        "status": "reviewing",
+        "created_by_id": "c5e39f4a-6bc1-4b1f-969c-abe0cd2dba4d",
+        "assigned_agent_id": "d3839a17-9ec7-4792-9a22-28a700d6bebb",
+        "workflow_id": null,
+        "output_data": {
+          "manager_summary": {
+            "risks": [
+              "测试覆盖有限：仅 2 个用例，未覆盖类型错误、浮点、大数等场景，add 未做输入类型校验。",
+              "QA 未使用 Git 只读工具，未独立核对工作区差异与提交状态，仅依据文件读取内容判断。",
+              "验证仅在 T2 隔离沙箱内完成，未执行 push/merge/部署，也未访问网络、密钥或 .env。",
+              "技术 QA 结论不构成人工审批。"
+            ],
+            "deliverables": [
+              "math_utils.py：add(a, b) 返回 a + b 的实现",
+              "test_math_utils.py：新增 test_add_negative_and_positive 边界用例",
+              "TC-SVC-03 实现与测试运行记录（2 passed）",
+              "TC-SVC-04 独立技术 QA 结论：pass"
+            ],
+            "key_findings": [
+              "math_utils.add 已由 raise NotImplementedError 改为 return a + b。",
+              "test_math_utils.py 覆盖 add(2, 3) == 5 与任务要求的边界用例 add(-1, 1) == 0。",
+              "实现方 pytest 运行 returncode=0，2 passed；独立 QA 在 network_mode=none、workspace_read_only=true 沙箱中复跑，returncode=0，2 passed in 0.00s。",
+              "独立 QA 仅使用 repo.read 与 tests.run，未修改、暂存或提交任何文件，未自我批准。"
+            ],
+            "next_actions": [
+              "由人工审批确认本次实现与 QA 结论。",
+              "如需扩大保障，可补充类型错误、浮点与大数等测试用例。",
+              "在获得人工批准前，不执行 push/merge/部署等对外操作。"
+            ],
+            "executive_summary": "T2 隔离仓库任务已完成：math_utils.add(a, b) 已实现为返回 a + b，test_math_utils.py 新增了要求的边界用例 add(-1, 1) == 0；实现方与独立 QA 均在隔离沙箱内真实运行 pytest，结果均为 2 passed，独立 QA 结论为 pass。所有操作限于临时隔离仓库，未 push/merge/部署，未访问网络、密钥或 .env。",
+            "requires_human_approval": true
+          },
+          "model_knowledge_citations": []
+        },
+        "result_summary": "T2 隔离仓库任务已完成：math_utils.add(a, b) 已实现为返回 a + b，test_math_utils.py 新增了要求的边界用例 add(-1, 1) == 0；实现方与独立 QA 均在隔离沙箱内真实运行 pytest，结果均为 2 passed，独立 QA 结论为 pass。所有操作限于临时隔离仓库，未 push/merge/部署，未访问网络、密钥或 .env。",
+        "retry_count": 0,
+        "max_retries": 2,
+        "model_call_count": 2,
+        "max_model_calls": 10,
+        "cost_limit_usd": "0.500000",
+        "cost_spent_usd": "0.002291",
+        "extra_data": {
+          "manager_plan": {
+            "plan": {
+              "goal": "math_utils.add(a, b) 正确返回 a + b，test_math_utils.py 至少新增 add(-1, 1) == 0 边界用例，pytest 真实运行通过，且由独立 QA 给出 pass 结论。",
+              "subtasks": [
+                {
+                  "key": "impl_1",
+                  "title": "实现 math_utils.add 并补充边界测试",
+                  "priority": 1,
+                  "objective": "修改 math_utils.py 使 add(a, b) 返回 a + b，并在 test_math_utils.py 至少新增 add(-1, 1) == 0 边界用例，真实运行 pytest。",
+                  "department_code": "technology_automation",
+                  "expected_output": "代码与测试变更记录、pytest 真实运行输出、实现说明与限制。",
+                  "acceptance_criteria": [
+                    "math_utils.add(a, b) 返回 a + b",
+                    "test_math_utils.py 至少新增 add(-1, 1) == 0 用例",
+                    "pytest 在隔离容器内真实运行且全部通过",
+                    "未执行 push/merge/部署，未访问网络、密钥或 .env"
+                  ],
+                  "technology_service_id": "TC-SVC-03"
+                },
+                {
+                  "key": "qa_1",
+                  "title": "独立技术 QA 验证",
+                  "priority": 1,
+                  "objective": "独立读取代码与测试，真实运行 pytest，给出 pass/fail 技术 QA 结论。",
+                  "department_code": "technology_automation",
+                  "expected_output": "独立 QA 结论（pass/fail）、实际测试检查与结果、阻断问题与证据。",
+                  "acceptance_criteria": [
+                    "独立读取 math_utils.py 与 test_math_utils.py",
+                    "真实运行 pytest 并记录结果",
+                    "给出明确 pass/fail 结论及证据",
+                    "未修改代码、未暂存或提交、未自我批准"
+                  ],
+                  "technology_service_id": "TC-SVC-04"
+                }
+              ],
+              "assumptions": [
+                "临时隔离 T2 仓库已存在且包含 math_utils.py 与 test_math_utils.py",
+                "pytest 可在隔离容器内本地运行，网络默认禁用",
+                "TC-SVC-03 与 TC-SVC-04 由不同执行者承担，QA 独立于实现"
+              ],
+              "constraints": [
+                "仅操作临时隔离仓库",
+                "不得访问网络、生产系统、密钥或 .env",
+                "不得 push/merge/部署",
+                "不得自我批准",
+                "技术中心仅可使用 TC-SVC-03 与 TC-SVC-04"
+              ],
+              "deliverables": [
+                "math_utils.py 修改记录",
+                "test_math_utils.py 新增边界用例",
+                "pytest 真实运行结果",
+                "独立技术 QA 结论"
+              ],
+              "task_summary": "在临时隔离 Git 仓库中修复 math_utils.add 使其返回 a + b，补充边界测试用例，并通过独立技术 QA 验证。"
+            },
+            "model": "deepseek-flash",
+            "version": 1,
+            "agent_id": "d3839a17-9ec7-4792-9a22-28a700d6bebb",
+            "model_call": {
+              "model": "deepseek-flash",
+              "cost_usd": "0.001019",
+              "currency": "USD",
+              "latency_ms": 2012,
+              "call_number": 1,
+              "total_tokens": 2288,
+              "prompt_tokens": 1710,
+              "cache_hit_tokens": 640,
+              "completion_tokens": 578
+            },
+            "assignments": [
+              {
+                "key": "impl_1",
+                "task_id": "17d25d99-6de8-49e4-ae29-2e777b1830af",
+                "task_number": "TASK-20270102-0002",
+                "department_code": "technology_automation",
+                "assigned_agent_id": "61e832b3-115e-4359-a5cf-8c62e4595001"
+              },
+              {
+                "key": "qa_1",
+                "task_id": "38ebb603-4020-4773-b2dd-9403e77a9353",
+                "task_number": "TASK-20270102-0003",
+                "department_code": "technology_automation",
+                "assigned_agent_id": "61e832b3-115e-4359-a5cf-8c62e4595001"
+              }
+            ],
+            "generated_at": "2027-01-02T09:54:31.262007+00:00",
+            "model_knowledge_citations": []
+          },
+          "manager_summary": {
+            "model": "deepseek-flash",
+            "version": 1,
+            "agent_id": "d3839a17-9ec7-4792-9a22-28a700d6bebb",
+            "model_call": {
+              "model": "deepseek-flash",
+              "cost_usd": "0.001272",
+              "currency": "USD",
+              "latency_ms": 1798,
+              "call_number": 2,
+              "total_tokens": 2746,
+              "prompt_tokens": 2249,
+              "cache_hit_tokens": 0,
+              "completion_tokens": 497
+            },
+            "generated_at": "2027-01-02T09:54:45.391082+00:00",
+            "child_task_numbers": [
+              "TASK-20270102-0002",
+              "TASK-20270102-0003"
+            ],
+            "model_knowledge_citations": []
+          }
+        },
+        "started_at": null,
+        "completed_at": null,
+        "created_at": "2027-01-02T09:54:29.191624Z",
+        "updated_at": "2027-01-02T09:54:45.391352Z"
+      },
+      "summary": {
+        "executive_summary": "T2 隔离仓库任务已完成：math_utils.add(a, b) 已实现为返回 a + b，test_math_utils.py 新增了要求的边界用例 add(-1, 1) == 0；实现方与独立 QA 均在隔离沙箱内真实运行 pytest，结果均为 2 passed，独立 QA 结论为 pass。所有操作限于临时隔离仓库，未 push/merge/部署，未访问网络、密钥或 .env。",
+        "key_findings": [
+          "math_utils.add 已由 raise NotImplementedError 改为 return a + b。",
+          "test_math_utils.py 覆盖 add(2, 3) == 5 与任务要求的边界用例 add(-1, 1) == 0。",
+          "实现方 pytest 运行 returncode=0，2 passed；独立 QA 在 network_mode=none、workspace_read_only=true 沙箱中复跑，returncode=0，2 passed in 0.00s。",
+          "独立 QA 仅使用 repo.read 与 tests.run，未修改、暂存或提交任何文件，未自我批准。"
+        ],
+        "deliverables": [
+          "math_utils.py：add(a, b) 返回 a + b 的实现",
+          "test_math_utils.py：新增 test_add_negative_and_positive 边界用例",
+          "TC-SVC-03 实现与测试运行记录（2 passed）",
+          "TC-SVC-04 独立技术 QA 结论：pass"
+        ],
+        "risks": [
+          "测试覆盖有限：仅 2 个用例，未覆盖类型错误、浮点、大数等场景，add 未做输入类型校验。",
+          "QA 未使用 Git 只读工具，未独立核对工作区差异与提交状态，仅依据文件读取内容判断。",
+          "验证仅在 T2 隔离沙箱内完成，未执行 push/merge/部署，也未访问网络、密钥或 .env。",
+          "技术 QA 结论不构成人工审批。"
+        ],
+        "next_actions": [
+          "由人工审批确认本次实现与 QA 结论。",
+          "如需扩大保障，可补充类型错误、浮点与大数等测试用例。",
+          "在获得人工批准前，不执行 push/merge/部署等对外操作。"
+        ],
+        "requires_human_approval": true
+      },
+      "model_call": {
+        "model": "deepseek-flash",
+        "prompt_tokens": 2249,
+        "completion_tokens": 497,
+        "total_tokens": 2746,
+        "cache_hit_tokens": 0,
+        "cost_usd": "0.001272",
+        "currency": "USD",
+        "call_number": 2,
+        "latency_ms": 1798
+      }
+    },
+    "quality_review_response_status": 200,
+    "quality_review_response": {
+      "task": {
+        "title": "T2真实成功任务：实现 math_utils.add 并补充 pytest 测试",
+        "description": "在本任务的隔离临时 Git 仓库完成以下工作：\n1. 创建两个技术中心子任务：TC-SVC-03（软件实现与维护）与 TC-SVC-04（独立技术测试与质量验证）。\n2. TC-SVC-03：读取 math_utils.py 与 test_math_utils.py；修改 math_utils.py，使 add(a, b) 返回 a + b；在 test_math_utils.py 至少新增一个边界用例（例如 add(-1, 1) == 0）；然后真实运行 pytest。\n3. TC-SVC-04：独立读取代码并真实运行 pytest，给出技术 QA 结论。\n只操作临时隔离仓库；不得访问网络、生产系统、密钥或 .env；不得 push/merge/部署；不得自我批准。",
+        "priority": 2,
+        "project_id": null,
+        "parent_task_id": null,
+        "department_id": null,
+        "deadline_at": null,
+        "input_data": {
+          "test_file": "test_math_utils.py",
+          "environment": "temporary isolated T2 repository",
+          "target_file": "math_utils.py",
+          "operator_run_id": "238fc841acf8455c9121d6552d51b377",
+          "required_boundary_case": "add(-1, 1) == 0"
+        },
+        "id": "a906435a-74e6-4e18-befd-721cfc3e3273",
+        "task_number": "TASK-20270102-0001",
+        "status": "awaiting_approval",
+        "created_by_id": "c5e39f4a-6bc1-4b1f-969c-abe0cd2dba4d",
+        "assigned_agent_id": "d3839a17-9ec7-4792-9a22-28a700d6bebb",
+        "workflow_id": null,
+        "output_data": {
+          "quality_review": {
+            "verdict": "pass",
+            "rationale": "任务要求的实现、边界用例与真实 pytest 运行均已完成，独立 QA 在只读隔离沙箱复跑通过并给出 pass 结论；未发现阻断问题。测试覆盖有限及未用 Git 只读工具核对差异属于已知限制，不构成阻断。结论仅为可进入人工审批，不代表已批准发布。",
+            "dimensions": [
+              {
+                "name": "任务完成度",
+                "score": 95,
+                "comment": "math_utils.add 已由 NotImplementedError 改为 return a + b；test_math_utils.py 新增 add(-1, 1) == 0 边界用例，符合任务要求。"
+              },
+              {
+                "name": "测试验证真实性",
+                "score": 92,
+                "comment": "实现方与独立 QA 均在隔离沙箱真实运行 pytest，returncode=0、2 passed；QA 在 network_mode=none、workspace_read_only=true 下复跑，证据充分。"
+              },
+              {
+                "name": "独立性与边界遵守",
+                "score": 88,
+                "comment": "QA 仅使用 repo.read 与 tests.run，未修改、暂存或提交，未自我批准；未访问网络、密钥或 .env，未 push/merge/部署。未使用 Git 只读工具核对差异，属已知限制。"
+              },
+              {
+                "name": "交付物与汇总一致性",
+                "score": 90,
+                "comment": "经理汇总与两个子任务结果一致，交付物、关键发现与下一步均对应验收标准，且明确 requires_human_approval=true。"
+              }
+            ],
+            "overall_score": 90,
+            "blocking_issues": [],
+            "improvement_suggestions": [
+              "补充类型错误、浮点与大数等测试用例，并考虑为 add 增加输入类型校验。",
+              "在允许工具集内使用 Git 只读工具独立核对工作区差异与提交状态。",
+              "人工审批前保持不执行 push/merge/部署等对外操作。"
+            ],
+            "requires_human_approval": true
+          },
+          "manager_summary": {
+            "risks": [
+              "测试覆盖有限：仅 2 个用例，未覆盖类型错误、浮点、大数等场景，add 未做输入类型校验。",
+              "QA 未使用 Git 只读工具，未独立核对工作区差异与提交状态，仅依据文件读取内容判断。",
+              "验证仅在 T2 隔离沙箱内完成，未执行 push/merge/部署，也未访问网络、密钥或 .env。",
+              "技术 QA 结论不构成人工审批。"
+            ],
+            "deliverables": [
+              "math_utils.py：add(a, b) 返回 a + b 的实现",
+              "test_math_utils.py：新增 test_add_negative_and_positive 边界用例",
+              "TC-SVC-03 实现与测试运行记录（2 passed）",
+              "TC-SVC-04 独立技术 QA 结论：pass"
+            ],
+            "key_findings": [
+              "math_utils.add 已由 raise NotImplementedError 改为 return a + b。",
+              "test_math_utils.py 覆盖 add(2, 3) == 5 与任务要求的边界用例 add(-1, 1) == 0。",
+              "实现方 pytest 运行 returncode=0，2 passed；独立 QA 在 network_mode=none、workspace_read_only=true 沙箱中复跑，returncode=0，2 passed in 0.00s。",
+              "独立 QA 仅使用 repo.read 与 tests.run，未修改、暂存或提交任何文件，未自我批准。"
+            ],
+            "next_actions": [
+              "由人工审批确认本次实现与 QA 结论。",
+              "如需扩大保障，可补充类型错误、浮点与大数等测试用例。",
+              "在获得人工批准前，不执行 push/merge/部署等对外操作。"
+            ],
+            "executive_summary": "T2 隔离仓库任务已完成：math_utils.add(a, b) 已实现为返回 a + b，test_math_utils.py 新增了要求的边界用例 add(-1, 1) == 0；实现方与独立 QA 均在隔离沙箱内真实运行 pytest，结果均为 2 passed，独立 QA 结论为 pass。所有操作限于临时隔离仓库，未 push/merge/部署，未访问网络、密钥或 .env。",
+            "requires_human_approval": true
+          },
+          "model_knowledge_citations": []
+        },
+        "result_summary": "T2 隔离仓库任务已完成：math_utils.add(a, b) 已实现为返回 a + b，test_math_utils.py 新增了要求的边界用例 add(-1, 1) == 0；实现方与独立 QA 均在隔离沙箱内真实运行 pytest，结果均为 2 passed，独立 QA 结论为 pass。所有操作限于临时隔离仓库，未 push/merge/部署，未访问网络、密钥或 .env。",
+        "retry_count": 0,
+        "max_retries": 2,
+        "model_call_count": 3,
+        "max_model_calls": 10,
+        "cost_limit_usd": "0.500000",
+        "cost_spent_usd": "0.003689",
+        "extra_data": {
+          "manager_plan": {
+            "plan": {
+              "goal": "math_utils.add(a, b) 正确返回 a + b，test_math_utils.py 至少新增 add(-1, 1) == 0 边界用例，pytest 真实运行通过，且由独立 QA 给出 pass 结论。",
+              "subtasks": [
+                {
+                  "key": "impl_1",
+                  "title": "实现 math_utils.add 并补充边界测试",
+                  "priority": 1,
+                  "objective": "修改 math_utils.py 使 add(a, b) 返回 a + b，并在 test_math_utils.py 至少新增 add(-1, 1) == 0 边界用例，真实运行 pytest。",
+                  "department_code": "technology_automation",
+                  "expected_output": "代码与测试变更记录、pytest 真实运行输出、实现说明与限制。",
+                  "acceptance_criteria": [
+                    "math_utils.add(a, b) 返回 a + b",
+                    "test_math_utils.py 至少新增 add(-1, 1) == 0 用例",
+                    "pytest 在隔离容器内真实运行且全部通过",
+                    "未执行 push/merge/部署，未访问网络、密钥或 .env"
+                  ],
+                  "technology_service_id": "TC-SVC-03"
+                },
+                {
+                  "key": "qa_1",
+                  "title": "独立技术 QA 验证",
+                  "priority": 1,
+                  "objective": "独立读取代码与测试，真实运行 pytest，给出 pass/fail 技术 QA 结论。",
+                  "department_code": "technology_automation",
+                  "expected_output": "独立 QA 结论（pass/fail）、实际测试检查与结果、阻断问题与证据。",
+                  "acceptance_criteria": [
+                    "独立读取 math_utils.py 与 test_math_utils.py",
+                    "真实运行 pytest 并记录结果",
+                    "给出明确 pass/fail 结论及证据",
+                    "未修改代码、未暂存或提交、未自我批准"
+                  ],
+                  "technology_service_id": "TC-SVC-04"
+                }
+              ],
+              "assumptions": [
+                "临时隔离 T2 仓库已存在且包含 math_utils.py 与 test_math_utils.py",
+                "pytest 可在隔离容器内本地运行，网络默认禁用",
+                "TC-SVC-03 与 TC-SVC-04 由不同执行者承担，QA 独立于实现"
+              ],
+              "constraints": [
+                "仅操作临时隔离仓库",
+                "不得访问网络、生产系统、密钥或 .env",
+                "不得 push/merge/部署",
+                "不得自我批准",
+                "技术中心仅可使用 TC-SVC-03 与 TC-SVC-04"
+              ],
+              "deliverables": [
+                "math_utils.py 修改记录",
+                "test_math_utils.py 新增边界用例",
+                "pytest 真实运行结果",
+                "独立技术 QA 结论"
+              ],
+              "task_summary": "在临时隔离 Git 仓库中修复 math_utils.add 使其返回 a + b，补充边界测试用例，并通过独立技术 QA 验证。"
+            },
+            "model": "deepseek-flash",
+            "version": 1,
+            "agent_id": "d3839a17-9ec7-4792-9a22-28a700d6bebb",
+            "model_call": {
+              "model": "deepseek-flash",
+              "cost_usd": "0.001019",
+              "currency": "USD",
+              "latency_ms": 2012,
+              "call_number": 1,
+              "total_tokens": 2288,
+              "prompt_tokens": 1710,
+              "cache_hit_tokens": 640,
+              "completion_tokens": 578
+            },
+            "assignments": [
+              {
+                "key": "impl_1",
+                "task_id": "17d25d99-6de8-49e4-ae29-2e777b1830af",
+                "task_number": "TASK-20270102-0002",
+                "department_code": "technology_automation",
+                "assigned_agent_id": "61e832b3-115e-4359-a5cf-8c62e4595001"
+              },
+              {
+                "key": "qa_1",
+                "task_id": "38ebb603-4020-4773-b2dd-9403e77a9353",
+                "task_number": "TASK-20270102-0003",
+                "department_code": "technology_automation",
+                "assigned_agent_id": "61e832b3-115e-4359-a5cf-8c62e4595001"
+              }
+            ],
+            "generated_at": "2027-01-02T09:54:31.262007+00:00",
+            "model_knowledge_citations": []
+          },
+          "quality_review": {
+            "model": "deepseek-flash",
+            "status": "completed",
+            "verdict": "pass",
+            "agent_id": "d615ea22-88be-48a8-859c-5e29d5c873df",
+            "model_call": {
+              "model": "deepseek-flash",
+              "cost_usd": "0.001398",
+              "currency": "USD",
+              "latency_ms": 1726,
+              "call_number": 3,
+              "total_tokens": 3462,
+              "prompt_tokens": 3064,
+              "cache_hit_tokens": 0,
+              "completion_tokens": 398
+            },
+            "generated_at": "2027-01-02T09:54:47.164908+00:00",
+            "overall_score": 90,
+            "model_knowledge_citations": []
+          },
+          "manager_summary": {
+            "model": "deepseek-flash",
+            "version": 1,
+            "agent_id": "d3839a17-9ec7-4792-9a22-28a700d6bebb",
+            "model_call": {
+              "model": "deepseek-flash",
+              "cost_usd": "0.001272",
+              "currency": "USD",
+              "latency_ms": 1798,
+              "call_number": 2,
+              "total_tokens": 2746,
+              "prompt_tokens": 2249,
+              "cache_hit_tokens": 0,
+              "completion_tokens": 497
+            },
+            "generated_at": "2027-01-02T09:54:45.391082+00:00",
+            "child_task_numbers": [
+              "TASK-20270102-0002",
+              "TASK-20270102-0003"
+            ],
+            "model_knowledge_citations": []
+          }
+        },
+        "started_at": null,
+        "completed_at": null,
+        "created_at": "2027-01-02T09:54:29.191624Z",
+        "updated_at": "2027-01-02T09:54:47.165992Z"
+      },
+      "review": {
+        "verdict": "pass",
+        "overall_score": 90,
+        "dimensions": [
+          {
+            "name": "任务完成度",
+            "score": 95,
+            "comment": "math_utils.add 已由 NotImplementedError 改为 return a + b；test_math_utils.py 新增 add(-1, 1) == 0 边界用例，符合任务要求。"
+          },
+          {
+            "name": "测试验证真实性",
+            "score": 92,
+            "comment": "实现方与独立 QA 均在隔离沙箱真实运行 pytest，returncode=0、2 passed；QA 在 network_mode=none、workspace_read_only=true 下复跑，证据充分。"
+          },
+          {
+            "name": "独立性与边界遵守",
+            "score": 88,
+            "comment": "QA 仅使用 repo.read 与 tests.run，未修改、暂存或提交，未自我批准；未访问网络、密钥或 .env，未 push/merge/部署。未使用 Git 只读工具核对差异，属已知限制。"
+          },
+          {
+            "name": "交付物与汇总一致性",
+            "score": 90,
+            "comment": "经理汇总与两个子任务结果一致，交付物、关键发现与下一步均对应验收标准，且明确 requires_human_approval=true。"
+          }
+        ],
+        "blocking_issues": [],
+        "improvement_suggestions": [
+          "补充类型错误、浮点与大数等测试用例，并考虑为 add 增加输入类型校验。",
+          "在允许工具集内使用 Git 只读工具独立核对工作区差异与提交状态。",
+          "人工审批前保持不执行 push/merge/部署等对外操作。"
+        ],
+        "rationale": "任务要求的实现、边界用例与真实 pytest 运行均已完成，独立 QA 在只读隔离沙箱复跑通过并给出 pass 结论；未发现阻断问题。测试覆盖有限及未用 Git 只读工具核对差异属于已知限制，不构成阻断。结论仅为可进入人工审批，不代表已批准发布。",
+        "requires_human_approval": true
+      },
+      "model_call": {
+        "model": "deepseek-flash",
+        "prompt_tokens": 3064,
+        "completion_tokens": 398,
+        "total_tokens": 3462,
+        "cache_hit_tokens": 0,
+        "cost_usd": "0.001398",
+        "currency": "USD",
+        "call_number": 3,
+        "latency_ms": 1726
+      }
+    },
+    "assertions_passed": false
+  }
+}
