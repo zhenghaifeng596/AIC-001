@@ -300,6 +300,20 @@ def test_consume_is_single_use_and_checks_payload_and_concurrency(api_engine: En
                     operation_type=OPERATION_TYPE,
                     operation_payload=OPERATION_PAYLOAD,
                 )
+            session.commit()
+
+        with Session(api_engine) as session:
+            actor = session.scalar(select(User).where(User.email == tm.FOUNDER["email"]))
+            assert actor is not None
+            with pytest.raises(ApprovalConflict, match="消费"):
+                ApprovalService(session).consume(
+                    approval_id,
+                    actor=actor,
+                    task_id=task_id,
+                    operation_type=OPERATION_TYPE,
+                    operation_payload=OPERATION_PAYLOAD,
+                )
+            session.rollback()
 
         second_task = _awaiting_task(client, headers, api_engine)
         second = _create_approval(client, headers, second_task)
@@ -324,8 +338,10 @@ def test_consume_is_single_use_and_checks_payload_and_concurrency(api_engine: En
                         operation_type=OPERATION_TYPE,
                         operation_payload=OPERATION_PAYLOAD,
                     )
+                    session.commit()
                     return "consumed"
                 except ApprovalConflict:
+                    session.rollback()
                     return "conflict"
 
         with ThreadPoolExecutor(max_workers=2) as executor:

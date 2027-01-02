@@ -235,6 +235,7 @@ class ApprovalService:
         *,
         require_requester_or_privileged: bool,
         raise_on_expired: bool = True,
+        commit_on_expired: bool = True,
     ) -> tuple[Approval, Task]:
         approval_probe = self.db.get(Approval, approval_id)
         if approval_probe is None:
@@ -265,9 +266,10 @@ class ApprovalService:
         if approval is None:
             raise ApprovalNotFound("审批记录不存在")
         if self._expire_if_due(approval, task):
-            self.db.commit()
-            self.db.refresh(approval)
-            self.db.refresh(task)
+            if commit_on_expired:
+                self.db.commit()
+                self.db.refresh(approval)
+                self.db.refresh(task)
             if raise_on_expired:
                 raise ApprovalConflict("人工审批已过期")
         return approval, task
@@ -468,10 +470,17 @@ class ApprovalService:
         The protected operation implementation must call this method inside the
         same transaction as its real action.  This method validates and marks
         one approved, unexpired, unconsumed approval as consumed exactly once.
+        It deliberately never commits or rolls back: the caller must commit
+        only after the protected operation succeeds, or roll back the whole
+        transaction (including the consumption marker and its TaskLog) when the
+        protected operation fails.
         """
 
         approval, task = self._load_for_action(
-            approval_id, actor, require_requester_or_privileged=False
+            approval_id,
+            actor,
+            require_requester_or_privileged=False,
+            commit_on_expired=False,
         )
         if approval.task_id != task_id:
             raise ApprovalConflict("审批与任务不匹配")
@@ -518,7 +527,8 @@ class ApprovalService:
                 "operation_payload_sha256": digest,
             },
         )
-        self.db.commit()
-        self.db.refresh(approval)
-        self.db.refresh(task)
+        # Make the consumption marker and TaskLog visible to the caller's
+        # transaction without ending it.  The protected operation and its
+        # commit/rollback remain the caller's responsibility.
+        self.db.flush()
         return self._read(approval, task)
