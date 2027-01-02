@@ -1,0 +1,112 @@
+{
+  "schema_version": "aic001.a5.health_fix.evidence/1.0",
+  "package_id": "AIC001-A5-HEALTH-READY-ASYNC-MOCK-FIX-01-20270102",
+  "report_id": "AIC001-A5-HEALTH-READY-ASYNC-MOCK-FIX-REPORT-20270102",
+  "date": "2027-01-02",
+  "timezone": "Asia/Shanghai",
+  "project_id": "AIC-001",
+  "status": "A5_HEALTH_READY_ASYNC_MOCK_FIX_VERIFIED — READY FOR OPTIONAL INDEPENDENT REVIEW",
+  "stage_acceptance_claimed": false,
+  "part_of_s4_acceptance": false,
+  "starts_s3": false,
+  "related_open_decision": "D-S4-05 — recorded separately, not blocking S4 knowledge acceptance (founder decision 2027-01-02)",
+  "root_cause": "health_ready awaits check_database_readiness, but test helper _db_ok was synchronous and returned a DatabaseReadinessResult directly to await",
+  "change": {
+    "file": "backend/tests/test_a5_health.py",
+    "summary": "changed the test helper _db_ok from a synchronous function to async def",
+    "production_code_changed": false,
+    "tests_added_or_removed": false,
+    "diff": "AIC001_A5_HEALTH_FIX_DIFF_20270102.patch"
+  },
+  "affected_tests": [
+    "test_a5_ready_worker_not_required_db_only",
+    "test_a5_ready_200_db_ok_worker_fresh",
+    "test_a5_ready_503_worker_missing",
+    "test_a5_ready_worker_unconfigured"
+  ],
+  "test_results": {
+    "targeted_before": {
+      "tests": 16,
+      "failures": 4,
+      "errors": 0,
+      "skipped": 0
+    },
+    "targeted_after": {
+      "tests": 16,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "full_suite_after": {
+      "tests": 265,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "testcase_elements": 235
+    },
+    "ruff_check": "PASS",
+    "ruff_format_check": "PASS"
+  },
+  "s4_acceptance_package": {
+    "branch": "review-s4-acceptance-final-20270102",
+    "commit": "90dac7045ad5e3f3d566ff63ed7fc9cb9b73020f",
+    "modified_by_this_fix": false,
+    "note": "S4 submitted evidence and its historical 264-test/4-known-failure snapshot are unchanged; this later fix is recorded separately"
+  },
+  "executed_actions": {
+    "production_code_modified": false,
+    "db_migration_created_or_executed": false,
+    "db_roles_permissions_auth_hba_modified": false,
+    "services_started_stopped_or_restarted": false,
+    "deployment_executed": false,
+    "production_config_modified": false,
+    "live_model_calls": false,
+    "budget_expanded": false,
+    "s3_started": false
+  },
+  "artifacts": [
+    {
+      "path": "docs/review/AIC001_A5_HEALTH_READY_ASYNC_MOCK_FIX_01_20270102/AIC001_A5_HEALTH_FIX_REPORT_20270102.md",
+      "role": "fix_report",
+      "bytes": 4410,
+      "sha256": "4bdf0d745b063d8f039bfa4159621ac46423b265d148b8f89c91d4cafa5ff482"
+    },
+    {
+      "path": "docs/review/AIC001_A5_HEALTH_READY_ASYNC_MOCK_FIX_01_20270102/AIC001_A5_HEALTH_FIX_DIFF_20270102.patch",
+      "role": "test_only_diff",
+      "bytes": 304,
+      "sha256": "454fda930e5c11ae14cd65c9e498ff6da18d9a86a72571894f934c03824942a1"
+    },
+    {
+      "path": "docs/review/AIC001_A5_HEALTH_READY_ASYNC_MOCK_FIX_01_20270102/source_snapshot/backend/tests/test_a5_health.py",
+      "role": "post_fix_test_source_snapshot",
+      "bytes": 16985,
+      "sha256": "a61bdd07720c663a033aa0c5eaf5fb0440cc799a41e6e0cfe3d0ab5473c27f95"
+    },
+    {
+      "path": "docs/review/AIC001_A5_HEALTH_READY_ASYNC_MOCK_FIX_01_20270102/AIC001_A5_HEALTH_FIX_TARGETED_BEFORE_JUNIT_20270102.xml",
+      "role": "targeted_before_junit_sanitized",
+      "bytes": 2801,
+      "sha256": "c3fc749d177dfdaa4834312e6a7af81e7a757ae51a18794be4ff0b44328d479d"
+    },
+    {
+      "path": "docs/review/AIC001_A5_HEALTH_READY_ASYNC_MOCK_FIX_01_20270102/AIC001_A5_HEALTH_FIX_TARGETED_AFTER_JUNIT_20270102.xml",
+      "role": "targeted_after_junit_sanitized",
+      "bytes": 2133,
+      "sha256": "aff9e1bc8f03835d28d336a069216cafec2e454e907e69bc545f4d792561f45b"
+    },
+    {
+      "path": "docs/review/AIC001_A5_HEALTH_READY_ASYNC_MOCK_FIX_01_20270102/AIC001_A5_HEALTH_FIX_FULL_SUITE_JUNIT_20270102.xml",
+      "role": "full_suite_junit_sanitized",
+      "bytes": 30619,
+      "sha256": "ce08636392495902782d6cafec4ef48585596f363e672797a097e856e11f5df1"
+    },
+    {
+      "path": "docs/review/AIC001_A5_HEALTH_READY_ASYNC_MOCK_FIX_01_20270102/AIC001_A5_HEALTH_FIX_CHECK_RESULTS_20270102.json",
+      "role": "check_results",
+      "bytes": 2747,
+      "sha256": "1bfad642e74bb86231be29015a336eafc89a2fc53d774d599ed07fcfa0619a09"
+    }
+  ],
+  "collected_at_utc": "2027-01-02T00:26:23+00:00"
+}

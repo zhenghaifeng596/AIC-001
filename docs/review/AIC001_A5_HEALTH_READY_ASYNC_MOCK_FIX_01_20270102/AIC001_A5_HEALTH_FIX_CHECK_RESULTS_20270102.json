@@ -1,0 +1,66 @@
+{
+  "schema_version": "aic001.a5.health_fix.check_results/1.0",
+  "package_id": "AIC001-A5-HEALTH-READY-ASYNC-MOCK-FIX-01-20270102",
+  "date": "2027-01-02",
+  "timezone": "Asia/Shanghai",
+  "scope": "A5 /health/ready test-helper fix; independent quality fix outside S4 acceptance scope (D-S4-05)",
+  "environment": {
+    "python": "3.13.18",
+    "pytest": "9.2.0",
+    "database": "temporary isolated PostgreSQL container (public.ecr.aws/docker/library/postgres@sha256:8b91ad9fee480dd9c050dd82285299bd6922db2a7cf19afb00fdb936ec561ce5), removed after test run",
+    "test_database": "ai_company_test with Alembic upgrade head applied only to the temporary test database",
+    "production_database_touched": false
+  },
+  "cause": "backend/src/ai_company/api/routes/health.py awaits check_database_readiness(settings), but the test helper _db_ok was synchronous and returned a DatabaseReadinessResult directly",
+  "change": {
+    "file": "backend/tests/test_a5_health.py",
+    "diff": "def _db_ok(...) -> ... changed to async def _db_ok(...) -> ...",
+    "production_code_changed": false,
+    "new_tests_added": false
+  },
+  "checks": {
+    "ruff_check": {
+      "command": "ruff check backend/tests/test_a5_health.py",
+      "exit_code": 0,
+      "result": "All checks passed"
+    },
+    "ruff_format_check": {
+      "command": "ruff format --check backend/tests/test_a5_health.py",
+      "exit_code": 0,
+      "result": "1 file already formatted"
+    },
+    "targeted_before": {
+      "command": "pytest backend/tests/test_a5_health.py -q -ra",
+      "exit_code": 1,
+      "tests": 16,
+      "failures": 4,
+      "errors": 0,
+      "skipped": 0,
+      "testcase_elements": 16
+    },
+    "targeted_after": {
+      "command": "pytest backend/tests/test_a5_health.py -q -ra",
+      "exit_code": 0,
+      "tests": 16,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "testcase_elements": 16
+    },
+    "full_suite_after": {
+      "command": "pytest -q -ra",
+      "exit_code": 0,
+      "tests": 265,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "testcase_elements": 235
+    }
+  },
+  "notes": [
+    "The 4 failing tests were test_a5_ready_worker_not_required_db_only, test_a5_ready_200_db_ok_worker_fresh, test_a5_ready_503_worker_missing, and test_a5_ready_worker_unconfigured.",
+    "This fix does not modify production code, database migrations, authentication, permissions, HBA, services, deployment, or the S4 acceptance evidence submitted at commit 90dac7045ad5e3f3d566ff63ed7fc9cb9b73020f.",
+    "The S4 package still records the historical full-suite snapshot (264 tests/4 known failures) as of its submission; this later fix is tracked separately."
+  ],
+  "collected_at_utc": "2027-01-02T00:26:10+00:00"
+}

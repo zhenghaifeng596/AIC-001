@@ -1,0 +1,11 @@
+--- a/backend/tests/test_a5_health.py
++++ b/backend/tests/test_a5_health.py
+@@ -84,7 +84,7 @@
+     return settings, heartbeat
+ 
+ 
+-def _db_ok(_: Settings) -> DatabaseReadinessResult:
++async def _db_ok(_: Settings) -> DatabaseReadinessResult:
+     return DatabaseReadinessResult(ok=True, reason=None)
+ 
+ 
